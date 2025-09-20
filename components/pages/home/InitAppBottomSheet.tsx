@@ -4,7 +4,7 @@ import {
   ActionsheetContent,
   ActionsheetDragIndicator,
 } from "@/components/ui/actionsheet";
-import { ButtonText, Button } from "@/components/ui/button";
+import { ButtonText, Button, ButtonIcon } from "@/components/ui/button";
 import { Center } from "@/components/ui/center";
 import { Box } from "@/components/ui/box";
 import React, { useEffect, useState } from "react";
@@ -63,15 +63,16 @@ export const InitAppBottomSheet: React.FC<InitAppBottomSheetProps> = ({
   const statusMessage = progressData.statusMessage;
   const phase = progressData.phase;
   const currentState = progressData.state;
-  const state = progressData.state === 'idle' || progressData.state === 'paused'
-    ? 'in_process'
-    : progressData.state as "completed" | "error" | "in_process";
+  const state =
+    progressData.state === "idle" || progressData.state === "paused"
+      ? "in_process"
+      : (progressData.state as "completed" | "error" | "in_process");
   const error = progressData.error || null;
 
   useEffect(() => {
     if (isInitialized) {
       handleClose();
-    } else if (showInitializationSheet && currentState === 'idle') {
+    } else if (showInitializationSheet && currentState === "idle") {
       initializeApp();
     }
   }, [isInitialized, showInitializationSheet, currentState]);
@@ -129,20 +130,19 @@ export const InitAppBottomSheet: React.FC<InitAppBottomSheetProps> = ({
             />
 
             {/* Bouton de retry uniquement en cas d'erreur */}
-            {currentState === 'error' && (
-              <VStack className="gap-2 mt-4">
+            {(currentState === "error" || currentState === "paused") && (
+              <HStack className="">
                 <Button
                   onPress={handleRetry}
                   variant="solid"
-                  size="sm"
-                  className="w-full bg-blue-600"
+                  className="h-v-10 w-full rounded-xl data-[active=true]:bg-white bg-primary-c_light justify-center items-center"
                 >
-                  <ButtonText className="text-xs text-white">
-                    <Icon as={RotateCcw} size="xs" className="mr-1" />
+                  <ButtonIcon as={RotateCcw} className="text-white" />
+                  <ButtonText className="font-h4 font-medium text-white data-[active=true]:text-primary-c_light">
                     Relancer l'initialisation
                   </ButtonText>
                 </Button>
-              </VStack>
+              </HStack>
             )}
           </VStack>
         </VStack>
@@ -293,25 +293,41 @@ const InitPhaseWrapper: React.FC<InitPhaseWrapperProps> = ({
 }) => {
   // Définition fixe des phases d'initialisation
   const phases = [
-    { key: 'downloading', title: 'Téléchargement', icon: 'Download' as keyof typeof icons },
-    { key: 'extracting', title: 'Extraction', icon: 'Archive' as keyof typeof icons },
-    { key: 'processing', title: 'Traitement', icon: 'Database' as keyof typeof icons },
-    { key: 'building', title: 'Finalisation', icon: 'Settings' as keyof typeof icons },
+    {
+      key: "downloading",
+      title: "Téléchargement",
+      icon: "Download" as keyof typeof icons,
+    },
+    {
+      key: "extracting",
+      title: "Extraction",
+      icon: "Archive" as keyof typeof icons,
+    },
+    {
+      key: "processing",
+      title: "Traitement",
+      icon: "Database" as keyof typeof icons,
+    },
+    {
+      key: "building",
+      title: "Finalisation",
+      icon: "Settings" as keyof typeof icons,
+    },
   ];
 
   // Déterminer quelle phase est active
   const getPhaseState = (phaseKey: string) => {
-    const phaseOrder = ['downloading', 'extracting', 'processing', 'building'];
+    const phaseOrder = ["downloading", "extracting", "processing", "building"];
     const currentIndex = phaseOrder.indexOf(currentPhase);
     const phaseIndex = phaseOrder.indexOf(phaseKey);
 
-    if (phaseIndex < currentIndex) return 'completed';
+    if (phaseIndex < currentIndex) return "completed";
     if (phaseIndex === currentIndex) return state;
-    return 'pending'; // phases futures - pas d'animation
+    return "pending"; // phases futures - pas d'animation
   };
 
   const getPhaseProgress = (phaseKey: string) => {
-    const phaseOrder = ['downloading', 'extracting', 'processing', 'building'];
+    const phaseOrder = ["downloading", "extracting", "processing", "building"];
     const currentIndex = phaseOrder.indexOf(currentPhase);
     const phaseIndex = phaseOrder.indexOf(phaseKey);
 
@@ -322,7 +338,7 @@ const InitPhaseWrapper: React.FC<InitPhaseWrapperProps> = ({
 
   const getPhaseStep = (phaseKey: string) => {
     if (phaseKey === currentPhase) return currentStep;
-    const phaseOrder = ['downloading', 'extracting', 'processing', 'building'];
+    const phaseOrder = ["downloading", "extracting", "processing", "building"];
     const currentIndex = phaseOrder.indexOf(currentPhase);
     const phaseIndex = phaseOrder.indexOf(phaseKey);
 
@@ -345,7 +361,13 @@ const InitPhaseWrapper: React.FC<InitPhaseWrapperProps> = ({
           error={phase.key === currentPhase ? error : undefined}
           icon={phase.icon}
           progress={getPhaseProgress(phase.key)}
-          state={getPhaseState(phase.key) as "completed" | "error" | "in_process" | "pending"}
+          state={
+            getPhaseState(phase.key) as
+              | "completed"
+              | "error"
+              | "in_process"
+              | "pending"
+          }
           tryAgain={phase.key === currentPhase ? handleReTry : undefined}
         />
       ))}

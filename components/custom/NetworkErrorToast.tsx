@@ -79,6 +79,7 @@ export const NetworkErrorToast: React.FC<NetworkErrorToastProps> = ({
       nativeID={toastId}
       style={{
         alignSelf: "center",
+        zIndex: 10000, // Très élevé pour apparaître au-dessus des action sheets
       }}
       className={
         "elevation-sm w-[95%] overflow-hidden rounded-2xl border border-primary-border/5 bg-background-secondary p-4"

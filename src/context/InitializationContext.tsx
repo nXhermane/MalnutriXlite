@@ -18,8 +18,7 @@ import React, {
   useEffect,
   useState,
 } from "react";
-import { DownloadManager } from "../services/DownloadManager";
-import { useNotificationService } from "./NotificationServiceContext";
+import { useDownloadManager } from "../services/DownloadManager";
 
 const INIT_STATUS_KEY = "app_initialization_status";
 const INIT_PROGRESS_KEY = "app_initialization_progress";
@@ -85,13 +84,7 @@ export const InitializationProvider: React.FC<InitializationProviderProps> = ({
   children,
 }) => {
   const { diagnosticServices, nutritionCareServices, unitService } = usePediatricApp();
-  const notificationService = useNotificationService();
-
-  // Initialize DownloadManager with notification service
-  React.useEffect(() => {
-    const downloadManager = DownloadManager.getInstance();
-    downloadManager.setNotificationService(notificationService);
-  }, [notificationService]);
+  const downloadManager = useDownloadManager();
 
   // State management
   const [isInitialized, setIsInitialized] = useState(false);
@@ -244,7 +237,7 @@ export const InitializationProvider: React.FC<InitializationProviderProps> = ({
         statusMessage: "Téléchargement du fichier de données...",
       });
 
-      const downloadManager = DownloadManager.getInstance();
+      // downloadManager is already obtained from useDownloadManager hook
       const zipFilename = `pediatric_data_${Date.now()}.zip`;
       const zipPath = `${FileSystem.cacheDirectory}${zipFilename}`;
 
@@ -417,7 +410,6 @@ export const InitializationProvider: React.FC<InitializationProviderProps> = ({
     }
 
     // Cancel any active downloads
-    const downloadManager = DownloadManager.getInstance();
     await downloadManager.cancelAllDownloads();
 
     updateProgress({
@@ -438,7 +430,6 @@ export const InitializationProvider: React.FC<InitializationProviderProps> = ({
 
   // Cancel initialization
   const cancelInitialization = async (): Promise<void> => {
-    const downloadManager = DownloadManager.getInstance();
     await downloadManager.cancelAllDownloads();
 
     updateProgress({

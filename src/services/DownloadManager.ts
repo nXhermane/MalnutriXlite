@@ -1,6 +1,9 @@
 import * as FileSystem from 'expo-file-system/legacy';
 import { useNotificationService } from '../context/NotificationServiceContext';
 import { NotificationType } from '../../adapter/services/Notification/NotificationService';
+import { checkFullNetworkConnectivity } from '../../utils/networkUtils';
+import { useToast } from '../context/ToastContext';
+import { ToastPlacement } from '@gluestack-ui/core/lib/esm/toast/creator/types';
 
 // Types for download configuration
 export interface DownloadConfig {
@@ -48,11 +51,16 @@ interface DownloadState {
   notificationId?: string;
 }
 
+export interface ToastService {
+  show: (type: "Success" | "Error" | "Info" | "NetWork" | "UserCancelled", title?: string, desc?: string,placement?: ToastPlacement) => void;
+}
+
 export class DownloadManager {
   private static instance: DownloadManager;
   private downloads = new Map<string, DownloadState>();
   private globalObservers = new Set<DownloadObserver>();
   private notificationService?: any;
+  private toastService?: ToastService;
 
   private constructor() {
     // Notification service will be set via setNotificationService
@@ -70,6 +78,12 @@ export class DownloadManager {
   setNotificationService(service: ReturnType<typeof useNotificationService>) {
     this.notificationService = service;
     console.log('[DownloadManager] Notification service set:', !!service);
+  }
+
+  // Set toast service (call this in React context)
+  setToastService(service: ToastService) {
+    this.toastService = service;
+    console.log('[DownloadManager] Toast service set:', !!service);
   }
 
   // Add global observer for all downloads
@@ -106,6 +120,39 @@ export class DownloadManager {
     this.downloads.set(downloadId, state);
 
     try {
+      // Vérifier la connectivité réseau avant de commencer le téléchargement
+      console.log('[DownloadManager] Vérification de la connectivité réseau...');
+      const connectivityResult = await checkFullNetworkConnectivity();
+
+      if (!connectivityResult.isConnected || !connectivityResult.canReachInternet) {
+        console.log('[DownloadManager] Pas de connexion internet détectée:', connectivityResult.message);
+        console.log('[DownloadManager] Toast service disponible:', !!this.toastService);
+
+        // Afficher le toast d'erreur réseau
+        if (this.toastService) {
+          console.log('[DownloadManager] Affichage du toast de connexion...');
+          console.log('[DownloadManager] Toast service type:', typeof this.toastService.show);
+          this.toastService.show(
+            "NetWork",
+            "Connexion requise",
+            connectivityResult.message || "Vérifiez votre connexion internet avant de télécharger."
+          );
+          console.log('[DownloadManager] Toast affiché avec succès');
+        } else {
+          console.warn('[DownloadManager] Toast service non disponible - vérifiez que useDownloadManager est utilisé');
+        }
+
+        // Annuler le téléchargement et notifier les observers
+        this.notifyObservers(state, 'error', new Error('No internet connection'));
+
+        // Attendre un court instant pour permettre au toast de s'afficher
+        await new Promise(resolve => setTimeout(resolve, 100));
+
+        throw new Error('No internet connection available for download');
+      }
+
+      console.log('[DownloadManager] Connectivité vérifiée avec succès');
+
       // Notify start
       this.notifyObservers(state, 'start');
 
@@ -413,10 +460,14 @@ export class DownloadManager {
 // React hook for using DownloadManager
 export function useDownloadManager() {
   const notificationService = useNotificationService();
+  const toast = useToast();
   const downloadManager = DownloadManager.getInstance();
 
   // Set notification service when hook is used
   downloadManager.setNotificationService(notificationService);
+
+  // Set toast service when hook is used
+  downloadManager.setToastService(toast);
 
   return downloadManager;
 }
