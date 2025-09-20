@@ -13,13 +13,18 @@ export default function Index() {
   const { user } = useGoogleAuth();
 
   useEffect(() => {
-    setTimeout(async () => {
-      if (user) {
-        router.replace("/(tabs)");
-      } else {
-        router.replace("./onboarding");
+    // Délai pour afficher le branding de l'app, puis navigation
+    const timer = setTimeout(() => {
+      if (user !== undefined) { // user peut être null ou un objet
+        if (user) {
+          router.replace("/(tabs)");
+        } else {
+          router.replace("./onboarding");
+        }
       }
-    }, 2000);
+    }, 2000); // 2 secondes pour voir le logo et la version
+
+    return () => clearTimeout(timer);
   }, [user, router]);
 
   return (

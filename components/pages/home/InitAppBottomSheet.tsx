@@ -16,6 +16,13 @@ import {
   LucideLoader,
   X,
   Zap,
+  Pause,
+  Play,
+  RotateCcw,
+  Download,
+  Archive,
+  Database,
+  Settings,
 } from "lucide-react-native";
 import { Icon } from "@/components/ui/icon";
 import { VStack } from "@/components/ui/vstack";
@@ -24,7 +31,6 @@ import { HStack } from "@/components/ui/hstack";
 import { Progress, ProgressFilledTrack } from "@/components/ui/progress";
 import { motify } from "moti";
 import { useInitialization } from "@/src/context";
-import { Alert } from "@/components/ui/alert";
 
 export interface InitAppBottomSheetProps {
   showInitializationSheet: boolean;
@@ -35,29 +41,55 @@ export const InitAppBottomSheet: React.FC<InitAppBottomSheetProps> = ({
   onClose,
 }) => {
   const [showActionsheet, setShowActionsheet] = React.useState(false);
+
   const handleClose = () => {
     setShowActionsheet(false);
     onClose && onClose();
   };
+
   const {
-    error,
-    initializeApp,
+    progress: progressData,
     isInitialized,
-    progress,
-    statusMessage,
-    phase,
-    state,
+    initializeApp,
+    pauseInitialization,
+    resumeInitialization,
+    cancelInitialization,
+    resetInitialization,
   } = useInitialization();
+
+  // Adapter les données pour l'ancien format
+  const overallProgress = Math.round(progressData.overallProgress); // Progression globale
+  const phaseProgress = Math.round(progressData.phaseProgress); // Progression de la phase actuelle
+  const statusMessage = progressData.statusMessage;
+  const phase = progressData.phase;
+  const currentState = progressData.state;
+  const state = progressData.state === 'idle' || progressData.state === 'paused'
+    ? 'in_process'
+    : progressData.state as "completed" | "error" | "in_process";
+  const error = progressData.error || null;
+
   useEffect(() => {
     if (isInitialized) {
       handleClose();
-    } else {
+    } else if (showInitializationSheet && currentState === 'idle') {
       initializeApp();
     }
-  }, [isInitialized]);
+  }, [isInitialized, showInitializationSheet, currentState]);
+
   useEffect(() => {
     setShowActionsheet(showInitializationSheet);
   }, [showInitializationSheet]);
+
+  // Gestionnaire pour relancer en cas d'erreur
+  const handleRetry = async () => {
+    try {
+      await resetInitialization();
+      // Relancer automatiquement après reset
+      setTimeout(() => initializeApp(), 500);
+    } catch (error) {
+      console.error("Retry failed:", error);
+    }
+  };
   return (
     <Actionsheet isOpen={showActionsheet} useRNModal={true}>
       <ActionsheetBackdrop />
@@ -89,11 +121,29 @@ export const InitAppBottomSheet: React.FC<InitAppBottomSheetProps> = ({
             <InitPhaseWrapper
               currentStep={statusMessage}
               currentPhase={phase as string}
-              progress={progress}
+              phaseProgress={phaseProgress}
+              overallProgress={overallProgress}
               error={error === null ? undefined : error}
               state={state}
-              tryAgain={initializeApp}
+              tryAgain={handleRetry}
             />
+
+            {/* Bouton de retry uniquement en cas d'erreur */}
+            {currentState === 'error' && (
+              <VStack className="gap-2 mt-4">
+                <Button
+                  onPress={handleRetry}
+                  variant="solid"
+                  size="sm"
+                  className="w-full bg-blue-600"
+                >
+                  <ButtonText className="text-xs text-white">
+                    <Icon as={RotateCcw} size="xs" className="mr-1" />
+                    Relancer l'initialisation
+                  </ButtonText>
+                </Button>
+              </VStack>
+            )}
           </VStack>
         </VStack>
       </ActionsheetContent>
@@ -107,7 +157,7 @@ export interface InitPhaseProps {
   progress?: number;
   currentStep?: string;
   error?: string;
-  state?: "completed" | "error" | "in_process";
+  state?: "completed" | "error" | "in_process" | "pending";
   tryAgain?: () => void;
 }
 const InitPhase: React.FC<InitPhaseProps> = ({
@@ -176,6 +226,8 @@ const InitPhase: React.FC<InitPhaseProps> = ({
           <Icon as={X} className={"h-4 w-4 text-error-500"} />
         ) : state === "completed" ? (
           <Icon as={Check} className={"h-4 w-4 text-success-500"} />
+        ) : state === "pending" ? (
+          <Icon as={ChevronRight} className={"h-4 w-4 text-secondary-c"} />
         ) : (
           <Box className="animate-spin">
             <Icon as={LucideLoader} className={"h-4 w-4 text-yellow-500"} />
@@ -222,7 +274,8 @@ const InitPhase: React.FC<InitPhaseProps> = ({
 
 interface InitPhaseWrapperProps {
   currentPhase: string;
-  progress: number;
+  phaseProgress: number;
+  overallProgress: number;
   error?: string;
   currentStep: string;
   state: "completed" | "in_process" | "error";
@@ -233,57 +286,67 @@ const InitPhaseWrapper: React.FC<InitPhaseWrapperProps> = ({
   currentPhase,
   currentStep,
   error,
-  progress,
+  phaseProgress,
+  overallProgress,
   state,
   tryAgain,
 }) => {
-  const phaseIconList: (keyof typeof icons)[] = ["Download", "CircleDotDashed"];
-  const [currentIndex, setCurrentIndex] = useState<number>();
-  const [phase, setPhase] = useState<
-    {
-      title: string;
-      icon: keyof typeof icons;
-    }[]
-  >([]);
+  // Définition fixe des phases d'initialisation
+  const phases = [
+    { key: 'downloading', title: 'Téléchargement', icon: 'Download' as keyof typeof icons },
+    { key: 'extracting', title: 'Extraction', icon: 'Archive' as keyof typeof icons },
+    { key: 'processing', title: 'Traitement', icon: 'Database' as keyof typeof icons },
+    { key: 'building', title: 'Finalisation', icon: 'Settings' as keyof typeof icons },
+  ];
 
-  useEffect(() => {
-    setPhase((prev) => {
-      if (prev.findIndex((item) => item.title === currentPhase) === -1) {
-        setCurrentIndex(prev.length);
-        return [
-          ...prev,
-          {
-            title: currentPhase,
-            icon: phaseIconList[prev.length],
-          },
-        ];
-      }
+  // Déterminer quelle phase est active
+  const getPhaseState = (phaseKey: string) => {
+    const phaseOrder = ['downloading', 'extracting', 'processing', 'building'];
+    const currentIndex = phaseOrder.indexOf(currentPhase);
+    const phaseIndex = phaseOrder.indexOf(phaseKey);
 
-      setCurrentIndex(prev.length - 1);
-      return prev;
-    });
-  }, [currentPhase]);
+    if (phaseIndex < currentIndex) return 'completed';
+    if (phaseIndex === currentIndex) return state;
+    return 'pending'; // phases futures - pas d'animation
+  };
+
+  const getPhaseProgress = (phaseKey: string) => {
+    const phaseOrder = ['downloading', 'extracting', 'processing', 'building'];
+    const currentIndex = phaseOrder.indexOf(currentPhase);
+    const phaseIndex = phaseOrder.indexOf(phaseKey);
+
+    if (phaseIndex < currentIndex) return 100; // phases passées = 100%
+    if (phaseIndex === currentIndex) return phaseProgress; // phase actuelle = progression actuelle
+    return 0; // phases futures = 0%
+  };
+
+  const getPhaseStep = (phaseKey: string) => {
+    if (phaseKey === currentPhase) return currentStep;
+    const phaseOrder = ['downloading', 'extracting', 'processing', 'building'];
+    const currentIndex = phaseOrder.indexOf(currentPhase);
+    const phaseIndex = phaseOrder.indexOf(phaseKey);
+
+    if (phaseIndex < currentIndex) return "Phase terminée";
+    if (phaseIndex === currentIndex) return currentStep;
+    return "En attente"; // phases futures
+  };
+
   const handleReTry = () => {
     tryAgain && tryAgain();
   };
-  useEffect(() => {
-    if (error) {
-      console.log(error, state);
-    }
-  }, [error]);
 
   return (
-    <Box className="w-full gap-v-5">
-      {phase.map((item, index) => (
+    <Box className="w-full gap-v-3">
+      {phases.map((phase, index) => (
         <InitPhase
-          key={index}
-          title={item.title}
-          currentStep={index === currentIndex ? currentStep : "Phase Finished"}
-          error={error}
-          icon={item.icon}
-          progress={index === currentIndex ? progress : 100}
-          state={index === currentIndex ? state : "completed"}
-          tryAgain={handleReTry}
+          key={phase.key}
+          title={phase.title}
+          currentStep={getPhaseStep(phase.key)}
+          error={phase.key === currentPhase ? error : undefined}
+          icon={phase.icon}
+          progress={getPhaseProgress(phase.key)}
+          state={getPhaseState(phase.key) as "completed" | "error" | "in_process" | "pending"}
+          tryAgain={phase.key === currentPhase ? handleReTry : undefined}
         />
       ))}
     </Box>

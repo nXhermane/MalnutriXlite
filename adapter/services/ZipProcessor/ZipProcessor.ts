@@ -9,6 +9,9 @@ class ZipProcessor implements IZipProcessor {
   async load(zipUrl: string): Promise<Map<string, string>> {
     return new Map<string, string>();
   }
+  async processLocalFile(zipPath: string): Promise<Map<string, string>> {
+    return new Map<string, string>();
+  }
 }
 
 export default ZipProcessor;

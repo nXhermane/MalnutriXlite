@@ -1,3 +1,16 @@
+import {
+  InitializationProgress,
+  PediatricSoftwareDataManager,
+  usePediatricApp
+} from "@/adapter";
+import { CORE_CONFIG } from "@config/core";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import {
+  allowedExtensions,
+  IZipProcessorObserver,
+} from "@services/ZipProcessor";
+import ZipProcessor from "@services/ZipProcessor/ZipProcessor";
+import * as FileSystem from "expo-file-system/legacy";
 import React, {
   createContext,
   ReactNode,
@@ -5,34 +18,59 @@ import React, {
   useEffect,
   useState,
 } from "react";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import {
-  InitializationProgress,
-  PediatricSoftwareDataManager,
-  sleep,
-  usePediatricApp,
-} from "@/adapter";
-import ZipProcessor from "@services/ZipProcessor/ZipProcessor";
-import {
-  IZipProcessorObserver,
-  allowedExtensions,
-} from "@services/ZipProcessor";
-import { CORE_CONFIG } from "@config/core";
+import { DownloadManager } from "../services/DownloadManager";
+import { useNotificationService } from "./NotificationServiceContext";
 
 const INIT_STATUS_KEY = "app_initialization_status";
+const INIT_PROGRESS_KEY = "app_initialization_progress";
+const INIT_PHASE_KEY = "app_initialization_phase";
 
-export interface InitializationContextType {
-  isInitialized: boolean;
-  isLoading: boolean;
-  phase: string | null;
-  error: string | null;
-  state: "in_process" | "completed" | "error";
-  progress: number; // 0 à 100
+export type InitializationPhase =
+  | "idle"
+  | "downloading"
+  | "extracting"
+  | "processing"
+  | "building"
+  | "completed"
+  | "error";
+
+export type InitializationState =
+  | "idle"
+  | "in_process"
+  | "paused"
+  | "completed"
+  | "error";
+
+export interface InitializationProgressData {
+  phase: InitializationPhase;
+  state: InitializationState;
+  overallProgress: number; // 0-100
+  phaseProgress: number; // 0-100 within current phase
   currentStage: string;
   statusMessage: string;
-  initStages: string[];
-  initializeApp: () => void;
-  resetInitialization: () => void;
+  completedStages: string[];
+  totalStages: string[];
+  estimatedTimeRemaining?: number;
+  downloadSpeed?: number;
+  error?: string;
+}
+
+export interface InitializationContextType {
+  // Current state
+  progress: InitializationProgressData;
+  isInitialized: boolean;
+  isLoading: boolean;
+
+  // Actions
+  initializeApp: () => Promise<void>;
+  pauseInitialization: () => Promise<void>;
+  resumeInitialization: () => Promise<void>;
+  cancelInitialization: () => Promise<void>;
+  resetInitialization: () => Promise<void>;
+
+  // Observers
+  addProgressObserver: (observer: (progress: InitializationProgressData) => void) => () => void;
+  removeProgressObserver: (observer: (progress: InitializationProgressData) => void) => void;
 }
 
 export const InitializationContext = createContext<InitializationContextType>(
@@ -46,64 +84,235 @@ export interface InitializationProviderProps {
 export const InitializationProvider: React.FC<InitializationProviderProps> = ({
   children,
 }) => {
-  const { diagnosticServices, nutritionCareServices, unitService } =
-    usePediatricApp();
+  const { diagnosticServices, nutritionCareServices, unitService } = usePediatricApp();
+  const notificationService = useNotificationService();
+
+  // Initialize DownloadManager with notification service
+  React.useEffect(() => {
+    const downloadManager = DownloadManager.getInstance();
+    downloadManager.setNotificationService(notificationService);
+  }, [notificationService]);
+
+  // State management
   const [isInitialized, setIsInitialized] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-  const [progress, setProgress] = useState<number>(0);
-  const [currentStage, setCurrentStage] = useState<string>("");
-  const [initStages, setInitStages] = useState<string[]>([]);
-  const [statusMessage, setStatusMessage] = useState<string>("");
-  const [state, setState] = useState<"in_process" | "completed" | "error">(
-    "in_process"
-  );
-  const [currentPhase, setCurrentPhase] = useState<null | string>(null);
+  const [progressData, setProgressData] = useState<InitializationProgressData>({
+    phase: "idle",
+    state: "idle",
+    overallProgress: 0,
+    phaseProgress: 0,
+    currentStage: "",
+    statusMessage: "",
+    completedStages: [],
+    totalStages: [],
+  });
+
+  // Progress observers
+  const [progressObservers] = useState<Set<(progress: InitializationProgressData) => void>>(new Set());
+
+  // Persistent state management
   useEffect(() => {
-    const checkStatus = async () => {
+    const loadPersistedState = async () => {
       try {
-        const status = await AsyncStorage.getItem(INIT_STATUS_KEY);
-        console.log(status);
-        setIsInitialized(status === "completed");
-      } catch {
-        setError("Erreur lors de la vérification du statut d'initialisation");
+        const [
+          initStatus,
+          savedProgress,
+          savedPhase
+        ] = await Promise.all([
+          AsyncStorage.getItem(INIT_STATUS_KEY),
+          AsyncStorage.getItem(INIT_PROGRESS_KEY),
+          AsyncStorage.getItem(INIT_PHASE_KEY),
+        ]);
+
+        setIsInitialized(initStatus === "completed");
+
+        if (savedProgress) {
+          const parsedProgress = JSON.parse(savedProgress);
+          setProgressData(parsedProgress);
+        }
+
+        if (savedPhase && savedPhase !== "completed" && savedPhase !== "idle") {
+          // Resume from previous state if not completed
+          setProgressData(prev => ({ ...prev, state: "paused", phase: savedPhase as InitializationPhase }));
+        }
+      } catch (error) {
+        console.error("Error loading persisted initialization state:", error);
       } finally {
         setIsLoading(false);
       }
     };
-    checkStatus();
+
+    loadPersistedState();
   }, []);
 
-  const initializeApp = async () => {
-    setIsLoading(true);
-    setError(null);
-    setProgress(0);
-    setCurrentStage("");
-    setStatusMessage("");
-    setInitStages([]);
+  // Save progress to persistent storage
+  const saveProgress = async (progress: InitializationProgressData) => {
+    try {
+      await Promise.all([
+        AsyncStorage.setItem(INIT_PROGRESS_KEY, JSON.stringify(progress)),
+        AsyncStorage.setItem(INIT_PHASE_KEY, progress.phase),
+      ]);
+    } catch (error) {
+      console.error("Error saving initialization progress:", error);
+    }
+  };
+
+  // Calculate overall progress based on current phase and phase progress
+  const calculateOverallProgress = (phase: InitializationPhase, phaseProgress: number): number => {
+    const phaseWeights: Record<string, number> = {
+      downloading: 0.25,  // 25% of total
+      extracting: 0.25,   // 25% of total (25-50%)
+      processing: 0.25,   // 25% of total (50-75%)
+      building: 0.25,     // 25% of total (75-100%)
+    };
+
+    const phaseOffsets: Record<string, number> = {
+      downloading: 0,     // 0-25%
+      extracting: 0.25,   // 25-50%
+      processing: 0.50,   // 50-75%
+      building: 0.75,     // 75-100%
+    };
+
+    const weight = phaseWeights[phase] || 0;
+    const offset = phaseOffsets[phase] || 0;
+
+    return Math.round(offset * 100 + (phaseProgress / 100) * weight * 100);
+  };
+
+  // Update progress and notify observers
+  const updateProgress = (updates: Partial<InitializationProgressData>) => {
+    setProgressData(prev => {
+      const newProgress = { ...prev, ...updates };
+
+      // Auto-calculate overallProgress if phaseProgress is updated
+      if (updates.phaseProgress !== undefined || updates.phase !== undefined) {
+        const currentPhase = updates.phase || prev.phase;
+        const currentPhaseProgress = updates.phaseProgress !== undefined ? updates.phaseProgress : prev.phaseProgress;
+        newProgress.overallProgress = calculateOverallProgress(currentPhase, currentPhaseProgress);
+      }
+
+      saveProgress(newProgress);
+
+      // Notify observers
+      progressObservers.forEach(observer => {
+        try {
+          observer(newProgress);
+        } catch (error) {
+          console.error("Error in progress observer:", error);
+        }
+      });
+
+      return newProgress;
+    });
+  };
+
+  // Observer management
+  const addProgressObserver = (observer: (progress: InitializationProgressData) => void) => {
+    progressObservers.add(observer);
+    return () => progressObservers.delete(observer);
+  };
+
+  const removeProgressObserver = (observer: (progress: InitializationProgressData) => void) => {
+    progressObservers.delete(observer);
+  };
+
+  // Initialization logic
+  const initializeApp = async (): Promise<void> => {
+    if (progressData.state === "in_process") {
+      throw new Error("Initialization already in progress");
+    }
+
+    updateProgress({
+      phase: "idle",
+      state: "in_process",
+      overallProgress: 0,
+      phaseProgress: 0,
+      currentStage: "Starting initialization...",
+      statusMessage: "Preparing initialization",
+      completedStages: [],
+      totalStages: ["download", "extract", "process", "build"],
+      error: undefined,
+    });
 
     try {
+      // Phase 1: Téléchargement séparé
+      updateProgress({
+        phase: "downloading",
+        phaseProgress: 0, // Chaque phase commence à 0%
+        overallProgress: 0,
+        currentStage: "download",
+        statusMessage: "Téléchargement du fichier de données...",
+      });
+
+      const downloadManager = DownloadManager.getInstance();
+      const zipFilename = `pediatric_data_${Date.now()}.zip`;
+      const zipPath = `${FileSystem.cacheDirectory}${zipFilename}`;
+
+      console.log('[Initialization] Starting download:', {
+        url: CORE_CONFIG.pediatricDataZipUrl,
+        filename: zipFilename,
+        destination: zipPath,
+      });
+
+      // Télécharger le fichier ZIP
+      await downloadManager.download({
+        url: CORE_CONFIG.pediatricDataZipUrl,
+        filename: zipFilename,
+        destination: zipPath,
+      }, []);
+
+      updateProgress({
+        phaseProgress: 100, // Téléchargement terminé (100% de cette phase)
+        currentStage: "download",
+        statusMessage: "Téléchargement terminé",
+      });
+
+      // Phase 2: Extraction et traitement
+      updateProgress({
+        phase: "extracting",
+        phaseProgress: 0, // Nouvelle phase commence à 0%
+        currentStage: "extract",
+        statusMessage: "Extraction des données...",
+      });
+
+      // Créer un observer pour l'extraction
       const observer: IZipProcessorObserver = {
         onProgress(event) {
-          setState("in_process");
-          setCurrentStage(event.type);
-          setStatusMessage(event.message as string);
-          sleep(100);
-          console.log(`[Zip:${event.type}] ${event.message}`);
-          if (event.progress !== undefined) {
-            const zipProgress = Number((event.progress * 100).toFixed(0));
-            console.log(`Progression ZIP: ${zipProgress}%`);
-            setProgress(event.progress * 100);
-            if (zipProgress === 100) {
-              setState("completed");
-            }
+          const stepProgress = event.progress ? Math.round(event.progress * 100) : 0;
+
+          // Progression cumulative dans la phase extracting
+          let phaseProgress = 0;
+
+          if (event.type === 'extract') {
+            // Extraction : 0-50% de la phase
+            phaseProgress = Math.round(stepProgress * 0.5);
+          } else if (event.type === 'read') {
+            // Lecture : 50-100% de la phase (après extraction)
+            phaseProgress = 50 + Math.round(stepProgress * 0.5);
           }
+
+          updateProgress({
+            phaseProgress, // Progression cumulative dans la phase
+            currentStage: event.type,
+            statusMessage: event.message || "",
+          });
+
+          console.log(`[Zip:${event.type}] ${event.message} (${stepProgress}% step, ${phaseProgress}% phase)`);
         },
       };
 
+      // Traiter le fichier ZIP déjà téléchargé
       const processor = new ZipProcessor(allowedExtensions, observer);
-      setCurrentPhase("Phase de téléchargement");
-      const zipFileData = await processor.load(CORE_CONFIG.pediatricDataZipUrl);
+      const zipFileData = await processor.processLocalFile(zipPath);
+
+      // Phase 3: Processing (commence après extraction/lecture)
+      updateProgress({
+        phase: "processing",
+        phaseProgress: 0, // Nouvelle phase commence à 0%
+        currentStage: "process",
+        statusMessage: "Traitement des données médicales...",
+        completedStages: ["download", "extract"],
+      });
 
       const pediatricDataManager = new PediatricSoftwareDataManager({
         anthropometricService: diagnosticServices.anthropometricMeasure,
@@ -123,77 +332,163 @@ export const InitializationProvider: React.FC<InitializationProviderProps> = ({
         dataFieldService: diagnosticServices.dataFields,
         evaluationAppetiteTest: diagnosticServices.appetiteTest,
         nextClinicalRefService: diagnosticServices.nextClinicalRefs,
-        nextNutritionalRiskRefService:
-          diagnosticServices.nextNutritionalRiskFactors,
-          carePhaseReferenceService: nutritionCareServices.carePhaseReference,
-          nextMedicineService: nutritionCareServices.nextMedicine,
-          nextMilkService: nutritionCareServices.nextMilk,
-          nextNutritionalProductService: nutritionCareServices.nextNutritionalProduct,
-          nextOrientationService: nutritionCareServices.nextOrientation
+        nextNutritionalRiskRefService: diagnosticServices.nextNutritionalRiskFactors,
+        carePhaseReferenceService: nutritionCareServices.carePhaseReference,
+        nextMedicineService: nutritionCareServices.nextMedicine,
+        nextMilkService: nutritionCareServices.nextMilk,
+        nextNutritionalProductService: nutritionCareServices.nextNutritionalProduct,
+        nextOrientationService: nutritionCareServices.nextOrientation
       });
+
+      // Stocker les étapes complétées dans une variable locale
+      const completedStagesRef = { current: ["download", "extract"] };
 
       pediatricDataManager.addObserver({
         onProgress: (p: InitializationProgress) => {
-          const initProgress = Number(
-            ((p.completed / p.total) * 100).toFixed(0)
-          );
-          setCurrentStage(p.stage);
-          setStatusMessage(p.message);
-          setProgress(initProgress);
-          if (!initStages.includes(p.stage)) {
-            setInitStages(prev => [...prev, p.stage]);
+          const phaseProgress = (p.completed / p.total) * 100;
+
+          // overallProgress calculé automatiquement par le système
+          updateProgress({
+            phaseProgress, // 0-100% pour cette phase
+            currentStage: p.stage,
+            statusMessage: p.message,
+          });
+
+          // Ajouter l'étape aux complétées si pas déjà présente
+          if (!completedStagesRef.current.includes(p.stage)) {
+            completedStagesRef.current.push(p.stage);
+            updateProgress({
+              completedStages: [...completedStagesRef.current],
+            });
           }
-          setState("in_process");
         },
-        onError: e => {
-          setError(`${e.stage}: ${e.error}`);
-          setState("error");
-          setStatusMessage("Une erreur est survenue pendant l’initialisation");
+        onError: (e) => {
+          updateProgress({
+            state: "error",
+            error: `${e.stage}: ${e.error}`,
+            statusMessage: "An error occurred during initialization",
+          });
         },
         onComplete: async () => {
-          await AsyncStorage.setItem(INIT_STATUS_KEY, "completed");
-          setIsInitialized(true);
-          setState("completed");
-          setStatusMessage("Initialisation terminée avec succès !");
+          // Phase 4: Building (finalisation)
+          updateProgress({
+            phase: "building",
+            phaseProgress: 100, // Finalisation terminée
+            currentStage: "build",
+            statusMessage: "Finalisation de l'initialisation...",
+            completedStages: [...completedStagesRef.current, "process"],
+          });
         },
       });
+
       const preparedData = pediatricDataManager.prepareData(zipFileData);
-      setCurrentPhase("Phase de construction");
       await pediatricDataManager.initialize(preparedData);
-    } catch (err: unknown) {
-      setState("error");
-      setError(`Erreur d'initialisation: ${(err as Error).message}`);
-      setStatusMessage("Une erreur est survenue");
-    } finally {
-      setIsLoading(false);
+
+      // Phase 4: Complete
+      await AsyncStorage.setItem(INIT_STATUS_KEY, "completed");
+      setIsInitialized(true);
+
+      updateProgress({
+        phase: "completed",
+        state: "completed",
+        overallProgress: 100,
+        phaseProgress: 100,
+        currentStage: "completed",
+        statusMessage: "Initialization completed successfully!",
+        completedStages: [...completedStagesRef.current, "process", "build"],
+      });
+
+    } catch (err) {
+      const error = err as Error;
+      updateProgress({
+        state: "error",
+        phase: "error",
+        error: `Initialization error: ${error.message}`,
+        statusMessage: "An error occurred",
+      });
+      throw error;
     }
   };
 
-  const resetInitialization = async () => {
-    try {
-      await AsyncStorage.removeItem(INIT_STATUS_KEY);
-      setIsInitialized(false);
-    } catch {
-      setError("Erreur lors de la réinitialisation");
+  // Pause initialization
+  const pauseInitialization = async (): Promise<void> => {
+    if (progressData.state !== "in_process") {
+      return;
     }
+
+    // Cancel any active downloads
+    const downloadManager = DownloadManager.getInstance();
+    await downloadManager.cancelAllDownloads();
+
+    updateProgress({
+      state: "paused",
+      statusMessage: "Initialization paused",
+    });
+  };
+
+  // Resume initialization
+  const resumeInitialization = async (): Promise<void> => {
+    if (progressData.state !== "paused") {
+      return;
+    }
+
+    // For now, restart initialization (could be improved to resume from exact point)
+    await initializeApp();
+  };
+
+  // Cancel initialization
+  const cancelInitialization = async (): Promise<void> => {
+    const downloadManager = DownloadManager.getInstance();
+    await downloadManager.cancelAllDownloads();
+
+    updateProgress({
+      state: "idle",
+      phase: "idle",
+      overallProgress: 0,
+      phaseProgress: 0,
+      currentStage: "",
+      statusMessage: "Initialization cancelled",
+      error: undefined,
+    });
+  };
+
+  // Reset initialization
+  const resetInitialization = async (): Promise<void> => {
+    await Promise.all([
+      AsyncStorage.removeItem(INIT_STATUS_KEY),
+      AsyncStorage.removeItem(INIT_PROGRESS_KEY),
+      AsyncStorage.removeItem(INIT_PHASE_KEY),
+    ]);
+
+    setIsInitialized(false);
+    updateProgress({
+      phase: "idle",
+      state: "idle",
+      overallProgress: 0,
+      phaseProgress: 0,
+      currentStage: "",
+      statusMessage: "",
+      completedStages: [],
+      totalStages: [],
+      error: undefined,
+    });
+  };
+
+  const contextValue: InitializationContextType = {
+    progress: progressData,
+    isInitialized,
+    isLoading,
+    initializeApp,
+    pauseInitialization,
+    resumeInitialization,
+    cancelInitialization,
+    resetInitialization,
+    addProgressObserver,
+    removeProgressObserver,
   };
 
   return (
-    <InitializationContext.Provider
-      value={{
-        isInitialized,
-        isLoading,
-        error,
-        phase: currentPhase,
-        state,
-        progress,
-        currentStage,
-        statusMessage,
-        initStages,
-        initializeApp,
-        resetInitialization,
-      }}
-    >
+    <InitializationContext.Provider value={contextValue}>
       {children}
     </InitializationContext.Provider>
   );

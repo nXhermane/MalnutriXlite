@@ -2,7 +2,7 @@ import "react-native-reanimated";
 import "react-native-get-random-values";
 import "@/global.css"
 import { Stack } from "expo-router";
-// import { KeyboardProvider } from "react-native-keyboard-controller"; // Temporairement commenté - nécessite rebuild
+ import { KeyboardProvider } from "react-native-keyboard-controller";
 import {
   AppStateProvider,
   DatabaseProvider,
@@ -26,7 +26,7 @@ function AppContent() {
 
 export default function RootLayout() {
   return (
-    // <KeyboardProvider> // Temporairement commenté - nécessite rebuild
+    <KeyboardProvider> 
       <UIProvider>
         <ToastProvider>
           <AppStateProvider>
@@ -48,7 +48,7 @@ export default function RootLayout() {
           </AppStateProvider>
         </ToastProvider>
       </UIProvider>
-    // </KeyboardProvider>
+    </KeyboardProvider>
   );
 }
 
