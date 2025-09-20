@@ -68,7 +68,14 @@ function RootStack() {
           title: "Accueil",
         }}
       />
-      {/* Autres écrans seront ajoutés ici selon les besoins */}
+
+      {/* Le dossier (screens) gère ses propres routes via son _layout.tsx */}
+      <Stack.Screen
+        name="(screens)"
+        options={{
+          headerShown: false,
+        }}
+      />
     </Stack>
   );
 }
