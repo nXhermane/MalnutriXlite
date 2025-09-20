@@ -23,6 +23,9 @@ import {
   Archive,
   Database,
   Settings,
+  AlertTriangle,
+  Wifi,
+  WifiOff,
 } from "lucide-react-native";
 import { Icon } from "@/components/ui/icon";
 import { VStack } from "@/components/ui/vstack";
@@ -49,12 +52,17 @@ export const InitAppBottomSheet: React.FC<InitAppBottomSheetProps> = ({
 
   const {
     progress: progressData,
+    initializationState,
     isInitialized,
     initializeApp,
+    initializeWithState,
+    retryFailedStages,
     pauseInitialization,
     resumeInitialization,
     cancelInitialization,
     resetInitialization,
+    canRetry,
+    saveState,
   } = useInitialization();
 
   // Adapter les données pour l'ancien format
@@ -129,9 +137,30 @@ export const InitAppBottomSheet: React.FC<InitAppBottomSheetProps> = ({
               tryAgain={handleRetry}
             />
 
-            {/* Bouton de retry uniquement en cas d'erreur */}
-            {(currentState === "error" || currentState === "paused") && (
-              <HStack className="">
+            {/* Boutons de contrôle avancés */}
+            <VStack className="w-full gap-2">
+              {/* Bouton retry pour étapes échouées */}
+              {canRetry() && initializationState.failedStages.length > 0 && (
+                <Button
+                  onPress={async () => {
+                    try {
+                      await retryFailedStages();
+                    } catch (error) {
+                      console.error("Retry failed stages error:", error);
+                    }
+                  }}
+                  variant="solid"
+                  className="h-v-10 w-full rounded-xl bg-orange-500 justify-center items-center"
+                >
+                  <ButtonIcon as={RotateCcw} className="text-white" />
+                  <ButtonText className="font-h4 font-medium text-white">
+                    Relancer les étapes échouées ({initializationState.failedStages.length})
+                  </ButtonText>
+                </Button>
+              )}
+
+              {/* Bouton de retry complet en cas d'erreur globale */}
+              {(currentState === "error" || currentState === "paused") && (
                 <Button
                   onPress={handleRetry}
                   variant="solid"
@@ -139,11 +168,21 @@ export const InitAppBottomSheet: React.FC<InitAppBottomSheetProps> = ({
                 >
                   <ButtonIcon as={RotateCcw} className="text-white" />
                   <ButtonText className="font-h4 font-medium text-white data-[active=true]:text-primary-c_light">
-                    Relancer l'initialisation
+                    Relancer l'initialisation complète
                   </ButtonText>
                 </Button>
-              </HStack>
-            )}
+              )}
+            </VStack>
+
+            {/* Card d'information importante */}
+            <Box className="w-full mt-4">
+              <ImportantInfoCard
+                currentState={currentState}
+                completedStages={initializationState.completedStages.length}
+                failedStages={initializationState.failedStages.length}
+                totalStages={22}
+              />
+            </Box>
           </VStack>
         </VStack>
       </ActionsheetContent>
@@ -371,6 +410,113 @@ const InitPhaseWrapper: React.FC<InitPhaseWrapperProps> = ({
           tryAgain={phase.key === currentPhase ? handleReTry : undefined}
         />
       ))}
+    </Box>
+  );
+};
+
+// Composant pour afficher les informations importantes
+interface ImportantInfoCardProps {
+  currentState: string;
+  completedStages: number;
+  failedStages: number;
+  totalStages: number;
+}
+
+const ImportantInfoCard: React.FC<ImportantInfoCardProps> = ({
+  currentState,
+  completedStages,
+  failedStages,
+  totalStages,
+}) => {
+  const getInfoMessage = () => {
+    if (currentState === "error") {
+      return "Une erreur s'est produite. Les données déjà chargées sont préservées.";
+    }
+    if (failedStages > 0) {
+      return `${failedStages} étape(s) ont échoué mais ${completedStages} sont réussies.`;
+    }
+    if (currentState === "in_process") {
+      return "Ne fermez pas l'application pendant l'initialisation.";
+    }
+    return `Progression: ${completedStages}/${totalStages} étapes terminées.`;
+  };
+
+  const getIcon = () => {
+    if (currentState === "error" || failedStages > 0) {
+      return AlertTriangle;
+    }
+    if (currentState === "in_process") {
+      return Wifi;
+    }
+    return Check;
+  };
+
+  const getBackgroundColor = () => {
+    if (currentState === "error" || failedStages > 0) {
+      return "bg-orange-50 dark:bg-orange-900/20 border-orange-200 dark:border-orange-800";
+    }
+    if (currentState === "in_process") {
+      return "bg-blue-50 dark:bg-blue-900/20 border-blue-200 dark:border-blue-800";
+    }
+    return "bg-green-50 dark:bg-green-900/20 border-green-200 dark:border-green-800";
+  };
+
+  const getTextColor = () => {
+    if (currentState === "error" || failedStages > 0) {
+      return "text-orange-700 dark:text-orange-300";
+    }
+    if (currentState === "in_process") {
+      return "text-blue-700 dark:text-blue-300";
+    }
+    return "text-green-700 dark:text-green-300";
+  };
+
+  const IconComponent = getIcon();
+
+  return (
+    <Box
+      className={`w-full rounded-xl border px-4 py-3 ${getBackgroundColor()}`}
+    >
+      <HStack className="items-center gap-3">
+        <Icon
+          as={IconComponent}
+          className={`h-5 w-5 ${getTextColor()}`}
+        />
+        <VStack className="flex-1">
+          <Text
+            className={`text-sm font-medium ${getTextColor()}`}
+          >
+            Information importante
+          </Text>
+          <Text
+            className={`text-xs ${getTextColor()} opacity-80`}
+          >
+            {getInfoMessage()}
+          </Text>
+        </VStack>
+      </HStack>
+
+      {/* Statistiques détaillées */}
+      {(completedStages > 0 || failedStages > 0) && (
+        <HStack className="mt-2 gap-4">
+          {completedStages > 0 && (
+            <HStack className="items-center gap-1">
+              <Icon as={Check} className="h-3 w-3 text-green-600" />
+              <Text className="text-xs text-green-700 dark:text-green-300">
+                {completedStages} réussie(s)
+              </Text>
+            </HStack>
+          )}
+          {failedStages > 0 && (
+            <HStack className="items-center gap-1">
+              <Icon as={X} className="h-3 w-3 text-red-600" />
+              <Text className="text-xs text-red-700 dark:text-red-300">
+                {failedStages} échouée(s)
+              </Text>
+            </HStack>
+          )}
+        </HStack>
+      )}
     </Box>
   );
 };

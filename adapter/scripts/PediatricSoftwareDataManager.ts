@@ -61,10 +61,19 @@ export interface InitializationError {
   entityId?: string;
 }
 
+export interface InitializationState {
+  completedStages: string[];
+  failedStages: { stage: string; error: string; retryCount: number }[];
+  currentStage?: string;
+  isPaused: boolean;
+  canRetry: boolean;
+}
+
 export type InitializationObserver = {
   onProgress: (progress: InitializationProgress) => void;
   onError: (error: InitializationError) => void;
   onComplete: () => void;
+  onStateChange?: (state: InitializationState) => void;
 };
 export interface AppService {
   anthropometricService: IAnthropometricMeasureService;
@@ -120,8 +129,161 @@ export class PediatricSoftwareDataManager {
   private observers: InitializationObserver[] = [];
   private totalSteps = 22; // Nombre total d'étapes d'initialisation
   private currentStep = 0;
+  private initializationState: InitializationState = {
+    completedStages: [],
+    failedStages: [],
+    isPaused: false,
+    canRetry: false,
+  };
 
-  constructor(private appService: AppService) { }
+  // Définition des étapes d'initialisation avec leurs fonctions associées
+  private initializationSteps: Array<{
+    name: string;
+    key: string;
+    process: (data: PediatricSoftwareData) => Promise<void>;
+    maxRetries: number;
+  }> = [];
+
+  constructor(private appService: AppService) {
+    this.initializeSteps();
+  }
+
+  private initializeSteps() {
+    this.initializationSteps = [
+      {
+        name: "Anthropometric Measures",
+        key: "anthropometricMeasures",
+        process: (data) => this.addAnthropometricMeasure(data.measures),
+        maxRetries: 3,
+      },
+      {
+        name: "Growth Charts",
+        key: "growthCharts",
+        process: (data) => this.addGrowthChart(data.growthReferenceCharts),
+        maxRetries: 3,
+      },
+      {
+        name: "Growth Tables",
+        key: "growthTables",
+        process: (data) => this.addGrowthTable(data.growthReferenceTables),
+        maxRetries: 3,
+      },
+      {
+        name: "Indicators",
+        key: "indicators",
+        process: (data) => this.addIndicator(data.indicators),
+        maxRetries: 3,
+      },
+      {
+        name: "Clinical Signs",
+        key: "clinicalSigns",
+        process: (data) => this.addClinicalSignReference(data.clinicalSigns),
+        maxRetries: 3,
+      },
+      {
+        name: "Biochemical References",
+        key: "biochemicalReferences",
+        process: (data) => this.addBiochemicalReference(data.biochemicalReferences),
+        maxRetries: 3,
+      },
+      {
+        name: "Diagnostic Rules",
+        key: "diagnosticRules",
+        process: (data) => this.addDiagnosticRule(data.diagnosticRules),
+        maxRetries: 3,
+      },
+      {
+        name: "Appetite Tests",
+        key: "appetiteTests",
+        process: (data) => this.addAppetiteTestRef(data.appetiteTestRefs),
+        maxRetries: 3,
+      },
+      {
+        name: "Orientation References",
+        key: "orientationRefs",
+        process: (data) => this.addOrientationRef(data.orientationRefs),
+        maxRetries: 3,
+      },
+      {
+        name: "Complications",
+        key: "complications",
+        process: (data) => this.addComplication(data.complications),
+        maxRetries: 3,
+      },
+      {
+        name: "Milks",
+        key: "milks",
+        process: (data) => this.addMilk(data.milks),
+        maxRetries: 3,
+      },
+      {
+        name: "Medicines",
+        key: "medicines",
+        process: (data) => this.addMedicine(data.medicines),
+        maxRetries: 3,
+      },
+      {
+        name: "Units",
+        key: "units",
+        process: (data) => this.addUnit(data.units),
+        maxRetries: 3,
+      },
+      {
+        name: "Nutritional Risk Factors",
+        key: "nutritionalRiskFactors",
+        process: (data) => this.addNutritionalRiskFactor(data.nutritionalRiskFactors),
+        maxRetries: 3,
+      },
+      {
+        name: "Next Clinical Signs",
+        key: "nextClinicalSigns",
+        process: (data) => this.addNextClinicalRef(data.nextClinicalSigns),
+        maxRetries: 3,
+      },
+      {
+        name: "Data Fields",
+        key: "dataFields",
+        process: (data) => this.addDataFields(data.dataFields),
+        maxRetries: 3,
+      },
+      {
+        name: "Care Phases",
+        key: "carePhases",
+        process: (data) => this.addCarePhase(data.carePhases),
+        maxRetries: 3,
+      },
+      {
+        name: "Next Medicines",
+        key: "nextMedicines",
+        process: (data) => this.addNextMedicine(data.nextMedicines),
+        maxRetries: 3,
+      },
+      {
+        name: "Next Nutritional Products",
+        key: "nextNutritionalProducts",
+        process: (data) => this.addNextNutritionalProduct(data.nutritionalProducts),
+        maxRetries: 3,
+      },
+      {
+        name: "Next Milks",
+        key: "nextMilks",
+        process: (data) => this.addNextMilk(data.nextMilks),
+        maxRetries: 3,
+      },
+      {
+        name: "Next Orientations",
+        key: "nextOrientations",
+        process: (data) => this.addNextOrientationRef(data.nextOrientations),
+        maxRetries: 3,
+      },
+      {
+        name: "Next Appetite Tests",
+        key: "nextAppetiteTests",
+        process: (data) => this.addNextAppetiteTestRef(data.nextAppetiteTestRefs),
+        maxRetries: 3,
+      },
+    ];
+  }
 
   addObserver(observer: InitializationObserver) {
     this.observers.push(observer);
@@ -163,80 +325,231 @@ export class PediatricSoftwareDataManager {
     });
   }
 
+  private notifyStateChange() {
+    this.observers.forEach(observer => {
+      observer.onStateChange?.(this.initializationState);
+    });
+  }
+
+  private updateState(updates: Partial<InitializationState>) {
+    this.initializationState = { ...this.initializationState, ...updates };
+    this.notifyStateChange();
+  }
+
+  // Sauvegarder l'état d'initialisation
+  saveState(): InitializationState {
+    return { ...this.initializationState };
+  }
+
+  // Charger un état d'initialisation
+  loadState(state: InitializationState) {
+    this.initializationState = { ...state };
+    this.notifyStateChange();
+  }
+
+  // Obtenir l'état actuel
+  getState(): InitializationState {
+    return { ...this.initializationState };
+  }
+
+  // Vérifier si on peut faire un retry
+  canRetry(): boolean {
+    return this.initializationState.canRetry;
+  }
+
+  // Réinitialiser l'état
+  resetState() {
+    this.initializationState = {
+      completedStages: [],
+      failedStages: [],
+      isPaused: false,
+      canRetry: false,
+    };
+    this.currentStep = 0;
+    this.notifyStateChange();
+  }
+
+  // Nouvelle méthode initialize avec gestion d'état améliorée
   async initialize(data: PediatricSoftwareData) {
+    this.resetState();
     this.currentStep = 0;
 
     try {
-      await this.processStep("Anthropometric Measures", () =>
-        this.addAnthropometricMeasure(data.measures)
-      );
-      await this.processStep("Growth Charts", () =>
-        this.addGrowthChart(data.growthReferenceCharts)
-      );
-      await this.processStep("Growth Tables", () =>
-        this.addGrowthTable(data.growthReferenceTables)
-      );
-      await this.processStep("Indicators", () =>
-        this.addIndicator(data.indicators)
-      );
-      await this.processStep("Clinical Signs", () =>
-        this.addClinicalSignReference(data.clinicalSigns)
-      );
-      await this.processStep("Biochemical References", () =>
-        this.addBiochemicalReference(data.biochemicalReferences)
-      );
-      await this.processStep("Diagnostic Rules", () =>
-        this.addDiagnosticRule(data.diagnosticRules)
-      );
-      await this.processStep("Appetite Tests", () =>
-        this.addAppetiteTestRef(data.appetiteTestRefs)
-      );
-      await this.processStep("Orientation References", () =>
-        this.addOrientationRef(data.orientationRefs)
-      );
-      await this.processStep("Complications", () =>
-        this.addComplication(data.complications)
-      );
-      await this.processStep("Milks", () => this.addMilk(data.milks));
-      await this.processStep("Medicines", () =>
-        this.addMedicine(data.medicines)
-      );
-      await this.processStep("Units", () => this.addUnit(data.units));
-      await this.processStep("Nutritional Risk Factors", () =>
-        this.addNutritionalRiskFactor(data.nutritionalRiskFactors)
-      );
-      await this.processStep("Next Clinical Signs", () =>
-        this.addNextClinicalRef(data.nextClinicalSigns)
-      );
-      await this.processStep("Data Fields", () =>
-        this.addDataFields(data.dataFields)
-      );
-      await this.processStep("Care Phases", () =>
-        this.addCarePhase(data.carePhases)
-      );
-      await this.processStep("Next Medicines", () =>
-        this.addNextMedicine(data.nextMedicines)
-      );
-      await this.processStep("Next Nutritional Products", () =>
-        this.addNextNutritionalProduct(data.nutritionalProducts)
-      );
-      await this.processStep("Next Milks", () =>
-        this.addNextMilk(data.nextMilks)
-      );
-      await this.processStep("Next Orientations", () =>
-        this.addNextOrientationRef(data.nextOrientations)
-      );
-      await this.processStep("Next Appetite Tests", () =>
-        this.addNextAppetiteTestRef(data.nextAppetiteTestRefs)
-      );
-
+      await this.processStepsWithState(data);
       this.notifyComplete();
     } catch (error) {
+      // Marquer qu'on peut faire un retry
+      this.updateState({ canRetry: true });
       this.notifyError(
         "Initialization",
         `Global initialization error: ${error}`
       );
       throw error;
+    }
+  }
+
+  // Initialisation avec état sauvegardé
+  async initializeWithState(data: PediatricSoftwareData, savedState?: InitializationState) {
+    if (savedState) {
+      this.loadState(savedState);
+    } else {
+      this.resetState();
+    }
+
+    this.currentStep = this.initializationState.completedStages.length;
+
+    try {
+      await this.processStepsWithState(data, true); // true = reprendre depuis l'état sauvegardé
+      this.notifyComplete();
+    } catch (error) {
+      this.updateState({ canRetry: true });
+      this.notifyError(
+        "Initialization",
+        `Resume initialization error: ${error}`
+      );
+      throw error;
+    }
+  }
+
+  // Relancer les étapes qui ont échoué
+  async retryFailedStages(data: PediatricSoftwareData) {
+    if (!this.canRetry()) {
+      throw new Error("No failed stages to retry");
+    }
+
+    const failedStages = [...this.initializationState.failedStages];
+    this.initializationState.failedStages = []; // Reset failed stages
+
+    for (const failedStage of failedStages) {
+      if (failedStage.retryCount >= 3) {
+        console.warn(`[Retry] Skipping ${failedStage.stage} - max retries reached`);
+        continue;
+      }
+
+      try {
+        this.updateState({ currentStage: failedStage.stage });
+        const step = this.initializationSteps.find(s => s.name === failedStage.stage);
+
+        if (step) {
+          await this.processStepWithRetry(step, data, failedStage.retryCount + 1);
+          // Marquer comme réussi
+          this.initializationState.completedStages.push(failedStage.stage);
+          this.updateState({
+            completedStages: [...this.initializationState.completedStages],
+            currentStage: undefined
+          });
+        }
+      } catch (error) {
+        // Remettre dans les étapes échouées avec retryCount incrémenté
+        this.initializationState.failedStages.push({
+          ...failedStage,
+          retryCount: failedStage.retryCount + 1,
+          error: `${error}`
+        });
+      }
+    }
+
+    this.updateState({
+      canRetry: this.initializationState.failedStages.length > 0,
+      currentStage: undefined
+    });
+
+    if (this.initializationState.failedStages.length === 0) {
+      this.notifyComplete();
+    }
+  }
+
+  // Traiter toutes les étapes avec gestion d'état
+  private async processStepsWithState(data: PediatricSoftwareData, resumeFromState = false) {
+    const startIndex = resumeFromState ? this.initializationState.completedStages.length : 0;
+
+    for (let i = startIndex; i < this.initializationSteps.length; i++) {
+      const step = this.initializationSteps[i];
+
+      // Vérifier si cette étape a déjà été complétée
+      if (this.initializationState.completedStages.includes(step.name)) {
+        console.log(`[Init] Skipping already completed step: ${step.name}`);
+        continue;
+      }
+
+      try {
+        this.updateState({ currentStage: step.name });
+        await this.processStepWithRetry(step, data, 0);
+
+        // Marquer comme réussi
+        this.initializationState.completedStages.push(step.name);
+        this.updateState({
+          completedStages: [...this.initializationState.completedStages],
+          currentStage: undefined
+        });
+
+        this.currentStep++;
+      } catch (error) {
+        // Ajouter aux étapes échouées
+        this.initializationState.failedStages.push({
+          stage: step.name,
+          error: `${error}`,
+          retryCount: 0
+        });
+
+        this.updateState({
+          failedStages: [...this.initializationState.failedStages],
+          currentStage: undefined
+        });
+
+        // En mode reprise, continuer avec les autres étapes
+        if (resumeFromState) {
+          console.warn(`[Init] Step ${step.name} failed, continuing with next steps`);
+          continue;
+        } else {
+          // En mode normal, arrêter immédiatement
+          throw error;
+        }
+      }
+    }
+  }
+
+  // Traiter une étape avec système de retry
+  private async processStepWithRetry(
+    step: typeof this.initializationSteps[0],
+    data: PediatricSoftwareData,
+    retryCount: number
+  ): Promise<void> {
+    const maxRetries = step.maxRetries;
+
+    for (let attempt = 0; attempt <= maxRetries; attempt++) {
+      try {
+        this.notifyProgress(
+          step.name,
+          this.currentStep,
+          this.totalSteps,
+          `Processing ${step.name}...${attempt > 0 ? ` (attempt ${attempt + 1})` : ''}`
+        );
+
+        await step.process(data);
+
+        await sleep(500); // Pause plus courte pour retry
+
+        this.notifyProgress(
+          step.name,
+          this.currentStep + 1,
+          this.totalSteps,
+          `${step.name} completed${attempt > 0 ? ` (after ${attempt + 1} attempts)` : ''}`
+        );
+
+        return; // Succès
+      } catch (error) {
+        if (attempt < maxRetries) {
+          console.warn(`[Retry] Step ${step.name} failed (attempt ${attempt + 1}), retrying...`);
+          await sleep(1000 * (attempt + 1)); // Backoff exponentiel
+        } else {
+          this.notifyError(
+            step.name,
+            `Failed after ${maxRetries + 1} attempts: ${error}`
+          );
+          throw error;
+        }
+      }
     }
   }
 

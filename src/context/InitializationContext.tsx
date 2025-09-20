@@ -54,22 +54,39 @@ export interface InitializationProgressData {
   error?: string;
 }
 
+export interface InitializationStateData {
+  completedStages: string[];
+  failedStages: { stage: string; error: string; retryCount: number }[];
+  currentStage?: string;
+  isPaused: boolean;
+  canRetry: boolean;
+}
+
 export interface InitializationContextType {
   // Current state
   progress: InitializationProgressData;
+  initializationState: InitializationStateData;
   isInitialized: boolean;
   isLoading: boolean;
 
   // Actions
   initializeApp: () => Promise<void>;
+  initializeWithState: (savedState?: InitializationStateData) => Promise<void>;
+  retryFailedStages: () => Promise<void>;
   pauseInitialization: () => Promise<void>;
   resumeInitialization: () => Promise<void>;
   cancelInitialization: () => Promise<void>;
   resetInitialization: () => Promise<void>;
 
+  // State management
+  saveState: () => InitializationStateData;
+  canRetry: () => boolean;
+
   // Observers
   addProgressObserver: (observer: (progress: InitializationProgressData) => void) => () => void;
   removeProgressObserver: (observer: (progress: InitializationProgressData) => void) => void;
+  addStateObserver: (observer: (state: InitializationStateData) => void) => () => void;
+  removeStateObserver: (observer: (state: InitializationStateData) => void) => void;
 }
 
 export const InitializationContext = createContext<InitializationContextType>(
@@ -100,8 +117,19 @@ export const InitializationProvider: React.FC<InitializationProviderProps> = ({
     totalStages: [],
   });
 
+  // Initialization state for granular error handling
+  const [initializationState, setInitializationState] = useState<InitializationStateData>({
+    completedStages: [],
+    failedStages: [],
+    isPaused: false,
+    canRetry: false,
+  });
+
   // Progress observers
   const [progressObservers] = useState<Set<(progress: InitializationProgressData) => void>>(new Set());
+
+  // State observers
+  const [stateObservers] = useState<Set<(state: InitializationStateData) => void>>(new Set());
 
   // Persistent state management
   useEffect(() => {
@@ -207,6 +235,265 @@ export const InitializationProvider: React.FC<InitializationProviderProps> = ({
 
   const removeProgressObserver = (observer: (progress: InitializationProgressData) => void) => {
     progressObservers.delete(observer);
+  };
+
+  const addStateObserver = (observer: (state: InitializationStateData) => void) => {
+    stateObservers.add(observer);
+    return () => stateObservers.delete(observer);
+  };
+
+  const removeStateObserver = (observer: (state: InitializationStateData) => void) => {
+    stateObservers.delete(observer);
+  };
+
+  // Update initialization state
+  const updateInitializationState = (updates: Partial<InitializationStateData>) => {
+    setInitializationState(prev => {
+      const newState = { ...prev, ...updates };
+
+      // Notify state observers
+      stateObservers.forEach(observer => {
+        try {
+          observer(newState);
+        } catch (error) {
+          console.error("Error in state observer:", error);
+        }
+      });
+
+      return newState;
+    });
+  };
+
+  // Initialize with saved state
+  const initializeWithState = async (savedState?: InitializationStateData): Promise<void> => {
+    if (savedState) {
+      setInitializationState(savedState);
+    }
+
+    // Use the new PediatricSoftwareDataManager with state management
+    const pediatricDataManager = new PediatricSoftwareDataManager({
+      anthropometricService: diagnosticServices.anthropometricMeasure,
+      appetiteTestRefService: nutritionCareServices.appetiteTest,
+      biochemicalRefService: diagnosticServices.biochemicalReference,
+      clinicalRefService: diagnosticServices.clinicalSign,
+      complicationService: nutritionCareServices.complication,
+      diagnosticRuleService: diagnosticServices.diagnosticRule,
+      growthChartService: diagnosticServices.growthChart,
+      growthTableService: diagnosticServices.growthTable,
+      indicatorService: diagnosticServices.indicator,
+      medicineService: nutritionCareServices.medicine,
+      milkService: nutritionCareServices.milk,
+      nutritionalRiskService: diagnosticServices.nutritionalRisk,
+      orientationService: nutritionCareServices.orientation,
+      unitService: unitService,
+      dataFieldService: diagnosticServices.dataFields,
+      evaluationAppetiteTest: diagnosticServices.appetiteTest,
+      nextClinicalRefService: diagnosticServices.nextClinicalRefs,
+      nextNutritionalRiskRefService: diagnosticServices.nextNutritionalRiskFactors,
+      carePhaseReferenceService: nutritionCareServices.carePhaseReference,
+      nextMedicineService: nutritionCareServices.nextMedicine,
+      nextMilkService: nutritionCareServices.nextMilk,
+      nextNutritionalProductService: nutritionCareServices.nextNutritionalProduct,
+      nextOrientationService: nutritionCareServices.nextOrientation
+    });
+
+    // Add observers for state management
+    pediatricDataManager.addObserver({
+      onProgress: (p: InitializationProgress) => {
+        const phaseProgress = (p.completed / p.total) * 100;
+        updateProgress({
+          phaseProgress,
+          currentStage: p.stage,
+          statusMessage: p.message,
+        });
+      },
+      onError: (e) => {
+        updateInitializationState({
+          failedStages: [...initializationState.failedStages, {
+            stage: e.stage,
+            error: e.error,
+            retryCount: 0
+          }],
+          canRetry: true
+        });
+        updateProgress({
+          state: "error",
+          error: `${e.stage}: ${e.error}`,
+          statusMessage: "An error occurred during initialization",
+        });
+      },
+      onComplete: () => {
+        updateInitializationState({
+          canRetry: false,
+          isPaused: false
+        });
+        updateProgress({
+          phase: "completed",
+          state: "completed",
+          overallProgress: 100,
+          phaseProgress: 100,
+          currentStage: "completed",
+          statusMessage: "Initialization completed successfully!",
+        });
+        setIsInitialized(true);
+      },
+      onStateChange: (state) => {
+        updateInitializationState(state);
+      }
+    });
+
+    try {
+      // Télécharger et préparer les données
+      const zipFilename = `pediatric_data_${Date.now()}.zip`;
+      const zipPath = `${FileSystem.cacheDirectory}${zipFilename}`;
+
+      await downloadManager.download({
+        url: CORE_CONFIG.pediatricDataZipUrl,
+        filename: zipFilename,
+        destination: zipPath,
+      }, []);
+
+      const processor = new ZipProcessor(allowedExtensions, {
+        onProgress: (event) => {
+          const stepProgress = event.progress ? Math.round(event.progress * 100) : 0;
+          updateProgress({
+            currentStage: event.type,
+            statusMessage: event.message || "",
+          });
+        }
+      });
+
+      const zipFileData = await processor.processLocalFile(zipPath);
+      const preparedData = pediatricDataManager.prepareData(zipFileData);
+
+      // Initialize with state management
+      if (savedState) {
+        await pediatricDataManager.initializeWithState(preparedData, {
+          completedStages: savedState.completedStages,
+          failedStages: savedState.failedStages.map(f => ({
+            stage: f.stage,
+            error: f.error,
+            retryCount: f.retryCount
+          })),
+          isPaused: savedState.isPaused,
+          canRetry: savedState.canRetry
+        });
+      } else {
+        await pediatricDataManager.initialize(preparedData);
+      }
+
+    } catch (error) {
+      updateInitializationState({ canRetry: true });
+      throw error;
+    }
+  };
+
+  // Retry failed stages
+  const retryFailedStages = async (): Promise<void> => {
+    if (!initializationState.canRetry || initializationState.failedStages.length === 0) {
+      throw new Error("No failed stages to retry");
+    }
+
+    const pediatricDataManager = new PediatricSoftwareDataManager({
+      anthropometricService: diagnosticServices.anthropometricMeasure,
+      appetiteTestRefService: nutritionCareServices.appetiteTest,
+      biochemicalRefService: diagnosticServices.biochemicalReference,
+      clinicalRefService: diagnosticServices.clinicalSign,
+      complicationService: nutritionCareServices.complication,
+      diagnosticRuleService: diagnosticServices.diagnosticRule,
+      growthChartService: diagnosticServices.growthChart,
+      growthTableService: diagnosticServices.growthTable,
+      indicatorService: diagnosticServices.indicator,
+      medicineService: nutritionCareServices.medicine,
+      milkService: nutritionCareServices.milk,
+      nutritionalRiskService: diagnosticServices.nutritionalRisk,
+      orientationService: nutritionCareServices.orientation,
+      unitService: unitService,
+      dataFieldService: diagnosticServices.dataFields,
+      evaluationAppetiteTest: diagnosticServices.appetiteTest,
+      nextClinicalRefService: diagnosticServices.nextClinicalRefs,
+      nextNutritionalRiskRefService: diagnosticServices.nextNutritionalRiskFactors,
+      carePhaseReferenceService: nutritionCareServices.carePhaseReference,
+      nextMedicineService: nutritionCareServices.nextMedicine,
+      nextMilkService: nutritionCareServices.nextMilk,
+      nextNutritionalProductService: nutritionCareServices.nextNutritionalProduct,
+      nextOrientationService: nutritionCareServices.nextOrientation
+    });
+
+    pediatricDataManager.addObserver({
+      onProgress: (p: InitializationProgress) => {
+        const phaseProgress = (p.completed / p.total) * 100;
+        updateProgress({
+          phaseProgress,
+          currentStage: p.stage,
+          statusMessage: p.message,
+        });
+      },
+      onError: (e) => {
+        updateInitializationState({
+          failedStages: [...initializationState.failedStages, {
+            stage: e.stage,
+            error: e.error,
+            retryCount: 0
+          }]
+        });
+      },
+      onComplete: () => {
+        updateInitializationState({
+          canRetry: false,
+          isPaused: false
+        });
+        updateProgress({
+          phase: "completed",
+          state: "completed",
+          overallProgress: 100,
+          phaseProgress: 100,
+          currentStage: "completed",
+          statusMessage: "Retry completed successfully!",
+        });
+        setIsInitialized(true);
+      }
+    });
+
+    try {
+      // Télécharger et préparer les données
+      const zipFilename = `pediatric_data_${Date.now()}.zip`;
+      const zipPath = `${FileSystem.cacheDirectory}${zipFilename}`;
+
+      await downloadManager.download({
+        url: CORE_CONFIG.pediatricDataZipUrl,
+        filename: zipFilename,
+        destination: zipPath,
+      }, []);
+
+      const processor = new ZipProcessor(allowedExtensions, {
+        onProgress: (event) => {
+          updateProgress({
+            currentStage: event.type,
+            statusMessage: event.message || "",
+          });
+        }
+      });
+
+      const zipFileData = await processor.processLocalFile(zipPath);
+      const preparedData = pediatricDataManager.prepareData(zipFileData);
+
+      await pediatricDataManager.retryFailedStages(preparedData);
+
+    } catch (error) {
+      updateInitializationState({ canRetry: true });
+      throw error;
+    }
+  };
+
+  // Save current state
+  const saveState = (): InitializationStateData => {
+    return { ...initializationState };
+  };
+
+  // Check if retry is possible
+  const canRetry = (): boolean => {
+    return initializationState.canRetry;
   };
 
   // Initialization logic
@@ -467,15 +754,22 @@ export const InitializationProvider: React.FC<InitializationProviderProps> = ({
 
   const contextValue: InitializationContextType = {
     progress: progressData,
+    initializationState,
     isInitialized,
     isLoading,
     initializeApp,
+    initializeWithState,
+    retryFailedStages,
     pauseInitialization,
     resumeInitialization,
     cancelInitialization,
     resetInitialization,
+    saveState,
+    canRetry,
     addProgressObserver,
     removeProgressObserver,
+    addStateObserver,
+    removeStateObserver,
   };
 
   return (
