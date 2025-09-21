@@ -1,0 +1,42 @@
+import { AggregateID } from "@shared";
+
+export interface UserDto {
+  id: AggregateID;
+  googleId: string;
+  email: string;
+  name: string;
+  avatar?: string;
+  profile?: UserProfileDto;
+  preferences: UserPreferencesDto;
+  lastLoginAt: Date;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+export interface UserProfileDto {
+  id: AggregateID;
+  specialty: string;
+  institution?: string;
+  licenseNumber?: string;
+  certifications: string[];
+  bio?: string;
+  yearsOfExperience?: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface UserPreferencesDto {
+  id: AggregateID;
+  language: string;
+  theme: string;
+  notificationsEnabled: boolean;
+  autoSyncEnabled: boolean;
+  offlineModeEnabled: boolean;
+  units: {
+    weight: string;
+    height: string;
+    temperature: string;
+  };
+  createdAt: string;
+  updatedAt: string;
+}

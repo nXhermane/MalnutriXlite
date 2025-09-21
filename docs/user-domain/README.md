@@ -226,10 +226,23 @@ describe('UserFactory', () => {
 });
 ```
 
-## 🔗 Ressources
+## � Documentation Complète
+
+### Domain Layer
+- [Domain Model Details](./domain-model.md) - Modèle de domaine complet
+- [Business Rules](./business-rules.md) - Règles métier détaillées
+- [Technical Specifications](./technical-spec.md) - Spécifications techniques
+- [API Reference](./api-reference.md) - Référence API complète
+
+### Application Layer
+- [Application Layer](./application-layer.md) - Couche Application complète
+  - DTOs et Mappers
+  - Use Cases (12 implémentés)
+  - Services d'application
+  - Patterns d'utilisation
+
+## 🔗 Ressources Supplémentaires
 
 - [ADR 006: User Domain Implementation](../adr/006-user-domain-implementation.md)
-- [Domain Model Details](./domain-model.md)
-- [Business Rules](./business-rules.md)
-- [Technical Specifications](./technical-spec.md)
-- [API Reference](./api-reference.md)
+- [ADR 003: State Management Strategy](../adr/003-state-management-strategy.md)
+- [ADR 004: UI Framework Selection](../adr/004-ui-framework-selection.md)
