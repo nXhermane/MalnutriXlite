@@ -1,16 +1,16 @@
 import { useToast, useUI } from "@/src/context";
-import { downloadAndCacheFile } from "@/utils";
+import { useDownloadHelpers } from "@/utils/downloadHelpers";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import React from "react";
 import { Center } from "../../ui/center";
 import { Text } from "../../ui/text";
 import { Fab, FabIcon } from "../../ui/fab";
-import * as FileSystem from "expo-file-system";
+import * as FileSystem from "expo-file-system/legacy";
 import * as IntentLauncher from "expo-intent-launcher";
 import { ExternalLink } from "lucide-react-native";
 import { VStack } from "../../ui/vstack";
 import { Progress, ProgressFilledTrack } from "../../ui/progress";
-// import Pdf from "react-native-pdf";
+import Pdf from "react-native-pdf";
 import { Linking } from "react-native";
 import { Loading } from "@/components/custom";
 
@@ -31,6 +31,7 @@ function PdfViewerComponent({ source, forceDownload }: PdfViewerProps) {
   const [downloadProgress, setDownloadProgress] = React.useState<number>(0);
   const currentPageNumber = React.useRef(0);
   const toast = useToast();
+  const { downloadFileWithCache } = useDownloadHelpers();
 
   React.useEffect(() => {
     const onUri = async (uri: string) => {
@@ -60,7 +61,7 @@ function PdfViewerComponent({ source, forceDownload }: PdfViewerProps) {
           onUri(source.uri);
           return;
         } else {
-          const uri = await downloadAndCacheFile(
+          const uri = await downloadFileWithCache(
             source.url,
             forceDownload,
             setDownloadProgress
@@ -92,16 +93,19 @@ function PdfViewerComponent({ source, forceDownload }: PdfViewerProps) {
   if (!isDownload || !uri)
     return (
       <Center className="flex-1 bg-background-primary">
-        <Loading />
-        <Text className="mt-4 font-body text-sm font-normal text-typography-primary_light">
-          Téléchargement en cours...
-        </Text>
-        <Progress
-          className="mt-3 h-v-1 w-64 bg-background-secondary"
-          value={downloadProgress * 100}
-        >
-          <ProgressFilledTrack className="rounded-full bg-blue-600" />
-        </Progress>
+        <Loading>
+          <Center>
+            <Text className="mt-4 font-body text-sm font-normal text-typography-primary_light">
+              Téléchargement en cours...
+            </Text>
+            <Progress
+              className="mt-3 h-v-1 w-64 bg-background-secondary"
+              value={downloadProgress * 100}
+            >
+              <ProgressFilledTrack className="rounded-full bg-blue-600" />
+            </Progress>
+          </Center>
+        </Loading>
       </Center>
     );
 
@@ -133,7 +137,7 @@ function PdfViewerComponent({ source, forceDownload }: PdfViewerProps) {
           <ProgressFilledTrack className="rounded-none bg-primary-c_light" />
         </Progress>
 
-        {/**<Pdf
+        <Pdf
           enableAnnotationRendering={true}
           enableAntialiasing={true}
           enableDoubleTapZoom={true}
@@ -149,7 +153,7 @@ function PdfViewerComponent({ source, forceDownload }: PdfViewerProps) {
             currentPageNumber.current = page;
             setReadProgress((page / numberOfPages) * 100);
           }}
-          onError={error => {
+          onError={(error) => {
             console.error(error);
             toast.show(
               "Error",
@@ -157,7 +161,7 @@ function PdfViewerComponent({ source, forceDownload }: PdfViewerProps) {
               "Une erreur s'est producte lors du chargement du document."
             );
           }}
-          onPressLink={uri => {
+          onPressLink={(uri) => {
             Linking.openURL(uri);
           }}
           style={{
@@ -166,7 +170,7 @@ function PdfViewerComponent({ source, forceDownload }: PdfViewerProps) {
             height: 200,
           }}
           page={initialPage}
-        />**/}
+        />
       </VStack>
     </React.Fragment>
   );

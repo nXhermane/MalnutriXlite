@@ -47,3 +47,5 @@ app-example
 adapter/config/auth/config.ts
 # Examples and demos
 examples/
+memory-bank/
+.clinerules

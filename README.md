@@ -76,9 +76,22 @@ Shared utility functions.
 *   Refine and stabilize the API.
 *   Improve performance and optimize for different devices.
 
+## 📚 Documentation
+
+*   **Memory Bank** (`memory-bank/`) - Project knowledge base and context
+    *   `projectbrief.md` - Core requirements and goals
+    *   `productContext.md` - Why MalNutrix exists and problems solved
+    *   `systemPatterns.md` - Architecture patterns and technical decisions
+    *   `techContext.md` - Technology stack and development setup
+    *   `activeContext.md` - Current work focus and next steps
+    *   `progress.md` - Development status and roadmap
+*   **Architecture Decision Records** (`docs/adr/`) - Major technical decisions
+*   **Changelog** (`CHANGELOG.md`) - Version history and release notes
+
 ## 🧭 References
 
 *   [Expo Router Documentation](https://expo.github.io/router/)
 *   [React Native](https://reactnative.dev/)
 *   [Zustand](https://github.com/pmndrs/zustand)
 *   [Drizzle ORM](https://orm.drizzle.team/)
+*   [Clean Architecture](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html) by Robert C. Martin

@@ -8,9 +8,9 @@ import { FlatList, ToastAndroid } from "react-native";
 import { CardPressEffect, FadeInCardY } from "@/components/custom/motion";
 import { Divider } from "@/components/ui/divider";
 import { router } from "expo-router";
-import { downloadAndCacheFile } from "@/utils";
+import { useDownloadHelpers } from "@/utils/downloadHelpers";
 import { CORE_CONFIG } from "@/adapter/config/core";
-import * as FileSystem from "expo-file-system";
+import * as FileSystem from "expo-file-system/legacy";
 import { Fab, FabIcon } from "@/components/ui/fab";
 import { ArrowDownCircle } from "lucide-react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -32,13 +32,14 @@ export const ProtocoleTool: React.FC<ProtocoleToolProps> = ({}) => {
   const toast = useToast();
   const [newVersionAvailable, setNewVersionAvailable] =
     useState<boolean>(false);
+  const { downloadFileWithCache, downloadTempFile } = useDownloadHelpers();
 
   const loadFormString = (jsonData: string) => {
     const data = JSON.parse(jsonData);
     setProtocolList(data);
   };
   const downloadProtocole = async () => {
-    const fileUri = await downloadAndCacheFile(
+    const fileUri = await downloadFileWithCache(
       CORE_CONFIG.protocolesUrl,
       false
     );
@@ -59,17 +60,9 @@ export const ProtocoleTool: React.FC<ProtocoleToolProps> = ({}) => {
   };
   useEffect(() => {
     const checkNewVersionAsync = async (storeData: string) => {
-      const fileUri = await downloadAndCacheFile(
-        CORE_CONFIG.protocolesUrl,
-        true
-      );
-      if (fileUri) {
-        const readFile = await FileSystem.readAsStringAsync(fileUri, {
-          encoding: "utf8",
-        });
-        if (readFile != storeData) {
-          setNewVersionAvailable(true);
-        }
+      const readFile = await downloadTempFile(CORE_CONFIG.protocolesUrl);
+      if (readFile && readFile != storeData) {
+        setNewVersionAvailable(true);
       }
     };
     const loadProtocoleList = async () => {
