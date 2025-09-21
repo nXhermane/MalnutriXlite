@@ -7,7 +7,7 @@ interface UseAppInitializationOptions {
 }
 
 export const useAppInitialization = (options: UseAppInitializationOptions = {}) => {
-  const { fontFamily = 'open-sans' } = options;
+  const { fontFamily = 'lato' } = options;
 
   // Charger la police sélectionnée avec les noms standard
   const [isLoaded, error] = useFonts(fontFamily);

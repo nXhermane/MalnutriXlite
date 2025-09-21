@@ -33,7 +33,7 @@ export const TabHeader: React.FC<TabHeaderProps> = ({
         )}
       </VStack>
       {headerRight && (
-        <Box className={"mr-4 h-full max-w-[40%] bg-black"}>{headerRight}</Box>
+        <Box className={"mr-4 h-full max-w-[40%]"}>{headerRight}</Box>
       )}
     </HStack>
   );

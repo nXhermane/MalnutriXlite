@@ -15,38 +15,44 @@ import {
 import { NotificationProvider } from "@/src/context/NotificationContext";
 import { NotificationServiceProvider } from "@/src/context/NotificationServiceContext";
 import { EventProvider } from "domain-eventrix/react";
-import { useSplashScreen } from "@/src/hooks/useSplashScreen";
-
-function AppContent() {
-  // Gère automatiquement le splash screen
-  useSplashScreen();
-
-  return <RootStack />;
-}
+import { useAppInitialization } from "@/src/hooks/useAppInitialization";
+import { Box } from "@/components/ui/box";
+import * as SplashScreen from "expo-splash-screen";
 
 export default function RootLayout() {
+  const { onLayoutRootView, appIsReady } = useAppInitialization();
+
+  // Prevent splash screen from auto-hiding
+  SplashScreen.preventAutoHideAsync();
+
+  if (!appIsReady) {
+    return null;
+  }
+
   return (
-    <KeyboardProvider> 
+    <KeyboardProvider>
       <UIProvider>
-        <ToastProvider>
-          <AppStateProvider>
-            <EventProvider>
-              <DatabaseProvider>
-                <GoogleAuthProvider>
-                  <NotificationProvider>
-                    <NotificationServiceProvider>
-                      <PediatricAppProvider>
-                        <InitializationProvider>
-                          <AppContent />
-                        </InitializationProvider>
-                      </PediatricAppProvider>
-                    </NotificationServiceProvider>
-                  </NotificationProvider>
-                </GoogleAuthProvider>
-              </DatabaseProvider>
-            </EventProvider>
-          </AppStateProvider>
-        </ToastProvider>
+        <Box style={{ flex: 1 }} onLayout={onLayoutRootView}>
+          <ToastProvider>
+            <AppStateProvider>
+              <EventProvider>
+                <DatabaseProvider>
+                  <GoogleAuthProvider>
+                    <NotificationProvider>
+                      <NotificationServiceProvider>
+                        <PediatricAppProvider>
+                          <InitializationProvider>
+                            <RootStack />
+                          </InitializationProvider>
+                        </PediatricAppProvider>
+                      </NotificationServiceProvider>
+                    </NotificationProvider>
+                  </GoogleAuthProvider>
+                </DatabaseProvider>
+              </EventProvider>
+            </AppStateProvider>
+          </ToastProvider>
+        </Box>
       </UIProvider>
     </KeyboardProvider>
   );

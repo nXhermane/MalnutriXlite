@@ -73,12 +73,14 @@ export const UIProvider: React.FC<UIContextProviderProps> = ({ children }) => {
     initializeTheme();
   }, []);
 
-  // Écouter les changements du thème système seulement si l'utilisateur n'a pas encore changé manuellement
+  // Écouter les changements du thème système
   useEffect(() => {
-    // if (!isSystemTheme || !isInitialized) return;
     const subscription = Appearance.addChangeListener(({ colorScheme }) => {
-      const systemTheme = colorScheme === "dark" ? "dark" : "light";
-      setColorMode(systemTheme);
+      // Ne changer que si on suit encore le système
+      if (isSystemTheme) {
+        const systemTheme = colorScheme === "dark" ? "dark" : "light";
+        setColorMode(systemTheme);
+      }
     });
 
     return () => subscription?.remove();

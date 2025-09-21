@@ -10,6 +10,7 @@ import {
   Lato_700Bold_Italic,
   Lato_900Black,
   Lato_900Black_Italic,
+
 } from '@expo-google-fonts/lato';
 
 import {
@@ -39,6 +40,7 @@ import {
   Roboto_600SemiBold,
   Roboto_700Bold,
   Roboto_700Bold_Italic,
+  Roboto_800ExtraBold,
   Roboto_900Black,
   Roboto_900Black_Italic,
 } from '@expo-google-fonts/roboto';
@@ -53,16 +55,16 @@ interface FontConfig {
 const FONT_CONFIGS: Record<FontFamily, FontConfig> = {
   'lato': {
     // Anciens noms utilisés dans Tailwind
-    'SemiBold': Lato_700Bold, // Fallback
-    'Medium': Lato_400Regular, // Fallback
+    'SemiBold': Lato_700Bold,
+    'Medium': Lato_700Bold,
     'Regular': Lato_400Regular,
     'Thin': Lato_100Thin,
-    'ExtraLightItalic': Lato_300Light_Italic, // Fallback
+    'ExtraLightItalic': Lato_300Light_Italic,
     'Light': Lato_300Light,
     'LightItalic': Lato_300Light_Italic,
     'Bold': Lato_700Bold,
-    'ExtraBold': Lato_900Black, // Fallback
-    'ExtraBoldItalic': Lato_900Black_Italic, // Fallback
+    'ExtraBold': Lato_900Black,
+    'ExtraBoldItalic': Lato_900Black_Italic,
     'Black': Lato_900Black,
     'BlackItalic': Lato_900Black_Italic,
   },
@@ -78,21 +80,21 @@ const FONT_CONFIGS: Record<FontFamily, FontConfig> = {
     'Bold': OpenSans_700Bold,
     'ExtraBold': OpenSans_800ExtraBold,
     'ExtraBoldItalic': OpenSans_800ExtraBold_Italic,
-    'Black': OpenSans_800ExtraBold, // Fallback
+    'Black': OpenSans_800ExtraBold,
     'BlackItalic': OpenSans_800ExtraBold_Italic,
   },
   'roboto': {
     // Anciens noms utilisés dans Tailwind (originaux)
-    'SemiBold': Roboto_500Medium, // Fallback
+    'SemiBold': Roboto_600SemiBold,
     'Medium': Roboto_500Medium,
     'Regular': Roboto_400Regular,
     'Thin': Roboto_100Thin,
-    'ExtraLightItalic': Roboto_300Light_Italic, // Fallback
+    'ExtraLightItalic': Roboto_300Light_Italic,
     'Light': Roboto_300Light,
     'LightItalic': Roboto_300Light_Italic,
     'Bold': Roboto_700Bold,
-    'ExtraBold': Roboto_700Bold, // Fallback
-    'ExtraBoldItalic': Roboto_700Bold_Italic, // Fallback
+    'ExtraBold': Roboto_800ExtraBold,
+    'ExtraBoldItalic': Roboto_700Bold_Italic,
     'Black': Roboto_900Black,
     'BlackItalic': Roboto_900Black_Italic,
   },
