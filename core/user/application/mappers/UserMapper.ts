@@ -33,8 +33,8 @@ export class UserMapper implements ApplicationMapper<User, UserDto> {
         updatedAt: user.getPreferences().updatedAt,
       },
       lastLoginAt: user.getLastLoginAt(),
-      createdAt: user.createdAt.toISOString(),
-      updatedAt: user.updatedAt.toISOString(),
+      createdAt: user.createdAt,
+      updatedAt: user.updatedAt
     };
   }
 }

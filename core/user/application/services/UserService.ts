@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { AggregateID, AppServiceResponse, Message, UseCase } from "@shared";
 import {
   CreateUserRequest,
@@ -12,6 +11,7 @@ import {
   GetUserProfileRequest,
   GetUserPreferencesRequest,
 } from "../useCases";
+import { UserDto, UserProfileDto, UserPreferencesDto } from "../dtos";
 import { IUserService } from "./interfaces";
 import { UserServiceUseCases } from "./UserServiceUseCases";
 
@@ -28,7 +28,7 @@ export class UserService implements IUserService {
 
   async authenticateUser(
     req: AuthenticateUserRequest
-  ): Promise<AppServiceResponse<any> | Message> {
+  ): Promise<AppServiceResponse<UserDto> | Message> {
     const res = await this.ucs.authenticateUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
     else return new Message("error", JSON.stringify((res.value as any)?.err));
@@ -36,7 +36,7 @@ export class UserService implements IUserService {
 
   async getUser(
     req: GetUserRequest
-  ): Promise<AppServiceResponse<any> | Message> {
+  ): Promise<AppServiceResponse<UserDto> | Message> {
     const res = await this.ucs.getUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
     else return new Message("error", JSON.stringify((res.value as any)?.err));
@@ -44,7 +44,7 @@ export class UserService implements IUserService {
 
   async updateUser(
     req: UpdateUserRequest
-  ): Promise<AppServiceResponse<any> | Message> {
+  ): Promise<AppServiceResponse<UserDto> | Message> {
     const res = await this.ucs.updateUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
     else return new Message("error", JSON.stringify((res.value as any)?.err));
@@ -60,7 +60,7 @@ export class UserService implements IUserService {
 
   async findByEmail(
     req: FindByEmailRequest
-  ): Promise<AppServiceResponse<any> | Message> {
+  ): Promise<AppServiceResponse<UserDto | null> | Message> {
     const res = await this.ucs.findByEmailUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
     else return new Message("error", JSON.stringify((res.value as any)?.err));
@@ -68,7 +68,7 @@ export class UserService implements IUserService {
 
   async findByGoogleId(
     req: FindByGoogleIdRequest
-  ): Promise<AppServiceResponse<any> | Message> {
+  ): Promise<AppServiceResponse<UserDto | null> | Message> {
     const res = await this.ucs.findByGoogleIdUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
     else return new Message("error", JSON.stringify((res.value as any)?.err));
@@ -84,7 +84,7 @@ export class UserService implements IUserService {
 
   async getUserProfile(
     req: GetUserProfileRequest
-  ): Promise<AppServiceResponse<any> | Message> {
+  ): Promise<AppServiceResponse<UserProfileDto | null> | Message> {
     const res = await this.ucs.getProfileUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
     else return new Message("error", JSON.stringify((res.value as any)?.err));
@@ -92,7 +92,7 @@ export class UserService implements IUserService {
 
   async getUserPreferences(
     req: GetUserPreferencesRequest
-  ): Promise<AppServiceResponse<any> | Message> {
+  ): Promise<AppServiceResponse<UserPreferencesDto> | Message> {
     const res = await this.ucs.getPreferencesUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
     else return new Message("error", JSON.stringify((res.value as any)?.err));

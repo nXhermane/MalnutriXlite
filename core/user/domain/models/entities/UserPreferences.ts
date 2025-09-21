@@ -103,11 +103,11 @@ export class UserPreferences extends Entity<IUserPreferences> {
     try {
       const languageRes = createProps.language
         ? Language.create(createProps.language)
-        : Result.ok(Language.createDefault());
+        : Language.createDefault();
 
       const themeRes = createProps.theme
         ? ThemePreference.create(createProps.theme)
-        : Result.ok(ThemePreference.createDefault());
+        : ThemePreference.createDefault();
 
       const combinedRes = Result.combine([languageRes, themeRes]);
       if (combinedRes.isFailure) return Result.fail(formatError(combinedRes));
@@ -134,21 +134,33 @@ export class UserPreferences extends Entity<IUserPreferences> {
     }
   }
 
-  static createDefault(id: AggregateID): UserPreferences {
-    return new UserPreferences({
-      id,
-      props: {
-        language: Language.createDefault(),
-        theme: ThemePreference.createDefault(),
-        notificationsEnabled: true,
-        autoSyncEnabled: true,
-        offlineModeEnabled: false,
-        units: {
-          weight: "kg",
-          height: "cm",
-          temperature: "celsius",
+  static createDefault(id: AggregateID): Result<UserPreferences> {
+    try {
+      const languageRes = Language.createDefault();
+      const themeRes = ThemePreference.createDefault();
+
+      const combinedRes = Result.combine([languageRes, themeRes]);
+      if (combinedRes.isFailure) return Result.fail(formatError(combinedRes));
+
+      const preferences = new UserPreferences({
+        id,
+        props: {
+          language: languageRes.val,
+          theme: themeRes.val,
+          notificationsEnabled: true,
+          autoSyncEnabled: true,
+          offlineModeEnabled: false,
+          units: {
+            weight: "kg",
+            height: "cm",
+            temperature: "celsius",
+          },
         },
-      },
-    });
+      });
+
+      return Result.ok(preferences);
+    } catch (e: unknown) {
+      return handleError(e);
+    }
   }
 }

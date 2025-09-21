@@ -8,9 +8,9 @@ export interface UserDto {
   avatar?: string;
   profile?: UserProfileDto;
   preferences: UserPreferencesDto;
-  lastLoginAt: Date;
-  createdAt: Date;
-  updatedAt: Date;
+  lastLoginAt: string;
+  createdAt: string;
+  updatedAt: string;
 }
 
 export interface UserProfileDto {

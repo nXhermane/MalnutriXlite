@@ -1,6 +1,6 @@
 import { ValueObject } from "../../common";
 import { Guard, Result } from "../../../core";
-import { EmptyStringError, handleError } from "../../../exceptions";
+import { EmptyStringError, ArgumentOutOfRangeException, InvalidArgumentFormatError, handleError } from "../../../exceptions";
 export class FullName extends ValueObject<string> {
   constructor(nom: string) {
     super({ _value: nom });
@@ -8,9 +8,17 @@ export class FullName extends ValueObject<string> {
 
   protected validate(props: { _value: string }): void {
     if (Guard.isEmpty(props._value).succeeded) {
-      throw new EmptyStringError("The name must be empty.");
+      throw new EmptyStringError("The name must not be empty.");
     }
-    //TODO: Add a rule to control name length
+
+    if (props._value.length > 100) {
+      throw new ArgumentOutOfRangeException("Name must not exceed 100 characters");
+    }
+
+    const charRegex = /^[a-zA-Z\s\-']+$/;
+    if (!charRegex.test(props._value)) {
+      throw new InvalidArgumentFormatError("Name contains invalid characters");
+    }
   }
 
   get lastName(): string {

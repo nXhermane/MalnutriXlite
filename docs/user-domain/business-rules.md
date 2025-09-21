@@ -7,7 +7,7 @@ Ce document détaille toutes les règles métier qui régissent le domaine User.
 ## 🔐 Règles de validation
 
 ### Email
-**Contexte** : Validation des adresses email pour l'authentification et la communication.
+**Contexte** : Validation des adresses email pour l'authentification Google OAuth et communication.
 
 #### Règles
 1. **Format RFC 5322** : L'email doit respecter le format standard
@@ -15,17 +15,17 @@ Ce document détaille toutes les règles métier qui régissent le domaine User.
    - Exemples valides: `user@domain.com`, `user.name+tag@sub.domain.org`
    - Exemples invalides: `user@`, `@domain.com`, `user@domain`
 
-2. **Unicité** : Un email ne peut être associé qu'à un seul utilisateur
-   - Vérification lors de la création
-   - Contrainte de base de données
+2. **Validation Google OAuth** : L'email doit être vérifié par Google
+   - Pas de création manuelle d'utilisateurs
+   - Uniquement via authentification Google réussie
 
 3. **Immuabilité** : L'email ne peut pas être modifié après création
    - Lié au compte Google OAuth
-   - Changement nécessite recréation du compte
+   - Changement nécessite nouvelle authentification
 
 #### Messages d'erreur
 - `"The email must be in a valid format."`
-- `"An account with this email already exists"`
+- `"Invalid Google OAuth token"`
 
 ### FullName (Nom complet)
 **Contexte** : Validation des noms d'utilisateurs pour l'affichage et l'identification.
@@ -44,8 +44,9 @@ Ce document détaille toutes les règles métier qui régissent le domaine User.
    - Exclusion des chiffres et caractères spéciaux
 
 #### Messages d'erreur
-- `"The name must be empty."`
+- `"The name must not be empty."`
 - `"Name must not exceed 100 characters"`
+- `"Name contains invalid characters"`
 
 ### Specialty (Spécialité médicale)
 **Contexte** : Classification des professionnels de santé pour la logique métier.
@@ -201,6 +202,8 @@ stateDiagram-v2
    - Cache d'authentification temporaire
    - Données sensibles chiffrées
 
+
+
 ### Notifications
 1. **Consentement** :
    - Opt-in par défaut
@@ -257,6 +260,12 @@ stateDiagram-v2
 2. **Permissions** : RBAC (Role-Based Access Control)
 3. **Multi-tenancy** : Support d'organisations
 4. **Audit trail** : Historique des modifications
+5. **Synchronisation Google Drive** : Sauvegarde et restauration cross-device
+   - **Backup automatique** : Profils, préférences, données médicales
+   - **Restauration** : Import depuis Google Drive après reconnexion
+   - **Multi-device** : Même environnement sur plusieurs appareils
+   - **Résolution conflits** : Last-write-wins, merge intelligent
+   - **Sécurité** : Chiffrement, isolation, audit trail
 
 ### Règles d'extension
 1. **Backward compatibility** : Nouvelles règles optionnelles

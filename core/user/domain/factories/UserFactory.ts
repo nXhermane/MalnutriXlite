@@ -1,4 +1,4 @@
-import { GenerateUniqueId, Email, FullName, Result, formatError, handleError } from "@shared";
+import { GenerateUniqueId, Email, FullName, DomainDateTime, Result, formatError, handleError } from "@shared";
 import { User, UserPreferences, GoogleUserInfo } from "../models";
 
 export class UserFactory {
@@ -18,43 +18,12 @@ export class UserFactory {
         return Result.fail(formatError(combinedRes, 'UserFactory'));
       }
 
-      const preferences = UserPreferences.createDefault(preferencesId);
-      const now = new Date();
-
-      const user = new User({
-        id: userId,
-        props: {
-          googleId: googleUser.sub,
-          email: emailResult.val,
-          name: nameResult.val,
-          avatar: googleUser.picture,
-          preferences,
-          lastLoginAt: now,
-        },
-      });
-
-      return Result.ok(user);
-    } catch (e: unknown) {
-      return handleError(e);
-    }
-  }
-
-  createEmptyUser(googleUser: GoogleUserInfo): Result<User> {
-    try {
-      const userId = String(this.idGenerator.generate().toValue());
-      const preferencesId = String(this.idGenerator.generate().toValue());
-
-      // Créer les Value Objects
-      const emailResult = Email.create(googleUser.email);
-      const nameResult = FullName.create(googleUser.name);
-
-      const combinedRes = Result.combine([emailResult, nameResult]);
-      if (combinedRes.isFailure) {
-        return Result.fail(formatError(combinedRes, 'UserFactory'));
+      const preferencesResult = UserPreferences.createDefault(preferencesId);
+      if (preferencesResult.isFailure) {
+        return Result.fail(formatError(preferencesResult, 'UserFactory'));
       }
 
-      const preferences = UserPreferences.createDefault(preferencesId);
-      const now = new Date();
+      const now = DomainDateTime.now();
 
       const user = new User({
         id: userId,
@@ -63,7 +32,7 @@ export class UserFactory {
           email: emailResult.val,
           name: nameResult.val,
           avatar: googleUser.picture,
-          preferences,
+          preferences: preferencesResult.val,
           lastLoginAt: now,
         },
       });
@@ -73,6 +42,8 @@ export class UserFactory {
       return handleError(e);
     }
   }
+
+
 
   createUserWithProfile(
     googleUser: GoogleUserInfo,

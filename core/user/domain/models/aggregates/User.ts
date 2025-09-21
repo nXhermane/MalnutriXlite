@@ -1,4 +1,4 @@
-import { AggregateRoot, EntityPropsBaseType, Result, handleError } from "@shared";
+import { AggregateRoot, DomainDateTime, EntityPropsBaseType, Result, handleError, ArgumentNotProvidedException } from "@shared";
 import { Email, FullName } from "@shared";
 import { UserProfile, UserPreferences } from "../entities";
 
@@ -14,7 +14,7 @@ export interface IUser extends EntityPropsBaseType {
   preferences: UserPreferences;
 
   // Métadonnées métier
-  lastLoginAt: Date;
+  lastLoginAt: DomainDateTime;
 }
 
 
@@ -55,13 +55,8 @@ export class User extends AggregateRoot<IUser> {
     return this.props.profile !== undefined;
   }
 
-  getLastLoginAt(): Date {
-    return this.props.lastLoginAt;
-  }
-
-  updateEmail(email: Email): void {
-    this.props.email = email;
-    this.validate();
+  getLastLoginAt(): string {
+    return this.props.lastLoginAt.toString();
   }
 
   updateName(name: FullName): void {
@@ -85,14 +80,14 @@ export class User extends AggregateRoot<IUser> {
   }
 
   recordLogin(): void {
-    this.props.lastLoginAt = new Date();
+    this.props.lastLoginAt = DomainDateTime.now();
   }
 
   public validate(): void {
     this._isValid = false;
 
     if (!this.props.googleId || this.props.googleId.trim().length === 0) {
-      throw new Error("L'ID Google est requis");
+      throw new ArgumentNotProvidedException("L'ID Google est requis");
     }
 
     // Les Value Objects Email et FullName sont déjà validés

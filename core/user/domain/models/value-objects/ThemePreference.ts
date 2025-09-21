@@ -1,4 +1,4 @@
-import { ValueObject, Result, handleError } from "@shared";
+import { ValueObject, Result, handleError, ArgumentNotProvidedException, ArgumentInvalidException } from "@shared";
 import { USER_SUPPORTED_THEMES, USER_DEFAULT_THEME } from "../constants";
 
 export type ThemeType = typeof USER_SUPPORTED_THEMES[number];
@@ -10,11 +10,11 @@ export class ThemePreference extends ValueObject<string> {
 
   protected validate(props: { _value: string }): void {
     if (!props._value || props._value.trim().length === 0) {
-      throw new Error("La préférence de thème ne peut pas être vide");
+      throw new ArgumentNotProvidedException("La préférence de thème ne peut pas être vide");
     }
 
     if (!USER_SUPPORTED_THEMES.includes(props._value as ThemeType)) {
-      throw new Error(`Thème non supporté: ${props._value}. Thèmes supportés: ${USER_SUPPORTED_THEMES.join(', ')}`);
+      throw new ArgumentInvalidException(`Thème non supporté: ${props._value}. Thèmes supportés: ${USER_SUPPORTED_THEMES.join(', ')}`);
     }
   }
 
@@ -27,8 +27,13 @@ export class ThemePreference extends ValueObject<string> {
     }
   }
 
-  public static createDefault(): ThemePreference {
-    return new ThemePreference(USER_DEFAULT_THEME);
+  public static createDefault(): Result<ThemePreference> {
+    try {
+      const theme = new ThemePreference(USER_DEFAULT_THEME);
+      return Result.ok(theme);
+    } catch (e: unknown) {
+      return handleError(e);
+    }
   }
 
   public static createFromType(type: ThemeType): ThemePreference {

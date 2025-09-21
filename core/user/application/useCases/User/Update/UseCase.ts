@@ -4,6 +4,7 @@ import {
   Result,
   right,
   UseCase,
+  FullName,
 } from "@shared";
 import { Specialty, Language, ThemePreference } from "../../../../domain";
 import { UpdateUserRequest } from "./Request";
@@ -29,8 +30,11 @@ export class UpdateUserUseCase implements UseCase<UpdateUserRequest, UpdateUserR
 
       // Mettre à jour le nom
       if (data.name) {
-        const nameResult = data.name as any; // TODO: FullName.create(data.name)
-        user.updateName(nameResult);
+        const nameResult = FullName.create(data.name);
+        if (nameResult.isFailure) {
+          return left(new Error("Invalid name format"));
+        }
+        user.updateName(nameResult.val);
       }
 
       // Mettre à jour l'avatar

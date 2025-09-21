@@ -1,4 +1,4 @@
-import { AggregateID, AggregateRoot, Entity, EntityPropsBaseType, Result, formatError, handleError } from "@shared";
+import { AggregateID, AggregateRoot, Entity, EntityPropsBaseType, Result, formatError, handleError, ArgumentOutOfRangeException, DuplicateValueError } from "@shared";
 import { Specialty } from "../value-objects";
 
 export interface IUserProfile extends EntityPropsBaseType {
@@ -83,7 +83,7 @@ export class UserProfile extends Entity<IUserProfile> {
 
   updateYearsOfExperience(years: number): void {
     if (years < 0 || years > 100) {
-      throw new Error("Les années d'expérience doivent être entre 0 et 100");
+      throw new ArgumentOutOfRangeException("Les années d'expérience doivent être entre 0 et 100");
     }
     this.props.yearsOfExperience = years;
     this.validate();
@@ -92,24 +92,34 @@ export class UserProfile extends Entity<IUserProfile> {
   public validate(): void {
     this._isValid = false;
 
+    // Validation du nombre maximum de certifications
+    if (this.props.certifications.length > 10) {
+      throw new ArgumentOutOfRangeException("Maximum 10 certifications autorisées");
+    }
+
+    // Validation des doublons dans les certifications
+    if (new Set(this.props.certifications).size !== this.props.certifications.length) {
+      throw new DuplicateValueError("Certifications cannot contain duplicates");
+    }
+
     // Validation des certifications
     if (this.props.certifications.some(cert => cert.length > 100)) {
-      throw new Error("Chaque certification ne peut pas dépasser 100 caractères");
+      throw new ArgumentOutOfRangeException("Chaque certification ne peut pas dépasser 100 caractères");
     }
 
     // Validation du bio
     if (this.props.bio && this.props.bio.length > 500) {
-      throw new Error("La bio ne peut pas dépasser 500 caractères");
+      throw new ArgumentOutOfRangeException("La bio ne peut pas dépasser 500 caractères");
     }
 
     // Validation de l'institution
     if (this.props.institution && this.props.institution.length > 100) {
-      throw new Error("Le nom de l'institution ne peut pas dépasser 100 caractères");
+      throw new ArgumentOutOfRangeException("Le nom de l'institution ne peut pas dépasser 100 caractères");
     }
 
     // Validation du numéro de license
     if (this.props.licenseNumber && this.props.licenseNumber.length > 50) {
-      throw new Error("Le numéro de license ne peut pas dépasser 50 caractères");
+      throw new ArgumentOutOfRangeException("Le numéro de license ne peut pas dépasser 50 caractères");
     }
 
     this._isValid = true;

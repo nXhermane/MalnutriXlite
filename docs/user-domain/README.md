@@ -237,7 +237,7 @@ describe('UserFactory', () => {
 ### Application Layer
 - [Application Layer](./application-layer.md) - Couche Application complète
   - DTOs et Mappers
-  - Use Cases (12 implémentés)
+  - Use Cases (10 implémentés)
   - Services d'application
   - Patterns d'utilisation
 

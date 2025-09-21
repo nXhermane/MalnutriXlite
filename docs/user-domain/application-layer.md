@@ -18,7 +18,7 @@ core/user/application/
 ├── mappers/                 # 1 fichier - Conversion Domain ↔ DTO
 │   ├── UserMapper.ts       # ApplicationMapper<User, UserDto>
 │   └── index.ts            # Exports
-├── useCases/                # 12 use cases (10 dossiers)
+├── useCases/                # 10 use cases
 │   ├── User/
 │   │   ├── Create/         # Création utilisateur
 │   │   ├── Get/            # Récupération par ID
@@ -43,9 +43,9 @@ core/user/application/
 ### Métriques
 - **DTOs** : 5 interfaces (~80 lignes)
 - **Mapper** : 1 classe (~50 lignes)
-- **Use Cases** : 12 classes (~400 lignes)
+- **Use Cases** : 10 classes (~350 lignes)
 - **Services** : 3 fichiers (~155 lignes)
-- **Total** : ~685 lignes de code TypeScript
+- **Total** : ~635 lignes de code TypeScript
 
 ## 🎯 Data Transfer Objects (DTOs)
 
@@ -59,7 +59,7 @@ interface UserDto {
   avatar?: string;
   profile?: UserProfileDto;
   preferences: UserPreferencesDto;
-  lastLoginAt: Date;
+  lastLoginAt: string; // DomainDateTime.toString()
   createdAt: string;
   updatedAt: string;
 }
@@ -314,7 +314,71 @@ if (result instanceof Message) {
 - ✅ Transformation en AppServiceResponse/Message
 - ✅ Gestion unifiée des erreurs
 
-## 📊 Métriques de performance
+## � Gestion d'erreurs spécialisée
+
+### Exceptions custom utilisées
+Le domaine utilise des exceptions spécialisées pour une gestion d'erreurs précise :
+
+- **ArgumentNotProvidedException** : Champs requis vides ou manquants
+  ```typescript
+  // Exemple dans User.ts
+  if (!this.props.googleId || this.props.googleId.trim().length === 0) {
+    throw new ArgumentNotProvidedException("L'ID Google est requis");
+  }
+  ```
+
+- **ArgumentInvalidException** : Valeurs invalides ou non autorisées
+  ```typescript
+  // Exemple dans Specialty.ts
+  if (!USER_SPECIALTIES.includes(trimmedValue as SpecialtyType)) {
+    throw new ArgumentInvalidException(`Spécialité invalide. Valeurs autorisées: ${USER_SPECIALTIES.join(', ')}`);
+  }
+  ```
+
+- **ArgumentOutOfRangeException** : Limites dépassées
+  ```typescript
+  // Exemple dans UserProfile.ts
+  if (this.props.certifications.length > 10) {
+    throw new ArgumentOutOfRangeException("Maximum 10 certifications autorisées");
+  }
+  ```
+
+## ⏰ DomainDateTime - Gestion temporelle
+
+Le domaine utilise `DomainDateTime` pour toutes les dates, garantissant une gestion temporelle cohérente :
+
+### Type interne vs externe
+- **Type interne** : `DomainDateTime` (Value Object encapsulant une string ISO)
+- **Type externe** : `string` (format ISO via `.toString()`)
+
+### Utilisation dans le domaine
+```typescript
+// Dans User.ts
+export interface IUser extends EntityPropsBaseType {
+  lastLoginAt: DomainDateTime; // Type interne
+}
+
+// Dans User.ts
+getLastLoginAt(): string {
+  return this.props.lastLoginAt.toString(); // Type externe
+}
+
+recordLogin(): void {
+  this.props.lastLoginAt = DomainDateTime.now(); // Création
+}
+```
+
+### Création et manipulation
+```typescript
+// Création
+const now = DomainDateTime.now();
+const fromDate = DomainDateTime.create("2025-09-21T12:00:00Z");
+
+// Conversion depuis le domaine vers l'application
+const lastLogin: string = user.getLastLoginAt(); // "2025-09-21T12:00:00.000Z"
+```
+
+## �📊 Métriques de performance
 
 ### Complexité cyclomatique
 - **Use Cases** : Moyenne 2.5 (très bonne)
