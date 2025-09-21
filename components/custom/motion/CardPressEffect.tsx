@@ -1,11 +1,12 @@
-import { IPressableProps, Pressable } from "@/components/ui/pressable";
+import { Pressable } from "@/components/ui/pressable";
 import { MotiView } from "moti";
 import React, { useState } from "react";
-import { TouchableNativeFeedback } from "react-native";
+import { TouchableNativeFeedback, PressableProps } from "react-native";
 
-export interface CardPressEffectProps extends IPressableProps {
+export interface CardPressEffectProps extends PressableProps {
   scaled?: boolean;
   translate?: "x" | "y";
+  children?: React.ReactNode | ((props: { hovered: boolean; pressed: boolean }) => React.ReactNode);
 }
 
 export const CardPressEffect: React.FC<CardPressEffectProps> = ({

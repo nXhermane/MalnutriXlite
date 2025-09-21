@@ -51,10 +51,12 @@ export const ProtocoleTool: React.FC<ProtocoleToolProps> = ({}) => {
       loadFormString(readFile);
       setNewVersionAvailable(false);
     } else {
+      // Le DownloadManager gère déjà le toast d'erreur réseau
+      // Afficher seulement un toast spécifique au contexte des protocoles
       toast.show(
         "Error",
-        "Erreur lors du téléchargement du protocole.",
-        "Vous devez dans un premier temps télecherager les protocoles avants l'utilisation. "
+        "Téléchargement des protocoles",
+        "Impossible de récupérer les protocoles. Réessayez plus tard."
       );
     }
   };
@@ -154,6 +156,9 @@ export const ProtocoleToolCard: React.FC<ProtocoleToolCardProps> = React.memo(
           });
         }}
       >
+        <React.Fragment>
+
+     
         <VStack className="rounded-xl bg-background-secondary px-3 py-3">
           <HStack>
             <Text className="font-h4 text-sm font-medium text-typography-primary">
@@ -196,6 +201,7 @@ export const ProtocoleToolCard: React.FC<ProtocoleToolCardProps> = React.memo(
             </HStack>
           </HStack>
         </VStack>
+        </React.Fragment>
       </CardPressEffect>
     );
   }

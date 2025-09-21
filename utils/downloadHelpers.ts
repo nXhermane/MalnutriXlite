@@ -60,10 +60,10 @@ export const useDownloadHelpers = () => {
         return fileUri;
       }
 
-      // Si forceDownload, supprimer l'ancien fichier
-      if (fileInfo.exists && forceDownload) {
-        await FileSystem.deleteAsync(fileUri, { idempotent: true });
-      }
+      // Pour forceDownload, télécharger d'abord dans un fichier temporaire
+      const tempUri = forceDownload
+        ? `${FileSystem.cacheDirectory}temp_${Date.now()}_${fileName}`
+        : fileUri;
 
       // Créer l'observer pour la progression
       const progressObserver: DownloadObserver = {
@@ -75,12 +75,22 @@ export const useDownloadHelpers = () => {
       // Configuration du téléchargement
       const downloadConfig: DownloadConfig = {
         url: fileUrl,
-        filename: fileName,
-        destination: fileUri,
+        filename: forceDownload ? `temp_${Date.now()}_${fileName}` : fileName,
+        destination: tempUri,
       };
 
       // Télécharger avec DownloadManager
       const result = await downloadManager.download(downloadConfig, [progressObserver]);
+
+      // Si c'était un forceDownload et que ça a réussi, remplacer l'ancien fichier
+      if (forceDownload && result.uri !== fileUri) {
+        // Supprimer l'ancien fichier et déplacer le nouveau
+        if (fileInfo.exists) {
+          await FileSystem.deleteAsync(fileUri, { idempotent: true });
+        }
+        await FileSystem.moveAsync({ from: result.uri, to: fileUri });
+        return fileUri;
+      }
 
       return result.uri;
     } catch (error) {
