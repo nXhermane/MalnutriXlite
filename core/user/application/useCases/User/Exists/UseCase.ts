@@ -1,4 +1,5 @@
 import {
+  Email,
   handleError,
   left,
   Result,
@@ -14,7 +15,11 @@ export class ExistsUseCase implements UseCase<ExistsRequest, ExistsResponse> {
 
   async execute(request: ExistsRequest): Promise<ExistsResponse> {
     try {
-      const exists = await this.userRepository.exists(request.email);
+      const emailRes = Email.create(request.email);
+      if(emailRes.isFailure) {
+        return left(emailRes);
+      }
+      const exists = await this.userRepository.exists(emailRes.val);
       return right(Result.ok({ exists }));
     } catch (e: unknown) {
       return left(handleError(e));

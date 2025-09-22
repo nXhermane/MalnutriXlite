@@ -17,15 +17,6 @@ export interface IUser extends EntityPropsBaseType {
   lastLoginAt: DomainDateTime;
 }
 
-
-
-export interface GoogleUserInfo {
-  sub: string;
-  email: string;
-  name: string;
-  picture?: string;
-}
-
 export class User extends AggregateRoot<IUser> {
   getGoogleId(): string {
     return this.props.googleId;

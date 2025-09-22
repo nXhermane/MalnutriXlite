@@ -1,4 +1,4 @@
-import { Repository } from "@shared";
+import { Repository, Email } from "@shared";
 import { User } from "../../models";
 
 export interface IUserRepository extends Repository<User> {
@@ -15,7 +15,7 @@ export interface IUserRepository extends Repository<User> {
   /**
    * Vérifie si un utilisateur existe avec cet email
    */
-  existsByEmail(email: string): Promise<boolean>;
+  exists(email: Email): Promise<boolean>;
 
   /**
    * Met à jour la dernière connexion d'un utilisateur

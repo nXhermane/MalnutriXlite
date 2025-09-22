@@ -11,7 +11,7 @@ export class UserFactory {
 
       // Créer les Value Objects
       const emailResult = Email.create(googleUser.email);
-      const nameResult = FullName.create(googleUser.name);
+      const nameResult = FullName.create(googleUser.name || '');
 
       const combinedRes = Result.combine([emailResult, nameResult]);
       if (combinedRes.isFailure) {
@@ -31,7 +31,7 @@ export class UserFactory {
           googleId: googleUser.sub,
           email: emailResult.val,
           name: nameResult.val,
-          avatar: googleUser.picture,
+          avatar: googleUser.picture || undefined,
           preferences: preferencesResult.val,
           lastLoginAt: now,
         },
