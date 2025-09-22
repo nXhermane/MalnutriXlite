@@ -1,11 +1,5 @@
 import {
-  BottomSheet,
-  BottomSheetBackdrop,
-  BottomSheetContent,
   BottomSheetDragIndicator,
-  BottomSheetPortal,
-  BottomSheetTrigger,
-  BottomSheetScrollView,
 } from "@/components/ui/bottomsheet";
 import { HStack } from "@/components/ui/hstack";
 import { Icon } from "@/components/ui/icon";
@@ -67,7 +61,7 @@ const GrowthReferenceChartModal: React.FC<GrowthReferenceChartBottomSheetProps> 
           onDismiss={() => {
             setModalIsVisible(false);
           }}
-          snapPoints={["85%", "90%", "95%"]}
+          snapPoints={["95%"]}
           ref={bottomSheetModalRef}
           handleIndicatorStyle={{
             backgroundColor:
@@ -85,6 +79,8 @@ const GrowthReferenceChartModal: React.FC<GrowthReferenceChartBottomSheetProps> 
           enablePanDownToClose={true}
           enableDynamicSizing={false}
           enableContentPanningGesture={false}
+          detached={false}
+          bottomInset={0}
         >
           <VStack className="flex-1 bg-background-primary">
             <GorhomBottomSheetScrollView showsVerticalScrollIndicator={false}>

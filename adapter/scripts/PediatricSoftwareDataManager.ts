@@ -183,7 +183,8 @@ export class PediatricSoftwareDataManager {
       {
         name: "Biochemical References",
         key: "biochemicalReferences",
-        process: (data) => this.addBiochemicalReference(data.biochemicalReferences),
+        process: (data) =>
+          this.addBiochemicalReference(data.biochemicalReferences),
         maxRetries: 3,
       },
       {
@@ -231,7 +232,8 @@ export class PediatricSoftwareDataManager {
       {
         name: "Nutritional Risk Factors",
         key: "nutritionalRiskFactors",
-        process: (data) => this.addNutritionalRiskFactor(data.nutritionalRiskFactors),
+        process: (data) =>
+          this.addNutritionalRiskFactor(data.nutritionalRiskFactors),
         maxRetries: 3,
       },
       {
@@ -261,7 +263,8 @@ export class PediatricSoftwareDataManager {
       {
         name: "Next Nutritional Products",
         key: "nextNutritionalProducts",
-        process: (data) => this.addNextNutritionalProduct(data.nutritionalProducts),
+        process: (data) =>
+          this.addNextNutritionalProduct(data.nutritionalProducts),
         maxRetries: 3,
       },
       {
@@ -279,7 +282,8 @@ export class PediatricSoftwareDataManager {
       {
         name: "Next Appetite Tests",
         key: "nextAppetiteTests",
-        process: (data) => this.addNextAppetiteTestRef(data.nextAppetiteTestRefs),
+        process: (data) =>
+          this.addNextAppetiteTestRef(data.nextAppetiteTestRefs),
         maxRetries: 3,
       },
     ];
@@ -290,7 +294,7 @@ export class PediatricSoftwareDataManager {
   }
 
   removeObserver(observer: InitializationObserver) {
-    this.observers = this.observers.filter(obs => obs !== observer);
+    this.observers = this.observers.filter((obs) => obs !== observer);
   }
 
   private notifyProgress(
@@ -299,7 +303,7 @@ export class PediatricSoftwareDataManager {
     total: number,
     message: string
   ) {
-    this.observers.forEach(observer => {
+    this.observers.forEach((observer) => {
       observer.onProgress({
         stage,
         completed,
@@ -310,7 +314,7 @@ export class PediatricSoftwareDataManager {
   }
 
   private notifyError(stage: string, error: string, entityId?: string) {
-    this.observers.forEach(observer => {
+    this.observers.forEach((observer) => {
       observer.onError({
         stage,
         error,
@@ -320,13 +324,13 @@ export class PediatricSoftwareDataManager {
   }
 
   private notifyComplete() {
-    this.observers.forEach(observer => {
+    this.observers.forEach((observer) => {
       observer.onComplete();
     });
   }
 
   private notifyStateChange() {
-    this.observers.forEach(observer => {
+    this.observers.forEach((observer) => {
       observer.onStateChange?.(this.initializationState);
     });
   }
@@ -389,7 +393,10 @@ export class PediatricSoftwareDataManager {
   }
 
   // Initialisation avec état sauvegardé
-  async initializeWithState(data: PediatricSoftwareData, savedState?: InitializationState) {
+  async initializeWithState(
+    data: PediatricSoftwareData,
+    savedState?: InitializationState
+  ) {
     if (savedState) {
       this.loadState(savedState);
     } else {
@@ -422,21 +429,29 @@ export class PediatricSoftwareDataManager {
 
     for (const failedStage of failedStages) {
       if (failedStage.retryCount >= 3) {
-        console.warn(`[Retry] Skipping ${failedStage.stage} - max retries reached`);
+        console.warn(
+          `[Retry] Skipping ${failedStage.stage} - max retries reached`
+        );
         continue;
       }
 
       try {
         this.updateState({ currentStage: failedStage.stage });
-        const step = this.initializationSteps.find(s => s.name === failedStage.stage);
+        const step = this.initializationSteps.find(
+          (s) => s.name === failedStage.stage
+        );
 
         if (step) {
-          await this.processStepWithRetry(step, data, failedStage.retryCount + 1);
+          await this.processStepWithRetry(
+            step,
+            data,
+            failedStage.retryCount + 1
+          );
           // Marquer comme réussi
           this.initializationState.completedStages.push(failedStage.stage);
           this.updateState({
             completedStages: [...this.initializationState.completedStages],
-            currentStage: undefined
+            currentStage: undefined,
           });
         }
       } catch (error) {
@@ -444,14 +459,14 @@ export class PediatricSoftwareDataManager {
         this.initializationState.failedStages.push({
           ...failedStage,
           retryCount: failedStage.retryCount + 1,
-          error: `${error}`
+          error: `${error}`,
         });
       }
     }
 
     this.updateState({
       canRetry: this.initializationState.failedStages.length > 0,
-      currentStage: undefined
+      currentStage: undefined,
     });
 
     if (this.initializationState.failedStages.length === 0) {
@@ -460,8 +475,13 @@ export class PediatricSoftwareDataManager {
   }
 
   // Traiter toutes les étapes avec gestion d'état
-  private async processStepsWithState(data: PediatricSoftwareData, resumeFromState = false) {
-    const startIndex = resumeFromState ? this.initializationState.completedStages.length : 0;
+  private async processStepsWithState(
+    data: PediatricSoftwareData,
+    resumeFromState = false
+  ) {
+    const startIndex = resumeFromState
+      ? this.initializationState.completedStages.length
+      : 0;
 
     for (let i = startIndex; i < this.initializationSteps.length; i++) {
       const step = this.initializationSteps[i];
@@ -480,7 +500,7 @@ export class PediatricSoftwareDataManager {
         this.initializationState.completedStages.push(step.name);
         this.updateState({
           completedStages: [...this.initializationState.completedStages],
-          currentStage: undefined
+          currentStage: undefined,
         });
 
         this.currentStep++;
@@ -489,17 +509,19 @@ export class PediatricSoftwareDataManager {
         this.initializationState.failedStages.push({
           stage: step.name,
           error: `${error}`,
-          retryCount: 0
+          retryCount: 0,
         });
 
         this.updateState({
           failedStages: [...this.initializationState.failedStages],
-          currentStage: undefined
+          currentStage: undefined,
         });
 
         // En mode reprise, continuer avec les autres étapes
         if (resumeFromState) {
-          console.warn(`[Init] Step ${step.name} failed, continuing with next steps`);
+          console.warn(
+            `[Init] Step ${step.name} failed, continuing with next steps`
+          );
           continue;
         } else {
           // En mode normal, arrêter immédiatement
@@ -511,7 +533,7 @@ export class PediatricSoftwareDataManager {
 
   // Traiter une étape avec système de retry
   private async processStepWithRetry(
-    step: typeof this.initializationSteps[0],
+    step: (typeof this.initializationSteps)[0],
     data: PediatricSoftwareData,
     retryCount: number
   ): Promise<void> {
@@ -523,7 +545,9 @@ export class PediatricSoftwareDataManager {
           step.name,
           this.currentStep,
           this.totalSteps,
-          `Processing ${step.name}...${attempt > 0 ? ` (attempt ${attempt + 1})` : ''}`
+          `Processing ${step.name}...${
+            attempt > 0 ? ` (attempt ${attempt + 1})` : ""
+          }`
         );
 
         await step.process(data);
@@ -534,13 +558,19 @@ export class PediatricSoftwareDataManager {
           step.name,
           this.currentStep + 1,
           this.totalSteps,
-          `${step.name} completed${attempt > 0 ? ` (after ${attempt + 1} attempts)` : ''}`
+          `${step.name} completed${
+            attempt > 0 ? ` (after ${attempt + 1} attempts)` : ""
+          }`
         );
 
         return; // Succès
       } catch (error) {
         if (attempt < maxRetries) {
-          console.warn(`[Retry] Step ${step.name} failed (attempt ${attempt + 1}), retrying...`);
+          console.warn(
+            `[Retry] Step ${step.name} failed (attempt ${
+              attempt + 1
+            }), retrying...`
+          );
           await sleep(1000 * (attempt + 1)); // Backoff exponentiel
         } else {
           this.notifyError(
@@ -578,7 +608,7 @@ export class PediatricSoftwareDataManager {
 
   async addAnthropometricMeasure(measures: AnthropometricMeasure[]) {
     await Promise.all(
-      measures.map(async measure => {
+      measures.map(async (measure) => {
         try {
           const result = await this.appService.anthropometricService.create({
             data: measure,
@@ -599,7 +629,7 @@ export class PediatricSoftwareDataManager {
   }
   async addGrowthChart(growthCharts: GrowthReferenceChartProps[]) {
     await Promise.all(
-      growthCharts.map(async chart => {
+      growthCharts.map(async (chart) => {
         try {
           const result = await this.appService.growthChartService.create({
             data: chart,
@@ -621,7 +651,7 @@ export class PediatricSoftwareDataManager {
 
   async addGrowthTable(growthTables: GrowthReferenceTableProps[]) {
     await Promise.all(
-      growthTables.map(async table => {
+      growthTables.map(async (table) => {
         try {
           const result = await this.appService.growthTableService.create({
             data: {
@@ -658,7 +688,7 @@ export class PediatricSoftwareDataManager {
 
   async addIndicator(indicators: CreateIndicatorProps[]) {
     await Promise.all(
-      indicators.map(async indicator => {
+      indicators.map(async (indicator) => {
         try {
           const result = await this.appService.indicatorService.create({
             data: indicator,
@@ -677,7 +707,7 @@ export class PediatricSoftwareDataManager {
 
   async addClinicalSignReference(clinicalSigns: ClinicalSignReference[]) {
     await Promise.all(
-      clinicalSigns.map(async sign => {
+      clinicalSigns.map(async (sign) => {
         try {
           const result = await this.appService.clinicalRefService.create({
             data: sign,
@@ -701,7 +731,7 @@ export class PediatricSoftwareDataManager {
     nutritionalRiskFactors: NutritionalRiskFactor[]
   ) {
     await Promise.all(
-      nutritionalRiskFactors.map(async factor => {
+      nutritionalRiskFactors.map(async (factor) => {
         try {
           const result = await this.appService.nutritionalRiskService.create({
             data: factor,
@@ -723,7 +753,7 @@ export class PediatricSoftwareDataManager {
 
   async addBiochemicalReference(biochemicalReferences: BiochemicalReference[]) {
     await Promise.all(
-      biochemicalReferences.map(async ref => {
+      biochemicalReferences.map(async (ref) => {
         try {
           const result = await this.appService.biochemicalRefService.create({
             data: { ...ref, notes: ref.notes ?? [] },
@@ -745,7 +775,7 @@ export class PediatricSoftwareDataManager {
 
   async addDiagnosticRule(diagnosticRules: DiagnosticRule[]) {
     await Promise.all(
-      diagnosticRules.map(async rule => {
+      diagnosticRules.map(async (rule) => {
         try {
           const result = await this.appService.diagnosticRuleService.create({
             data: rule,
@@ -767,7 +797,7 @@ export class PediatricSoftwareDataManager {
 
   async addAppetiteTestRef(appetiteTestRefs: AppetiteTestRef[]) {
     await Promise.all(
-      appetiteTestRefs.map(async ref => {
+      appetiteTestRefs.map(async (ref) => {
         try {
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
           const result = await this.appService.appetiteTestRefService.create({
@@ -790,7 +820,7 @@ export class PediatricSoftwareDataManager {
 
   async addOrientationRef(orientationRefs: OrientationRef[]) {
     await Promise.all(
-      orientationRefs.map(async ref => {
+      orientationRefs.map(async (ref) => {
         try {
           const result = await this.appService.orientationService.create({
             data: ref,
@@ -811,7 +841,7 @@ export class PediatricSoftwareDataManager {
   }
   async addMedicine(medicines: Medicine[]) {
     await Promise.all(
-      medicines.map(async medicine => {
+      medicines.map(async (medicine) => {
         try {
           const result = await this.appService.medicineService.create({
             data: {
@@ -836,7 +866,7 @@ export class PediatricSoftwareDataManager {
 
   async addUnit(units: UnitProps[]) {
     await Promise.all(
-      units.map(async unit => {
+      units.map(async (unit) => {
         try {
           const result = await this.appService.unitService.create({
             data: unit,
@@ -855,7 +885,7 @@ export class PediatricSoftwareDataManager {
 
   async addMilk(milks: Milk[]) {
     await Promise.all(
-      milks.map(async milk => {
+      milks.map(async (milk) => {
         try {
           const result = await this.appService.milkService.create({
             data: milk,
@@ -874,7 +904,7 @@ export class PediatricSoftwareDataManager {
 
   async addComplication(complications: ComplicationDto[]) {
     await Promise.all(
-      complications.map(async complication => {
+      complications.map(async (complication) => {
         try {
           const result = await this.appService.complicationService.create({
             data: complication,
@@ -896,7 +926,7 @@ export class PediatricSoftwareDataManager {
 
   async addNextClinicalRef(nextClinicalRefs: Next_ClinicalSignReference[]) {
     await Promise.all(
-      nextClinicalRefs.map(async clinicalRef => {
+      nextClinicalRefs.map(async (clinicalRef) => {
         try {
           const result = await this.appService.nextClinicalRefService.create({
             code: clinicalRef.code,
@@ -922,7 +952,7 @@ export class PediatricSoftwareDataManager {
 
   async addDataFields(dataFields: DataFieldReference[]) {
     await Promise.all(
-      dataFields.map(async field => {
+      dataFields.map(async (field) => {
         try {
           const result = await this.appService.dataFieldService.create({
             ...field,
@@ -943,7 +973,7 @@ export class PediatricSoftwareDataManager {
   }
   async addNextAppetiteTestRef(appetiteTestRefs: AppetiteTestRef[]) {
     await Promise.all(
-      appetiteTestRefs.map(async ref => {
+      appetiteTestRefs.map(async (ref) => {
         try {
           const result = await this.appService.evaluationAppetiteTest.create({
             data: {
@@ -971,34 +1001,38 @@ export class PediatricSoftwareDataManager {
 
   async addCarePhase(carePhases: CarePhaseReference[]) {
     await Promise.all(
-      carePhases.map(async carePhase => {
+      carePhases.map(async (carePhase) => {
         try {
-          const result =
-            await this.appService.carePhaseReferenceService.create(
-              {
-                data: {
-                  applicabilyConditions: carePhase.applicabilyConditions,
-                  code: carePhase.code,
-                  description: carePhase.description,
-                  failureCriteria: carePhase.failureCriteria,
-                  followUpPlan: carePhase.followUpPlan.map((plan) => ({
-                    applicabilities: plan.applicabilities,
-                    treatmentToApply: plan.treatmentToApply.map(recommendedTreatment => recommendedTreatment.identifier as any)
-                  })),
-                  monitoringPlan: carePhase.monitoringPlan.map((plan) => ({
-                    category: plan.category,
-                    code: plan.code,
-                    duration: plan.duration as any,
-                    frequency: plan.frequency as any,
-                    source: plan.source
-                  })),
-                  name: carePhase.name,
-                  transitionCriteria: carePhase.transitionCriteria,
-                  recommendedTreatments: carePhase.recommendedTreatments.map(treatment => ({
+          const result = await this.appService.carePhaseReferenceService.create(
+            {
+              data: {
+                applicabilyConditions: carePhase.applicabilyConditions,
+                code: carePhase.code,
+                description: carePhase.description,
+                failureCriteria: carePhase.failureCriteria,
+                followUpPlan: carePhase.followUpPlan.map((plan) => ({
+                  applicabilities: plan.applicabilities,
+                  treatmentToApply: plan.treatmentToApply.map(
+                    (recommendedTreatment) =>
+                      recommendedTreatment.identifier as any
+                  ),
+                })),
+                monitoringPlan: carePhase.monitoringPlan.map((plan) => ({
+                  category: plan.category,
+                  code: plan.code,
+                  duration: plan.duration as any,
+                  frequency: plan.frequency as any,
+                  source: plan.source,
+                })),
+                name: carePhase.name,
+                transitionCriteria: carePhase.transitionCriteria,
+                recommendedTreatments: carePhase.recommendedTreatments.map(
+                  (treatment) => ({
                     applicabilyCondition: {
                       condition: treatment.applicabilityCondition.condition,
                       description: treatment.applicabilityCondition.descritpion,
-                      variablesExplanation: treatment.applicabilityCondition.variablesExplanation
+                      variablesExplanation:
+                        treatment.applicabilityCondition.variablesExplanation,
                     },
                     code: treatment.identifier as any,
                     type: treatment.type,
@@ -1006,48 +1040,67 @@ export class PediatricSoftwareDataManager {
                     duration: treatment.duration as any,
                     frequency: treatment.frequency as any,
                     triggers: {
-                      onEnd: treatment.triggers?.onEnd?.map(trigger => ({
-                        action: trigger.action as any,
-                        targetTreatment: trigger.targetCode
-                      })) || [],
-                      onStart: treatment.triggers?.onStart?.map(trigger => ({
-                        action: trigger.action as any,
-                        targetTreatment: trigger.targetCode
-                      })) || []
-                    }
-                  }))
-                }
-              }
-            );
-          const followUpRecommendedTreatmentResult = await Promise.all(carePhase.followUpPlan.flatMap(plan => plan.treatmentToApply.map(treatment => this.appService.carePhaseReferenceService.createRecommendedTreatment({
-            data: {
-              applicabilyCondition: {
-                condition: treatment.applicabilityCondition.condition,
-                description: treatment.applicabilityCondition.descritpion,
-                variablesExplanation: treatment.applicabilityCondition.variablesExplanation
+                      onEnd:
+                        treatment.triggers?.onEnd?.map((trigger) => ({
+                          action: trigger.action as any,
+                          targetTreatment: trigger.targetCode,
+                        })) || [],
+                      onStart:
+                        treatment.triggers?.onStart?.map((trigger) => ({
+                          action: trigger.action as any,
+                          targetTreatment: trigger.targetCode,
+                        })) || [],
+                    },
+                  })
+                ),
               },
-              code: treatment.identifier as any,
-              type: treatment.type,
-              treatmentCode: treatment.code,
-              duration: treatment.duration as any,
-              frequency: treatment.frequency as any,
-              triggers: {
-                onEnd: treatment.triggers?.onEnd?.map(trigger => ({
-                  action: trigger.action as any,
-                  targetTreatment: trigger.targetCode
-                })) || [],
-                onStart: treatment.triggers?.onStart?.map(trigger => ({
-                  action: trigger.action as any,
-                  targetTreatment: trigger.targetCode
-                })) || []
-              }
             }
-          }))))
+          );
+          const followUpRecommendedTreatmentResult = await Promise.all(
+            carePhase.followUpPlan.flatMap((plan) =>
+              plan.treatmentToApply.map((treatment) =>
+                this.appService.carePhaseReferenceService.createRecommendedTreatment(
+                  {
+                    data: {
+                      applicabilyCondition: {
+                        condition: treatment.applicabilityCondition.condition,
+                        description:
+                          treatment.applicabilityCondition.descritpion,
+                        variablesExplanation:
+                          treatment.applicabilityCondition.variablesExplanation,
+                      },
+                      code: treatment.identifier as any,
+                      type: treatment.type,
+                      treatmentCode: treatment.code,
+                      duration: treatment.duration as any,
+                      frequency: treatment.frequency as any,
+                      triggers: {
+                        onEnd:
+                          treatment.triggers?.onEnd?.map((trigger) => ({
+                            action: trigger.action as any,
+                            targetTreatment: trigger.targetCode,
+                          })) || [],
+                        onStart:
+                          treatment.triggers?.onStart?.map((trigger) => ({
+                            action: trigger.action as any,
+                            targetTreatment: trigger.targetCode,
+                          })) || [],
+                      },
+                    },
+                  }
+                )
+              )
+            )
+          );
 
           if (result instanceof Message) {
             this.notifyError("Care Phase", `${result.type}: ${result.content}`);
           }
-          followUpRecommendedTreatmentResult.forEach(res => res instanceof Message && this.notifyError("Care Phase", `${res.type}: ${res.content}`));
+          followUpRecommendedTreatmentResult.forEach(
+            (res) =>
+              res instanceof Message &&
+              this.notifyError("Care Phase", `${res.type}: ${res.content}`)
+          );
           return result;
         } catch (error) {
           this.notifyError("Care Phase", `${error}`);
@@ -1059,28 +1112,25 @@ export class PediatricSoftwareDataManager {
 
   async addNextMedicine(medicines: Next_Medicine[]) {
     await Promise.all(
-      medicines.map(async medicine => {
+      medicines.map(async (medicine) => {
         try {
-          const result =
-            await this.appService.nextMedicineService.create(
-              {
-                data: {
-                  name: medicine.name,
-                  administrationRoutes: medicine.administrationRoutes,
-                  category: medicine.category,
-                  code: medicine.code,
-                  contraindications: medicine.contraindications ?? [],
-                  dosageCases: medicine.dosageCases.map(dosage => ({
-                    base: dosage.baseDosage,
-                    condition: dosage.dosageCondition,
-                    ranges: dosage.dosageRanges
-                  })),
-                  interactions: medicine.interactions ?? [],
-                  notes: medicine.notes ?? [],
-                  warnings: medicine.warnings ?? []
-                }
-              }
-            );
+          const result = await this.appService.nextMedicineService.create({
+            data: {
+              name: medicine.name,
+              administrationRoutes: medicine.administrationRoutes,
+              category: medicine.category,
+              code: medicine.code,
+              contraindications: medicine.contraindications ?? [],
+              dosageCases: medicine.dosageCases.map((dosage) => ({
+                base: dosage.baseDosage,
+                condition: dosage.dosageCondition,
+                ranges: dosage.dosageRanges,
+              })),
+              interactions: medicine.interactions ?? [],
+              notes: medicine.notes ?? [],
+              warnings: medicine.warnings ?? [],
+            },
+          });
           if (result instanceof Message) {
             this.notifyError(
               "Next Medicine",
@@ -1098,39 +1148,42 @@ export class PediatricSoftwareDataManager {
 
   async addNextNutritionalProduct(products: NutitionalProduct[]) {
     await Promise.all(
-      products.map(async product => {
+      products.map(async (product) => {
         try {
           const result =
-            await this.appService.nextNutritionalProductService.create(
-              {
-                data: {
-                  code: product.code,
-                  dosageTables: product.dosageTables.map(table => ({
-                    applicability: {
-                      condition: table.applicability.condition,
-                      description: table.applicability.descritption,
-                      variablesExplanation: table.applicability.variablesExplanation
-                    },
-                    conditionalDosageFormulas: table.conditionalDosageFormulas.map(formula => ({
-                      applicabilities: formula.applicabilities.map(criterion => ({
-                        description: criterion.description,
-                        condition: criterion.condition,
-                        variablesExplanation: criterion.variablesExplanation
-                      })),
+            await this.appService.nextNutritionalProductService.create({
+              data: {
+                code: product.code,
+                dosageTables: product.dosageTables.map((table) => ({
+                  applicability: {
+                    condition: table.applicability.condition,
+                    description: table.applicability.descritption,
+                    variablesExplanation:
+                      table.applicability.variablesExplanation,
+                  },
+                  conditionalDosageFormulas:
+                    table.conditionalDosageFormulas.map((formula) => ({
+                      applicabilities: formula.applicabilities.map(
+                        (criterion) => ({
+                          description: criterion.description,
+                          condition: criterion.condition,
+                          variablesExplanation: criterion.variablesExplanation,
+                        })
+                      ),
                       formula: {
                         min: formula.formula.min,
                         max: formula.formula.max,
                         unit: formula.formula.unit,
                         description: formula.formula.desciption,
-                        variablesExplanation: formula.formula.variablesExplanation
-                      }
+                        variablesExplanation:
+                          formula.formula.variablesExplanation,
+                      },
                     })),
-                    dosages: table.dosages,
-                    isAdmissionWeight: table.isAdmissionWeight
-                  }))
-                }
-              }
-            );
+                  dosages: table.dosages,
+                  isAdmissionWeight: table.isAdmissionWeight,
+                })),
+              },
+            });
           if (result instanceof Message) {
             this.notifyError(
               "Next Nutritional Product",
@@ -1148,12 +1201,11 @@ export class PediatricSoftwareDataManager {
 
   async addNextMilk(milks: MilkEntity[]) {
     await Promise.all(
-      milks.map(async milk => {
+      milks.map(async (milk) => {
         try {
-          const result =
-            await this.appService.nextMilkService.create({
-              data: milk
-            });
+          const result = await this.appService.nextMilkService.create({
+            data: milk,
+          });
           if (result instanceof Message) {
             this.notifyError("Next Milk", `${result.type}: ${result.content}`);
           }
@@ -1168,17 +1220,14 @@ export class PediatricSoftwareDataManager {
 
   async addNextOrientationRef(orientations: Next_OrientationRef[]) {
     await Promise.all(
-      orientations.map(async orientation => {
+      orientations.map(async (orientation) => {
         try {
-          const result =
-            await this.appService.nextOrientationService.create(
-              {
-                code: orientation.code,
-                criteria: orientation.criteria,
-                name: orientation.name,
-                treatmentPhase: orientation.treatmentPhase
-              }
-            );
+          const result = await this.appService.nextOrientationService.create({
+            code: orientation.code,
+            criteria: orientation.criteria,
+            name: orientation.name,
+            treatmentPhase: orientation.treatmentPhase,
+          });
           if (result instanceof Message) {
             this.notifyError(
               "Next Orientation",
@@ -1289,7 +1338,7 @@ export class PediatricSoftwareDataManager {
   jsonToObj<T>(filePath: string[] | string, data: Map<string, string>): T[] {
     const obj: T[] = [];
     if (Array.isArray(filePath)) {
-      filePath.forEach(path => {
+      filePath.forEach((path) => {
         const jsonData = data.get(path);
         if (!jsonData) {
           console.error("[Error] : undefined value", path);
