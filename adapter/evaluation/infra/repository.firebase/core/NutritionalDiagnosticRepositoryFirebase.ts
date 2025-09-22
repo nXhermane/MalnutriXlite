@@ -20,7 +20,7 @@ import {
   NutritionalDiagnosticPersistenceDto,
   PatientDiagnosticDataPersistenceDto,
 } from "../../dtos";
-import firestore from '@react-native-firebase/firestore';
+
 
 export interface NutritionalDiagnosticRepoParams {
   result: NutritionalAssessmentResultRepository;
@@ -55,35 +55,14 @@ export class NutritionalDiagnosticRepositoryFirebase
 
   override async save(entity: NutritionalDiagnostic): Promise<void> {
     try {
-      const persistenceType = this.mapper.toPersistence(entity);
-      const exist = await this._exist(entity.id);
+      // Save related entities first (works offline)
+      await this.repos.diagnosticData.save(entity.getProps().patientData);
+      if (entity.getProps().result) {
+        await this.repos.result.save(entity.getProps().result as NutritionalAssessmentResult);
+      }
 
-      // Run in Firestore transaction for consistency
-      await firestore().runTransaction(async (transaction) => {
-        const docRef = this.getUserCollectionRef().doc(entity.id.toString());
-
-        if (!exist) {
-          transaction.set(docRef, {
-            ...persistenceType,
-            patientData: persistenceType.patientData.id,
-            result: persistenceType.result?.id,
-          });
-        } else {
-          transaction.update(docRef, {
-            ...persistenceType,
-            patientData: persistenceType.patientData.id,
-            result: persistenceType.result?.id,
-          });
-        }
-
-        // Save related entities
-        await this.repos.diagnosticData.save(entity.getProps().patientData);
-        if (entity.getProps().result) {
-          await this.repos.result.save(entity.getProps().result as NutritionalAssessmentResult);
-        }
-
-        await this.dispatchEventIfItAggregateRoot(entity);
-      });
+      // Then save the main entity
+      await super.save(entity);
     } catch (e: unknown) {
       if (e instanceof EventHandlerExecutionFailed) throw e;
       throw new RepositoryException(
@@ -106,20 +85,13 @@ export class NutritionalDiagnosticRepositoryFirebase
     try {
       const collectionRef = this.getUserCollectionRef();
 
-      // Recherche par ID exact ou patientId
-      const querySnapshot = await collectionRef
-        .where(
-          firestore.FieldPath.documentId(),
-          'in',
-          [id.toString()]
-        )
-        .get();
+      // Recherche par ID exact
+      const docSnapshot = await collectionRef.doc(id.toString()).get();
 
       let entityRecord: NutritionalDiagnosticPersistenceDto | null = null;
 
-      if (!querySnapshot.empty) {
-        const doc = querySnapshot.docs[0];
-        entityRecord = doc.data() as NutritionalDiagnosticPersistenceDto;
+      if (docSnapshot.exists) {
+        entityRecord = docSnapshot.data() as NutritionalDiagnosticPersistenceDto;
       } else {
         // Recherche par patientId
         const patientQuery = await collectionRef
