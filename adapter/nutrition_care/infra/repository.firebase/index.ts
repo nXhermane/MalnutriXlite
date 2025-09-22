@@ -1,2 +1,11 @@
 export * from './core';
-export * from './next/core';
+export {
+  DailyCareActionRepositoryFirebase,
+  DailyCareRecordRepositoryFirebase,
+  DailyMonitoringTaskRepositoryFirebase,
+  MonitoringParameterRepositoryFirebase,
+  OnGoingTreatmentRepositoryFirebase,
+  CarePhaseRepositoryFirebase,
+  MessageRepositoryFirebase,
+  PatientCareSessionRepositoryFirebase as PatientCareSessionRepositoryFirebaseNext,
+} from './next/core';

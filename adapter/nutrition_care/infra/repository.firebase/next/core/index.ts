@@ -5,3 +5,4 @@ export { MonitoringParameterRepositoryFirebase } from './MonitoringParameterRepo
 export { OnGoingTreatmentRepositoryFirebase } from './OnGoingTreatmentRepositoryFirebase';
 export { CarePhaseRepositoryFirebase } from './CarePhaseRepositoryFirebase';
 export { MessageRepositoryFirebase } from './MessageRepositoryFirebase';
+export { PatientCareSessionRepositoryFirebase } from './PatientCareSessionRepositoryFirebase';
