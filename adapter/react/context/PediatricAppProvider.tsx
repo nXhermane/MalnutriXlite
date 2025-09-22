@@ -70,6 +70,7 @@ export const PediatricAppProvider: React.FC<PediatricAppProviderProps> = ({
         normalizeAndFillDataFieldResponseACL: new NormalizeDataFieldResponseACl(
           diagnosticContext.getNormalizeDataService()
         ),
+        evaluateAppetiteTestService: diagnosticContext.getAppetiteTest()
       };
       medicalRecordContext.setAcls(medicalRecordAcls);
       const nutritionCareContext = NutritionCareContext.init(

@@ -10,6 +10,7 @@ import {
 import { IEventBus } from "@shared";
 import {
   PatientInfraMapper,
+  PatientRepositoryWebImpl,
   PatientRepositoryFirebase,
 } from "./infra";
 import { IndexedDBConnection, GenerateUUID, isWebEnv } from "../shared";
@@ -52,10 +53,12 @@ export class PatientContext {
     this.eventBus = eventBus;
     dbConnection;
     this.infraMapper = new PatientInfraMapper();
-    this.repository = new PatientRepositoryFirebase(
-      this.infraMapper,
-      this.eventBus
-    );
+    this.repository = isWebEnv()
+      ? new PatientRepositoryWebImpl(
+          this.dbConnection as IndexedDBConnection,
+          this.infraMapper
+        )
+      : new PatientRepositoryFirebase(this.infraMapper);
 
     // Application
     this.applicationMapper = new PatientMapper();

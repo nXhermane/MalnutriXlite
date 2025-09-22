@@ -49,10 +49,12 @@ import {
 import {
   MedicalRecordPersistenceDto,
   MedicalRecordInfraMapper,
+  MedicalRecordRepositoryWebImpl,
   MedicalRecordRepositoryFirebase,
 } from "./infra";
 import { IndexedDBConnection, GenerateUUID, isWebEnv } from "../shared";
 import { SQLiteDatabase } from "expo-sqlite";
+import { IAppetiteTestAppService } from "@/core/evaluation";
 
 export interface MedicalRecordAcls {
   patientAcl: PatientACL;
@@ -60,6 +62,7 @@ export interface MedicalRecordAcls {
   clinicalSignDataInterpreterACL: IClinicalSignDataInterpretationACL;
   normalizeAnthropometricDataACL: INormalizeAnthropometricDataACL;
   normalizeAndFillDataFieldResponseACL: INormalizeDataFieldResponseAcl;
+  evaluateAppetiteTestService: IAppetiteTestAppService;
 }
 export class MedicalRecordContext {
   private static instance: MedicalRecordContext | null = null;
@@ -171,10 +174,12 @@ export class MedicalRecordContext {
     // );
 
     this.infraMapper = new MedicalRecordInfraMapper();
-    this.repository = new MedicalRecordRepositoryFirebase(
-      this.infraMapper,
-      this.eventBus
-    );
+    this.repository = isWebEnv()
+      ? new MedicalRecordRepositoryWebImpl(
+          this.dbConnection as IndexedDBConnection,
+          this.infraMapper
+        )
+      : new MedicalRecordRepositoryFirebase(this.infraMapper);
     this.idGenerator = new GenerateUUID();
 
     // Application
@@ -213,8 +218,8 @@ export class MedicalRecordContext {
     this.getLatestValuesUntilDateUC = new GetLatestValuesUntilDateUseCase(
       this.repository,
       this.acls?.normalizeAnthropometricDataACL!,
-      this.acls?.normalizeAndFillDataFieldResponseACL!
-      this.aclse
+      this.acls?.normalizeAndFillDataFieldResponseACL!,
+      this.acls?.evaluateAppetiteTestService!
     );
     // Subscribers
     this.afterPatientCreatedHandler = new AfterPatientCreatedMedicalHandler(
@@ -270,14 +275,20 @@ export class MedicalRecordContext {
         this.repository,
         acls.normalizeAnthropometricDataACL
       );
+    this.getLatestValuesUntilDateUC = new GetLatestValuesUntilDateUseCase(
+      this.repository,
+      acls.normalizeAnthropometricDataACL,
+      acls.normalizeAndFillDataFieldResponseACL,
+      acls.evaluateAppetiteTestService!
+    );
 
     this.medicalRecordAppService = new MedicalRecordService({
       addDataUC: this.addDataToMedicalRecordUC,
       createUC: this.createMedicalRecordUC,
-      deleteUC: this.deleteMedicalRecordUC!,
-      getUC: this.getMedicalRecordUC!,
+      deleteUC: this.deleteMedicalRecordUC,
+      getUC: this.getMedicalRecordUC,
       updateUC: this.updateMedicalRecordUC,
-      deleteDataUC: this.deleteDataFromMedicalRecordUC!,
+      deleteDataUC: this.deleteDataFromMedicalRecordUC,
       getNormalizeAnthropDataUC: this.getNormalizeAnthropometricDataUC,
       getLatestValuesUntilDate: this.getLatestValuesUntilDateUC,
     });

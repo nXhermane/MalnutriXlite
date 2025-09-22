@@ -1007,19 +1007,10 @@ export class NutritionCareContext {
         daily_monitoring_tasks,
         this.eventBus
       );
-    this.nextDailyCareRecordRepo = isWebEnv()
-      ? new NextNutritionCareRepoWeb.DailyCareRecordRepositoryWeb(
-        this.dbConnection as IndexedDBConnection,
-        this.nextDailyCareRecordInfraMapper
-      )
-      : new NextNutritionCareRepoExpo.DailyCareRecordRepositoryExpoImpl(
-        this.expo as SQLiteDatabase,
-        this.nextDailyCareRecordInfraMapper,
-        daily_care_records,
-        this.nextDailyCareActionRepo,
-        this.nextDailyMonitoringTaskRepo,
-        this.eventBus
-      );
+    this.nextDailyCareRecordRepo = new DailyCareRecordRepositoryFirebase(
+      this.nextDailyCareRecordInfraMapper,
+      this.eventBus
+    );
     this.nextMessageRepo = isWebEnv()
       ? new NextNutritionCareRepoWeb.MessageRepositoryWeb(
         this.dbConnection as IndexedDBConnection,
