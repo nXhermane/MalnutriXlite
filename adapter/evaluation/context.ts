@@ -355,19 +355,19 @@ import {
   PatientDataValidationService,
 } from "@/core/evaluation/domain/core/services";
 import {
-  NutritionalDiagnosticRepositoryWebImpl,
-  AnthropometricMeasureRepositoryWebImpl,
-  IndicatorRepositoryWebImpl,
-  GrowthReferenceChartRepositoryWebImpl,
-  ClinicalSignReferenceRepositoryWebImpl,
-  BiochemicalReferenceRepositoryWebImpl,
-  DiagnosticRuleRepositoryWebImpl,
-  GrowthReferenceTableRepositoryWebImpl,
-  NutritionalRiskFactorRepoWebImpl,
-  DataFieldReferenceRepositoryWebImpl,
-  FormulaFieldReferenceRepositoryWebImpl,
-  AppetiteTestRefRepositoryWebImpl,
-} from "./infra/repository.web";
+  NutritionalDiagnosticRepositoryFirebase,
+  AnthropometricMeasureRepositoryFirebase,
+  IndicatorRepositoryFirebase,
+  GrowthReferenceChartRepositoryFirebase,
+  ClinicalSignReferenceRepositoryFirebase,
+  BiochemicalReferenceRepositoryFirebase,
+  DiagnosticRuleRepositoryFirebase,
+  GrowthReferenceTableRepositoryFirebase,
+  NutritionalRiskFactorRepositoryFirebase,
+  DataFieldReferenceRepositoryFirebase,
+  FormulaFieldReferenceRepositoryFirebase,
+  AppetiteTestRefRepositoryFirebase,
+} from "./infra/repository.firebase";
 import {
   MedicalRecordACLImpl,
   PatientACLImpl,
