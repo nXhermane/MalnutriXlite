@@ -214,6 +214,7 @@ export class MedicalRecordContext {
       this.repository,
       this.acls?.normalizeAnthropometricDataACL!,
       this.acls?.normalizeAndFillDataFieldResponseACL!
+      this.aclse
     );
     // Subscribers
     this.afterPatientCreatedHandler = new AfterPatientCreatedMedicalHandler(
