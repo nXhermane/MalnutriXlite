@@ -11,7 +11,7 @@ import {
 } from "@shared";
 import { getApp } from '@react-native-firebase/app';
 import {
-  getFirestore,
+  initializeFirestore,
   collection,
   doc,
   getDoc,
@@ -32,7 +32,9 @@ export abstract class FirebaseEntityBaseRepository<
   PersistenceModel extends object,
   PersistenceRecord extends object = PersistenceModel,
 > implements Repository<DomainEntity> {
-  protected readonly db = getFirestore(getApp());
+  protected readonly db = initializeFirestore(getApp(), {
+    ignoreUndefinedProperties: true
+  });
   protected readonly auth = getAuth(getApp());
 
   constructor(
