@@ -356,17 +356,8 @@ import {
 } from "@/core/evaluation/domain/core/services";
 import {
   NutritionalDiagnosticRepositoryFirebase,
-  AnthropometricMeasureRepositoryFirebase,
-  IndicatorRepositoryFirebase,
-  GrowthReferenceChartRepositoryFirebase,
-  ClinicalSignReferenceRepositoryFirebase,
-  BiochemicalReferenceRepositoryFirebase,
-  DiagnosticRuleRepositoryFirebase,
-  GrowthReferenceTableRepositoryFirebase,
-  NutritionalRiskFactorRepositoryFirebase,
-  DataFieldReferenceRepositoryFirebase,
-  FormulaFieldReferenceRepositoryFirebase,
-  AppetiteTestRefRepositoryFirebase,
+  PatientDiagnosticDataRepositoryFirebase,
+  NutritionalAssessmentResultRepositoryFirebase,
 } from "./infra/repository.firebase";
 import {
   MedicalRecordACLImpl,
@@ -408,16 +399,22 @@ import {
   next_clinical_sign_references,
   NextClinicalInfraDtos,
   NextClinicalInfraRepo,
-  nutritional_assessment_results,
-  nutritional_diagnostics,
   nutritional_risk_factors,
-  NutritionalAssessmentResultRepositoryExpoImpl,
-  NutritionalDiagnosticRepositoryExpoImpl,
   NutritionalRiskFactorRepositoryExpoImpl,
-  patient_diagnostic_data,
-  PatientDiagnosticDataRepositoryExpoImpl,
   formula_field_references,
   FormulaFieldReferenceExpoRepo,
+  NutritionalDiagnosticRepositoryWebImpl,
+  AnthropometricMeasureRepositoryWebImpl,
+  IndicatorRepositoryWebImpl,
+  GrowthReferenceTableRepositoryWebImpl,
+  GrowthReferenceChartRepositoryWebImpl,
+  ClinicalSignReferenceRepositoryWebImpl,
+  BiochemicalReferenceRepositoryWebImpl,
+  DataFieldReferenceRepositoryWebImpl,
+  FormulaFieldReferenceRepositoryWebImpl,
+  DiagnosticRuleRepositoryWebImpl,
+  NutritionalRiskFactorRepoWebImpl,
+  AppetiteTestRefRepositoryWebImpl,
 } from "./infra";
 import { MedicalRecordContext } from "../medical_record";
 import { NextClinicalUseCase } from "@/core/evaluation/application/useCases/next";
@@ -970,30 +967,19 @@ export class DiagnosticContext {
           this.nutritionalDiagnosticInfraMapper,
           this.eventBus
         )
-      : new NutritionalDiagnosticRepositoryExpoImpl(
-          this.expo as SQLiteDatabase,
-          this.nutritionalDiagnosticInfraMapper,
-          nutritional_diagnostics,
-          this.eventBus,
-          {
-            diagnosticData: new PatientDiagnosticDataRepositoryExpoImpl(
-              this.expo as SQLiteDatabase,
-              this.patientDiagnosticDataInfraMapper,
-              patient_diagnostic_data,
-              this.eventBus
-            ),
-            result: new NutritionalAssessmentResultRepositoryExpoImpl(
-              this.expo as SQLiteDatabase,
-              this.nutritionalAssessmentResultInfraMapper,
-              nutritional_assessment_results,
-              this.eventBus
-            ),
-          },
-          {
-            diagnosticData: this.patientDiagnosticDataInfraMapper,
-            result: this.nutritionalAssessmentResultInfraMapper,
-          }
-        );
+      : new NutritionalDiagnosticRepositoryFirebase(
+        this.nutritionalDiagnosticInfraMapper,
+        this.eventBus,
+        {
+          diagnosticData: new PatientDiagnosticDataRepositoryFirebase(this.patientDiagnosticDataInfraMapper),
+          result: new NutritionalAssessmentResultRepositoryFirebase(this.nutritionalAssessmentResultInfraMapper)
+        },
+        {
+          diagnosticData: this.patientDiagnosticDataInfraMapper,
+          result: this.nutritionalAssessmentResultInfraMapper
+        }
+      )
+      
 
     this.anthroMeasureRepo = isWebEnv()
       ? new AnthropometricMeasureRepositoryWebImpl(
