@@ -31,9 +31,7 @@ import {
 import {
   ReminderInfraMapper,
   ReminderPersistenceDto,
-  ReminderRepositoryExpoImpl,
-  ReminderRepositoryWebImpl,
-  reminders,
+  ReminderRepositoryFirebase,
 } from "./infra";
 import {
   OnReminderCreatedScheduleNotificationHandler,
@@ -98,17 +96,10 @@ export class ReminderContext {
     this.eventBus = eventBus;
     this.idGenerator = new GenerateUUID();
     this.reminderInfraMapper = new ReminderInfraMapper();
-    this.reminderRepo = isWebEnv()
-      ? new ReminderRepositoryWebImpl(
-          this.dbConnection as IndexedDBConnection,
-          this.reminderInfraMapper
-        )
-      : new ReminderRepositoryExpoImpl(
-          this.expo as SQLiteDatabase,
-          this.reminderInfraMapper,
-          reminders,
-          this.eventBus
-        );
+    this.reminderRepo = new ReminderRepositoryFirebase(
+      this.reminderInfraMapper,
+      this.eventBus
+    );
     this.reminderNotificationService = new ReminderNotificationService();
     this.reminderAppMapper = new ReminderAppMapper();
     this.createReminderUC = new CreateReminderUseCase(

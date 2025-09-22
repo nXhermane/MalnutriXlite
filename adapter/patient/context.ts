@@ -10,9 +10,7 @@ import {
 import { IEventBus } from "@shared";
 import {
   PatientInfraMapper,
-  PatientRepositoryExpoImpl,
-  PatientRepositoryWebImpl,
-  patients,
+  PatientRepositoryFirebase,
 } from "./infra";
 import { IndexedDBConnection, GenerateUUID, isWebEnv } from "../shared";
 import { SQLiteDatabase } from "expo-sqlite";
@@ -54,18 +52,10 @@ export class PatientContext {
     this.eventBus = eventBus;
     dbConnection;
     this.infraMapper = new PatientInfraMapper();
-    this.repository = isWebEnv()
-      ? new PatientRepositoryWebImpl(
-          this.dbConnection as IndexedDBConnection,
-          this.infraMapper,
-          this.eventBus
-        )
-      : new PatientRepositoryExpoImpl(
-          this.expo as SQLiteDatabase,
-          this.infraMapper,
-          patients,
-          this.eventBus
-        );
+    this.repository = new PatientRepositoryFirebase(
+      this.infraMapper,
+      this.eventBus
+    );
 
     // Application
     this.applicationMapper = new PatientMapper();

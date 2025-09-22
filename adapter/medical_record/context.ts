@@ -49,9 +49,7 @@ import {
 import {
   MedicalRecordPersistenceDto,
   MedicalRecordInfraMapper,
-  MedicalRecordRepositoryWebImpl,
-  MedicalRecordRepositoryExpoImpl,
-  medical_records,
+  MedicalRecordRepositoryFirebase,
 } from "./infra";
 import { IndexedDBConnection, GenerateUUID, isWebEnv } from "../shared";
 import { SQLiteDatabase } from "expo-sqlite";
@@ -173,18 +171,10 @@ export class MedicalRecordContext {
     // );
 
     this.infraMapper = new MedicalRecordInfraMapper();
-    this.repository = isWebEnv()
-      ? new MedicalRecordRepositoryWebImpl(
-          this.dbConnection as IndexedDBConnection,
-          this.infraMapper,
-          this.eventBus
-        )
-      : new MedicalRecordRepositoryExpoImpl(
-          this.expo as SQLiteDatabase,
-          this.infraMapper,
-          medical_records,
-          this.eventBus
-        );
+    this.repository = new MedicalRecordRepositoryFirebase(
+      this.infraMapper,
+      this.eventBus
+    );
     this.idGenerator = new GenerateUUID();
 
     // Application
