@@ -143,7 +143,7 @@ export abstract class FirebaseEntityBaseRepository<
       const collectionRef = this.getUserCollectionRef();
       const querySnapshot = await getDocs(collectionRef);
 
-      return querySnapshot.docs.map((doc) =>
+      return querySnapshot.docs.map((doc:any) =>
         this.mapper.toDomain(doc.data() as PersistenceModel)
       );
     } catch (e: unknown) {
