@@ -1,7 +1,6 @@
 import { Patient, PatientRepository } from "@core/patient";
-import { AggregateID, IEventBus } from "@shared";
+import { AggregateID, IEventBus, InfrastructureMapper } from "@shared";
 import { FirebaseEntityBaseRepository } from "../../../shared/repository.firebase";
-import { PatientInfraMapper } from "../mappers";
 import { PatientPersistenceDto } from "../dtos";
 
 export class PatientRepositoryFirebase
@@ -12,7 +11,7 @@ export class PatientRepositoryFirebase
   implements PatientRepository
 {
   constructor(
-    mapper: PatientInfraMapper,
+    mapper: InfrastructureMapper<Patient, PatientPersistenceDto>,
     eventBus: IEventBus | null = null
   ) {
     super("patients", mapper, eventBus);

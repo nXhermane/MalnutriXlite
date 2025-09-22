@@ -1,0 +1,1 @@
+export { MedicalRecordRepositoryFirebase } from './MedicalRecordRepositoryFirebase';
