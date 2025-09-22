@@ -1,0 +1,1 @@
+export { PatientRepositoryFirebase } from './PatientRepositoryFirebase';
