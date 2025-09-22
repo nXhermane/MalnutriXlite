@@ -9,8 +9,19 @@ import {
   InfrastructureMapper,
   Repository,
 } from "@shared";
-import firestore, { FirebaseFirestoreTypes } from '@react-native-firebase/firestore';
-import auth from '@react-native-firebase/auth';
+import { getApp } from '@react-native-firebase/app';
+import {
+  getFirestore,
+  collection,
+  doc,
+  getDoc,
+  setDoc,
+  updateDoc,
+  deleteDoc,
+  getDocs,
+} from '@react-native-firebase/firestore';
+import { getAuth } from '@react-native-firebase/auth';
+import type { FirebaseFirestoreTypes } from '@react-native-firebase/firestore';
 import {
   FirebaseRepositoryException,
   FirebaseNotFoundError,
@@ -21,7 +32,8 @@ export abstract class FirebaseEntityBaseRepository<
   PersistenceModel extends object,
   PersistenceRecord extends object = PersistenceModel,
 > implements Repository<DomainEntity> {
-  protected readonly db = firestore();
+  protected readonly db = getFirestore(getApp());
+  protected readonly auth = getAuth(getApp());
 
   constructor(
     protected readonly collectionName: string,
@@ -38,18 +50,19 @@ export abstract class FirebaseEntityBaseRepository<
    * Utilise automatiquement l'UID de l'utilisateur connecté via Firebase Auth
    */
   protected getUserDocRef(): FirebaseFirestoreTypes.DocumentReference {
-    const user = auth().currentUser;
+    const user = this.auth.currentUser;
     if (!user) {
       throw new Error('Utilisateur non authentifié');
     }
-    return this.db.collection('users').doc(user.uid);
+    return doc(this.db, 'users', user.uid);
   }
 
   /**
    * Obtient la référence d'une collection utilisateur
    */
   protected getUserCollectionRef(): FirebaseFirestoreTypes.CollectionReference {
-    return this.getUserDocRef().collection(this.collectionName);
+    const userDocRef = this.getUserDocRef();
+    return collection(userDocRef, this.collectionName);
   }
 
   /**
@@ -57,7 +70,8 @@ export abstract class FirebaseEntityBaseRepository<
    * @param docId ID du document
    */
   protected getUserDocumentRef(docId: string): FirebaseFirestoreTypes.DocumentReference {
-    return this.getUserCollectionRef().doc(docId);
+    const collectionRef = this.getUserCollectionRef();
+    return doc(collectionRef, docId);
   }
 
   async save(entity: DomainEntity): Promise<void> {
@@ -66,13 +80,13 @@ export abstract class FirebaseEntityBaseRepository<
       const docRef = this.getUserDocumentRef(entity.id.toString());
 
       // Vérifier si le document existe
-      const docSnapshot = await docRef.get();
+      const docSnapshot = await getDoc(docRef);
       const exist = docSnapshot.exists();
 
       if (!exist) {
-        await docRef.set(persistenceType);
+        await setDoc(docRef, persistenceType);
       } else {
-        await docRef.update(persistenceType);
+        await updateDoc(docRef, persistenceType);
       }
 
       // Dispatch des événements domaine si c'est un AggregateRoot
@@ -99,9 +113,9 @@ export abstract class FirebaseEntityBaseRepository<
   async getById(id: AggregateID): Promise<DomainEntity> {
     try {
       const docRef = this.getUserDocumentRef(id.toString());
-      const docSnapshot = await docRef.get();
+      const docSnapshot = await getDoc(docRef);
 
-      if (!docSnapshot.exists) {
+      if (!docSnapshot.exists()) {
         throw new FirebaseNotFoundError(`Entity with id [${id}] not found.`);
       }
 
@@ -127,9 +141,9 @@ export abstract class FirebaseEntityBaseRepository<
   async getAll(): Promise<DomainEntity[]> {
     try {
       const collectionRef = this.getUserCollectionRef();
-      const querySnapshot = await collectionRef.get();
+      const querySnapshot = await getDocs(collectionRef);
 
-      return querySnapshot.docs.map(doc =>
+      return querySnapshot.docs.map((doc) =>
         this.mapper.toDomain(doc.data() as PersistenceModel)
       );
     } catch (e: unknown) {
@@ -144,7 +158,7 @@ export abstract class FirebaseEntityBaseRepository<
   async delete(id: AggregateID): Promise<void> {
     try {
       const docRef = this.getUserDocumentRef(id.toString());
-      await docRef.delete();
+      await deleteDoc(docRef);
     } catch (e: unknown) {
       throw new FirebaseRepositoryException(
         `[${id}]: Repository deleting internal error`,
@@ -174,7 +188,7 @@ export abstract class FirebaseEntityBaseRepository<
   protected async _exist(entityId: AggregateID): Promise<boolean> {
     try {
       const docRef = this.getUserDocumentRef(entityId.toString());
-      const docSnapshot = await docRef.get();
+      const docSnapshot = await getDoc(docRef);
       return docSnapshot.exists();
     } catch (e: unknown) {
       return false;
