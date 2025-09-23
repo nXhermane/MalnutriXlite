@@ -58,7 +58,7 @@ export class PatientContext {
           this.dbConnection as IndexedDBConnection,
           this.infraMapper
         )
-      : new PatientRepositoryFirebase(this.infraMapper);
+      : new PatientRepositoryFirebase(this.infraMapper,this.eventBus);
 
     // Application
     this.applicationMapper = new PatientMapper();

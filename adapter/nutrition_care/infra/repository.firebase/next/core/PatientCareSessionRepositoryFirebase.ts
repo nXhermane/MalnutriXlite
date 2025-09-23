@@ -54,7 +54,7 @@ export class PatientCareSessionRepositoryFirebase
 
       let sessionPersistence: PatientCareSessionAggregatePersistenceDto | null = null;
 
-      if (docSnapshot.exists()) {
+      if (docSnapshot.exists) {
         sessionPersistence = docSnapshot.data() as PatientCareSessionAggregatePersistenceDto;
       } else {
         // Recherche par patientId

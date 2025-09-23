@@ -90,7 +90,7 @@ export class NutritionalDiagnosticRepositoryFirebase
 
       let entityRecord: NutritionalDiagnosticPersistenceDto | null = null;
 
-      if (docSnapshot.exists()) {
+      if (docSnapshot.exists) {
         entityRecord = docSnapshot.data() as NutritionalDiagnosticPersistenceDto;
       } else {
         // Recherche par patientId

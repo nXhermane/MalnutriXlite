@@ -96,7 +96,7 @@ export class PatientCareSessionRepositoryFirebase
 
       let entityRecord: PatientCareSessionPersistenceDto | null = null;
 
-      if (docSnapshot.exists()) {
+      if (docSnapshot.exists) {
         entityRecord = docSnapshot.data() as PatientCareSessionPersistenceDto;
       } else {
         // Recherche par patientId
