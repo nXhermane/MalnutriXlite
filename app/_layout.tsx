@@ -1,6 +1,7 @@
 import "react-native-reanimated";
 import "react-native-get-random-values";
 import "@/global.css"
+
 import { Stack } from "expo-router";
  import { KeyboardProvider } from "react-native-keyboard-controller";
 import {

@@ -19,6 +19,7 @@ import {
   updateDoc,
   deleteDoc,
   getDocs,
+  getFirestore,
 } from '@react-native-firebase/firestore';
 import { getAuth } from '@react-native-firebase/auth';
 import type { FirebaseFirestoreTypes } from '@react-native-firebase/firestore';
@@ -32,10 +33,9 @@ export abstract class FirebaseEntityBaseRepository<
   PersistenceModel extends object,
   PersistenceRecord extends object = PersistenceModel,
 > implements Repository<DomainEntity> {
-  protected readonly db = initializeFirestore(getApp(), {
-    ignoreUndefinedProperties: true
-  });
-  protected readonly auth = getAuth(getApp());
+  protected readonly db; 
+
+  protected readonly auth; 
 
   constructor(
     protected readonly collectionName: string,
@@ -45,7 +45,15 @@ export abstract class FirebaseEntityBaseRepository<
       PersistenceRecord
     >,
     protected readonly eventBus: IEventBus | null = null
-  ) {}
+  ) {
+    this.db = getFirestore(getApp());
+    this.auth = getAuth(getApp());
+    this.db.settings({
+      cacheSizeBytes: 1048576 * 100,
+      persistence: true ,
+      ignoreUndefinedProperties: true 
+    })
+  }
 
   /**
    * Obtient la référence du document utilisateur dans Firestore
