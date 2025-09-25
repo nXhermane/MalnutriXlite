@@ -1,6 +1,7 @@
 import { SyncResult, SyncAction, ISyncPort } from '../syncTypes';
 import { ActionQueue } from '../ActionQueue';
 import { ConflictResolver } from './ConflictResolver';
+import { objectsEqual } from '../../utils/objectComparison';
 
 /**
  * Service principal de synchronisation
@@ -152,11 +153,9 @@ export class SyncService {
             if (existsLocally) {
               // Récupérer les données locales pour comparaison
               const localItem = await ports.local.getRawData(cloudItem.id);
-
               if (localItem) {
                 // Vérifier s'il y a un conflit réel
-                const hasConflict = JSON.stringify(localItem) !== JSON.stringify(cloudItem);
-
+                const hasConflict = !objectsEqual(localItem, cloudItem);
                 if (hasConflict) {
                   // 🎯 RÉSOUDRE LE CONFLIT
                   const conflictData = {
