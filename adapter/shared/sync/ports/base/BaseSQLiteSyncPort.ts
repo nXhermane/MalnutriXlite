@@ -64,6 +64,7 @@ export abstract class BaseSQLiteSyncPort<
 
   async updateRaw(entityId: string, data: PersistenceDto): Promise<void> {
     try {
+      console.log("\n Base Local Update",data)
       await this.db
         .update(this.table)
         .set(data)

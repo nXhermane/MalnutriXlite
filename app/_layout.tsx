@@ -1,13 +1,12 @@
 import "react-native-reanimated";
 import "react-native-get-random-values";
-import "@/global.css"
-import {firebase } from "@react-native-firebase/firestore"
+import "@/global.css";
+import { firebase } from "@react-native-firebase/firestore";
 firebase.firestore().settings({
   ignoreUndefinedProperties: true,
-  persistence: true 
-})
+});
 import { Stack } from "expo-router";
- import { KeyboardProvider } from "react-native-keyboard-controller";
+import { KeyboardProvider } from "react-native-keyboard-controller";
 import {
   AppStateProvider,
   DatabaseProvider,
@@ -23,6 +22,7 @@ import { EventProvider } from "domain-eventrix/react";
 import { useAppInitialization } from "@/src/hooks/useAppInitialization";
 import { Box } from "@/components/ui/box";
 import * as SplashScreen from "expo-splash-screen";
+import { SyncProvider } from "@/src/context/SyncContext";
 
 export default function RootLayout() {
   const { onLayoutRootView, appIsReady } = useAppInitialization();
@@ -47,7 +47,9 @@ export default function RootLayout() {
                       <NotificationServiceProvider>
                         <PediatricAppProvider>
                           <InitializationProvider>
-                            <RootStack />
+                            <SyncProvider>
+                              <RootStack />
+                            </SyncProvider>
                           </InitializationProvider>
                         </PediatricAppProvider>
                       </NotificationServiceProvider>

@@ -46,6 +46,7 @@ export abstract class BaseFirebaseSyncPort<
 
   async saveRaw(data: PersistenceDto): Promise<void> {
     try {
+      console.log("\n Save Base Firebase Sync Port",data);
       const docRef = this.getCollectionRef().doc((data as any).id);
       await docRef.set(data);
     } catch (error) {
@@ -56,6 +57,7 @@ export abstract class BaseFirebaseSyncPort<
 
   async updateRaw(entityId: string, data: PersistenceDto): Promise<void> {
     try {
+      console.log("\n \n Base Firebase Sync Port Update",data);
       const docRef = this.getCollectionRef().doc(entityId);
       await docRef.update(data);
     } catch (error) {

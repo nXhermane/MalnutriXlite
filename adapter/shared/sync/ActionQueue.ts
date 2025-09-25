@@ -32,7 +32,7 @@ export class ActionQueue {
       version,
       timestamp: new Date(),
     };
-
+    console.log(actionItem)
     // Utiliser la consolidation du storage
     await this.storage.consolidate(entityId, actionItem);
   }
