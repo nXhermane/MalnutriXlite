@@ -1,5 +1,6 @@
 import { SyncResult, SyncAction, ISyncPort } from '../syncTypes';
 import { ActionQueue } from '../ActionQueue';
+import { ConflictResolver } from './ConflictResolver';
 
 /**
  * Service principal de synchronisation
@@ -7,10 +8,12 @@ import { ActionQueue } from '../ActionQueue';
  */
 export class SyncService {
   private actionQueue: ActionQueue;
+  private conflictResolver: ConflictResolver;
   private syncPorts: Map<string, { local: ISyncPort<any>, cloud: ISyncPort<any> }> = new Map();
 
-  constructor(actionQueue: ActionQueue) {
+  constructor(actionQueue: ActionQueue, conflictResolver: ConflictResolver) {
     this.actionQueue = actionQueue;
+    this.conflictResolver = conflictResolver;
   }
 
   /**
@@ -124,33 +127,68 @@ export class SyncService {
         // Récupérer toutes les données du cloud
         const cloudData = await ports.cloud.getAllRaw();
 
-        for (const item of cloudData) {
+        for (const cloudItem of cloudData) {
           try {
             // Vérifier si l'élément existe localement
-            const existsLocally = await ports.local.exists(item.id);
+            const existsLocally = await ports.local.exists(cloudItem.id);
 
             if (existsLocally) {
-              // Mettre à jour localement (avec gestion de conflits basique)
-              await ports.local.updateRaw(item.id, item);
-              results.push({
-                entity: entityType,
-                status: 'success',
-                message: `update ${item.id}`
-              });
+              // Récupérer les données locales pour comparaison
+              const localItem = await ports.local.getRawData(cloudItem.id);
+
+              if (localItem) {
+                // Vérifier s'il y a un conflit réel
+                const hasConflict = JSON.stringify(localItem) !== JSON.stringify(cloudItem);
+
+                if (hasConflict) {
+                  // 🎯 RÉSOUDRE LE CONFLIT
+                  const conflictData = {
+                    entityType,
+                    entityId: cloudItem.id,
+                    localData: localItem,
+                    cloudData: cloudItem,
+                    localTimestamp: localItem.updatedAt ? new Date(localItem.updatedAt) : undefined,
+                    cloudTimestamp: cloudItem.updatedAt ? new Date(cloudItem.updatedAt) : undefined,
+                  };
+
+                  const resolution = this.conflictResolver.resolve(conflictData, 'last_modified');
+                  await ports.local.updateRaw(cloudItem.id, resolution.resolvedData);
+
+                  results.push({
+                    entity: entityType,
+                    status: 'success',
+                    message: `conflict resolved: ${resolution.strategy} - ${cloudItem.id}`
+                  });
+                } else {
+                  // ✅ DONNÉES IDENTIQUES - Ne rien faire
+                  results.push({
+                    entity: entityType,
+                    status: 'success',
+                    message: `no change ${cloudItem.id}`
+                  });
+                }
+              } else {
+                // Erreur: élément existe mais pas récupérable
+                results.push({
+                  entity: entityType,
+                  status: 'error',
+                  message: `Local item exists but not retrievable: ${cloudItem.id}`
+                });
+              }
             } else {
-              // Créer localement
-              await ports.local.saveRaw(item);
+              // ✅ CRÉER LOCALEMENT - Nouvelle entité du cloud
+              await ports.local.saveRaw(cloudItem);
               results.push({
                 entity: entityType,
                 status: 'success',
-                message: `create ${item.id}`
+                message: `create ${cloudItem.id}`
               });
             }
           } catch (error) {
             results.push({
               entity: entityType,
               status: 'error',
-              message: `Failed to sync ${item.id}`,
+              message: `Failed to sync ${cloudItem.id}`,
               error: error instanceof Error ? error.message : 'Unknown error'
             });
           }

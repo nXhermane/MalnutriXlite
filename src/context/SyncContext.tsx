@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useEffect, useState, ReactNode } from 'react';
-import { SyncOrchestrator, SyncService, ActionQueue, QueueStorageSQLite } from '../../adapter/shared/sync';
+import { SyncOrchestrator, SyncService, ActionQueue, QueueStorageSQLite, ConflictResolver } from '../../adapter/shared/sync';
 import { useDatabase } from './DatabaseContext';
 import { useSyncPorts } from '../../adapter/react/context';
 import {
@@ -95,8 +95,11 @@ export const SyncProvider: React.FC<SyncProviderProps> = ({ children }) => {
         const queueStorage = new QueueStorageSQLite(db);
         const actionQueue = ActionQueue.getInstance(queueStorage);
 
-        // Créer le service de synchronisation avec l'ActionQueue
-        const syncService = new SyncService(actionQueue);
+        // Créer le ConflictResolver
+        const conflictResolver = new ConflictResolver();
+
+        // Créer le service de synchronisation avec l'ActionQueue et le ConflictResolver
+        const syncService = new SyncService(actionQueue, conflictResolver);
 
         // Enregistrer tous les ports de synchronisation
         registerAllSyncPorts(syncService, syncPorts);
