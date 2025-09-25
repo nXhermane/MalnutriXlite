@@ -11,10 +11,14 @@ import { IEventBus } from "@shared";
 import {
   PatientInfraMapper,
   PatientRepositoryWebImpl,
-  PatientRepositoryFirebase,
+  PatientRepositoryExpoImpl,
 } from "./infra";
+import { patients } from "./infra/repository.expo/db";
 import { IndexedDBConnection, GenerateUUID, isWebEnv } from "../shared";
 import { SQLiteDatabase } from "expo-sqlite";
+import { PatientSyncPortLocal, PatientSyncPortCloud } from "./infra/sync";
+import { ActionQueue } from "../shared/sync/ActionQueue";
+import { QueueStorageSQLite } from "../shared/sync/QueueStorageSQLite";
 
 export class PatientContext {
   private static instance: PatientContext | null = null;
@@ -33,6 +37,12 @@ export class PatientContext {
 
   // Service
   private readonly patientService: PatientService;
+
+  // Sync Ports
+  private readonly patientSyncPorts: {
+    local: PatientSyncPortLocal;
+    cloud: PatientSyncPortCloud;
+  };
 
   private constructor(
     dbConnection: IndexedDBConnection | null,
@@ -58,7 +68,13 @@ export class PatientContext {
           this.dbConnection as IndexedDBConnection,
           this.infraMapper
         )
-      : new PatientRepositoryFirebase(this.infraMapper,this.eventBus);
+      : new PatientRepositoryExpoImpl(
+          this.expo as SQLiteDatabase,
+          this.infraMapper,
+          patients,
+          this.eventBus,
+          ActionQueue.getInstance(new QueueStorageSQLite(this.expo as SQLiteDatabase))
+        );
 
     // Application
     this.applicationMapper = new PatientMapper();
@@ -82,6 +98,17 @@ export class PatientContext {
       updateUC: this.updateUseCase,
       deleteUC: this.deleteUseCase,
     });
+
+    // Sync Ports (only for mobile/expo environment)
+    if (!isWebEnv() && this.expo) {
+      this.patientSyncPorts = {
+        local: new PatientSyncPortLocal(this.expo),
+        cloud: new PatientSyncPortCloud(),
+      };
+    } else {
+      // For web environment, we could implement web-specific sync ports later
+      throw new Error('Sync ports are not yet implemented for web environment');
+    }
   }
   static init(
     dbConnection: IndexedDBConnection | null,
@@ -96,6 +123,11 @@ export class PatientContext {
   getService(): PatientService {
     return this.patientService;
   }
+
+  getSyncPorts(): { local: PatientSyncPortLocal; cloud: PatientSyncPortCloud } {
+    return this.patientSyncPorts;
+  }
+
   dispose(): void {
     PatientContext.instance = null;
   }

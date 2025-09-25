@@ -12,4 +12,8 @@ export class DailyCareJournalRepositoryExpoImpl
     DailyJournalPersistenceDto,
     typeof daily_care_journals
   >
-  implements DailyCareJournalRepository {}
+  implements DailyCareJournalRepository
+{
+  // Nom d'entité pour synchronisation
+  protected readonly entityType = 'daily_care_journal' as const;
+}

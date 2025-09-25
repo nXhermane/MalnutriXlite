@@ -9,4 +9,8 @@ export class ReminderRepositoryExpoImpl
     ReminderPersistenceDto,
     typeof reminders
   >
-  implements ReminderRepository {}
+  implements ReminderRepository
+{
+  // Nom d'entité pour synchronisation
+  protected readonly entityType = 'reminder' as const;
+}

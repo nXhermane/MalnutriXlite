@@ -15,6 +15,9 @@ export class MessageRepositoryExpoImpl
   >
   implements CareMessageRepository
 {
+  // Nom d'entité pour synchronisation
+  protected readonly entityType = 'message' as const;
+
   async exist(id: AggregateID): Promise<boolean> {
     return this._exist(id);
   }

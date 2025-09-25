@@ -22,6 +22,7 @@ import {
   RepositoryNotFoundError,
 } from "../../../../../shared/repository.expo/expo.repository.errors";
 import { SQLiteDatabase } from "expo-sqlite";
+import { ActionQueue } from "../../../../../shared/sync/ActionQueue";
 
 export class DailyCareRecordRepositoryExpoImpl
   extends EntityBaseRepositoryExpo<
@@ -32,6 +33,9 @@ export class DailyCareRecordRepositoryExpoImpl
   >
   implements DailyCareRecordRepository
 {
+  // Nom d'entité pour synchronisation
+  protected readonly entityType = 'daily_care_record' as const;
+
   constructor(
     expo: SQLiteDatabase,
     mapper: InfrastructureMapper<
@@ -42,9 +46,10 @@ export class DailyCareRecordRepositoryExpoImpl
     schema: typeof daily_care_records,
     private dailyCareActionRepository: Repository<DailyCareAction>,
     private dailyMonitoringTaskRepository: Repository<DailyMonitoringTask>,
-    eventBus: IEventBus | null = null
+    eventBus: IEventBus | null = null,
+    actionQueue?: ActionQueue
   ) {
-    super(expo, mapper, schema, eventBus);
+    super(expo, mapper, schema, eventBus, actionQueue);
   }
 
   async exist(id: AggregateID): Promise<boolean> {

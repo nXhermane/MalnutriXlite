@@ -51,10 +51,15 @@ import {
   MedicalRecordInfraMapper,
   MedicalRecordRepositoryWebImpl,
   MedicalRecordRepositoryFirebase,
+  MedicalRecordRepositoryExpoImpl,
 } from "./infra";
+import { ActionQueue } from "../shared/sync/ActionQueue";
+import { QueueStorageSQLite } from "../shared/sync/QueueStorageSQLite";
+import { medical_records } from "./infra/repository.expo/db";
 import { IndexedDBConnection, GenerateUUID, isWebEnv } from "../shared";
 import { SQLiteDatabase } from "expo-sqlite";
 import { IAppetiteTestAppService } from "@/core/evaluation";
+import { MedicalRecordSyncPortLocal, MedicalRecordSyncPortCloud } from "./infra/sync";
 
 export interface MedicalRecordAcls {
   patientAcl: PatientACL;
@@ -129,6 +134,12 @@ export class MedicalRecordContext {
   private readonly afterPatientCreatedHandler: AfterPatientCreatedMedicalHandler;
   private readonly afterPatientDeletedHandler: AfterPatientDeletedMedicalRecordHandler;
 
+  // Sync Ports
+  private readonly medicalRecordSyncPorts: {
+    local: MedicalRecordSyncPortLocal;
+    cloud: MedicalRecordSyncPortCloud;
+  };
+
   private constructor(
     dbConnection: IndexedDBConnection | null,
     expo: SQLiteDatabase | null,
@@ -179,7 +190,13 @@ export class MedicalRecordContext {
           this.dbConnection as IndexedDBConnection,
           this.infraMapper
         )
-      : new MedicalRecordRepositoryFirebase(this.infraMapper);
+      : new MedicalRecordRepositoryExpoImpl(
+          this.expo as SQLiteDatabase,
+          this.infraMapper,
+          medical_records,
+          this.eventBus,
+          ActionQueue.getInstance(new QueueStorageSQLite(this.expo as SQLiteDatabase))
+        );
     this.idGenerator = new GenerateUUID();
 
     // Application
@@ -239,6 +256,17 @@ export class MedicalRecordContext {
       getNormalizeAnthropDataUC: this.getNormalizeAnthropometricDataUC,
       getLatestValuesUntilDate: this.getLatestValuesUntilDateUC,
     });
+
+    // Sync Ports (only for mobile/expo environment)
+    if (!isWebEnv() && this.expo) {
+      this.medicalRecordSyncPorts = {
+        local: new MedicalRecordSyncPortLocal(this.expo),
+        cloud: new MedicalRecordSyncPortCloud(),
+      };
+    } else {
+      // For web environment, we could implement web-specific sync ports later
+      throw new Error('Sync ports are not yet implemented for web environment');
+    }
   }
   static init(
     dbConnection: IndexedDBConnection | null,
@@ -296,6 +324,11 @@ export class MedicalRecordContext {
   getMedicalRecordService(): IMedicalRecordService {
     return this.medicalRecordAppService;
   }
+
+  getSyncPorts(): { local: MedicalRecordSyncPortLocal; cloud: MedicalRecordSyncPortCloud } {
+    return this.medicalRecordSyncPorts;
+  }
+
   dispose(): void {
     this.eventBus.unsubscribe(this.afterPatientCreatedHandler);
     this.eventBus.unsubscribe(this.afterPatientDeletedHandler);

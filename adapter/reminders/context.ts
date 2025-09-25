@@ -1,5 +1,6 @@
 import { SQLiteDatabase } from "expo-sqlite";
 import { GenerateUUID, IndexedDBConnection, isWebEnv } from "../shared";
+import { ReminderSyncPortLocal, ReminderSyncPortCloud } from "./infra/sync";
 import {
   ApplicationMapper,
   GenerateUniqueId,
@@ -32,7 +33,11 @@ import {
   ReminderInfraMapper,
   ReminderPersistenceDto,
   ReminderRepositoryFirebase,
+  ReminderRepositoryExpoImpl,
 } from "./infra";
+import { ActionQueue } from "../shared/sync/ActionQueue";
+import { QueueStorageSQLite } from "../shared/sync/QueueStorageSQLite";
+import { reminders } from "./infra/repository.expo/db";
 import {
   OnReminderCreatedScheduleNotificationHandler,
   OnReminderDeletedCanceledNotificationHandler,
@@ -76,6 +81,12 @@ export class ReminderContext {
   private readonly onUpdatedReminderNotifcationHandler: OnReminderUpdatedScheduleNotificationHandler;
   private readonly onDeletdReminderNotifcationHandler: OnReminderDeletedCanceledNotificationHandler;
 
+  // Sync Ports
+  private readonly reminderSyncPorts: {
+    local: ReminderSyncPortLocal;
+    cloud: ReminderSyncPortCloud;
+  };
+
   constructor(
     dbConnection: IndexedDBConnection | null,
     expo: SQLiteDatabase | null,
@@ -96,10 +107,18 @@ export class ReminderContext {
     this.eventBus = eventBus;
     this.idGenerator = new GenerateUUID();
     this.reminderInfraMapper = new ReminderInfraMapper();
-    this.reminderRepo = new ReminderRepositoryFirebase(
-      this.reminderInfraMapper,
-      this.eventBus
-    );
+    this.reminderRepo = isWebEnv()
+      ? new ReminderRepositoryFirebase(
+          this.reminderInfraMapper,
+          this.eventBus
+        )
+      : new ReminderRepositoryExpoImpl(
+          this.expo as SQLiteDatabase,
+          this.reminderInfraMapper,
+          reminders,
+          this.eventBus,
+          ActionQueue.getInstance(new QueueStorageSQLite(this.expo as SQLiteDatabase))
+        );
     this.reminderNotificationService = new ReminderNotificationService();
     this.reminderAppMapper = new ReminderAppMapper();
     this.createReminderUC = new CreateReminderUseCase(
@@ -136,6 +155,17 @@ export class ReminderContext {
     this.eventBus.subscribe(this.onCreatedReminderNotifcationHandler);
     this.eventBus.subscribe(this.onUpdatedReminderNotifcationHandler);
     this.eventBus.subscribe(this.onDeletdReminderNotifcationHandler);
+
+    // Sync Ports (only for mobile/expo environment)
+    if (!isWebEnv() && this.expo) {
+      this.reminderSyncPorts = {
+        local: new ReminderSyncPortLocal(this.expo),
+        cloud: new ReminderSyncPortCloud(),
+      };
+    } else {
+      // For web environment, we could implement web-specific sync ports later
+      throw new Error('Sync ports are not yet implemented for web environment');
+    }
   }
 
   static init(
@@ -150,6 +180,10 @@ export class ReminderContext {
   }
   getReminderService(): IReminderAppService {
     return this.reminderAppService;
+  }
+
+  getSyncPorts(): { local: ReminderSyncPortLocal; cloud: ReminderSyncPortCloud } {
+    return this.reminderSyncPorts;
   }
 
   dispose() {

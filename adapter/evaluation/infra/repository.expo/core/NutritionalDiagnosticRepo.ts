@@ -26,6 +26,7 @@ import {
 } from "@shared";
 import { SQLiteDatabase } from "expo-sqlite";
 import { eq, or } from "drizzle-orm";
+import { ActionQueue } from "../../../../shared/sync/ActionQueue";
 
 export interface NutritionalDiagnosticRepoParams {
   result: NutritionalAssessmentResultRepository;
@@ -49,6 +50,9 @@ export class NutritionalDiagnosticRepositoryExpoImpl
   >
   implements NutritionalDiagnosticRepository
 {
+  // Nom d'entité pour synchronisation
+  protected readonly entityType = 'nutritional_diagnostic' as const;
+
   constructor(
     expo: SQLiteDatabase,
     mapper: InfrastructureMapper<
@@ -58,9 +62,10 @@ export class NutritionalDiagnosticRepositoryExpoImpl
     table: typeof nutritional_diagnostics,
     eventBus: IEventBus,
     private repos: NutritionalDiagnosticRepoParams,
-    private mappers: NutritionalDiagnosticMapperParams
+    private mappers: NutritionalDiagnosticMapperParams,
+    actionQueue?: ActionQueue
   ) {
-    super(expo, mapper, table, eventBus);
+    super(expo, mapper, table, eventBus, actionQueue);
   }
   override async save(entity: NutritionalDiagnostic): Promise<void> {
     try {

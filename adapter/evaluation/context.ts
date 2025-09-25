@@ -360,6 +360,14 @@ import {
   NutritionalAssessmentResultRepositoryFirebase,
 } from "./infra/repository.firebase";
 import {
+  NutritionalDiagnosticRepositoryExpoImpl,
+  NutritionalAssessmentResultRepositoryExpoImpl,
+  PatientDiagnosticDataRepositoryExpoImpl,
+} from "./infra/repository.expo/core";
+import { ActionQueue } from "../shared/sync/ActionQueue";
+import { QueueStorageSQLite } from "../shared/sync/QueueStorageSQLite";
+import { nutritional_diagnostics, patient_diagnostic_data, nutritional_assessment_results } from "./infra/repository.expo/db";
+import {
   MedicalRecordACLImpl,
   PatientACLImpl,
   UnitACLImpl,
@@ -375,6 +383,14 @@ import {
 } from "@/core/evaluation/application/subscribers";
 import { GenerateUUID, IndexedDBConnection, isWebEnv } from "../shared";
 import { SQLiteDatabase } from "expo-sqlite";
+import {
+  NutritionalDiagnosticSyncPortLocal,
+  NutritionalDiagnosticSyncPortCloud,
+  PatientDiagnosticDataSyncPortLocal,
+  PatientDiagnosticDataSyncPortCloud,
+  NutritionalAssessmentResultSyncPortLocal,
+  NutritionalAssessmentResultSyncPortCloud,
+} from "./infra/sync";
 import {
   anthropometric_measures,
   AnthropometricMeasureRepositoryExpoImpl,
@@ -901,6 +917,22 @@ export class DiagnosticContext {
   private readonly unitAcl: UnitAcl;
   private readonly patientAcl: PatientACL;
   private readonly medicalRecordAcl: MedicalRecordACL;
+
+  // Sync Ports
+  private readonly evaluationSyncPorts: {
+    nutritional_diagnostic: {
+      local: NutritionalDiagnosticSyncPortLocal;
+      cloud: NutritionalDiagnosticSyncPortCloud;
+    };
+    patient_diagnostic_data: {
+      local: PatientDiagnosticDataSyncPortLocal;
+      cloud: PatientDiagnosticDataSyncPortCloud;
+    };
+    nutritional_assessment_result: {
+      local: NutritionalAssessmentResultSyncPortLocal;
+      cloud: NutritionalAssessmentResultSyncPortCloud;
+    };
+  };
   private constructor(
     dbConnection: IndexedDBConnection | null,
     expo: SQLiteDatabase | null,
@@ -967,18 +999,33 @@ export class DiagnosticContext {
           this.nutritionalDiagnosticInfraMapper,
           this.eventBus
         )
-      : new NutritionalDiagnosticRepositoryFirebase(
-        this.nutritionalDiagnosticInfraMapper,
-        this.eventBus,
-        {
-          diagnosticData: new PatientDiagnosticDataRepositoryFirebase(this.patientDiagnosticDataInfraMapper),
-          result: new NutritionalAssessmentResultRepositoryFirebase(this.nutritionalAssessmentResultInfraMapper)
-        },
-        {
-          diagnosticData: this.patientDiagnosticDataInfraMapper,
-          result: this.nutritionalAssessmentResultInfraMapper
-        }
-      )
+      : new NutritionalDiagnosticRepositoryExpoImpl(
+          this.expo as SQLiteDatabase,
+          this.nutritionalDiagnosticInfraMapper,
+          nutritional_diagnostics,
+          this.eventBus,
+          {
+            diagnosticData: new PatientDiagnosticDataRepositoryExpoImpl(
+              this.expo as SQLiteDatabase,
+              this.patientDiagnosticDataInfraMapper,
+              patient_diagnostic_data,
+              this.eventBus,
+              ActionQueue.getInstance(new QueueStorageSQLite(this.expo as SQLiteDatabase))
+            ),
+            result: new NutritionalAssessmentResultRepositoryExpoImpl(
+              this.expo as SQLiteDatabase,
+              this.nutritionalAssessmentResultInfraMapper,
+              nutritional_assessment_results,
+              this.eventBus,
+              ActionQueue.getInstance(new QueueStorageSQLite(this.expo as SQLiteDatabase))
+            )
+          },
+          {
+            diagnosticData: this.patientDiagnosticDataInfraMapper,
+            result: this.nutritionalAssessmentResultInfraMapper
+          },
+          ActionQueue.getInstance(new QueueStorageSQLite(this.expo as SQLiteDatabase))
+        )
       
 
     this.anthroMeasureRepo = isWebEnv()
@@ -1711,6 +1758,27 @@ export class DiagnosticContext {
         getAllAppetiteTest: this.getAllPatientAppetiteTestUC,
         getLastAppetiteTest: this.getLastPatientAppetiteTestUC,
       });
+
+    // Sync Ports (only for mobile/expo environment)
+    if (!isWebEnv() && this.expo) {
+      this.evaluationSyncPorts = {
+        nutritional_diagnostic: {
+          local: new NutritionalDiagnosticSyncPortLocal(this.expo),
+          cloud: new NutritionalDiagnosticSyncPortCloud(),
+        },
+        patient_diagnostic_data: {
+          local: new PatientDiagnosticDataSyncPortLocal(this.expo),
+          cloud: new PatientDiagnosticDataSyncPortCloud(),
+        },
+        nutritional_assessment_result: {
+          local: new NutritionalAssessmentResultSyncPortLocal(this.expo),
+          cloud: new NutritionalAssessmentResultSyncPortCloud(),
+        },
+      };
+    } else {
+      // For web environment, we could implement web-specific sync ports later
+      throw new Error('Sync ports are not yet implemented for web environment');
+    }
   }
 
   static init(
@@ -1797,6 +1865,15 @@ export class DiagnosticContext {
   getPatientOrchestrator(): IPatientEvaluationOrchestratorService {
     return this.patientEvaluationOrchestrator;
   }
+
+  getSyncPorts(): {
+    nutritional_diagnostic: { local: NutritionalDiagnosticSyncPortLocal; cloud: NutritionalDiagnosticSyncPortCloud };
+    patient_diagnostic_data: { local: PatientDiagnosticDataSyncPortLocal; cloud: PatientDiagnosticDataSyncPortCloud };
+    nutritional_assessment_result: { local: NutritionalAssessmentResultSyncPortLocal; cloud: NutritionalAssessmentResultSyncPortCloud };
+  } {
+    return this.evaluationSyncPorts;
+  }
+
   // Méthode de nettoyage des ressources si nécessaire
   dispose(): void {
     this.eventBus.unsubscribe(this.afterPatientCareSessionCreated);

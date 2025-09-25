@@ -1,7 +1,11 @@
 import "react-native-reanimated";
 import "react-native-get-random-values";
 import "@/global.css"
-
+import {firebase } from "@react-native-firebase/firestore"
+firebase.firestore().settings({
+  ignoreUndefinedProperties: true,
+  persistence: true 
+})
 import { Stack } from "expo-router";
  import { KeyboardProvider } from "react-native-keyboard-controller";
 import {

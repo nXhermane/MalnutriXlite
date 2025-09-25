@@ -17,6 +17,8 @@ export class MedicalRecordRepositoryExpoImpl
   >
   implements MedicalRecordRepository
 {
+  // Nom d'entité pour synchronisation
+  protected readonly entityType = 'medical_record' as const;
   async getByPatientIdOrID(patientIdOrId: AggregateID): Promise<MedicalRecord> {
     try {
       const entityPersistenceType = await this.db

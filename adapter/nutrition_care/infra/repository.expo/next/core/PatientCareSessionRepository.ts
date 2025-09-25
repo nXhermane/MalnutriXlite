@@ -16,6 +16,7 @@ import {
 } from "../../../../../shared/repository.expo/expo.repository.errors";
 import { SQLiteDatabase } from "expo-sqlite";
 import { NextCore } from "@/core/nutrition_care";
+import { ActionQueue } from "../../../../../shared/sync/ActionQueue";
 
 export class PatientCareSessionRepositoryExpoImpl
   extends EntityBaseRepositoryExpo<
@@ -26,6 +27,9 @@ export class PatientCareSessionRepositoryExpoImpl
   >
   implements PatientCareSessionRepository
 {
+  // Nom d'entité pour synchronisation
+  protected readonly entityType = 'patient_care_session_next' as const;
+
   constructor(
     expo: SQLiteDatabase,
     mapper: InfrastructureMapper<
@@ -37,9 +41,10 @@ export class PatientCareSessionRepositoryExpoImpl
     private carePhaseRepository: NextCore.CarePhaseRepository,
     private dailyCareRecordRepository: NextCore.DailyCareRecordRepository,
     private messageRepository: NextCore.CareMessageRepository,
-    eventBus: IEventBus
+    eventBus: IEventBus,
+    actionQueue?: ActionQueue
   ) {
-    super(expo, mapper, schema, eventBus);
+    super(expo, mapper, schema, eventBus, actionQueue);
   }
 
   async getByIdOrPatientId(
