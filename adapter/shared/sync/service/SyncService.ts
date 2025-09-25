@@ -52,7 +52,6 @@ export class SyncService {
 
         // Récupérer les actions en attente pour cette entité
         const pendingActions = await this.actionQueue.getPendingActions(entityType);
-       console.log(pendingActions,entityType)
         for (const action of pendingActions) {
           try {
             switch (action.action) {
