@@ -1,8 +1,9 @@
 import { EntityUniqueID } from "./EntityUniqueId";
 import { Guard } from "../../core";
-import { DomainDate } from "./../shared/valueObjects/Date";
+import { DomainDateTime } from "./../shared/valueObjects/DomainDateTime";
 import { ValueType } from "../../utils/types";
 import { DomainEvent } from "../events";
+
 export type AggregateID = string | number;
 
 export interface BaseEntityProps {
@@ -21,8 +22,8 @@ export type EntityPropsBaseType = Record<string, EntityPropsKeyValueType>;
 // Entity Class Base
 export abstract class Entity<EntityProps extends EntityPropsBaseType> {
   private readonly _id: EntityUniqueID;
-  private readonly _createdAt: DomainDate;
-  private _updatedAt: DomainDate;
+  private readonly _createdAt: DomainDateTime;
+  private _updatedAt: DomainDateTime;
   protected _isValid: boolean = false;
   protected _isDeleted: boolean = false;
   protected _domainEvents: DomainEvent<object>[] = [];
@@ -35,8 +36,8 @@ export abstract class Entity<EntityProps extends EntityPropsBaseType> {
   }: CreateEntityProps<EntityProps>) {
     this._id = new EntityUniqueID(id);
     this.validateProps(props);
-    this._createdAt = DomainDate.create(createdAt).val;
-    this._updatedAt = DomainDate.create(updatedAt).val;
+    this._createdAt = DomainDateTime.create(createdAt).val;
+    this._updatedAt = DomainDateTime.create(updatedAt).val;
     this.props = this.createProxy(props);
     this?.validate();
     if (!createdAt) {
@@ -54,7 +55,7 @@ export abstract class Entity<EntityProps extends EntityPropsBaseType> {
           throw new Error(`Property "${key}" does not exist on entity props.`);
         }
         const isSuccess = Reflect.set(target, key, newValue);
-        if (isSuccess) this._updatedAt = new DomainDate();
+        if (isSuccess) this._updatedAt = new DomainDateTime();
         return isSuccess;
       },
     };
