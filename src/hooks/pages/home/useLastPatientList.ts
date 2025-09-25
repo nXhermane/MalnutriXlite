@@ -32,7 +32,7 @@ export function useLastPatientList() {
           lists.push({
             birthday: patientDto.birthday,
             name: patientDto.name,
-            createdAt: patientDto.registrationDate,
+            createdAt: patientDto.createdAt,
             status:
               patientLastInteractions.find(
                 interaction => interaction.patientId === patientDto.id

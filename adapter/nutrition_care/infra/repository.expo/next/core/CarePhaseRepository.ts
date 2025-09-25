@@ -16,6 +16,7 @@ import {
 } from "../../../../../shared/repository.expo/expo.repository.errors";
 import { SQLiteDatabase } from "expo-sqlite";
 import { NextCore } from "@/core/nutrition_care";
+import { ActionQueue } from "../../../../../shared/sync/ActionQueue";
 
 export class CarePhaseRepositoryExpoImpl
   extends EntityBaseRepositoryExpo<
@@ -26,6 +27,9 @@ export class CarePhaseRepositoryExpoImpl
   >
   implements CarePhaseRepository
 {
+  // Nom d'entité pour synchronisation
+  protected readonly entityType = 'care_phase' as const;
+
   constructor(
     expo: SQLiteDatabase,
     mapper: InfrastructureMapper<
@@ -36,9 +40,10 @@ export class CarePhaseRepositoryExpoImpl
     schema: typeof care_phases,
     private monitoringParameterRepository: NextCore.MonitoringParameterRepository,
     private onGoingTreatmentRepository: NextCore.OnGoingTreatmentRepository,
-    eventBus: IEventBus | null = null
+    eventBus: IEventBus | null = null,
+    actionQueue?: ActionQueue
   ) {
-    super(expo, mapper, schema, eventBus);
+    super(expo, mapper, schema, eventBus, actionQueue);
   }
 
   async exist(id: AggregateID): Promise<boolean> {

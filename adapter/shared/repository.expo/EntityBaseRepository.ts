@@ -21,6 +21,7 @@ import {
   RepositoryException,
   RepositoryNotFoundError,
 } from "./expo.repository.errors";
+import { ActionQueue } from "../sync/ActionQueue";
 
 export interface BaseTableFields {
   id: SQLiteColumn;
@@ -35,6 +36,9 @@ export abstract class EntityBaseRepositoryExpo<
 > implements Repository<DomainEntity>
 {
   protected readonly db: ExpoSQLiteDatabase;
+  // Propriété optionnelle pour les repositories synchronisés
+  protected readonly entityType?: string;
+
   constructor(
     expo: SQLiteDatabase,
     protected readonly mapper: InfrastructureMapper<
@@ -43,7 +47,8 @@ export abstract class EntityBaseRepositoryExpo<
       PersistenceRecord
     >,
     protected table: TableSchema,
-    protected readonly eventBus: IEventBus | null = null
+    protected readonly eventBus: IEventBus | null = null,
+    protected readonly actionQueue?: ActionQueue
   ) {
     this.db = drizzle(expo);
   }
@@ -55,7 +60,9 @@ export abstract class EntityBaseRepositoryExpo<
     try {
       const persistenceType = this.mapper.toPersistence(entity);
       const exist = await this._exist(entity.id);
+      const action = exist ? 'UPDATE' : 'CREATE';
       const queryRunner = trx || this.db;
+
       if (!exist) {
         await queryRunner.insert(this.table).values(persistenceType);
       } else {
@@ -64,6 +71,22 @@ export abstract class EntityBaseRepositoryExpo<
           .set(persistenceType)
           .where(eq(this.table.id, entity.id.toString()));
       }
+
+      // Capture automatique des changements pour synchronisation
+      if (this.actionQueue && this.entityType) {
+        try {
+          await this.actionQueue.recordAction(
+            this.entityType,
+            entity.id.toString(),
+            action,
+            persistenceType
+          );
+        } catch (actionQueueError) {
+          // Log l'erreur mais ne bloque pas l'opération CRUD
+          console.warn(`[ActionQueue] Failed to record action for ${this.entityType}:`, actionQueueError);
+        }
+      }
+
       if (entity instanceof AggregateRoot && this.eventBus) {
         const domainEvents = entity.getDomainEvents();
         if (domainEvents.length === 0) return;
@@ -147,6 +170,22 @@ export abstract class EntityBaseRepositoryExpo<
     trx?: SQLiteTransaction<any, any, any, any>
   ) {
     try {
+      // Capture DELETE avant suppression pour avoir les données
+      if (this.actionQueue && this.entityType) {
+        try {
+          const persistenceType = this.mapper.toPersistence(entity);
+          await this.actionQueue.recordAction(
+            this.entityType,
+            entity.id.toString(),
+            'DELETE',
+            persistenceType
+          );
+        } catch (actionQueueError) {
+          // Log l'erreur mais ne bloque pas l'opération CRUD
+          console.warn(`[ActionQueue] Failed to record DELETE action for ${this.entityType}:`, actionQueueError);
+        }
+      }
+
       await this.delete(entity.id, trx);
       await this.dispatchEventIfItAggregateRoot(entity);
     } catch (e: unknown) {

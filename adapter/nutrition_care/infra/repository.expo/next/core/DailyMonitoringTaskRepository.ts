@@ -15,6 +15,9 @@ export class DailyMonitoringTaskRepositoryExpoImpl
   >
   implements DailyMonitoringTaskRepository
 {
+  // Nom d'entité pour synchronisation
+  protected readonly entityType = 'daily_monitoring_task' as const;
+
   async exist(id: AggregateID): Promise<boolean> {
     return this._exist(id);
   }

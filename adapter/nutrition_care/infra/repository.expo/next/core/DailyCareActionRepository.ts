@@ -12,4 +12,8 @@ export class DailyCareActionRepositoryExpoImpl
     DailyCareActionPersistenceDto,
     typeof daily_care_actions
   >
-  implements DailyCareActionRepository {}
+  implements DailyCareActionRepository
+{
+  // Nom d'entité pour synchronisation
+  protected readonly entityType = 'daily_care_action' as const;
+}

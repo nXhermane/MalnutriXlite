@@ -15,6 +15,9 @@ export class OnGoingTreatmentRepositoryExpoImpl
   >
   implements OnGoingTreatmentRepository
 {
+  // Nom d'entité pour synchronisation
+  protected readonly entityType = 'on_going_treatment' as const;
+
   async exist(id: AggregateID): Promise<boolean> {
     return this._exist(id);
   }

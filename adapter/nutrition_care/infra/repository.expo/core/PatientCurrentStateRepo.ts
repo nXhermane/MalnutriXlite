@@ -12,4 +12,8 @@ export class PatientCurrentStateRepositoryExpoImpl
     PatientCurrentStatePersistenceDto,
     typeof patient_current_states
   >
-  implements PatientCurrentStateRepository {}
+  implements PatientCurrentStateRepository
+{
+  // Nom d'entité pour synchronisation
+  protected readonly entityType = 'patient_current_state' as const;
+}

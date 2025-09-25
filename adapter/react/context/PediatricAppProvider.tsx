@@ -70,6 +70,7 @@ export const PediatricAppProvider: React.FC<PediatricAppProviderProps> = ({
         normalizeAndFillDataFieldResponseACL: new NormalizeDataFieldResponseACl(
           diagnosticContext.getNormalizeDataService()
         ),
+        evaluateAppetiteTestService: diagnosticContext.getAppetiteTest()
       };
       medicalRecordContext.setAcls(medicalRecordAcls);
       const nutritionCareContext = NutritionCareContext.init(
@@ -161,6 +162,27 @@ export const PediatricAppProvider: React.FC<PediatricAppProviderProps> = ({
         // Get service from Unit BC
         unitService: unitContext.getService(),
         reminderService: reminderContext.getReminderService(),
+
+        // Get sync ports from all contexts
+        syncPorts: {
+          patient: patientContext.getSyncPorts(),
+          medical_record: medicalRecordContext.getSyncPorts(),
+          nutritional_diagnostic: diagnosticContext.getSyncPorts().nutritional_diagnostic,
+          patient_diagnostic_data: diagnosticContext.getSyncPorts().patient_diagnostic_data,
+          nutritional_assessment_result: diagnosticContext.getSyncPorts().nutritional_assessment_result,
+          patient_care_session: nutritionCareContext.getSyncPorts().patientCareSessionCore,
+          patient_current_state: nutritionCareContext.getSyncPorts().patientCurrentState,
+          daily_care_journal: nutritionCareContext.getSyncPorts().dailyCareJournal,
+          daily_monitoring_task: nutritionCareContext.getSyncPorts().dailyMonitoringTask,
+          patient_care_session_next: nutritionCareContext.getSyncPorts().patientCareSessionNext,
+          daily_care_record: nutritionCareContext.getSyncPorts().dailyCareRecord,
+          daily_care_action: nutritionCareContext.getSyncPorts().dailyCareAction,
+          on_going_treatment: nutritionCareContext.getSyncPorts().onGoingTreatment,
+          care_phase: nutritionCareContext.getSyncPorts().carePhase,
+          message: nutritionCareContext.getSyncPorts().message,
+          monitoring_parameter: nutritionCareContext.getSyncPorts().monitoringParameter,
+          reminder: reminderContext.getSyncPorts(),
+        },
       };
       setPediatricApp(value);
 

@@ -12,4 +12,8 @@ export class NutritionalAssessmentResultRepositoryExpoImpl
     NutritionalAssessmentResultPersistenceDto,
     typeof nutritional_assessment_results
   >
-  implements NutritionalAssessmentResultRepository {}
+  implements NutritionalAssessmentResultRepository
+{
+  // Nom d'entité pour synchronisation
+  protected readonly entityType = 'nutritional_assessment_result' as const;
+}

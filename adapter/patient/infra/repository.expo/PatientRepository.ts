@@ -12,6 +12,9 @@ export class PatientRepositoryExpoImpl
   >
   implements PatientRepository
 {
+  // Nom d'entité pour synchronisation
+  protected readonly entityType = 'patient' as const;
+
   async exist(id: AggregateID): Promise<boolean> {
     return this._exist(id);
   }

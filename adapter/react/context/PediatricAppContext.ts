@@ -5,6 +5,50 @@ import { NutritionCareContext } from "../../nutrition_care";
 import { PatientContext } from "../../patient";
 import { UnitContext } from "../../units";
 import { ReminderContext } from "./../../reminders";
+import {
+  PatientSyncPortLocal,
+  PatientSyncPortCloud,
+} from "../../patient/infra/sync";
+import {
+  MedicalRecordSyncPortLocal,
+  MedicalRecordSyncPortCloud,
+} from "../../medical_record/infra/sync";
+import {
+  NutritionalDiagnosticSyncPortLocal,
+  NutritionalDiagnosticSyncPortCloud,
+  PatientDiagnosticDataSyncPortLocal,
+  PatientDiagnosticDataSyncPortCloud,
+  NutritionalAssessmentResultSyncPortLocal,
+  NutritionalAssessmentResultSyncPortCloud,
+} from "../../evaluation/infra/sync";
+import {
+  PatientCareSessionCoreSyncPortLocal,
+  PatientCareSessionCoreSyncPortCloud,
+  PatientCurrentStateSyncPortLocal,
+  PatientCurrentStateSyncPortCloud,
+  DailyCareJournalSyncPortLocal,
+  DailyCareJournalSyncPortCloud,
+  DailyMonitoringTaskSyncPortLocal,
+  DailyMonitoringTaskSyncPortCloud,
+  PatientCareSessionNextSyncPortLocal,
+  PatientCareSessionNextSyncPortCloud,
+  DailyCareRecordSyncPortLocal,
+  DailyCareRecordSyncPortCloud,
+  DailyCareActionSyncPortLocal,
+  DailyCareActionSyncPortCloud,
+  OnGoingTreatmentSyncPortLocal,
+  OnGoingTreatmentSyncPortCloud,
+  CarePhaseSyncPortLocal,
+  CarePhaseSyncPortCloud,
+  MessageSyncPortLocal,
+  MessageSyncPortCloud,
+  MonitoringParameterSyncPortLocal,
+  MonitoringParameterSyncPortCloud,
+} from "../../nutrition_care/infra/sync";
+import {
+  ReminderSyncPortLocal,
+  ReminderSyncPortCloud,
+} from "../../reminders/infra/sync";
 
 export interface PediatricAppContextType {
   // Services from Patient BC
@@ -153,6 +197,27 @@ export interface PediatricAppContextType {
   reminderService: ReturnType<
     typeof ReminderContext.prototype.getReminderService
   >;
+
+  // Sync Ports for synchronization
+  syncPorts: {
+    patient: { local: PatientSyncPortLocal; cloud: PatientSyncPortCloud };
+    medical_record: { local: MedicalRecordSyncPortLocal; cloud: MedicalRecordSyncPortCloud };
+    nutritional_diagnostic: { local: NutritionalDiagnosticSyncPortLocal; cloud: NutritionalDiagnosticSyncPortCloud };
+    patient_diagnostic_data: { local: PatientDiagnosticDataSyncPortLocal; cloud: PatientDiagnosticDataSyncPortCloud };
+    nutritional_assessment_result: { local: NutritionalAssessmentResultSyncPortLocal; cloud: NutritionalAssessmentResultSyncPortCloud };
+    patient_care_session: { local: PatientCareSessionCoreSyncPortLocal; cloud: PatientCareSessionCoreSyncPortCloud };
+    patient_current_state: { local: PatientCurrentStateSyncPortLocal; cloud: PatientCurrentStateSyncPortCloud };
+    daily_care_journal: { local: DailyCareJournalSyncPortLocal; cloud: DailyCareJournalSyncPortCloud };
+    daily_monitoring_task: { local: DailyMonitoringTaskSyncPortLocal; cloud: DailyMonitoringTaskSyncPortCloud };
+    patient_care_session_next: { local: PatientCareSessionNextSyncPortLocal; cloud: PatientCareSessionNextSyncPortCloud };
+    daily_care_record: { local: DailyCareRecordSyncPortLocal; cloud: DailyCareRecordSyncPortCloud };
+    daily_care_action: { local: DailyCareActionSyncPortLocal; cloud: DailyCareActionSyncPortCloud };
+    on_going_treatment: { local: OnGoingTreatmentSyncPortLocal; cloud: OnGoingTreatmentSyncPortCloud };
+    care_phase: { local: CarePhaseSyncPortLocal; cloud: CarePhaseSyncPortCloud };
+    message: { local: MessageSyncPortLocal; cloud: MessageSyncPortCloud };
+    monitoring_parameter: { local: MonitoringParameterSyncPortLocal; cloud: MonitoringParameterSyncPortCloud };
+    reminder: { local: ReminderSyncPortLocal; cloud: ReminderSyncPortCloud };
+  };
 }
 
 export const PediatricAppContext = createContext<

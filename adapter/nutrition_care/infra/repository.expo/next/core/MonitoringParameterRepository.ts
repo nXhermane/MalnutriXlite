@@ -15,6 +15,9 @@ export class MonitoringParameterRepositoryExpoImpl
   >
   implements MonitoringParameterRepository
 {
+  // Nom d'entité pour synchronisation
+  protected readonly entityType = 'monitoring_parameter' as const;
+
   async exist(id: AggregateID): Promise<boolean> {
     return this._exist(id);
   }

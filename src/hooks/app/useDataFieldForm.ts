@@ -52,7 +52,6 @@ export function useDataFieldForm(
       if (!acc[category]) {
         acc[category] = [];
       }
-      console.log(field.defaultValue, field.code)
 
       const fieldName = `${fieldPrefix}${field.code}`;
 

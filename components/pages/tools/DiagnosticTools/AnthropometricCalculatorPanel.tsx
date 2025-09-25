@@ -53,7 +53,7 @@ const AnthropometricCalculatorPanelComponent = () => {
 
     const data = await formRef.current?.submit();
     if (data) {
-      const { sex, age_in_month, age_in_day, ...anthropometricProps } = data;
+      const { sex, age_in_month, age_in_day,birthday, ...anthropometricProps } = data;
       const anthropometricMeasures = Object.values(anthropometricProps).filter(
         value => !!value
       );
@@ -63,7 +63,6 @@ const AnthropometricCalculatorPanelComponent = () => {
         sex,
         anthropometricData: { anthropometricMeasures },
       };
-
       const result =
         await growthIndicatorValue.calculateAllAvailableIndicator(request);
       if ("data" in result) {

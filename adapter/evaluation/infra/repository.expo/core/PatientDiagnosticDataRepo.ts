@@ -12,4 +12,8 @@ export class PatientDiagnosticDataRepositoryExpoImpl
     PatientDiagnosticDataPersistenceDto,
     typeof patient_diagnostic_data
   >
-  implements PatientDiagnosticDataRepository {}
+  implements PatientDiagnosticDataRepository
+{
+  // Nom d'entité pour synchronisation
+  protected readonly entityType = 'patient_diagnostic_data' as const;
+}

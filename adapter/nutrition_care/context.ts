@@ -84,14 +84,6 @@ import {
   IAppetiteTestService,
   IMedicineDosageService,
   ITherapeuticMilkAdvisorService,
-  AppetiteTestRefDto,
-  ComplicationDto,
-  MedicineDto,
-  MilkDto,
-  OrientationRefDto,
-  PatientCurrentStateDto,
-  PatientCareSessionDto,
-  DailyCareJournalDto,
   CreateAppetiteTestRequest,
   CreateAppetiteTestResponse,
   GetAppetiteTestRequest,
@@ -131,7 +123,6 @@ import {
   MilkMapper,
   OrientationRefMapper,
   PatientCurrentStateMapper,
-  CarePhase,
   CreateAppetiteTestUseCase,
   GetAppetiteTestUseCase,
   EvaluateAppetiteUseCase,
@@ -165,7 +156,6 @@ import {
   GetDailyJouranlResponse,
   GetDailyJournalUseCase,
   NextNutritionCare,
-  NextMedicinesDto,
   NextMedicinesUseCases,
   NextNutritionCareAppService,
   NextMedicinesMapper,
@@ -220,6 +210,8 @@ import {
 import { PatientACLImpl } from "@core/sharedAcl";
 import { PatientContext } from "../patient/context";
 import { IndexedDBConnection, GenerateUUID, isWebEnv } from "../shared";
+import { ActionQueue } from "../shared/sync/ActionQueue";
+import { QueueStorageSQLite } from "../shared/sync/QueueStorageSQLite";
 import {
   AppetiteTestReferencePersistenceDto,
   ComplicationPersistenceDto,
@@ -275,7 +267,6 @@ import {
   messages,
   monitoring_parameters,
   on_going_treatments,
-  user_response_summaries,
   patient_care_session_aggregates,
   NextNutritionCareRepoWeb,
   care_phase_references,
@@ -284,7 +275,6 @@ import {
 } from "./infra";
 import { SQLiteDatabase } from "expo-sqlite";
 import { CarePhaseMapper } from "@/core/nutrition_care/application/mappers/CarePhaseMapper";
-import { CarePhaseDto } from "@/core/nutrition_care/application/dtos/core";
 import { NextOrientationAppMapper } from "@/core/nutrition_care/application/mappers/next";
 import {
   CarePhaseReferencePersistenceDto,
@@ -310,7 +300,33 @@ import { ComputedVariablePerformerAcl } from "@/core/nutrition_care/adapter/acl/
 import { DiagnosticContext } from "../evaluation";
 import { MedicalRecordVariableTransformerAclImpl } from "@/core/nutrition_care/adapter";
 import { MedicalRecordContext } from "../medical_record";
-import { NextCoreAppService } from "@/core/nutrition_care/application/services/next";
+import {
+  DailyCareJournalSyncPortLocal,
+  DailyCareJournalSyncPortCloud,
+  PatientCurrentStateSyncPortLocal,
+  PatientCurrentStateSyncPortCloud,
+  PatientCareSessionCoreSyncPortLocal,
+  PatientCareSessionCoreSyncPortCloud,
+  DailyMonitoringTaskSyncPortLocal,
+  DailyMonitoringTaskSyncPortCloud,
+  PatientCareSessionNextSyncPortLocal,
+  PatientCareSessionNextSyncPortCloud,
+  DailyCareRecordSyncPortLocal,
+  DailyCareRecordSyncPortCloud,
+  DailyCareActionSyncPortLocal,
+  DailyCareActionSyncPortCloud,
+  OnGoingTreatmentSyncPortLocal,
+  OnGoingTreatmentSyncPortCloud,
+  CarePhaseSyncPortLocal,
+  CarePhaseSyncPortCloud,
+  MessageSyncPortLocal,
+  MessageSyncPortCloud,
+  MonitoringParameterSyncPortLocal,
+  MonitoringParameterSyncPortCloud,
+} from "./infra/sync";
+import {
+  OnGoingTreatmentRepositoryExpoImpl,
+} from "./infra/repository.expo/next";
 
 export class NutritionCareContext {
   private static instance: NutritionCareContext | null = null;
@@ -581,8 +597,11 @@ export class NutritionCareContext {
   private readonly createCarePhaseReferenceUC: UseCase<
     CreateCarePhaseReferenceRequest,
     CreateCarePhaseReferenceResponse
-  >
-  private readonly createRecommendedTreatmentUC: UseCase<CreateRecommendedTreatmentRequest, CreateRecommendedTreatmentResponse>;
+  >;
+  private readonly createRecommendedTreatmentUC: UseCase<
+    CreateRecommendedTreatmentRequest,
+    CreateRecommendedTreatmentResponse
+  >;
   private readonly getCarePhaseReferenceUC: UseCase<
     GetCarePhaseReferenceRequest,
     GetCarePhaseReferenceResponse
@@ -776,6 +795,48 @@ export class NutritionCareContext {
   // Subscribers
   private readonly afterPatientGlobalPerformedHandler: AfterPatientGlobalVariablePerformedEvent;
 
+  // Sync Ports
+  private readonly nutritionCareSyncPorts: {
+    dailyCareJournal: {
+      local: DailyCareJournalSyncPortLocal;
+      cloud: DailyCareJournalSyncPortCloud;
+    };
+    patientCurrentState: {
+      local: PatientCurrentStateSyncPortLocal;
+      cloud: PatientCurrentStateSyncPortCloud;
+    };
+    patientCareSessionCore: {
+      local: PatientCareSessionCoreSyncPortLocal;
+      cloud: PatientCareSessionCoreSyncPortCloud;
+    };
+    dailyMonitoringTask: {
+      local: DailyMonitoringTaskSyncPortLocal;
+      cloud: DailyMonitoringTaskSyncPortCloud;
+    };
+    patientCareSessionNext: {
+      local: PatientCareSessionNextSyncPortLocal;
+      cloud: PatientCareSessionNextSyncPortCloud;
+    };
+    dailyCareRecord: {
+      local: DailyCareRecordSyncPortLocal;
+      cloud: DailyCareRecordSyncPortCloud;
+    };
+    dailyCareAction: {
+      local: DailyCareActionSyncPortLocal;
+      cloud: DailyCareActionSyncPortCloud;
+    };
+    onGoingTreatment: {
+      local: OnGoingTreatmentSyncPortLocal;
+      cloud: OnGoingTreatmentSyncPortCloud;
+    };
+    carePhase: { local: CarePhaseSyncPortLocal; cloud: CarePhaseSyncPortCloud };
+    message: { local: MessageSyncPortLocal; cloud: MessageSyncPortCloud };
+    monitoringParameter: {
+      local: MonitoringParameterSyncPortLocal;
+      cloud: MonitoringParameterSyncPortCloud;
+    };
+  };
+
   private constructor(
     dbConnection: IndexedDBConnection | null,
     expo: SQLiteDatabase | null,
@@ -873,266 +934,299 @@ export class NutritionCareContext {
     // Repositories
     this.appetiteTestRefRepo = isWebEnv()
       ? new AppetiteTestRefRepositoryWebImpl(
-        this.dbConnection as IndexedDBConnection,
-        this.appetiteTestRefInfraMapper
-      )
+          this.dbConnection as IndexedDBConnection,
+          this.appetiteTestRefInfraMapper
+        )
       : new AppetiteTestRefRepositoryExpoImpl(
-        this.expo as SQLiteDatabase,
-        this.appetiteTestRefInfraMapper,
-        appetite_test_references,
-        this.eventBus
-      );
+          this.expo as SQLiteDatabase,
+          this.appetiteTestRefInfraMapper,
+          appetite_test_references,
+          this.eventBus
+        );
     this.complicationRepo = isWebEnv()
       ? new ComplicationRepositoryWebImpl(
-        this.dbConnection as IndexedDBConnection,
-        this.complicationInfraMapper
-      )
+          this.dbConnection as IndexedDBConnection,
+          this.complicationInfraMapper
+        )
       : new ComplicationRepositoryExpoImpl(
-        this.expo as SQLiteDatabase,
-        this.complicationInfraMapper,
-        complications,
-        this.eventBus
-      );
+          this.expo as SQLiteDatabase,
+          this.complicationInfraMapper,
+          complications,
+          this.eventBus
+        );
     this.medicineRepo = isWebEnv()
       ? new MedicineRepositoryWebImpl(
-        this.dbConnection as IndexedDBConnection,
-        this.medicineInfraMapper
-      )
+          this.dbConnection as IndexedDBConnection,
+          this.medicineInfraMapper
+        )
       : new MedicineRepositoryExpoImpl(
-        this.expo as SQLiteDatabase,
-        this.medicineInfraMapper,
-        medicines,
-        this.eventBus
-      );
+          this.expo as SQLiteDatabase,
+          this.medicineInfraMapper,
+          medicines,
+          this.eventBus
+        );
     this.nextMedicineRepo = isWebEnv()
       ? new NextNutritionCareRepoWeb.MedicineRepositoryWeb(
-        this.dbConnection as IndexedDBConnection,
-        this.nextMedicineInfraMapper
-      )
+          this.dbConnection as IndexedDBConnection,
+          this.nextMedicineInfraMapper
+        )
       : new NextNutritionCareRepoExpo.MedicineRepositoryExpo(
-        this.expo as SQLiteDatabase,
-        this.nextMedicineInfraMapper,
-        next_medicines,
-        this.eventBus
-      );
+          this.expo as SQLiteDatabase,
+          this.nextMedicineInfraMapper,
+          next_medicines,
+          this.eventBus
+        );
     // Next module repositories
     this.nextNutritionalProductRepo = isWebEnv()
       ? new NextNutritionCareRepoWeb.NutritionalProductRepositoryWeb(
-        this.dbConnection as IndexedDBConnection,
-        this.nextNutritionalProductInfraMapper
-      )
+          this.dbConnection as IndexedDBConnection,
+          this.nextNutritionalProductInfraMapper
+        )
       : new NextNutritionCareRepoExpo.NutritionalProductRepositoryExpoImpl(
-        this.expo as SQLiteDatabase,
-        this.nextNutritionalProductInfraMapper,
-        next_nutritional_products,
-        this.eventBus
-      );
+          this.expo as SQLiteDatabase,
+          this.nextNutritionalProductInfraMapper,
+          next_nutritional_products,
+          this.eventBus
+        );
     this.nextMilkRepo = isWebEnv()
       ? new NextNutritionCareRepoWeb.MilkRepositoryWeb(
-        this.dbConnection as IndexedDBConnection,
-        this.nextMilkInfraMapper
-      )
+          this.dbConnection as IndexedDBConnection,
+          this.nextMilkInfraMapper
+        )
       : new NextNutritionCareRepoExpo.MilkRepositoryExpo(
-        this.expo as SQLiteDatabase,
-        this.nextMilkInfraMapper,
-        next_milks,
-        this.eventBus
-      );
+          this.expo as SQLiteDatabase,
+          this.nextMilkInfraMapper,
+          next_milks,
+          this.eventBus
+        );
     this.nextOrientationRefRepo = isWebEnv()
       ? new NextNutritionCareRepoWeb.OrientationReferenceRepositoryWeb(
-        this.dbConnection as IndexedDBConnection,
-        this.nextOrientationRefInfraMapper
-      )
+          this.dbConnection as IndexedDBConnection,
+          this.nextOrientationRefInfraMapper
+        )
       : new NextNutritionCareRepoExpo.OrientationReferenceRepositoryExpo(
-        this.expo as SQLiteDatabase,
-        this.nextOrientationRefInfraMapper,
-        next_orientation_references,
-        this.eventBus
-      );
+          this.expo as SQLiteDatabase,
+          this.nextOrientationRefInfraMapper,
+          next_orientation_references,
+          this.eventBus
+        );
 
     this.nextMonitoringParameterRepo = isWebEnv()
       ? new NextNutritionCareRepoWeb.MonitoringParameterRepositoryWeb(
-        this.dbConnection as IndexedDBConnection,
-        this.nextMonitoringParameterInfraMapper
-      )
+          this.dbConnection as IndexedDBConnection,
+          this.nextMonitoringParameterInfraMapper
+        )
       : new NextNutritionCareRepoExpo.MonitoringParameterRepositoryExpoImpl(
-        this.expo as SQLiteDatabase,
-        this.nextMonitoringParameterInfraMapper,
-        monitoring_parameters,
-        this.eventBus
-      );
+          this.expo as SQLiteDatabase,
+          this.nextMonitoringParameterInfraMapper,
+          monitoring_parameters,
+          this.eventBus,
+          ActionQueue.getInstance(
+            new QueueStorageSQLite(this.expo as SQLiteDatabase)
+          )
+        );
+
     this.nextOnGoingTreatmentRepo = isWebEnv()
       ? new NextNutritionCareRepoWeb.OnGoingTreatmentRepositoryWeb(
-        this.dbConnection as IndexedDBConnection,
-        this.nextOnGoingTreatmentInfraMapper
-      )
-      : new NextNutritionCareRepoExpo.OnGoingTreatmentRepositoryExpoImpl(
-        this.expo as SQLiteDatabase,
-        this.nextOnGoingTreatmentInfraMapper,
-        on_going_treatments,
-        this.eventBus
-      );
+          this.dbConnection as IndexedDBConnection,
+          this.nextOnGoingTreatmentInfraMapper
+        )
+      : new OnGoingTreatmentRepositoryExpoImpl(
+          this.expo as SQLiteDatabase,
+          this.nextOnGoingTreatmentInfraMapper,
+          on_going_treatments,
+          this.eventBus,
+          ActionQueue.getInstance(
+            new QueueStorageSQLite(this.expo as SQLiteDatabase)
+          )
+        );
+
     this.nextCarePhaseRepo = isWebEnv()
       ? new NextNutritionCareRepoWeb.CarePhaseRepositoryWeb(
-        this.dbConnection as IndexedDBConnection,
-        this.nextCarePhaseInfraMapper
-      )
+          this.dbConnection as IndexedDBConnection,
+          this.nextCarePhaseInfraMapper
+        )
       : new NextNutritionCareRepoExpo.CarePhaseRepositoryExpoImpl(
-        this.expo as SQLiteDatabase,
-        this.nextCarePhaseInfraMapper,
-        care_phases,
-        this.nextMonitoringParameterRepo,
-        this.nextOnGoingTreatmentRepo,
-        this.eventBus
-      );
+          this.expo as SQLiteDatabase,
+          this.nextCarePhaseInfraMapper,
+          care_phases,
+          this.nextMonitoringParameterRepo,
+          this.nextOnGoingTreatmentRepo,
+          this.eventBus,
+          ActionQueue.getInstance(
+            new QueueStorageSQLite(this.expo as SQLiteDatabase)
+          )
+        );
+
     this.nextDailyCareActionRepo = isWebEnv()
       ? new NextNutritionCareRepoWeb.DailyCareActionRepositoryWeb(
-        this.dbConnection as IndexedDBConnection,
-        this.nextDailyCareActionInfraMapper
-      )
+          this.dbConnection as IndexedDBConnection,
+          this.nextDailyCareActionInfraMapper
+        )
       : new NextNutritionCareRepoExpo.DailyCareActionRepositoryExpoImpl(
-        this.expo as SQLiteDatabase,
-        this.nextDailyCareActionInfraMapper,
-        daily_care_actions,
-        this.eventBus
-      );
+          this.expo as SQLiteDatabase,
+          this.nextDailyCareActionInfraMapper,
+          daily_care_actions,
+          this.eventBus,
+          ActionQueue.getInstance(
+            new QueueStorageSQLite(this.expo as SQLiteDatabase)
+          )
+        );
+
     this.nextDailyMonitoringTaskRepo = isWebEnv()
       ? new NextNutritionCareRepoWeb.DailyMonitoringTaskRepositoryWeb(
-        this.dbConnection as IndexedDBConnection,
-        this.nextDailyMonitoringTaskInfraMapper
-      )
+          this.dbConnection as IndexedDBConnection,
+          this.nextDailyMonitoringTaskInfraMapper
+        )
       : new NextNutritionCareRepoExpo.DailyMonitoringTaskRepositoryExpoImpl(
-        this.expo as SQLiteDatabase,
-        this.nextDailyMonitoringTaskInfraMapper,
-        daily_monitoring_tasks,
-        this.eventBus
-      );
-    this.nextDailyCareRecordRepo = isWebEnv()
-      ? new NextNutritionCareRepoWeb.DailyCareRecordRepositoryWeb(
-        this.dbConnection as IndexedDBConnection,
-        this.nextDailyCareRecordInfraMapper
-      )
-      : new NextNutritionCareRepoExpo.DailyCareRecordRepositoryExpoImpl(
+          this.expo as SQLiteDatabase,
+          this.nextDailyMonitoringTaskInfraMapper,
+          daily_monitoring_tasks,
+          this.eventBus,
+          ActionQueue.getInstance(
+            new QueueStorageSQLite(this.expo as SQLiteDatabase)
+          )
+        );
+
+    this.nextDailyCareRecordRepo =
+      new NextNutritionCareRepoExpo.DailyCareRecordRepositoryExpoImpl(
         this.expo as SQLiteDatabase,
         this.nextDailyCareRecordInfraMapper,
         daily_care_records,
         this.nextDailyCareActionRepo,
         this.nextDailyMonitoringTaskRepo,
-        this.eventBus
+        this.eventBus,
+        ActionQueue.getInstance(
+          new QueueStorageSQLite(this.expo as SQLiteDatabase)
+        )
       );
     this.nextMessageRepo = isWebEnv()
       ? new NextNutritionCareRepoWeb.MessageRepositoryWeb(
-        this.dbConnection as IndexedDBConnection,
-        this.nextMessageInfraMapper
-      )
+          this.dbConnection as IndexedDBConnection,
+          this.nextMessageInfraMapper
+        )
       : new NextNutritionCareRepoExpo.MessageRepositoryExpoImpl(
-        this.expo as SQLiteDatabase,
-        this.nextMessageInfraMapper,
-        messages,
-        this.eventBus
-      );
+          this.expo as SQLiteDatabase,
+          this.nextMessageInfraMapper,
+          messages,
+          this.eventBus,
+          ActionQueue.getInstance(
+            new QueueStorageSQLite(this.expo as SQLiteDatabase)
+          )
+        );
+
     this.nextPatientCareSessionRepo = isWebEnv()
       ? new NextNutritionCareRepoWeb.PatientCareSessionRepositoryWeb(
-        this.dbConnection as IndexedDBConnection,
-        this.nextPatientCareSessionInfraMapper
-      )
+          this.dbConnection as IndexedDBConnection,
+          this.nextPatientCareSessionInfraMapper
+        )
       : new NextNutritionCareRepoExpo.PatientCareSessionRepositoryExpoImpl(
-        this.expo as SQLiteDatabase,
-        this.nextPatientCareSessionInfraMapper,
-        patient_care_session_aggregates,
-        this.nextCarePhaseRepo,
-        this.nextDailyCareRecordRepo,
-        this.nextMessageRepo,
-        this.eventBus
-      );
+          this.expo as SQLiteDatabase,
+          this.nextPatientCareSessionInfraMapper,
+          patient_care_session_aggregates,
+          this.nextCarePhaseRepo,
+          this.nextDailyCareRecordRepo,
+          this.nextMessageRepo,
+          this.eventBus,
+          ActionQueue.getInstance(
+            new QueueStorageSQLite(this.expo as SQLiteDatabase)
+          )
+        );
+
     this.recommendedTreatmentRepo = isWebEnv()
       ? new RecommendedTreatmentRepositoryWeb(
-        this.dbConnection as IndexedDBConnection,
-        this.recommendedTreatmentInfraMapper,
-        this.eventBus
-      )
+          this.dbConnection as IndexedDBConnection,
+          this.recommendedTreatmentInfraMapper,
+          this.eventBus
+        )
       : new RecommendedTreatmentRepositoryExpo(
-        this.expo as SQLiteDatabase,
-        this.recommendedTreatmentInfraMapper,
-        recommended_treatments,
-        this.eventBus
-      );
+          this.expo as SQLiteDatabase,
+          this.recommendedTreatmentInfraMapper,
+          recommended_treatments,
+          this.eventBus
+        );
     this.monitoringElementRepo = isWebEnv()
       ? new MonitoringElementRepositoryWeb(
-        this.dbConnection as IndexedDBConnection,
-        this.monitoringElementInfraMapper,
-        this.eventBus
-      )
+          this.dbConnection as IndexedDBConnection,
+          this.monitoringElementInfraMapper,
+          this.eventBus
+        )
       : new MonitoringElementRepositoryExpo(
-        this.expo as SQLiteDatabase,
-        this.monitoringElementInfraMapper,
-        monitoring_elements,
-        this.eventBus
-      );
+          this.expo as SQLiteDatabase,
+          this.monitoringElementInfraMapper,
+          monitoring_elements,
+          this.eventBus
+        );
     this.carePhaseReferenceRepo = isWebEnv()
       ? new CarePhaseReferenceRepositoryWeb(
-        this.dbConnection as IndexedDBConnection,
-        this.carePhaseReferenceInfraMapper as any,
-        this.eventBus
-      )
+          this.dbConnection as IndexedDBConnection,
+          this.carePhaseReferenceInfraMapper as any,
+          this.eventBus
+        )
       : new CarePhaseReferenceRepositoryExpo(
-        this.expo as SQLiteDatabase,
-        this.carePhaseReferenceInfraMapper,
-        care_phase_references,
-        this.recommendedTreatmentRepo,
-        this.monitoringElementRepo,
-        this.eventBus
-      );
+          this.expo as SQLiteDatabase,
+          this.carePhaseReferenceInfraMapper,
+          care_phase_references,
+          this.recommendedTreatmentRepo,
+          this.monitoringElementRepo,
+          this.eventBus
+        );
     this.milkRepo = isWebEnv()
       ? new MilkRepositoryWebImpl(
-        this.dbConnection as IndexedDBConnection,
-        this.milkInfraMapper
-      )
+          this.dbConnection as IndexedDBConnection,
+          this.milkInfraMapper
+        )
       : new MilkRepositoryExpoImpl(
-        this.expo as SQLiteDatabase,
-        this.milkInfraMapper,
-        milks,
-        this.eventBus
-      );
+          this.expo as SQLiteDatabase,
+          this.milkInfraMapper,
+          milks,
+          this.eventBus
+        );
     this.orientationRepo = isWebEnv()
       ? new OrientationReferenceRepositoryWebImpl(
-        this.dbConnection as IndexedDBConnection,
-        this.orientationRefInfraMapper
-      )
+          this.dbConnection as IndexedDBConnection,
+          this.orientationRefInfraMapper
+        )
       : new OrientationReferenceRepositoryExpoImpl(
-        this.expo as SQLiteDatabase,
-        this.orientationRefInfraMapper,
-        orientation_references,
-        this.eventBus
-      );
+          this.expo as SQLiteDatabase,
+          this.orientationRefInfraMapper,
+          orientation_references,
+          this.eventBus
+        );
     this.dailyCareJournalRepo = isWebEnv()
       ? new DailyCareJournalRepositoryWebImpl(
-        this.dbConnection as IndexedDBConnection,
-        this.dailyCareJournalInfraMapper
-      )
-      : new DailyCareJournalRepositoryExpoImpl(
+          this.dbConnection as IndexedDBConnection,
+          this.dailyCareJournalInfraMapper
+        )
+      :  new DailyCareJournalRepositoryExpoImpl(
         this.expo as SQLiteDatabase,
         this.dailyCareJournalInfraMapper,
         daily_care_journals,
-        this.eventBus
+        this.eventBus,    ActionQueue.getInstance(
+          new QueueStorageSQLite(this.expo as SQLiteDatabase)
+        )
       );
     this.patientCurrentStateRepo = isWebEnv()
       ? new PatientCurrentStateRepositoryWebImpl(
-        this.dbConnection as IndexedDBConnection,
-        this.patientCurrentStateInfraMapper
-      )
+          this.dbConnection as IndexedDBConnection,
+          this.patientCurrentStateInfraMapper
+        )
       : new PatientCurrentStateRepositoryExpoImpl(
         this.expo as SQLiteDatabase,
         this.patientCurrentStateInfraMapper,
         patient_current_states,
-        this.eventBus
+        this.eventBus,
+        ActionQueue.getInstance(
+          new QueueStorageSQLite(this.expo as SQLiteDatabase)
+        )
       );
+
     this.patientCareSessionRepo = isWebEnv()
       ? new PatientCareSessionRepositoryWebImpl(
-        this.dbConnection as IndexedDBConnection,
-        this.patientCareSessionInfraMapper,
-        this.eventBus
-      )
+          this.dbConnection as IndexedDBConnection,
+          this.patientCareSessionInfraMapper,
+          this.eventBus
+        )
       : new PatientCareSessionRepositoryExpoImpl(
         this.expo as SQLiteDatabase,
         this.patientCareSessionInfraMapper,
@@ -1145,7 +1239,10 @@ export class NutritionCareContext {
         {
           currentStateMapper: this.patientCurrentStateInfraMapper,
           dailyJournalRepo: this.dailyCareJournalInfraMapper,
-        }
+        },
+        ActionQueue.getInstance(
+          new QueueStorageSQLite(this.expo as SQLiteDatabase)
+        )
       );
 
     this.appetiteTestService = new AppetiteTestService(
@@ -1464,7 +1561,10 @@ export class NutritionCareContext {
     );
 
     // Next Core Use Cases instantiation
-    this.createRecommendedTreatmentUC = new CreateRecommendedTreatmentUseCase(this.idGenerator, this.recommendedTreatmentRepo);
+    this.createRecommendedTreatmentUC = new CreateRecommendedTreatmentUseCase(
+      this.idGenerator,
+      this.recommendedTreatmentRepo
+    );
     this.nextGetMessageUC = new GetCareMessageUseCase(
       this.nextMessageRepo,
       this.nextMessageMapper
@@ -1551,7 +1651,7 @@ export class NutritionCareContext {
     this.carePhaseReferenceAppService = new CarePhaseReferenceAppService({
       createUC: this.createCarePhaseReferenceUC,
       getUC: this.getCarePhaseReferenceUC,
-      createRecommendedTreatmentUC: this.createRecommendedTreatmentUC
+      createRecommendedTreatmentUC: this.createRecommendedTreatmentUC,
     });
     // Next module app services
     this.nextNutritionalProductAppService =
@@ -1634,6 +1734,59 @@ export class NutritionCareContext {
         this.makeCareSessionReadyUC
       );
     this.eventBus.subscribe(this.afterPatientGlobalPerformedHandler);
+
+    // Sync Ports (only for mobile/expo environment)
+    if (!isWebEnv() && this.expo) {
+      this.nutritionCareSyncPorts = {
+        dailyCareJournal: {
+          local: new DailyCareJournalSyncPortLocal(this.expo),
+          cloud: new DailyCareJournalSyncPortCloud(),
+        },
+        patientCurrentState: {
+          local: new PatientCurrentStateSyncPortLocal(this.expo),
+          cloud: new PatientCurrentStateSyncPortCloud(),
+        },
+        patientCareSessionCore: {
+          local: new PatientCareSessionCoreSyncPortLocal(this.expo),
+          cloud: new PatientCareSessionCoreSyncPortCloud(),
+        },
+        dailyMonitoringTask: {
+          local: new DailyMonitoringTaskSyncPortLocal(this.expo),
+          cloud: new DailyMonitoringTaskSyncPortCloud(),
+        },
+        patientCareSessionNext: {
+          local: new PatientCareSessionNextSyncPortLocal(this.expo),
+          cloud: new PatientCareSessionNextSyncPortCloud(),
+        },
+        dailyCareRecord: {
+          local: new DailyCareRecordSyncPortLocal(this.expo),
+          cloud: new DailyCareRecordSyncPortCloud(),
+        },
+        dailyCareAction: {
+          local: new DailyCareActionSyncPortLocal(this.expo),
+          cloud: new DailyCareActionSyncPortCloud(),
+        },
+        onGoingTreatment: {
+          local: new OnGoingTreatmentSyncPortLocal(this.expo),
+          cloud: new OnGoingTreatmentSyncPortCloud(),
+        },
+        carePhase: {
+          local: new CarePhaseSyncPortLocal(this.expo),
+          cloud: new CarePhaseSyncPortCloud(),
+        },
+        message: {
+          local: new MessageSyncPortLocal(this.expo),
+          cloud: new MessageSyncPortCloud(),
+        },
+        monitoringParameter: {
+          local: new MonitoringParameterSyncPortLocal(this.expo),
+          cloud: new MonitoringParameterSyncPortCloud(),
+        },
+      };
+    } else {
+      // For web environment, we could implement web-specific sync ports later
+      throw new Error("Sync ports are not yet implemented for web environment");
+    }
   }
 
   static init(
@@ -1669,11 +1822,11 @@ export class NutritionCareContext {
     return this.nextNutritionalProductAppService;
   }
 
-  getNextMilkAppService(): NextNutritionCareAppService.MilkService  {
+  getNextMilkAppService(): NextNutritionCareAppService.MilkService {
     return this.nextMilkAppService;
   }
 
-  getNextOrientationAppService(): NextNutritionCareAppService.OrientationService  {
+  getNextOrientationAppService(): NextNutritionCareAppService.OrientationService {
     return this.nextOrientationAppService;
   }
 
@@ -1724,6 +1877,49 @@ export class NutritionCareContext {
 
   getNextPatientCareSessionService(): IPatientCareSessionServiceNext {
     return this.nextPatientCareSessionAppService;
+  }
+
+  getSyncPorts(): {
+    dailyCareJournal: {
+      local: DailyCareJournalSyncPortLocal;
+      cloud: DailyCareJournalSyncPortCloud;
+    };
+    patientCurrentState: {
+      local: PatientCurrentStateSyncPortLocal;
+      cloud: PatientCurrentStateSyncPortCloud;
+    };
+    patientCareSessionCore: {
+      local: PatientCareSessionCoreSyncPortLocal;
+      cloud: PatientCareSessionCoreSyncPortCloud;
+    };
+    dailyMonitoringTask: {
+      local: DailyMonitoringTaskSyncPortLocal;
+      cloud: DailyMonitoringTaskSyncPortCloud;
+    };
+    patientCareSessionNext: {
+      local: PatientCareSessionNextSyncPortLocal;
+      cloud: PatientCareSessionNextSyncPortCloud;
+    };
+    dailyCareRecord: {
+      local: DailyCareRecordSyncPortLocal;
+      cloud: DailyCareRecordSyncPortCloud;
+    };
+    dailyCareAction: {
+      local: DailyCareActionSyncPortLocal;
+      cloud: DailyCareActionSyncPortCloud;
+    };
+    onGoingTreatment: {
+      local: OnGoingTreatmentSyncPortLocal;
+      cloud: OnGoingTreatmentSyncPortCloud;
+    };
+    carePhase: { local: CarePhaseSyncPortLocal; cloud: CarePhaseSyncPortCloud };
+    message: { local: MessageSyncPortLocal; cloud: MessageSyncPortCloud };
+    monitoringParameter: {
+      local: MonitoringParameterSyncPortLocal;
+      cloud: MonitoringParameterSyncPortCloud;
+    };
+  } {
+    return this.nutritionCareSyncPorts;
   }
 
   // Méthode existante de nettoyage

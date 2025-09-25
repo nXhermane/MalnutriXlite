@@ -27,6 +27,7 @@ import {
 import { SQLiteTransaction } from "drizzle-orm/sqlite-core";
 import { eq, or } from "drizzle-orm";
 import { SQLiteDatabase } from "expo-sqlite";
+import { ActionQueue } from "../../../../shared/sync/ActionQueue";
 
 export interface PatientCareSessionRepoParams {
   currentStateRepo: PatientCurrentStateRepository;
@@ -50,6 +51,9 @@ export class PatientCareSessionRepositoryExpoImpl
   >
   implements PatientCareSessionRepository
 {
+  // Nom d'entité pour synchronisation
+  protected readonly entityType = 'patient_care_session' as const;
+
   constructor(
     expo: SQLiteDatabase,
     mapper: InfrastructureMapper<
@@ -59,9 +63,10 @@ export class PatientCareSessionRepositoryExpoImpl
     table: typeof patient_care_sessions,
     eventBus: IEventBus,
     private repos: PatientCareSessionRepoParams,
-    private mappers: PatientCareSessionMapperParams
+    private mappers: PatientCareSessionMapperParams,
+    actionQueue?: ActionQueue
   ) {
-    super(expo, mapper, table, eventBus);
+    super(expo, mapper, table, eventBus, actionQueue);
   }
   override async save(
     entity: PatientCareSession,
