@@ -7,7 +7,6 @@ import {
   Result,
 } from "@shared";
 import {
-  PatientDiagnosticData,
   NutritionalAssessmentResult,
   GlobalDiagnostic,
   DiagnosticRule,
@@ -25,7 +24,6 @@ import {
   IGrowthIndicatorService,
 } from "../../anthropometry";
 import {
-  CLINICAL_SIGNS,
   ClinicalData,
   ClinicalNutritionalAnalysisResult,
   ClinicalVariableObject,
@@ -42,6 +40,7 @@ import {
 import { EvaluationContext } from "../../common";
 import { CORE_SERVICE_ERRORS, handleDiagnosticCoreError } from "../errors";
 import { CreateNutritionalAssessmentResultProps } from "../factories";
+import { CLINICAL_SIGNS } from "@/core/constants";
 
 /**
  * Type representing variables used in global diagnostic evaluation

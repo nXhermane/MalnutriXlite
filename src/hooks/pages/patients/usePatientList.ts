@@ -33,7 +33,7 @@ export function usePatientList() {
           lists.push({
             birthday: patientDto.birthday,
             name: patientDto.name,
-            createdAt: patientDto.registrationDate,
+            createdAt: patientDto.createdAt,
             status: interaction?.state || PATIENT_STATE.NORMAL,
             id: patientDto.id,
             date: interaction?.date || new Date().toISOString(),

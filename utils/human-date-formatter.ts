@@ -269,11 +269,6 @@ export class HumanDateFormatter {
    * Formate la durée depuis le début du suivi
    */
   static toFollowUpDate(sinceDateString: string): string {
-   
-    const sinceDate = this.parseDate(sinceDateString);
-      const now = new Date();
-      //console.log(sinceDate.toDateString(),now.toDateString())
-    return sinceDateString
     try {
       const sinceDate = this.parseDate(sinceDateString);
       const now = new Date();
