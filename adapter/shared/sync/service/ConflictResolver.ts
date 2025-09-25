@@ -22,6 +22,7 @@ export interface ConflictResolution {
   strategy: ConflictResolutionStrategy;
   resolvedData: any;
   explanation: string;
+  winner: 'local' | 'cloud'; // Qui a gagné le conflit
 }
 
 /**
@@ -38,14 +39,16 @@ export class ConflictResolver {
         return {
           strategy,
           resolvedData: conflict.localData,
-          explanation: 'Local data takes precedence'
+          explanation: 'Local data takes precedence',
+          winner: 'local'
         };
 
       case 'cloud_wins':
         return {
           strategy,
           resolvedData: conflict.cloudData,
-          explanation: 'Cloud data takes precedence'
+          explanation: 'Cloud data takes precedence',
+          winner: 'cloud'
         };
 
       case 'last_modified':
@@ -70,20 +73,23 @@ export class ConflictResolver {
       return {
         strategy: 'last_modified',
         resolvedData: conflict.localData,
-        explanation: `Local data is newer (${new Date(localTime).toISOString()})`
+        explanation: `Local data is newer (${new Date(localTime).toISOString()})`,
+        winner: 'local'
       };
     } else if (cloudTime > localTime) {
       return {
         strategy: 'last_modified',
         resolvedData: conflict.cloudData,
-        explanation: `Cloud data is newer (${new Date(cloudTime).toISOString()})`
+        explanation: `Cloud data is newer (${new Date(cloudTime).toISOString()})`,
+        winner: 'cloud'
       };
     } else {
       // Même timestamp, local gagne par défaut
       return {
         strategy: 'last_modified',
         resolvedData: conflict.localData,
-        explanation: 'Same timestamp, local data takes precedence'
+        explanation: 'Same timestamp, local data takes precedence',
+        winner: 'local'
       };
     }
   }

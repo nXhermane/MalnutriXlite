@@ -10,6 +10,8 @@ export class SyncService {
   private actionQueue: ActionQueue;
   private conflictResolver: ConflictResolver;
   private syncPorts: Map<string, { local: ISyncPort<any>, cloud: ISyncPort<any> }> = new Map();
+  // Suivi des entités récemment poussées pour éviter le double traitement en PULL
+  private recentlyPushedEntities = new Set<string>();
 
   constructor(actionQueue: ActionQueue, conflictResolver: ConflictResolver) {
     this.actionQueue = actionQueue;
@@ -60,6 +62,10 @@ export class SyncService {
                 if (localData) {
                   await ports.cloud.saveRaw(localData);
                   await this.actionQueue.markActionProcessed(action.id);
+
+                  // 📝 ENREGISTRER L'ENTITÉ POUSSÉE pour éviter le retraitement en PULL
+                  this.recentlyPushedEntities.add(`${entityType}#${action.entityId}`);
+
                   results.push({
                     entity: entityType,
                     status: 'success',
@@ -129,6 +135,17 @@ export class SyncService {
 
         for (const cloudItem of cloudData) {
           try {
+            // 🔍 VÉRIFIER SI CETTE ENTITÉ VIENT D'ÊTRE POUSSÉE (éviter double traitement)
+            const entityKey = `${entityType}#${cloudItem.id}`;
+            if (this.recentlyPushedEntities.has(entityKey)) {
+              results.push({
+                entity: entityType,
+                status: 'success',
+                message: `skipped (recently pushed) ${cloudItem.id}`
+              });
+              continue; // Passer à l'entité suivante
+            }
+
             // Vérifier si l'élément existe localement
             const existsLocally = await ports.local.exists(cloudItem.id);
 
@@ -150,15 +167,26 @@ export class SyncService {
                     localTimestamp: localItem.updatedAt ? new Date(localItem.updatedAt) : undefined,
                     cloudTimestamp: cloudItem.updatedAt ? new Date(cloudItem.updatedAt) : undefined,
                   };
-
+                
                   const resolution = this.conflictResolver.resolve(conflictData, 'last_modified');
-                  await ports.local.updateRaw(cloudItem.id, resolution.resolvedData);
 
-                  results.push({
-                    entity: entityType,
-                    status: 'success',
-                    message: `conflict resolved: ${resolution.strategy} - ${cloudItem.id}`
-                  });
+                  // ⚖️ AGIR SELON QUI A GAGNÉ
+                  if (resolution.winner === 'cloud') {
+                    // ✅ CLOUD GAGNE - faire l'update local
+                    await ports.local.updateRaw(cloudItem.id, resolution.resolvedData);
+                    results.push({
+                      entity: entityType,
+                      status: 'success',
+                      message: `conflict resolved: cloud wins - ${cloudItem.id}`
+                    });
+                  } else {
+                    // ✅ LOCAL GAGNE - NE PAS faire l'update
+                    results.push({
+                      entity: entityType,
+                      status: 'success',
+                      message: `conflict resolved: local wins - ${cloudItem.id}`
+                    });
+                  }
                 } else {
                   // ✅ DONNÉES IDENTIQUES - Ne rien faire
                   results.push({
@@ -219,6 +247,9 @@ export class SyncService {
 
     // PULL ensuite
     const pullResult = await this.pull(entityTypes);
+
+    // 🧹 NETTOYER LE SUIVI APRÈS LA SYNC COMPLÈTE
+    this.recentlyPushedEntities.clear();
 
     // Combiner les résultats
     return {
