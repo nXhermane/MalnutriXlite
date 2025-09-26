@@ -23,6 +23,7 @@ import { useClinicalReference } from "@/src/hooks";
 import { Badge, BadgeIcon, BadgeText } from "@/components/ui/badge";
 import { Heading } from "@/components/ui/heading";
 import { Loading } from "@/components/custom";
+import { Center } from "@/components/ui/center";
 
 export interface ClinicalEvaluationResultProps {
   title?: string;
@@ -43,15 +44,27 @@ export const ClinicalEvaluationResult: React.FC<
             Analyse complète des signes cliniques
           </Text>
         </VStack>
-        <Accordion className="gap-3 bg-transparent">
-          {results.map((result, index) => {
-            return (
-              <FadeInCardY key={result.clinicalSign} delayNumber={2 * index}>
-                <ClinicalEvalutationResultItem result={result} />
-              </FadeInCardY>
-            );
-          })}
-        </Accordion>
+        {results.length === 0 ? (
+          <VStack className="h-v-80 w-full">
+            <Center className="flex-1 px-5">
+              <Text className="font-body text-center text-sm font-normal text-typography-primary_light">
+                Aucun signe clinique n’est présent chez l’enfant, ou les données
+                fournies ne sont pas suffisantes pour déterminer la présence
+                d’un quelconque signe clinique.
+              </Text>
+            </Center>
+          </VStack>
+        ) : (
+          <Accordion className="gap-3 bg-transparent">
+            {results.map((result, index) => {
+              return (
+                <FadeInCardY key={result.clinicalSign} delayNumber={2 * index}>
+                  <ClinicalEvalutationResultItem result={result} />
+                </FadeInCardY>
+              );
+            })}
+          </Accordion>
+        )}
       </VStack>
     </React.Fragment>
   );
@@ -127,7 +140,7 @@ export const ClinicalEvalutationResultItem: React.FC<
                 </Text>
               </HStack>
               <VStack className="gap-1">
-                {result.suspectedNutrients.map(nutrient => (
+                {result.suspectedNutrients.map((nutrient) => (
                   <HStack
                     key={nutrient.nutrient}
                     className="justify-between gap-1 rounded-lg bg-background-secondary px-2 py-2"
@@ -137,7 +150,11 @@ export const ClinicalEvalutationResultItem: React.FC<
                     </Text>
 
                     <Badge
-                      className={`rounded-full py-0 ${nutrient.effect === "excess" ? "bg-rose-50" : "bg-red-50"}`}
+                      className={`rounded-full py-0 ${
+                        nutrient.effect === "excess"
+                          ? "bg-rose-50"
+                          : "bg-red-50"
+                      }`}
                     >
                       {nutrient.effect === "excess" ? (
                         <BadgeIcon
@@ -151,7 +168,11 @@ export const ClinicalEvalutationResultItem: React.FC<
                         />
                       )}
                       <BadgeText
-                        className={`font-light text-2xs ${nutrient.effect === "excess" ? "text-rose-500" : "text-red-500"}`}
+                        className={`font-light text-2xs ${
+                          nutrient.effect === "excess"
+                            ? "text-rose-500"
+                            : "text-red-500"
+                        }`}
                       >
                         {nutrient.effect}
                       </BadgeText>
@@ -167,7 +188,7 @@ export const ClinicalEvalutationResultItem: React.FC<
                 </Text>
               </HStack>
               <VStack className="gap-1">
-                {result.recommendedTests.map(test => (
+                {result.recommendedTests.map((test) => (
                   <VStack
                     key={test.testName}
                     className="gap-1 rounded-lg bg-background-secondary px-2 py-2"

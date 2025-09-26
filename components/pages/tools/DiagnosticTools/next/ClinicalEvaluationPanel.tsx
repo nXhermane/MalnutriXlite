@@ -118,7 +118,7 @@ export const ClinicalEvaluationPanel: React.FC<
               </Heading>
               <Text className="font-body text-xs font-normal text-typography-primary_light">
                 Sélectionnez les champs d'évaluation clinique que vous souhaitez
-                remplir pour ce patient.
+                remplir pour ce patient afin d'afficher le formulaire.
               </Text>
             </VStack>
             <Button
