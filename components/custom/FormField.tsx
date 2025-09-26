@@ -205,7 +205,7 @@ export const FormField = <T,>({
         // Si _value est déjà un nombre (vient de handleNumberChange), ne pas retraiter
         if (typeof _value === "number") {
           // Appliquer seulement les contraintes min/max
-          let finalValue = _value;
+          let finalValue:number = _value;
           const numberField = field as NumberField;
           if (numberField.minValue != undefined && finalValue < numberField.minValue) {
             finalValue = numberField.minValue;

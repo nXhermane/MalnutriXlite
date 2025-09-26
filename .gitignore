@@ -49,3 +49,4 @@ adapter/config/auth/config.ts
 examples/
 memory-bank/
 .clinerules
+processed_data

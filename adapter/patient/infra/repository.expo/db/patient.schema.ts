@@ -6,7 +6,7 @@ export const patients = sqliteTable("patients", {
   name: text("patient_name", { length: 200 }).notNull(),
   gender: text("patient_sex", { enum: ["M", "F", "O"] }).notNull(),
   birthday: text("patient_birthday", { length: 50 }).notNull(),
-  patents: text("patient_parents", { mode: "json" })
+  parents: text("patient_parents", { mode: "json" })
     .$type<{
       mother?: string;
       father?: string;
