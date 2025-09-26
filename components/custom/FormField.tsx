@@ -146,6 +146,29 @@ export const FormField = <T,>({
   }>({} as any);
   const [currentQuantityValue, setCurrentQuantityValue] = useState<number>(0);
 
+  // État local pour gérer la chaîne de saisie de l'utilisateur
+  const [localTextValue, setLocalTextValue] = useState<string>("");
+
+  // Fonction pour mettre à jour l'état local du texte
+  const updateLocalTextValue = (val: T) => {
+    if (field.type === "number") {
+      // Si la valeur est un nombre, on la formate
+      const initialValue = typeof val === "number" ? formatNumberWithComma(val) : "";
+      setLocalTextValue(initialValue);
+    }
+    else if (field.type === "quantity") {
+      // Gérer les objets {unit, value} et les nombres directs
+      const numericPart = (val && typeof val === 'object' && 'value' in val)
+          ? val.value as number
+          : val as number;
+
+      const initialValue = typeof numericPart === "number"
+          ? formatNumberWithComma(numericPart)
+          : "";
+      setLocalTextValue(initialValue);
+    }
+  };
+
   // Fonction utilitaire pour convertir une chaîne avec virgule en nombre
   const parseNumberFromString = (str: string): number => {
     return Number(str.replace(/,/g, "."));
@@ -179,20 +202,36 @@ export const FormField = <T,>({
   const handleChange = (_value: T) => {
     if (onChange) {
       if (field.type === "number") {
-        const cleanedValue = validateAndCleanNumberInput(_value as string);
-        const numericValue = parseNumberFromString(cleanedValue);
-        if (field.minValue != undefined && numericValue < field.minValue) {
-          onChange(field.name, field.minValue as T);
-          return;
+        // Si _value est déjà un nombre (vient de handleNumberChange), ne pas retraiter
+        if (typeof _value === "number") {
+          // Appliquer seulement les contraintes min/max
+          let finalValue = _value;
+          const numberField = field as NumberField;
+          if (numberField.minValue != undefined && finalValue < numberField.minValue) {
+            finalValue = numberField.minValue;
+          }
+          if (numberField.maxValue != undefined && finalValue > numberField.maxValue) {
+            finalValue = numberField.maxValue;
+          }
+          onChange(field.name, finalValue as any);
+        } else {
+          // Logique existante pour les strings (cas improbable maintenant)
+          const cleanedValue = validateAndCleanNumberInput(_value as string);
+          const numericValue = parseNumberFromString(cleanedValue);
+          const numberField = field as NumberField;
+          if (numberField.minValue != undefined && numericValue < numberField.minValue) {
+            onChange(field.name, numberField.minValue as any);
+            return;
+          }
+          if (numberField.maxValue != undefined && numberField.maxValue < numericValue) {
+            onChange(field.name, numberField.maxValue as any);
+            return;
+          }
+          onChange(
+            field.name,
+            isNaN(numericValue) ? (0 as T) : (numericValue as T)
+          );
         }
-        if (field.maxValue != undefined && field.maxValue < numericValue) {
-          onChange(field.name, field.maxValue as T);
-          return;
-        }
-        onChange(
-          field.name,
-          isNaN(numericValue) ? (0 as T) : (numericValue as T)
-        );
       } else {
         onChange(field.name, _value);
       }
@@ -244,21 +283,43 @@ export const FormField = <T,>({
 
   // Gestionnaire spécifique pour les champs numériques
   const handleNumberChange = (text: string) => {
+    // 1. On nettoie le texte pour ne garder que les chiffres, la virgule et le signe.
     const cleanedText = validateAndCleanNumberInput(text);
 
-    handleChange(cleanedText as T);
+    // 2. On met à jour l'état local du champ AVEC la virgule.
+    setLocalTextValue(cleanedText);
+
+    // 3. On calcule la valeur numérique à envoyer au formulaire parent.
+    const numericValue = parseNumberFromString(cleanedText);
+
+    // 4. On appelle le gestionnaire de changement du formulaire parent AVEC la valeur numérique
+    // Ceci empêche d'envoyer un 'NaN' au store principal si l'entrée est juste "-" ou ","
+    if (!isNaN(numericValue) || cleanedText === "") {
+      handleChange(
+        isNaN(numericValue) ? (0 as T) : (numericValue as T)
+      );
+    }
   };
 
   // Gestionnaire spécifique pour les champs quantity
   const handleQuantityTextChange = (text: string) => {
     const cleanedText = validateAndCleanNumberInput(text);
+    setLocalTextValue(cleanedText); // Mettre à jour l'état local
+
     const numericValue = parseNumberFromString(cleanedText);
-    handleQuantityChangeHandle(
-      numericValue,
-      currentQuantityUnit.unit,
-      currentQuantityUnit.unit
-    );
+    if (!isNaN(numericValue) || cleanedText === "") {
+      handleQuantityChangeHandle(
+        isNaN(numericValue) ? 0 : numericValue,
+        currentQuantityUnit.unit,
+        currentQuantityUnit.unit
+      );
+    }
   };
+
+  // Mettre à jour l'état local lorsque la valeur externe (du formulaire) change
+  useEffect(() => {
+    updateLocalTextValue(value as T);
+  }, [value]); // Dépend de la valeur 'value' provenant du formulaire
 
   useEffect(() => {
     if (field.type === "date") {
@@ -284,8 +345,11 @@ export const FormField = <T,>({
     useEffect(() => {
       if (value === undefined) {
         setCurrentQuantityValue(0);
+        updateLocalTextValue(0 as T); // Synchroniser localTextValue
       } else {
-        setCurrentQuantityValue(((value as any)?.value as number) || 0);
+        const quantityValue = ((value as any)?.value as number) || 0;
+        setCurrentQuantityValue(quantityValue);
+        updateLocalTextValue(quantityValue as T); // Synchroniser avec la valeur numérique
         const findedCurrentUnit = field.unitOptions.find(
           opt => opt.unit === ((value as any)?.unit as string)
         );
@@ -309,7 +373,7 @@ export const FormField = <T,>({
                 placeholder={field.placeholder}
                 keyboardType={"numeric"}
                 onChangeText={handleQuantityTextChange}
-                value={formatNumberWithComma(currentQuantityValue)}
+                value={localTextValue}
               />
               <InputSlot
                 onPress={() => setVisible(true)}
@@ -590,11 +654,7 @@ export const FormField = <T,>({
                 "text-base font-body text-typography-primary_light font-normal"
               }
               placeholder={field.placeholder}
-              value={
-                typeof value === "number"
-                  ? formatNumberWithComma(value)
-                  : (value as string) || (field.default as any)
-              }
+              value={localTextValue}
               keyboardType="numeric"
               onChangeText={handleNumberChange}
             />
