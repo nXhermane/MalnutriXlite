@@ -34,7 +34,7 @@ export const BiologicalInterpretationResultModal: React.FC<
   }, [isVisible]);
 
   return (
-    <BottomSheetModalProvider>
+   
       <BottomSheetModal
         onDismiss={() => onClose()}
         snapPoints={["60%"]}
@@ -59,6 +59,6 @@ export const BiologicalInterpretationResultModal: React.FC<
           )}
         </BottomSheetScrollView>
       </BottomSheetModal>
-    </BottomSheetModalProvider>
+    
   );
 };

@@ -12,3 +12,4 @@ export * from "./useAnthropometicMeasure";
 export * from "./useComplicationRefs";
 export * from "./useDataFields";
 export * from "./useClinicalFieldSelector";
+export * from "./useBiologicalFieldSelector";

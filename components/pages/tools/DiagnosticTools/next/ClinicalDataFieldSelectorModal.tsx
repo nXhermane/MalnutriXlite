@@ -4,7 +4,6 @@ import { Pressable } from "@/components/ui/pressable";
 import { VStack } from "@/components/ui/vstack";
 import { Text } from "@/components/ui/text";
 import { DataFieldReferenceDto } from "@/core/evaluation";
-import { AggregateID } from "@/core/shared";
 import { useUI } from "@/src/context";
 import { BottomSheetFlatList, BottomSheetModal } from "@gorhom/bottom-sheet";
 import React, { useCallback, useRef } from "react";
@@ -60,7 +59,7 @@ export const ClinicalDataFieldSelectorModal: React.FC<
         onDismiss={() => onClose && onClose()}
         snapPoints={["60%"]}
         ref={bottomSheetModalRef}
-       
+
         handleIndicatorStyle={{
           backgroundColor:
             colorMode === "light" ? colors.gray["300"] : colors.gray["500"],
@@ -75,6 +74,7 @@ export const ClinicalDataFieldSelectorModal: React.FC<
         // enableDynamicSizing={false}
         bottomInset={0}
         detached={false}
+        style={{ zIndex: 50 }}
       >
         <BottomSheetFlatList
           data={fields}

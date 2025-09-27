@@ -12,10 +12,9 @@ import { useEffect, useMemo, useState } from "react";
 import { z } from "zod";
 
 export function useBiologicalInterpretationFormManager(
-  availableBioRefs: BiochemicalReferenceDto[] = [],
+  bioRefs: BiochemicalReferenceDto[] = [],
   withGeneralInfo: boolean = true
 ) {
-  const [selectedBioMarker, setSelectedBioMarker] = useState<string[]>([]);
   const [fieldList, setFieldList] = useState<IField[]>([]);
   const [zodSchemaList, setZodSchemaList] = useState<z.ZodTypeAny[]>([]);
   const formSchema = useMemo<FormSchema>(() => {
@@ -42,13 +41,11 @@ export function useBiologicalInterpretationFormManager(
     };
   }, [zodSchemaList, withGeneralInfo]);
   useEffect(() => {
-    if (selectedBioMarker.length !== 0) {
+    if (bioRefs.length !== 0) {
       const fields: IField[] = [];
       const zodList: z.ZodTypeAny[] = [];
-      for (const biomarkerId of selectedBioMarker) {
-        const findedBiomarker = availableBioRefs.find(
-          ref => ref.id === biomarkerId
-        );
+      for (const findedBiomarker of bioRefs) {
+       
         if (findedBiomarker) {
           const field: IField = {
             type: "quantity",
@@ -82,7 +79,7 @@ export function useBiologicalInterpretationFormManager(
       setFieldList(fields);
       setZodSchemaList(zodList);
     }
-  }, [selectedBioMarker, availableBioRefs]);
+  }, [ bioRefs]);
 
-  return { formSchema, zodValidation, setSelectedBioMarker, selectedBioMarker };
+  return { formSchema, zodValidation};
 }

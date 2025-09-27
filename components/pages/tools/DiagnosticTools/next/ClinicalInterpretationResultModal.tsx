@@ -1,11 +1,10 @@
 import { VStack } from "@/components/ui/vstack";
 import { useUI } from "@/src/context";
-import { BottomSheetModal, BottomSheetModalProvider, BottomSheetScrollView } from "@gorhom/bottom-sheet";
+import { BottomSheetModal, BottomSheetScrollView } from "@gorhom/bottom-sheet";
 import React, { useRef } from "react";
 import { ClinicalEvaluationResult } from "../ClinicalEvaluationResult";
 import { BottomSheetDragIndicator } from "@/components/ui/bottomsheet";
 import colors from "tailwindcss/colors";
-import { Sex } from "@/core/shared";
 import { NextClinicalDtos } from "@/core/evaluation";
 
 export interface IClinicalInterpretationResultProps {
@@ -27,7 +26,7 @@ export const ClinicalInterpretationResultModal: React.FC<
   }, [isVisible]);
   return (
     <React.Fragment>
-        <BottomSheetModalProvider>
+      
 
         
       <BottomSheetModal
@@ -56,7 +55,6 @@ export const ClinicalInterpretationResultModal: React.FC<
           />
         </BottomSheetScrollView>
       </BottomSheetModal>
-      </BottomSheetModalProvider>
     </React.Fragment>
   );
 };

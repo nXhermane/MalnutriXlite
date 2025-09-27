@@ -4,7 +4,7 @@ import {
   DynamicFormGenerator,
 } from "@/components/custom/DynamicFormGenerator";
 import { useWizardStep } from "@/components/custom/Wizard";
-import { Button, ButtonIcon } from "@/components/ui/button";
+import { Button, ButtonIcon, ButtonText } from "@/components/ui/button";
 import { Heading } from "@/components/ui/heading";
 import { HStack } from "@/components/ui/hstack";
 import { Text } from "@/components/ui/text";
@@ -12,11 +12,15 @@ import { VStack } from "@/components/ui/vstack";
 import {
   useBiochemicalReference,
   useBiologicalInterpretationFormManager,
+  useBiologicalFieldSelector,
 } from "@/src/hooks";
-import { Plus } from "lucide-react-native";
-import React, { useEffect, useRef, useState } from "react";
+import { Plus, RotateCcw, Trash2 } from "lucide-react-native";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
+import { ScrollView } from "react-native";
 import { BiologicalInterpretationBiomakerSelectorModal } from "../BiologicalInterpretationBiomakerSelectorModal";
+import { BIOLOGICAL_DEFAULT_TEMPLATE } from "@/src/constants/ui";
+import { Badge, BadgeText } from "@/components/ui/badge";
 
 export interface NextGlobalBiologicalStepProps {}
 

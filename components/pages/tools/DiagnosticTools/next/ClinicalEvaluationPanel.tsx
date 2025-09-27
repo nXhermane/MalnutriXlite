@@ -20,6 +20,7 @@ import {
 import { useDataFields, useClinicalFieldSelector } from "@/src/hooks";
 import { AggregateID } from "@/core/shared";
 import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
+import { ScrollView } from "react-native";
 import { useDataFieldForm } from "@/src/hooks/app/useDataFieldForm";
 import { usePediatricApp } from "@/adapter";
 import { ClinicalEvaluationResultDto } from "@/core/evaluation/application/dtos/next/clinical";
@@ -124,82 +125,98 @@ export const ClinicalEvaluationPanel: React.FC<
 
   return (
     <React.Fragment>
-      <VStack className="w-full flex-1 px-4">
-        <VStack className="w-full flex-1 pt-5">
-          <HStack className="mb-3 w-full items-center justify-between rounded-xl bg-background-secondary p-3">
-            <VStack className="flex-1">
-              <HStack className="items-center justify-between mb-1 gap-10">
-                <Heading className="font-h4 text-lg font-medium text-typography-primary">
-                  Évaluation clinique
-                </Heading>
-                {selectedFields.length === CLINICAL_DEFAULT_TEMPLATE.length && (
-                  <Badge className="bg-green-100 rounded-xl right-0" >
-                    <BadgeText className="text-green-700 text-2xs">Recommandée</BadgeText>
-                  </Badge>
-                )}
-              </HStack>
-              <Text className="font-body text-xs font-normal text-typography-primary_light mb-1">
-                6 signes cliniques essentiels pré-sélectionnés pour l'évaluation nutritionnelle.
-              </Text>
-              <Text className="font-body text-xs font-medium text-primary-c_light">
-                {selectedFields.length} champ(s) sélectionné(s)
-              </Text>
-            </VStack>
-            <Button
-              className="h-fit rounded-full bg-primary-c_light p-0 px-2 py-2 ml-3"
-              onPress={() => setShowSelectionModal(true)}
-            >
-              <ButtonIcon as={Plus} className="h-5 w-5 text-white" />
-            </Button>
-          </HStack>
-
-          {/* Barre d'actions intelligente */}
-          <HStack className="justify-between items-center px-4 py-2 bg-background-secondary rounded-xl mb-3">
-            <Button
-              variant="outline"
-              size="sm"
-              className="flex-1 mr-2 rounded-xl"
-              onPress={resetToDefault}
-              isDisabled={selectedFields.length === CLINICAL_DEFAULT_TEMPLATE.length &&
-                         CLINICAL_DEFAULT_TEMPLATE.every(field => selectedFields.includes(field))}
-            >
-              <ButtonIcon as={RotateCcw} className="text-primary-c_light" />
-              <ButtonText className="text-primary-c_light text-xs font-body">Réinitialiser</ButtonText>
-            </Button>
-
-            <Button
-              variant="outline"
-              size="sm"
-              className="flex-1 ml-2 rounded-xl"
-              onPress={clearAll}
-              isDisabled={selectedFields.length === 0}
-            >
-              <ButtonIcon as={Trash2} className="text-red-500" />
-              <ButtonText className="text-red-500 text-xs font-body">Tout vider</ButtonText>
-            </Button>
-          </HStack>
-
-          <VStack className="rounded-xl bg-background-secondary p-3">
-            <KeyboardAwareScrollView
-              showsVerticalScrollIndicator={false}
-              {...(selectedFields.length >= 2 && {
-                contentContainerClassName: "pb-16",
-              })}
-            >
-              <DynamicFormGenerator
-                schema={formSchema.schema}
-                zodSchema={formSchema.zod as any}
-                ref={formRef}
-                className="p-0 px-0 "
-                onChange={() => {}}
-              />
-            </KeyboardAwareScrollView>
+      {/* Header fixe en haut */}
+      <VStack className="absolute top-0 left-0 right-0 z-10 bg-background-primary pt-5 px-4 pb-3">
+        <HStack className="w-full items-center justify-between rounded-xl bg-background-secondary p-3">
+          <VStack className="flex-1">
+            <HStack className="items-center justify-between mb-1 gap-10">
+              <Heading className="font-h4 text-lg font-medium text-typography-primary">
+                Évaluation clinique
+              </Heading>
+              {selectedFields.length === CLINICAL_DEFAULT_TEMPLATE.length && (
+                <Badge className="bg-green-100 rounded-xl right-0" >
+                  <BadgeText className="text-green-700 text-2xs">Recommandée</BadgeText>
+                </Badge>
+              )}
+            </HStack>
+            <Text className="font-body text-xs font-normal text-typography-primary_light mb-1">
+              6 signes cliniques essentiels pré-sélectionnés pour l'évaluation nutritionnelle.
+            </Text>
+            <Text className="font-body text-xs font-medium text-primary-c_light">
+              {selectedFields.length} champ(s) sélectionné(s)
+            </Text>
           </VStack>
-        </VStack>
+          <Button
+            className="h-fit rounded-full bg-primary-c_light p-0 px-2 py-2 ml-3"
+            onPress={() => setShowSelectionModal(true)}
+          >
+            <ButtonIcon as={Plus} className="h-5 w-5 text-white" />
+          </Button>
+        </HStack>
       </VStack>
+
+      {/* Barre d'actions fixe */}
+    
+
+      {/* ScrollView du formulaire avec gestion clavier */}
+      <KeyboardAwareScrollView
+        className="flex-1 bg-background-primary w-full"
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={{
+          paddingTop: 180, // Espace pour header + barre d'actions
+          paddingBottom: selectedFields.length > 0 ? 100 : 20, // Espace pour boutons fixes
+          paddingHorizontal: 16,
+        }}
+        keyboardShouldPersistTaps="handled"
+      >
+         
+        <HStack className="justify-between items-center px-4 py-2 bg-background-secondary rounded-xl mb-3">
+          <Button
+            variant="outline"
+            size="sm"
+            className="flex-1 mr-2 rounded-xl"
+            onPress={resetToDefault}
+            isDisabled={selectedFields.length === CLINICAL_DEFAULT_TEMPLATE.length &&
+                       CLINICAL_DEFAULT_TEMPLATE.every(field => selectedFields.includes(field))}
+          >
+            <ButtonIcon as={RotateCcw} className="text-primary-c_light" />
+            <ButtonText className="text-primary-c_light text-xs font-body">Réinitialiser</ButtonText>
+          </Button>
+
+          <Button
+            variant="outline"
+            size="sm"
+            className="flex-1 ml-2 rounded-xl"
+            onPress={clearAll}
+            isDisabled={selectedFields.length === 0}
+          >
+            <ButtonIcon as={Trash2} className="text-red-500" />
+            <ButtonText className="text-red-500 text-xs font-body">Tout vider</ButtonText>
+          </Button>
+        </HStack>
+      
+        {/* Formulaire dans le scroll */}
+        <VStack className="rounded-xl bg-background-secondary p-3">
+          <ScrollView
+            showsVerticalScrollIndicator={false}
+            scrollEnabled={false}
+          
+          >
+            <DynamicFormGenerator
+              schema={formSchema.schema}
+              zodSchema={formSchema.zod as any}
+              ref={formRef}
+              className="p-0 px-0"
+              onChange={() => {}}
+            />
+          </ScrollView>
+        </VStack>
+      </KeyboardAwareScrollView>
+
+      {/* Boutons d'interprétation fixes en bas */}
       {selectedFields.length != 0 && (
-        <HStack className="w-full overflow-hidden rounded-xl">
-          <FakeBlur className="w-full px-8 py-v-4">
+        <HStack className="absolute bottom-0 left-0 right-0 z-10 bg-background-primary">
+          <FakeBlur className="w-full px-4 py-v-2">
             <Button
               className={`h-v-10 w-full rounded-xl ${
                 error ? "bg-red-500" : "bg-primary-c_light"
@@ -224,6 +241,7 @@ export const ClinicalEvaluationPanel: React.FC<
           </FakeBlur>
         </HStack>
       )}
+
       <ClinicalDataFieldSelectorModal
         fields={data}
         isVisible={showSelectionModal}

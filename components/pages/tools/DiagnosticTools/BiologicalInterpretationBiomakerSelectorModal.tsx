@@ -18,7 +18,7 @@ import { HStack } from "@/components/ui/hstack";
 export interface BiologicalInterpretationBiomakerSelectorModalProps {
   selectedBiomarkers: string[];
   biomarkers: BiochemicalReferenceDto[];
-  onSelect: (id: string) => void;
+  onSelect: (code: string) => void;
   isVisible: boolean;
   onClose?: () => void;
 }
@@ -34,11 +34,11 @@ export const BiologicalInterpretationBiomakerSelectorModal: React.FC<
       return (
         <Pressable
           onPress={() => {
-            onSelect(item.id as string);
+            onSelect(item.code as string);
           }}
         >
           <HStack
-            className={`w-full rounded-xl bg-background-secondary p-3 ${selectedBiomarkers.includes(item.id as string) ? "border-[1px] border-primary-c_light/50 bg-primary-c_light/10" : ""}`}
+            className={`w-full rounded-xl bg-background-secondary p-3 ${selectedBiomarkers.includes(item.code as string) ? "border-[1px] border-primary-c_light/50 bg-primary-c_light/10" : ""}`}
           >
             <Text>{item.name}</Text>
           </HStack>
@@ -56,7 +56,7 @@ export const BiologicalInterpretationBiomakerSelectorModal: React.FC<
   }, [isVisible]);
 
   return (
-    <BottomSheetModalProvider>
+  
       <BottomSheetModal
         onDismiss={() => onClose && onClose()}
         snapPoints={["60%"]}
@@ -77,11 +77,11 @@ export const BiologicalInterpretationBiomakerSelectorModal: React.FC<
         <BottomSheetFlatList
           data={biomarkers}
           renderItem={renderItem}
-          keyExtractor={item => item?.name}
+          keyExtractor={(item:any) => item.code}
           showsVerticalScrollIndicator={false}
           contentContainerClassName={"gap-1 pb-v-5"}
         />
       </BottomSheetModal>
-    </BottomSheetModalProvider>
+    
   );
 };

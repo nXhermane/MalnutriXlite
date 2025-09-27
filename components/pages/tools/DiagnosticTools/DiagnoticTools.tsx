@@ -19,11 +19,15 @@ import { FakeBlur } from "@/components/custom/FakeBlur";
 import { StackScreenHeader } from "../../shared";
 import {ClinicalEvaluationScreen as NextClinicalEvaluationScreen} from "./next"
 import { NextGlobalDiagnosticScreen } from "./next/NextGlobalDiagnosticScreen";
+import { BottomSheetModalProvider } from "@gorhom/bottom-sheet";
 const Drawer = createDrawerNavigator();
 
 export function DiagnosticTools() {
   return (
     <VStack className="flex-1">
+      <BottomSheetModalProvider>
+
+     
       <NavigationIndependentTree>
         <Drawer.Navigator
           screenOptions={{
@@ -64,6 +68,7 @@ export function DiagnosticTools() {
           />
         </Drawer.Navigator>
       </NavigationIndependentTree>
+      </BottomSheetModalProvider>
     </VStack>
   );
 }
