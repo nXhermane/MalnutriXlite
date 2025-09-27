@@ -9,7 +9,7 @@ import {
   ButtonSpinner,
   ButtonText,
 } from "@/components/ui/button";
-import { Check, Microscope, Plus, X } from "lucide-react-native";
+import { Check, Microscope, Plus, X, RotateCcw, Trash2 } from "lucide-react-native";
 import { ClinicalDataFieldSelectorModal } from "./ClinicalDataFieldSelectorModal";
 import {
   DynamicFormGenerator,
@@ -26,6 +26,8 @@ import { ClinicalEvaluationResultDto } from "@/core/evaluation/application/dtos/
 import { ClinicalEvaluationResultModal } from "./ClinicalEvaluationResultModal";
 import { NextClinicalDtos } from "@/core/evaluation";
 import { ClinicalInterpretationResultModal } from "./ClinicalInterpretationResultModal";
+import { CLINICAL_DEFAULT_TEMPLATE } from "@/src/constants/ui";
+import { Badge, BadgeText } from "@/components/ui/badge";
 
 export interface ClinicalEvaluationPanelProps {}
 
@@ -41,6 +43,8 @@ export const ClinicalEvaluationPanel: React.FC<
   const {
     selectedFields,
     toggleField,
+    resetToDefault,
+    clearAll,
     isLoading: selectorLoading,
     error: selectorError,
     totalSelected
@@ -123,20 +127,55 @@ export const ClinicalEvaluationPanel: React.FC<
       <VStack className="w-full flex-1 px-4">
         <VStack className="w-full flex-1 pt-5">
           <HStack className="mb-3 w-full items-center justify-between rounded-xl bg-background-secondary p-3">
-            <VStack className="w-[80%]">
-              <Heading className="font-h4 text-lg font-medium text-typography-primary">
-                Ajoutez un champs
-              </Heading>
-              <Text className="font-body text-xs font-normal text-typography-primary_light">
-                Sélectionnez les champs d'évaluation clinique que vous souhaitez
-                remplir pour ce patient afin d'afficher le formulaire.
+            <VStack className="flex-1">
+              <HStack className="items-center justify-between mb-1 gap-10">
+                <Heading className="font-h4 text-lg font-medium text-typography-primary">
+                  Évaluation clinique
+                </Heading>
+                {selectedFields.length === CLINICAL_DEFAULT_TEMPLATE.length && (
+                  <Badge className="bg-green-100 rounded-xl right-0" >
+                    <BadgeText className="text-green-700 text-2xs">Recommandée</BadgeText>
+                  </Badge>
+                )}
+              </HStack>
+              <Text className="font-body text-xs font-normal text-typography-primary_light mb-1">
+                6 signes cliniques essentiels pré-sélectionnés pour l'évaluation nutritionnelle.
+              </Text>
+              <Text className="font-body text-xs font-medium text-primary-c_light">
+                {selectedFields.length} champ(s) sélectionné(s)
               </Text>
             </VStack>
             <Button
-              className="h-fit rounded-full bg-primary-c_light p-0 px-2 py-2"
+              className="h-fit rounded-full bg-primary-c_light p-0 px-2 py-2 ml-3"
               onPress={() => setShowSelectionModal(true)}
             >
               <ButtonIcon as={Plus} className="h-5 w-5 text-white" />
+            </Button>
+          </HStack>
+
+          {/* Barre d'actions intelligente */}
+          <HStack className="justify-between items-center px-4 py-2 bg-background-secondary rounded-xl mb-3">
+            <Button
+              variant="outline"
+              size="sm"
+              className="flex-1 mr-2 rounded-xl"
+              onPress={resetToDefault}
+              isDisabled={selectedFields.length === CLINICAL_DEFAULT_TEMPLATE.length &&
+                         CLINICAL_DEFAULT_TEMPLATE.every(field => selectedFields.includes(field))}
+            >
+              <ButtonIcon as={RotateCcw} className="text-primary-c_light" />
+              <ButtonText className="text-primary-c_light text-xs font-body">Réinitialiser</ButtonText>
+            </Button>
+
+            <Button
+              variant="outline"
+              size="sm"
+              className="flex-1 ml-2 rounded-xl"
+              onPress={clearAll}
+              isDisabled={selectedFields.length === 0}
+            >
+              <ButtonIcon as={Trash2} className="text-red-500" />
+              <ButtonText className="text-red-500 text-xs font-body">Tout vider</ButtonText>
             </Button>
           </HStack>
 
