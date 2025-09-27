@@ -17,7 +17,7 @@ import {
   FormHandler,
   Loading,
 } from "@/components/custom";
-import { useDataFields } from "@/src/hooks";
+import { useDataFields, useClinicalFieldSelector } from "@/src/hooks";
 import { AggregateID } from "@/core/shared";
 import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
 import { useDataFieldForm } from "@/src/hooks/app/useDataFieldForm";
@@ -36,7 +36,16 @@ export const ClinicalEvaluationPanel: React.FC<
     diagnosticServices: { nextClinicalAnalysis },
   } = usePediatricApp();
   const { data, onLoading, error: loadingError, reload } = useDataFields();
-  const [selectedFiels, setSelectedFields] = useState<AggregateID[]>([]);
+
+  // Remplacement de l'ancien état par le hook de sélection intelligente
+  const {
+    selectedFields,
+    toggleField,
+    isLoading: selectorLoading,
+    error: selectorError,
+    totalSelected
+  } = useClinicalFieldSelector();
+
   const [showSelectionModal, setShowSelectionModal] = useState<boolean>(false);
   const [showResultModal, setShowResultModal] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
@@ -47,8 +56,10 @@ export const ClinicalEvaluationPanel: React.FC<
   >([]);
   const [clinicalInterpretationResults, setClinicalInterpretationResults] =
     useState<NextClinicalDtos.ClinicalNutritionalAnalysisDto[]>([]);
+
+  // Filtrage par code au lieu d'ID
   const { formSchema } = useDataFieldForm(
-    data.filter((field) => selectedFiels.includes(field.id)),
+    data.filter((field) => selectedFields.includes(field.code)),
     { withGeneralInfo: true }
   );
   const formRef = useRef<FormHandler<any>>(null);
@@ -132,7 +143,7 @@ export const ClinicalEvaluationPanel: React.FC<
           <VStack className="rounded-xl bg-background-secondary p-3">
             <KeyboardAwareScrollView
               showsVerticalScrollIndicator={false}
-              {...(selectedFiels.length >= 2 && {
+              {...(selectedFields.length >= 2 && {
                 contentContainerClassName: "pb-16",
               })}
             >
@@ -147,7 +158,7 @@ export const ClinicalEvaluationPanel: React.FC<
           </VStack>
         </VStack>
       </VStack>
-      {selectedFiels.length != 0 && (
+      {selectedFields.length != 0 && (
         <HStack className="w-full overflow-hidden rounded-xl">
           <FakeBlur className="w-full px-8 py-v-4">
             <Button
@@ -177,8 +188,8 @@ export const ClinicalEvaluationPanel: React.FC<
       <ClinicalDataFieldSelectorModal
         fields={data}
         isVisible={showSelectionModal}
-        onSelect={(id) => setSelectedFields((prev) => [...prev, id])}
-        selectedFields={selectedFiels}
+        onSelect={(code) => toggleField(code)}
+        selectedFields={selectedFields}
         onClose={() => setShowSelectionModal(false)}
       />
       {/* <ClinicalEvaluationResultModal

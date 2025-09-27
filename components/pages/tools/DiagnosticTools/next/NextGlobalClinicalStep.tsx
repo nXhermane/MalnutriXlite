@@ -27,13 +27,13 @@ export const NextGlobalClinicalStep: React.FC<
 > = () => {
   const { onPrev, onNext, data, error, setData, setError } = useWizardStep();
   const { data: fields, onLoading, error: loadingError, reload } = useDataFields();
-  const [selectedFields, setSelectedFields] = useState<AggregateID[]>(
+  const [selectedFields, setSelectedFields] = useState<string[]>(
     data?.selectedFields || []
   );
   const [showSelectionModal, setShowSelectionModal] = useState<boolean>(false);
 
   const { formSchema } = useDataFieldForm(
-    fields.filter((field) => selectedFields.includes(field.id)),
+    fields.filter((field) => selectedFields.includes(field.code)),
     { withGeneralInfo: false }
   );
   const formRef = useRef<FormHandler<any>>(null);

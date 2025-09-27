@@ -11,9 +11,9 @@ import React, { useCallback, useRef } from "react";
 import colors from "tailwindcss/colors";
 
 export interface ClinicalDataFieldSelectorModalProps {
-  selectedFields: AggregateID[];
+  selectedFields: string[];
   fields: DataFieldReferenceDto[];
-  onSelect: (id: AggregateID) => void;
+  onSelect: (code: string) => void;
   isVisible: boolean;
   onClose?: () => void;
 }
@@ -29,12 +29,12 @@ export const ClinicalDataFieldSelectorModal: React.FC<
       return (
         <Pressable
           onPress={() => {
-            onSelect(item.id as string);
+            onSelect(item.code);
           }}
         >
           <HStack
             className={`w-full rounded-xl bg-background-secondary p-3 ${
-              selectedFields.includes(item.id)
+              selectedFields.includes(item.code)
                 ? "border-[1px] border-primary-c_light/50 bg-primary-c_light/10"
                 : ""
             }`}
