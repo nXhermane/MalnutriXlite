@@ -18,6 +18,7 @@ import { GlobalDiagnosticScreen } from "./GlobalDiagnosticScreen";
 import { FakeBlur } from "@/components/custom/FakeBlur";
 import { StackScreenHeader } from "../../shared";
 import {ClinicalEvaluationScreen as NextClinicalEvaluationScreen} from "./next"
+import { NextGlobalDiagnosticScreen } from "./next/NextGlobalDiagnosticScreen";
 const Drawer = createDrawerNavigator();
 
 export function DiagnosticTools() {
@@ -56,6 +57,10 @@ export function DiagnosticTools() {
           <Drawer.Screen
             name="Évaluation clinique (next)"
             component={NextClinicalEvaluationScreen}
+          />
+          <Drawer.Screen
+            name="Diagnostic Nutritionnel (next)"
+            component={NextGlobalDiagnosticScreen}
           />
         </Drawer.Navigator>
       </NavigationIndependentTree>
