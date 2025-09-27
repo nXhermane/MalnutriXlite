@@ -7,6 +7,7 @@ import {
   GenerateDiagnosticResultRequest,
   GetNutritionalDiagnosticRequest,
   MakeIndependantDiagnosticRequest,
+  MakeNextIndependentDiagnosticRequest,
   UpdatePatientDiagnosticDataRequest,
 } from "../../useCases";
 import {
@@ -39,5 +40,8 @@ export interface INutritionalDiagnosticService {
   ): Promise<AppServiceResponse<NutritionalDiagnosticDto> | Message>;
   makeIndependanteDiagnostic(
     req: MakeIndependantDiagnosticRequest
+  ): Promise<AppServiceResponse<NutritionalAssessmentResultDto> | Message>;
+  makeNextIndependentDiagnostic(
+    req: MakeNextIndependentDiagnosticRequest
   ): Promise<AppServiceResponse<NutritionalAssessmentResultDto> | Message>;
 }

@@ -15,6 +15,8 @@ import {
   GetNutritionalDiagnosticResponse,
   MakeIndependantDiagnosticRequest,
   MakeIndependantDiagnosticResponse,
+  MakeNextIndependentDiagnosticRequest,
+  MakeNextIndependentDiagnosticResponse,
   UpdatePatientDiagnosticDataRequest,
   UpdatePatientDiagnosticDataResponse,
 } from "../useCases";
@@ -57,6 +59,10 @@ export interface NutritionalDiagnosticServiceUseCases {
   makeIndependanteDiagnosticUC: UseCase<
     MakeIndependantDiagnosticRequest,
     MakeIndependantDiagnosticResponse
+  >;
+  makeNextIndependentDiagnosticUC: UseCase<
+    MakeNextIndependentDiagnosticRequest,
+    MakeNextIndependentDiagnosticResponse
   >;
 }
 
@@ -117,6 +123,13 @@ export class NutritionalDiagnosticService
     req: MakeIndependantDiagnosticRequest
   ): Promise<AppServiceResponse<NutritionalAssessmentResultDto> | Message> {
     const res = await this.ucs.makeIndependanteDiagnosticUC.execute(req);
+    if (res.isRight()) return { data: res.value.val };
+    else return new Message("error", JSON.stringify((res.value as any)?.err));
+  }
+  async makeNextIndependentDiagnostic(
+    req: MakeNextIndependentDiagnosticRequest
+  ): Promise<AppServiceResponse<NutritionalAssessmentResultDto> | Message> {
+    const res = await this.ucs.makeNextIndependentDiagnosticUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
     else return new Message("error", JSON.stringify((res.value as any)?.err));
   }

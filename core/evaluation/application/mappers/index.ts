@@ -13,3 +13,4 @@ export * from "./next";
 export * from "./AppetiteTestReferenceMapper";
 export * from "./FormulaFieldReferenceMapper";
 export * from "./NutritionalRiskFactorMapper";
+export * from "./NextNutritionalAssessmentResultMapper";

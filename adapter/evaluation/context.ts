@@ -81,6 +81,7 @@ import {
   CreateIndicatorResponse,
   CreateIndicatorUseCase,
   CreateNutritionalAssessmentResultProps,
+  CreateNextNutritionalAssessmentResultProps,
   CreateNutritionalDiagnosticProps,
   CreateNutritionalDiagnosticRequest,
   CreateNutritionalDiagnosticResponse,
@@ -214,6 +215,7 @@ import {
   INormalizeDataAppService,
   INormalizeAnthropometricDataService,
   INormalizeDataFieldResponseService,
+  INextNutritionalAssessmentService,
   INutritionalAssessmentService,
   INutritionalDiagnosticService,
   INutritionalRiskFactorService,
@@ -245,6 +247,9 @@ import {
   MakeIndependantDiagnosticRequest,
   MakeIndependantDiagnosticResponse,
   MakeIndependantDiagnosticUseCase,
+  MakeNextIndependentDiagnosticRequest,
+  MakeNextIndependentDiagnosticResponse,
+  MakeNextIndependentDiagnosticUseCase,
   MedicalRecordACL,
   NextClinicalAppServices,
   NextClinicalDomain,
@@ -318,6 +323,9 @@ import {
   NormalizeAndFillDefaultDataFieldResponseRequest,
   NormalizeAndFillDefaultDataFieldResponseResponse,
   NormalizeAndFillDefaultDataFieldResponseUseCase,
+  NextNutritionalAssessmentResult,
+  NextNutritionalAssessmentResultMapper,
+  NextNutritionalAssessmentResultFactory,
 } from "@/core/evaluation";
 import {
   AnthropometricMeasurePersistenceDto,
@@ -352,6 +360,7 @@ import {
 } from "./infra/mappers";
 import {
   NutritionalAssessmentService,
+  NextNutritionalAssessmentService,
   PatientDataValidationService,
 } from "@/core/evaluation/domain/core/services";
 import {
@@ -540,6 +549,7 @@ export class DiagnosticContext {
   private readonly clinicalVariableGeneratorService: IClinicalVariableGeneratorService;
   private readonly dataFieldValidationService: DataFieldValidationService;
   private readonly nutritionalAssessmentService: INutritionalAssessmentService;
+  private readonly nextNutritionalAssessmentService: INextNutritionalAssessmentService;
   private readonly normalizeDataFieldResponseService: INormalizeDataFieldResponseService;
   private readonly patientDataValidationService: IPatientDataValidationService;
   private readonly nextClinicalEvaluationService: NextClinicalDomain.IClinicalEvaluationService;
@@ -556,6 +566,10 @@ export class DiagnosticContext {
   private readonly nutritionalAssessmentFactory: Factory<
     CreateNutritionalAssessmentResultProps,
     NutritionalAssessmentResult
+  >;
+  private readonly nextNutritionalAssessmentFactory: Factory<
+    CreateNextNutritionalAssessmentResultProps,
+    NextNutritionalAssessmentResult
   >;
   private readonly nutritionalDiagnosticFactory: Factory<
     CreateNutritionalDiagnosticProps,
@@ -863,6 +877,10 @@ export class DiagnosticContext {
   private readonly makeIndependanteDiagnosticUC: UseCase<
     MakeIndependantDiagnosticRequest,
     MakeIndependantDiagnosticResponse
+  >;
+  private readonly makeNextIndependentDiagnosticUC: UseCase<
+    MakeNextIndependentDiagnosticRequest,
+    MakeNextIndependentDiagnosticResponse
   >;
   private readonly performGlobalVariableUC: UseCase<
     PerformPatientGlobalVariableRequest,
@@ -1260,6 +1278,9 @@ export class DiagnosticContext {
     this.nutritionalAssessmentFactory = new NutritionalAssessmentResultFactory(
       this.idGenerator
     );
+    this.nextNutritionalAssessmentFactory = new NextNutritionalAssessmentResultFactory(
+      this.idGenerator
+    );
     // Services
     this.nutritionalAssessmentService = new NutritionalAssessmentService(
       this.anthroVariableGenerator,
@@ -1270,6 +1291,17 @@ export class DiagnosticContext {
       this.biologicalVariableGeneratorService,
       this.diagnosticRuleRepo,
       this.nutritionalAssessmentFactory
+    );
+    this.nextNutritionalAssessmentService = new NextNutritionalAssessmentService(
+      this.anthroVariableGenerator,
+      this.growthIndicatorService,
+      this.nextClinicalEvaluationService,
+      this.nextClinicalInterpretationService,
+      this.nextClinicalVariableGenertorService,
+      this.biologicalInterpretationService,
+      this.biologicalVariableGeneratorService,
+      this.diagnosticRuleRepo,
+      this.nextNutritionalAssessmentFactory,
     );
     this.patientDataValidationService = new PatientDataValidationService(
       this.anthroValidationService,
@@ -1573,6 +1605,12 @@ export class DiagnosticContext {
       this.nutritionalAssessmentService,
       this.nutritionalAssessmentAppMapper
     );
+    this.makeNextIndependentDiagnosticUC = new MakeNextIndependentDiagnosticUseCase(
+      this.nextNutritionalAssessmentService,
+      this.dataFieldValidationService,
+      this.nextClinicalSignRefRepo,
+      new NextNutritionalAssessmentResultMapper()
+    );
 
     // System Internal UseCase
     this.performGlobalVariableUC = new PerformPatientGlobalVariableUseCase(
@@ -1740,6 +1778,7 @@ export class DiagnosticContext {
       updatePatientDiagnosticDataUC: this.updatePatientDiagnosticDataUC,
       correctDiagnosticResultUC: this.correctDiagnosticUC,
       makeIndependanteDiagnosticUC: this.makeIndependanteDiagnosticUC,
+      makeNextIndependentDiagnosticUC: this.makeNextIndependentDiagnosticUC,
     });
     this.validatePatientMeasurementsAppService =
       new ValidatePatientMeasurementsService({

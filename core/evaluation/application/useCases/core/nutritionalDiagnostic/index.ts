@@ -6,3 +6,4 @@ export * from "./GenerateDiagnosticResult";
 export * from "./Get";
 export * from "./UpdatePatientDiagnosticData";
 export * from "./MakeIndependantDiagnostic";
+export * from "./MakeNextIndependentDiagnostic";
