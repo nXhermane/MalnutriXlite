@@ -44,7 +44,7 @@ export const NextGlobalAnthropometricStep: React.FC<
 
   return (
     <React.Fragment>
-      <VStack className="flex-1 bg-red-500">
+      <VStack className="lex-1">
         <VStack className="bg-background-primary">
           <AnthropometricCalcualtorForm
             formRef={formRef}

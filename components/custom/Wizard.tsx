@@ -20,6 +20,7 @@ import { View, Text as RNText, useColorScheme } from "react-native";
 import { FadeInCardY } from "./motion";
 import { Button, ButtonText } from "../ui/button";
 import { Loading } from "./Loading";
+import { Badge, BadgeText } from "../ui/badge";
 
 interface WizardStepData<T extends {}> {
   stepNumber: string;
@@ -195,6 +196,7 @@ export function Wizard({ children, startStep = 0 }: WizardProps) {
           }
           stepsLength={steps.length}
           currentStepIndex={currentStepIndex}
+          currentStepData={wizardStates[currentStepNumber]?.data}
         />
         <Body
           component={
@@ -216,11 +218,12 @@ interface WizardHeaderProps {
   currentTitle?: string;
   stepsLength: number;
   currentStepIndex: number;
+  currentStepData?: any;
 }
 
 // Optimisation 7: Memoize Header component
 const Header = memo<WizardHeaderProps>(
-  ({ currentTitle, currentStepIndex, stepsLength }) => {
+  ({ currentTitle, currentStepIndex, stepsLength, currentStepData }) => {
     const [isTimeOut, setIsTimeOut] = useState<boolean>(false);
 
     useEffect(() => {
@@ -237,14 +240,28 @@ const Header = memo<WizardHeaderProps>(
         : 0;
     }, [currentStepIndex, stepsLength]);
 
+    // Indicateur subtil de statut (utilise le design system)
+    const hasData = currentStepData && Object.keys(currentStepData).length > 0;
+
     return (
       <VStack>
         <HStack className="h-v-8 w-full items-center justify-between bg-background-secondary px-2">
-          <FadeInCardY trigger={currentStepIndex} delayNumber={0.4}>
-            <Text className="font-body text-sm font-normal text-typography-primary">
-              {currentTitle || (isTimeOut ? "Step not found" : "Loading...")}
-            </Text>
-          </FadeInCardY>
+          <HStack className="items-center flex-1">
+            <FadeInCardY trigger={currentStepIndex} delayNumber={0.4}>
+              <Text className="font-body text-sm font-normal text-typography-primary">
+                {currentTitle || (isTimeOut ? "Step not found" : "Loading...")}
+              </Text>
+            </FadeInCardY>
+            {/* Indicateur de statut subtil */}
+            <Badge
+              action={hasData ? "success" : "muted"}
+              variant="outline"
+              size="sm"
+              className="ml-2"
+            >
+              <BadgeText>{hasData ? "✓" : "○"}</BadgeText>
+            </Badge>
+          </HStack>
 
           <Text className="rounded-full bg-primary-border/5 p-1 px-2 font-light text-xs text-typography-primary_light">
             {`${currentStepIndex + 1}/${stepsLength}`}
