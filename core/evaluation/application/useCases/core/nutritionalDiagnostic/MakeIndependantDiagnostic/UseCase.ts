@@ -6,14 +6,12 @@ import {
   right,
   UseCase,
 } from "@/core/shared";
-import { MakeBiologicalInterpretationRequest } from "../../../biological";
 import { MakeIndependantDiagnosticResponse } from "./Response";
 import { NutritionalAssessmentResultDto } from "../../../../dtos";
 import {
   AnthropometricData,
   BiologicalTestResult,
   ClinicalData,
-  CreateAnthropometricData,
   DAY_IN_YEARS,
   EvaluationContext,
   INutritionalAssessmentService,

@@ -57,7 +57,7 @@ export const GlobalDiagnosticBiologicalStep: React.FC<
       setSelectedBioMarker(data.selectedBioMarker);
     }
   }, [data]);
-  if (onLoading) return <Loading> Chargement... </Loading>;
+  if (onLoading) return <Loading>Chargement...</Loading>;
   return (
     <React.Fragment>
       <VStack className="w-full flex-1 px-4">
