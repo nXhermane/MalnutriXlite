@@ -1,6 +1,6 @@
 import { VStack } from "@/components/ui/vstack";
-import { Wizard, WizardStepProps } from "@/components/custom/Wizard";
-import React, { Suspense, lazy } from "react";
+import { Wizard, WizardRef, WizardStepProps } from "@/components/custom/Wizard";
+import React, { Suspense, lazy, useRef } from "react";
 import { Loading } from "@/components/custom/Loading";
 
 // Lazy loading des steps pour améliorer les performances
@@ -56,9 +56,10 @@ export const NEXT_GLOBAL_DIAGNOSTIC_WORKFLOW: Record<string, WizardStepProps> = 
 };
 
 export function NextGlobalDiagnosticScreen() {
+  const wizardRef = useRef<WizardRef>(null);
   return (
     <VStack className="flex-1 bg-background-primary">
-      <Wizard startStep={1}>
+      <Wizard startStep={1} ref={wizardRef}>
         {Object.values(NEXT_GLOBAL_DIAGNOSTIC_WORKFLOW).map(step => (
           <Wizard.Step key={step.stepNumber} {...step} />
         ))}
