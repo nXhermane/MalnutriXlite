@@ -24,9 +24,7 @@ import { Divider } from "@/components/ui/divider";
 
 export interface NextGlobalResultProps {}
 
-export const NextGlobalResult: React.FC<
-  NextGlobalResultProps
-> = ({}) => {
+export const NextGlobalResult: React.FC<NextGlobalResultProps> = ({}) => {
   const toast = useToast();
   const {
     diagnosticServices: { nutritionalDiagnostic },
@@ -35,58 +33,77 @@ export const NextGlobalResult: React.FC<
   const { wizardStates } = useWizard();
   const [diagnosticResult, setDiagnosticResult] =
     useState<NutritionalAssessmentResultDto | null>(null);
-
-  useEffect(() => {
-    onNext(async e => {
-      setData(null);
-      setError(null);
-      setDiagnosticResult(null);
-      e.preventDefault();
-      const context = wizardStates[1].data.data.context;
-      const anthropometricData = wizardStates[1].data.data.anthropometricData;
-      const clinicalData = wizardStates[2].data.data; // DataFieldResponse[]
-      const biologicalData = wizardStates[3].data.data;
-      if (context && anthropometricData && clinicalData && biologicalData) {
-        console.log(anthropometricData)
-        const result = await nutritionalDiagnostic.makeNextIndependentDiagnostic({
-          context,
-          anthropometric: anthropometricData,
-          clinical: clinicalData, // DataFieldResponse[]
-          biological: biologicalData,
-        });
-        if ("data" in result) {
-          setDiagnosticResult(result.data);
-        } else {
-          setError(JSON.parse(result.content));
-          toast.show(
-            "Error",
-            "Erreur lors de l'analyse",
-            JSON.parse(result.content)
-          );
-        }
+  const [onAnalysis, setOnAnalisis] = useState<boolean>(true);
+  const handlePerformDiagnostic = async () => {
+    setOnAnalisis(true);
+    setData(null);
+    setError(null);
+    setDiagnosticResult(null);
+    const context = wizardStates[1].data.data.context;
+    const anthropometricData = wizardStates[1].data.data.anthropometricData;
+    const clinicalData = wizardStates[2].data.data; // DataFieldResponse[]
+    const biologicalData = wizardStates[3].data.data;
+    if (context && anthropometricData && clinicalData && biologicalData) {
+      const result = await nutritionalDiagnostic.makeNextIndependentDiagnostic({
+        context,
+        anthropometric: anthropometricData,
+        clinical: clinicalData, // DataFieldResponse[]
+        biological: biologicalData,
+      });
+      if ("data" in result) {
+        setDiagnosticResult(result.data);
       } else {
-        console.error("Something wrong!");
-        setError("Something wrongs!");
+        setError(JSON.parse(result.content));
+        toast.show(
+          "Error",
+          "Erreur lors de l'analyse",
+          JSON.parse(result.content)
+        );
       }
+    } else {
+      console.error("Something wrong!");
+      setError("Something wrongs!");
+    }
+    setOnAnalisis(false);
+  };
+  useEffect(() => {
+    // Exécuter le diagnostic lors du montage du composant
+    handlePerformDiagnostic();
+
+    onNext(async (e) => {
     });
-    onPrev(e => {});
+    onPrev((e) => {});
   }, []);
   return (
-    <ScrollView showsVerticalScrollIndicator={false} className="flex-1">
+    <ScrollView showsVerticalScrollIndicator={false} className="flex-1 ">
       <VStack className="flex-1">
-        {diagnosticResult ? (
+        {diagnosticResult === null && <Center className="flex-1">
+          <Loading
+            state={onAnalysis ? "loading" : error ? "error" : "empty"}
+            onReload={handlePerformDiagnostic}
+            reloadText="Relancer l'analyse"
+          >
+            {onAnalysis && !error && "Analyse nutritionnel en cours"}
+            {error &&
+              (typeof error === "string"
+                ? error
+                : "Une erreur s'est produite lors de l'analyse")}
+          </Loading>
+        </Center> }
+         {diagnosticResult != null &&
+          // Résultats disponibles
           <VStack>
             <VStack className="pt-8">
               <VStack className="px-4 pb-v-4">
                 <Heading className="font-h4 text-lg font-medium text-typography-primary">
-                  Diagnostic Nutritionnel (Next)
+                  Diagnostic Nutritionnel
                 </Heading>
                 <Text className="font-body text-xs font-normal text-typography-primary_light">
-                  Analyse complète anthropométrique, clinique et biologique (nouvelle version)
+                  Analyse complète anthropométrique, clinique et biologique
                 </Text>
               </VStack>
               <VStack className="gap-2 px-4">
-                {diagnosticResult.globalDiagnostics.map(item => (
+                {diagnosticResult.globalDiagnostics.map((item) => (
                   <GlobalDiagnosticResultCard key={item.code} results={item} />
                 ))}
               </VStack>
@@ -101,13 +118,7 @@ export const NextGlobalResult: React.FC<
               results={diagnosticResult.biologicalInterpretation}
             />
           </VStack>
-        ) : (
-          <Center className="flex-grow pt-8">
-            <Text className="text-center font-body text-sm text-typography-primary">
-              Analyser afin d'avoir le Diagnostic Nutritionnel (Next)
-            </Text>
-          </Center>
-        )}
+      }
       </VStack>
     </ScrollView>
   );
@@ -142,10 +153,18 @@ export const GlobalDiagnosticResultCard: React.FC<
             </Heading>
           </VStack>
           <Badge
-            className={`rounded-full py-0 ${GLOBAL_DIAGNOSTIC_UI_INDICATOR[results.code as keyof typeof GLOBAL_DIAGNOSTIC_UI_INDICATOR]?.color}`}
+            className={`rounded-full py-0 ${
+              GLOBAL_DIAGNOSTIC_UI_INDICATOR[
+                results.code as keyof typeof GLOBAL_DIAGNOSTIC_UI_INDICATOR
+              ]?.color
+            }`}
           >
             <BadgeText
-              className={`text-right font-body text-xs font-normal ${GLOBAL_DIAGNOSTIC_UI_INDICATOR[results.code as keyof typeof GLOBAL_DIAGNOSTIC_UI_INDICATOR]?.textColor}`}
+              className={`text-right font-body text-xs font-normal ${
+                GLOBAL_DIAGNOSTIC_UI_INDICATOR[
+                  results.code as keyof typeof GLOBAL_DIAGNOSTIC_UI_INDICATOR
+                ]?.textColor
+              }`}
             >
               {
                 GLOBAL_DIAGNOSTIC_UI_INDICATOR[
@@ -161,7 +180,7 @@ export const GlobalDiagnosticResultCard: React.FC<
             Critères utilisés
           </Heading>
           <VStack className="mt-2 rounded-xl border-[0.5px] border-primary-border/5 p-2">
-            {results.criteriaUsed.map(item => (
+            {results.criteriaUsed.map((item) => (
               <Text
                 key={item}
                 className="font-light_italic text-xs text-typography-primary dark:text-typography-primary_light"

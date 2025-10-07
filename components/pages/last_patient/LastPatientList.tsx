@@ -55,8 +55,8 @@ export const LastPatientList: React.FC<LastPatientListProps> = ({
             onPress={() => {
               if (!item.id) return;
               router.navigate({
-                pathname: "/(screens)/patient_detail/[id]",
-                params: { id: item.id as string },
+                pathname:  "/(screens)/[patientId]",
+                params: { patientId: item.id as string },
               });
             }}
           />

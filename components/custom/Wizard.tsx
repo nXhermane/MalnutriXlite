@@ -161,8 +161,11 @@ export interface WizardRef {
 const WizardBase = forwardRef<WizardRef, WizardProps>(
   ({ children, startStep = 0 }, ref) => {
     const [wizardStates, dispatch] = useReducer(wizardReducer, {});
-    const [currentStepNumber, setCurrentStepNumber] = useState<number>(startStep);
-    const [dataSubscribers, setDataSubscribers] = useState(new Set<(data: any) => void>());
+    const [currentStepNumber, setCurrentStepNumber] =
+      useState<number>(startStep);
+    const [dataSubscribers, setDataSubscribers] = useState(
+      new Set<(data: any) => void>()
+    );
 
     // Optimisation : Pré-calculer les steps et l'index pour useImperativeHandle
     const steps = useMemo(() => {
@@ -181,166 +184,192 @@ const WizardBase = forwardRef<WizardRef, WizardProps>(
     }, [children]);
 
     const currentStepIndex = useMemo(() => {
-      return steps.findIndex(step => step.props.stepNumber === currentStepNumber);
+      return steps.findIndex(
+        (step) => step.props.stepNumber === currentStepNumber
+      );
     }, [steps, currentStepNumber]);
 
     // Fonction pour notifier les subscribers des changements de données
-    const notifyDataSubscribers = useCallback((data: any) => {
-      dataSubscribers.forEach(callback => {
-        try {
-          callback(data);
-        } catch (error) {
-          console.error('Error in wizard data subscriber:', error);
-        }
-      });
-    }, [dataSubscribers]);
+    const notifyDataSubscribers = useCallback(
+      (data: any) => {
+        dataSubscribers.forEach((callback) => {
+          try {
+            callback(data);
+          } catch (error) {
+            console.error("Error in wizard data subscriber:", error);
+          }
+        });
+      },
+      [dataSubscribers]
+    );
 
     // useImperativeHandle pour exposer les méthodes via ref
-    useImperativeHandle(ref, () => ({
-      // Méthodes de données (existantes)
-      getWizardData: (stepNumber?: number) => {
-        if (stepNumber !== undefined) {
-          return wizardStates[stepNumber]?.data || null;
-        }
-        return Object.fromEntries(
-          Object.entries(wizardStates).map(([step, data]) => [step, data.data])
-        );
-      },
+    useImperativeHandle(
+      ref,
+      () => ({
+        // Méthodes de données (existantes)
+        getWizardData: (stepNumber?: number) => {
+          if (stepNumber !== undefined) {
+            return wizardStates[stepNumber]?.data || null;
+          }
+          return Object.fromEntries(
+            Object.entries(wizardStates).map(([step, data]) => [
+              step,
+              data.data,
+            ])
+          );
+        },
 
-      getCurrentStep: () => currentStepNumber,
+        getCurrentStep: () => currentStepNumber,
 
-      getAllStepsData: () => {
-        return Object.fromEntries(
-          Object.entries(wizardStates).map(([step, data]) => [step, data.data])
-        );
-      },
+        getAllStepsData: () => {
+          return Object.fromEntries(
+            Object.entries(wizardStates).map(([step, data]) => [
+              step,
+              data.data,
+            ])
+          );
+        },
 
-      subscribeToDataChanges: (callback: (data: any) => void) => {
-        setDataSubscribers(prev => new Set([...prev, callback]));
-        return () => {
-          setDataSubscribers(prev => {
-            const newSet = new Set(prev);
-            newSet.delete(callback);
-            return newSet;
-          });
-        };
-      },
+        subscribeToDataChanges: (callback: (data: any) => void) => {
+          setDataSubscribers((prev) => new Set([...prev, callback]));
+          return () => {
+            setDataSubscribers((prev) => {
+              const newSet = new Set(prev);
+              newSet.delete(callback);
+              return newSet;
+            });
+          };
+        },
 
-      getStepError: (stepNumber: number) => {
-        return wizardStates[stepNumber]?.error || null;
-      },
+        getStepError: (stepNumber: number) => {
+          return wizardStates[stepNumber]?.error || null;
+        },
 
-      // Méthodes de navigation (nouvelles)
-      next: async () => {
-        const currentStep = wizardStates[currentStepNumber];
-        if (!currentStep?.onNext) return false;
+        // Méthodes de navigation (nouvelles)
+        next: async () => {
+          const currentStep = wizardStates[currentStepNumber];
+          if (!currentStep?.onNext) return false;
 
-        try {
-          await currentStep.onNext();
-          return true;
-        } catch {
+          try {
+            await currentStep.onNext();
+            return true;
+          } catch {
+            return false;
+          }
+        },
+
+        prev: async () => {
+          const currentStep = wizardStates[currentStepNumber];
+          if (!currentStep?.onPrev) return false;
+
+          try {
+            await currentStep.onPrev();
+            return true;
+          } catch {
+            return false;
+          }
+        },
+
+        goTo: async (stepNumber: number) => {
+          const stepsNumbers = steps.map((step) => step.props.stepNumber);
+          if (stepsNumbers.includes(stepNumber)) {
+            // Simule la navigation via la logique interne
+            // Pour goTo, on peut directement changer l'étape sans callback
+            setCurrentStepNumber(stepNumber);
+            return true;
+          }
           return false;
-        }
-      },
+        },
 
-      prev: async () => {
-        const currentStep = wizardStates[currentStepNumber];
-        if (!currentStep?.onPrev) return false;
+        canGoNext: () => {
+          const nextIndex = currentStepIndex + 1;
+          return nextIndex >= 0 && nextIndex < steps.length;
+        },
 
-        try {
-          await currentStep.onPrev();
-          return true;
-        } catch {
-          return false;
-        }
-      },
+        canGoPrev: () => {
+          return currentStepIndex > 0;
+        },
 
-      goTo: async (stepNumber: number) => {
-        const stepsNumbers = steps.map(step => step.props.stepNumber);
+        isFirstStep: () => {
+          return currentStepIndex === 0;
+        },
+
+        isLastStep: () => {
+          return currentStepIndex === steps.length - 1;
+        },
+
+        getStepCount: () => {
+          return steps.length;
+        },
+      }),
+      [
+        wizardStates,
+        currentStepNumber,
+        dataSubscribers,
+        steps,
+        currentStepIndex,
+      ]
+    );
+
+    // Optimisation 5: Memoize changeStepNumber avec les bonnes dépendances
+    const changeStepNumber = useCallback(
+      (stepNumber: number) => {
+        const stepsNumbers = steps.map((step) => step.props.stepNumber);
         if (stepsNumbers.includes(stepNumber)) {
-          // Simule la navigation via la logique interne
-          // Pour goTo, on peut directement changer l'étape sans callback
           setCurrentStepNumber(stepNumber);
-          return true;
         }
-        return false;
       },
+      [steps]
+    );
 
-      canGoNext: () => {
-        const nextIndex = currentStepIndex + 1;
-        return nextIndex >= 0 && nextIndex < steps.length;
-      },
+    // Optimisation 6: Memoize context value
+    const contextValue = useMemo(
+      () => ({
+        changeStepNumber,
+        wizardStateDispatcher: dispatch,
+        wizardStates,
+        currentStepNumber,
+        currentStepIndex,
+      }),
+      [changeStepNumber, wizardStates, currentStepNumber, currentStepIndex]
+    );
 
-      canGoPrev: () => {
-        return currentStepIndex > 0;
-      },
-
-      isFirstStep: () => {
-        return currentStepIndex === 0;
-      },
-
-      isLastStep: () => {
-        return currentStepIndex === steps.length - 1;
-      },
-
-      getStepCount: () => {
-        return steps.length;
-      }
-    }), [wizardStates, currentStepNumber, dataSubscribers, steps, currentStepIndex]);
-
-
-
-  // Optimisation 5: Memoize changeStepNumber avec les bonnes dépendances
-  const changeStepNumber = useCallback(
-    (stepNumber: number) => {
-      const stepsNumbers = steps.map(step => step.props.stepNumber);
-      if (stepsNumbers.includes(stepNumber)) {
-        setCurrentStepNumber(stepNumber);
-      }
-    },
-    [steps]
-  );
-
-  // Optimisation 6: Memoize context value
-  const contextValue = useMemo(
-    () => ({
-      changeStepNumber,
-      wizardStateDispatcher: dispatch,
-      wizardStates,
-      currentStepNumber,
-      currentStepIndex,
-    }),
-    [changeStepNumber, wizardStates, currentStepNumber, currentStepIndex]
-  );
-
-  return (
-    <WizardContext.Provider value={contextValue}>
-      <VStack className="flex-1">
-        <Header
-          currentTitle={
-            currentStepIndex !== -1
-              ? steps[currentStepIndex].props.label
-              : undefined
-          }
-          stepsLength={steps.length}
-          currentStepIndex={currentStepIndex}
-          currentStepData={wizardStates[currentStepNumber]?.data}
-        />
-        <Body
-          component={
-            currentStepIndex !== -1 ? steps[currentStepIndex] : undefined
-          }
-        />
-        <Footer
-          isStart={startStep === currentStepNumber}
-          currentStepNumber={currentStepNumber}
-          currentStepIndex={currentStepIndex}
-          steps={steps}
-        />
-      </VStack>
-    </WizardContext.Provider>
-  );
-})
+    return (
+      <WizardContext.Provider value={contextValue}>
+        <VStack className="flex-1">
+          {!steps[currentStepIndex].props?.hideHeader && (
+            <Header
+              currentTitle={
+                currentStepIndex !== -1
+                  ? steps[currentStepIndex].props.label
+                  : undefined
+              }
+              stepsLength={steps.length}
+              currentStepIndex={currentStepIndex}
+              currentStepData={wizardStates[currentStepNumber]?.data}
+            />
+          )}
+          <Body
+            component={
+              currentStepIndex !== -1 ? steps[currentStepIndex] : undefined
+            }
+          />
+          {!steps[currentStepIndex].props?.hideFooter && (
+            <Footer
+              isStart={startStep === currentStepNumber}
+              currentStepNumber={currentStepNumber}
+              currentStepIndex={currentStepIndex}
+              steps={steps}
+              hideNextBtn={steps[currentStepIndex].props?.hideNextBtn}
+              hidePrevBtn={steps[currentStepIndex].props?.hidePrevBtn}
+            />
+          )}
+        </VStack>
+      </WizardContext.Provider>
+    );
+  }
+);
 
 interface WizardHeaderProps {
   currentTitle?: string;
@@ -466,11 +495,20 @@ export interface WizardFooterProps {
   currentStepNumber: number;
   currentStepIndex: number;
   steps: ReactElement<WizardStepProps>[];
+  hideNextBtn?: boolean;
+  hidePrevBtn?: boolean;
 }
 
 // Optimisation 11: Memoize Footer component et utilise le context
 const Footer = memo<WizardFooterProps>(
-  ({ isStart = false, currentStepNumber, currentStepIndex, steps }) => {
+  ({
+    isStart = false,
+    currentStepNumber,
+    currentStepIndex,
+    steps,
+    hideNextBtn = false,
+    hidePrevBtn = false,
+  }) => {
     const { wizardStates } = useWizard();
 
     const currentStep = wizardStates[currentStepNumber];
@@ -491,7 +529,7 @@ const Footer = memo<WizardFooterProps>(
 
     return (
       <HStack className="justify-between gap-2 px-4 py-v-2">
-        {!isStart && (
+        {!isStart && !hidePrevBtn && (
           <Button
             variant="outline"
             className="flex-grow rounded-xl border-[0.5px] border-primary-border/5 bg-primary-c_light/20"
@@ -502,14 +540,18 @@ const Footer = memo<WizardFooterProps>(
             </ButtonText>
           </Button>
         )}
-        <Button
-          className={`flex-grow rounded-xl ${hasError ? "bg-red-500" : "bg-primary-c_light"}`}
-          onPress={onNext}
-        >
-          <ButtonText className="font-h4 text-base font-medium text-white data-[active=true]:text-primary-c_light">
-            {nextBtnLabel}
-          </ButtonText>
-        </Button>
+        {!hideNextBtn && (
+          <Button
+            className={`flex-grow rounded-xl ${
+              hasError ? "bg-red-500" : "bg-primary-c_light"
+            }`}
+            onPress={onNext}
+          >
+            <ButtonText className="font-h4 text-base font-medium text-white data-[active=true]:text-primary-c_light">
+              {nextBtnLabel}
+            </ButtonText>
+          </Button>
+        )}
       </HStack>
     );
   }
@@ -546,6 +588,10 @@ export interface WizardStepProps extends PropsWithChildren {
   prevStepNumber?: number;
   nextBtnLabel?: string;
   prevBtnLabel?: string;
+  hidePrevBtn?: boolean;
+  hideNextBtn?: boolean;
+  hideFooter?: boolean;
+  hideHeader?: boolean;
 }
 
 const Step: React.FC<WizardStepProps> = ({
@@ -654,7 +700,9 @@ const Step: React.FC<WizardStepProps> = ({
 };
 
 // Créer le composant Wizard avec forwardRef et les propriétés statiques
-const Wizard = WizardBase as React.ForwardRefExoticComponent<WizardProps & React.RefAttributes<WizardRef>> & {
+const Wizard = WizardBase as React.ForwardRefExoticComponent<
+  WizardProps & React.RefAttributes<WizardRef>
+> & {
   Step: typeof Step;
 };
 

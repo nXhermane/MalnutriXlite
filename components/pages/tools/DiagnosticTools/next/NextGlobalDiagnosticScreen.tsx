@@ -39,7 +39,7 @@ export const NEXT_GLOBAL_DIAGNOSTIC_WORKFLOW: Record<string, WizardStepProps> = 
         <NextGlobalBiologicalStep />
       </Suspense>
     ),
-    nextBtnLabel: "Suivante",
+    nextBtnLabel: "Analyser",
     prevBtnLabel: "Précedente",
   },
   step4: {
@@ -50,6 +50,7 @@ export const NEXT_GLOBAL_DIAGNOSTIC_WORKFLOW: Record<string, WizardStepProps> = 
         <NextGlobalResult />
       </Suspense>
     ),
+    hideNextBtn: true,
     nextBtnLabel: "Analyser",
     prevBtnLabel: "Précedente",
   },

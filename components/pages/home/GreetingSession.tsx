@@ -1,4 +1,3 @@
-import { SyncButton } from "@/components/custom";
 import { Heading } from "@/components/ui/heading";
 import { Text } from "@/components/ui/text";
 import { VStack } from "@/components/ui/vstack";
@@ -26,9 +25,6 @@ export function GreetingSession() {
       >
         Diagnostic nutritionnel pédiatrique
       </Text>
-      <SyncButton  onSyncComplete={(result: any) => {
-        console.log(result)
-      }}/>
     </VStack>
   );
 }
