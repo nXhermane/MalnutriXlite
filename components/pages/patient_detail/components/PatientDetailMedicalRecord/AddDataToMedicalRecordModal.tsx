@@ -47,17 +47,17 @@ export const AddDataToMedicalRecordModal: React.FC<
         backgroundColor:
           colorMode === "light" ? colors.gray["300"] : colors.gray["500"],
       }}
-      handleComponent={props => <BottomSheetDragIndicator {...props} />}
-      backdropComponent={props => (
+      handleComponent={(props) => <BottomSheetDragIndicator {...props} />}
+      enableDynamicSizing={false}
+      backdropComponent={(props) => (
         <BottomSheetBackdrop
           {...props}
-          style={{
-            width: "100%",
-            height: "100%",
-          }}
+          opacity={0.5} // Changez cette valeur (0 à 1)
+          appearsOnIndex={0}
+          disappearsOnIndex={-1}
         />
       )}
-      backgroundComponent={props => {
+      backgroundComponent={(props) => {
         return (
           <VStack {...props} className="rounded-2xl bg-background-primary" />
         );

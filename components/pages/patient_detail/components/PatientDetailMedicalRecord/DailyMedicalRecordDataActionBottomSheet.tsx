@@ -2,11 +2,12 @@ import { BottomSheetDragIndicator } from "@/components/ui/bottomsheet";
 import { VStack } from "@/components/ui/vstack";
 import { MedicalRecordDto } from "@/core/medical_record";
 import { useUI } from "@/src/context";
-import { BottomSheetModal } from "@gorhom/bottom-sheet";
+import { BottomSheetBackdrop, BottomSheetModal } from "@gorhom/bottom-sheet";
 import React from "react";
 import colors from "tailwindcss/colors";
 import { DailyMedicalRecordDataAction } from "./DailyMedicalRecordDataAction";
 import { DailyMedicalRecordDataActionModalContext } from "@/src/context/pages";
+
 export type MedicalRecordDataType =
   | {
       tag: "anthropometric";
@@ -54,10 +55,19 @@ export const DailyMedicalRecordDataActionModal: React.FC<
       handleComponent={props => <BottomSheetDragIndicator {...props} />}
       backgroundComponent={props => {
         return (
-          <VStack {...props} className="rounded-2xl bg-background-secondary" />
+          <VStack {...props} className="rounded-3xl bg-background-secondary" />
         );
       }}
       enablePanDownToClose={true}
+       enableDynamicSizing={false}
+      backdropComponent={(props) => (
+        <BottomSheetBackdrop
+          {...props}
+          opacity={0.5} // Changez cette valeur (0 à 1)
+          appearsOnIndex={0}
+          disappearsOnIndex={-1}
+        />
+      )}
     >
       <DailyMedicalRecordDataActionModalContext.Provider
         value={{ close: onClose }}

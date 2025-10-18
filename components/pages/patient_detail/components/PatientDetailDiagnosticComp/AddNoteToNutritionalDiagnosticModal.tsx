@@ -1,23 +1,23 @@
+import { usePediatricApp } from "@/adapter";
+import { FormField } from "@/components/custom/FormField";
 import { BottomSheetDragIndicator } from "@/components/ui/bottomsheet";
-import { VStack } from "@/components/ui/vstack";
-import { useUI } from "@/src/context";
-import {
-  BottomSheetBackdrop,
-  BottomSheetModal,
-  BottomSheetScrollView,
-} from "@gorhom/bottom-sheet";
-import React, { useRef, useState } from "react";
-import colors from "tailwindcss/colors";
+import { Button, ButtonIcon, ButtonText } from "@/components/ui/button";
 import { HStack } from "@/components/ui/hstack";
 import { Text } from "@/components/ui/text";
-import { FormField } from "@/components/custom/FormField";
-import { Button, ButtonIcon, ButtonText } from "@/components/ui/button";
-import { Save } from "lucide-react-native";
-import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
-import { usePediatricApp } from "@/adapter";
+import { VStack } from "@/components/ui/vstack";
 import { Guard } from "@/core/shared";
+import { useUI } from "@/src/context";
 import { usePatientDetail } from "@/src/context/pages";
 import { uiBus } from "@/uiBus";
+import {
+    BottomSheetBackdrop,
+    BottomSheetModal,
+    BottomSheetScrollView,
+} from "@gorhom/bottom-sheet";
+import { Save } from "lucide-react-native";
+import React, { useRef, useState } from "react";
+import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
+import colors from "tailwindcss/colors";
 
 export interface AddNoteToNutritionalDiagnosticModalProps {
   isVisible?: boolean;
@@ -28,7 +28,7 @@ export const AddNoteToNutritionalDiagnosticModal: React.FC<
   AddNoteToNutritionalDiagnosticModalProps
 > = ({ isVisible = false, onClose = () => void 0 }) => {
   const {
-    diagnosticServices: { nutritionalDiagnostic },
+    evaluationServices: { nutritionalDiagnostic },
   } = usePediatricApp();
   const { patient } = usePatientDetail();
   const { colorMode } = useUI();

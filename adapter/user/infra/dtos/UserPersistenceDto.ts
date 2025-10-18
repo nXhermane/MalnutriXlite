@@ -22,7 +22,7 @@ export interface UserPreferencesPersistenceDto extends EntityPersistenceDto {
 export interface UserPersistenceDto extends EntityPersistenceDto {
   email: string;
   fullName: string;
-  googleId: string;
+  firebaseId: string;
   lastLoginAt: string;
   profile?: UserProfilePersistenceDto;
   preferences: UserPreferencesPersistenceDto;

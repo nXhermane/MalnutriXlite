@@ -17,23 +17,25 @@ export function useOrdoredMedicalRecordDataByDay(
   );
 
   const iterateAndGroupByDate = useMemo(() => {
-    return <T extends { recordedAt: string }>(
+    return <T extends { recordedAt: string,updatedAt: string }>(
       accumulator: { [date: string]: MedicalRecordDataOrdoredByDay[number] },
       dataArray: T[],
       key: keyof Omit<MedicalRecordDataOrdoredByDay[number], "recordDate">
     ) => {
-      for (const item of dataArray) {
-        const date = item.recordedAt;
-        if (!accumulator[date]) {
-          accumulator[date] = {
-            recordDate: new Date(date),
+      const filteredDataArray = dataArray.sort((a,b) => new Date(a.updatedAt).getTime() - new Date(b.updatedAt).getTime()); 
+      for (const item of filteredDataArray) {
+        const date = new Date(item.recordedAt);
+       const composedDate = `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}`;
+        if (!accumulator[composedDate]) {
+          accumulator[composedDate] = {
+            recordDate: new Date(composedDate),
             anthrop: [],
             clinical: [],
             biological: [],
             complication: [],
           };
         }
-        accumulator[date][key].push(item as any);
+        accumulator[composedDate][key].push(item as any);
       }
     };
   }, []);

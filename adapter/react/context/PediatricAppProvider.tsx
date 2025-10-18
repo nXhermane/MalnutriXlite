@@ -1,24 +1,30 @@
-import { IEventBus } from "@shared";
-import React, { ReactNode, useState } from "react";
-import { DiagnosticContext } from "../../evaluation";
-import { MedicalRecordAcls, MedicalRecordContext } from "../../medical_record";
-import { NutritionCareContext } from "../../nutrition_care";
-import { PatientContext } from "../../patient";
-import { IndexedDBConnection } from "../../shared";
-import { UnitContext } from "../../units";
-import {
-  PediatricAppContextType,
-  PediatricAppContext,
-} from "./PediatricAppContext";
-import { SQLiteDatabase } from "expo-sqlite";
 import { ReminderContext } from "@/adapter/reminders";
-import { PatientACLImpl } from "@/core/sharedAcl";
 import {
   ClinicalSignDataInterpretationACL,
   MeasurementValidationACLImpl,
   NormalizeAnthropomericDataACL,
   NormalizeDataFieldResponseACl,
 } from "@/core/medical_record";
+import { PatientACLImpl } from "@/core/sharedAcl";
+import { IEventBus } from "@shared";
+import { SQLiteDatabase } from "expo-sqlite";
+import React, { ReactNode, useState } from "react";
+import { EvaluationContext } from "../../evaluation";
+import { MedicalRecordAcls, MedicalRecordContext } from "../../medical_record";
+import { NutritionCareContext } from "../../nutrition_care";
+import { PatientContext } from "../../patient";
+import { IndexedDBConnection } from "../../shared";
+import { UnitContext } from "../../units";
+import { UserContext } from "../../user";
+import {
+  PediatricAppContext,
+  PediatricAppContextType,
+} from "./PediatricAppContext";
+import {
+  NextMedicalRecordAcls,
+  NextMedicalRecordContext,
+} from "@/adapter/medical_record/next";
+import * as NextMedicalRecordAcl from "@/adapter/medical_record/next/acl";
 
 interface PediatricAppProviderProps {
   children: ReactNode;
@@ -42,7 +48,7 @@ export const PediatricAppProvider: React.FC<PediatricAppProviderProps> = ({
     const initPediatricApp = () => {
       // Initialize all bounded contexts
       // NOTE: ici on utilise la technique d'injection différée donc faite attention
-      const diagnosticContext = DiagnosticContext.init(
+      const evaluationContext = EvaluationContext.init(
         dbConnection,
         expo,
         eventBus
@@ -55,24 +61,45 @@ export const PediatricAppProvider: React.FC<PediatricAppProviderProps> = ({
         expo,
         eventBus
       );
+      const nextMedicalRecordContext = NextMedicalRecordContext.init(
+        dbConnection,
+        expo,
+        eventBus
+      );
 
       const medicalRecordAcls: MedicalRecordAcls = {
         patientAcl: new PatientACLImpl(patientContext.getService()),
         clinicalSignDataInterpreterACL: new ClinicalSignDataInterpretationACL(
-          diagnosticContext.getMakeClinicalSignDataInterpretationService()
+          evaluationContext.getMakeClinicalSignDataInterpretationService()
         ),
         measurementACl: new MeasurementValidationACLImpl(
-          diagnosticContext.getValidatePatientMeasurementsService()
+          evaluationContext.getValidatePatientMeasurementsService()
         ),
         normalizeAnthropometricDataACL: new NormalizeAnthropomericDataACL(
-          diagnosticContext.getNormalizeDataService()
+          evaluationContext.getNormalizeDataService()
         ),
         normalizeAndFillDataFieldResponseACL: new NormalizeDataFieldResponseACl(
-          diagnosticContext.getNormalizeDataService()
+          evaluationContext.getNormalizeDataService()
         ),
-        evaluateAppetiteTestService: diagnosticContext.getAppetiteTest()
+        evaluateAppetiteTestService: evaluationContext.getAppetiteTest(),
       };
       medicalRecordContext.setAcls(medicalRecordAcls);
+      const nextMedicalRecordAcls: NextMedicalRecordAcls = {
+        evaluateAppetiteTestService: evaluationContext.getAppetiteTest(),
+        measurementValidationACL:
+          new NextMedicalRecordAcl.MeasurementValidationACLImpl(
+            evaluationContext.getValidatePatientMeasurementsService()
+          ),
+        normalizeAnthropometricDataACL:
+          new NextMedicalRecordAcl.NormalizeAnthropometricDataACL(
+            evaluationContext.getNormalizeDataService()
+          ),
+        normalizeDataFieldResponseACL:
+          new NextMedicalRecordAcl.NormalizeDataFieldResponseACL(
+            evaluationContext.getNormalizeDataService()
+          ),
+      };
+      nextMedicalRecordContext.setAcls(nextMedicalRecordAcls);
       const nutritionCareContext = NutritionCareContext.init(
         dbConnection,
         expo,
@@ -84,48 +111,48 @@ export const PediatricAppProvider: React.FC<PediatricAppProviderProps> = ({
         expo,
         eventBus
       );
-
+      const userContext = UserContext.init(dbConnection, expo, eventBus, {});
       const value: PediatricAppContextType = {
         // Get services from Patient BC
         patientService: patientContext.getService(),
 
         // Get services from Diagnostic BC
-        diagnosticServices: {
+        evaluationServices: {
           anthropometricMeasure:
-            diagnosticContext.getAnthropometricMeasureService(),
-          indicator: diagnosticContext.getIndicatorService(),
-          growthChart: diagnosticContext.getGrowthReferenceChartService(),
-          growthTable: diagnosticContext.getGrowthReferenceTableService(),
+            evaluationContext.getAnthropometricMeasureService(),
+          indicator: evaluationContext.getIndicatorService(),
+          growthChart: evaluationContext.getGrowthReferenceChartService(),
+          growthTable: evaluationContext.getGrowthReferenceTableService(),
           growthIndicatorValue:
-            diagnosticContext.getGrowthIndicatorValueService(),
-          clinicalSign: diagnosticContext.getClinicalSignReferenceService(),
+            evaluationContext.getGrowthIndicatorValueService(),
+          clinicalSign: evaluationContext.getClinicalSignReferenceService(),
           clinicalNutritionalAnalysis:
-            diagnosticContext.getClinicalNutritionalAnalysisService(),
-          nutritionalRisk: diagnosticContext.getNutritionalRiskFactorService(),
+            evaluationContext.getClinicalNutritionalAnalysisService(),
+          nutritionalRisk: evaluationContext.getNutritionalRiskFactorService(),
           biochemicalReference:
-            diagnosticContext.getBiochemicalReferenceService(),
-          biologicalAnalysis: diagnosticContext.getBiologicalAnalysisService(),
-          diagnosticRule: diagnosticContext.getDiagnosticRuleService(),
+            evaluationContext.getBiochemicalReferenceService(),
+          biologicalAnalysis: evaluationContext.getBiologicalAnalysisService(),
+          diagnosticRule: evaluationContext.getDiagnosticRuleService(),
           nutritionalDiagnostic:
-            diagnosticContext.getNutritionalDiagnosticService(),
+            evaluationContext.getNutritionalDiagnosticService(),
           validateMeasurements:
-            diagnosticContext.getValidatePatientMeasurementsService(),
-          dataFields: diagnosticContext.getDataFieldService(),
-          nextClinicalAnalysis: diagnosticContext.getNextClinicalAnalysis(),
-          nextClinicalRefs: diagnosticContext.getNextClinicalRefService(),
+            evaluationContext.getValidatePatientMeasurementsService(),
+          dataFields: evaluationContext.getDataFieldService(),
+          nextClinicalAnalysis: evaluationContext.getNextClinicalAnalysis(),
+          nextClinicalRefs: evaluationContext.getNextClinicalRefService(),
           nextNutritionalRiskFactors:
-            diagnosticContext.getNextNutritionalRiskFactorService(),
-          appetiteTest: diagnosticContext.getAppetiteTest(),
-          patientOrchestrator: diagnosticContext.getPatientOrchestrator(),
-          formulaField: diagnosticContext.getFormulaFieldService(),
+            evaluationContext.getNextNutritionalRiskFactorService(),
+          appetiteTest: evaluationContext.getAppetiteTest(),
+          patientOrchestrator: evaluationContext.getPatientOrchestrator(),
+          formulaField: evaluationContext.getFormulaFieldService(),
           makeClinicalSignInterpretation:
-            diagnosticContext.getMakeClinicalSignDataInterpretationService(),
-          normalizeData: diagnosticContext.getNormalizeDataService(),
+            evaluationContext.getMakeClinicalSignDataInterpretationService(),
+          normalizeData: evaluationContext.getNormalizeDataService(),
         },
 
         // Get service from MedicalRecord BC
         medicalRecordService: medicalRecordContext.getMedicalRecordService(),
-
+        nextMedicalRecordService: nextMedicalRecordContext.getService(),
         // Get services from NutritionCare BC
         nutritionCareServices: {
           appetiteTest: nutritionCareContext.getAppetiteTestService(),
@@ -162,37 +189,57 @@ export const PediatricAppProvider: React.FC<PediatricAppProviderProps> = ({
         // Get service from Unit BC
         unitService: unitContext.getService(),
         reminderService: reminderContext.getReminderService(),
-
+        user: {
+          firebaseAuth: userContext.getFirebaseAuthAdapter(),
+          service: userContext.getService(),
+        },
         // Get sync ports from all contexts
         syncPorts: {
           patient: patientContext.getSyncPorts(),
           medical_record: medicalRecordContext.getSyncPorts(),
-          nutritional_diagnostic: diagnosticContext.getSyncPorts().nutritional_diagnostic,
-          patient_diagnostic_data: diagnosticContext.getSyncPorts().patient_diagnostic_data,
-          nutritional_assessment_result: diagnosticContext.getSyncPorts().nutritional_assessment_result,
-          patient_care_session: nutritionCareContext.getSyncPorts().patientCareSessionCore,
-          patient_current_state: nutritionCareContext.getSyncPorts().patientCurrentState,
-          daily_care_journal: nutritionCareContext.getSyncPorts().dailyCareJournal,
-          daily_monitoring_task: nutritionCareContext.getSyncPorts().dailyMonitoringTask,
-          patient_care_session_next: nutritionCareContext.getSyncPorts().patientCareSessionNext,
-          daily_care_record: nutritionCareContext.getSyncPorts().dailyCareRecord,
-          daily_care_action: nutritionCareContext.getSyncPorts().dailyCareAction,
-          on_going_treatment: nutritionCareContext.getSyncPorts().onGoingTreatment,
+          next_medical_record: nextMedicalRecordContext.getSyncPorts(),
+          nutritional_diagnostic:
+            evaluationContext.getSyncPorts().nutritional_diagnostic,
+          next_nutritional_diagnostic:
+            evaluationContext.getSyncPorts().next_nutritional_diagnostic,
+          patient_diagnostic_data:
+            evaluationContext.getSyncPorts().patient_diagnostic_data,
+          nutritional_assessment_result:
+            evaluationContext.getSyncPorts().nutritional_assessment_result,
+          patient_care_session:
+            nutritionCareContext.getSyncPorts().patientCareSessionCore,
+          patient_current_state:
+            nutritionCareContext.getSyncPorts().patientCurrentState,
+          daily_care_journal:
+            nutritionCareContext.getSyncPorts().dailyCareJournal,
+          daily_monitoring_task:
+            nutritionCareContext.getSyncPorts().dailyMonitoringTask,
+          patient_care_session_next:
+            nutritionCareContext.getSyncPorts().patientCareSessionNext,
+          daily_care_record:
+            nutritionCareContext.getSyncPorts().dailyCareRecord,
+          daily_care_action:
+            nutritionCareContext.getSyncPorts().dailyCareAction,
+          on_going_treatment:
+            nutritionCareContext.getSyncPorts().onGoingTreatment,
           care_phase: nutritionCareContext.getSyncPorts().carePhase,
           message: nutritionCareContext.getSyncPorts().message,
-          monitoring_parameter: nutritionCareContext.getSyncPorts().monitoringParameter,
+          monitoring_parameter:
+            nutritionCareContext.getSyncPorts().monitoringParameter,
           reminder: reminderContext.getSyncPorts(),
         },
       };
       setPediatricApp(value);
 
       return () => {
-        diagnosticContext.dispose();
+        evaluationContext.dispose();
         medicalRecordContext.dispose();
+        nextMedicalRecordContext.dispose();
         nutritionCareContext.dispose();
         patientContext.dispose();
         unitContext.dispose();
         reminderContext.dispose();
+        userContext.dispose();
       };
     };
 

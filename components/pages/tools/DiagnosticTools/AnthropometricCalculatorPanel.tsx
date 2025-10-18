@@ -1,33 +1,35 @@
-import React, { useRef, useState } from "react";
-import { AnthropometricCalcualtorForm } from "./AnthropometicCalculatorForm";
-import {
-  AnthropometricCalculatorFormSchema,
-  AnthropometricCalculatorFormZodSchema,
-} from "@/src/constants/ui";
-import { FakeBlur, FormHandler } from "@/components/custom";
 import { usePediatricApp } from "@/adapter";
+import { FakeBlur, FormHandler } from "@/components/custom";
 import {
-  CalculateAllAvailableGrowthIndicatorValueRequest,
-  GrowthIndicatorValueDto,
-} from "@/core/evaluation";
+    Button,
+    ButtonIcon,
+    ButtonSpinner,
+    ButtonText,
+} from "@/components/ui/button";
+import { HStack } from "@/components/ui/hstack";
 import { VStack } from "@/components/ui/vstack";
 import {
-  Button,
-  ButtonIcon,
-  ButtonSpinner,
-  ButtonText,
-} from "@/components/ui/button";
+    CalculateAllAvailableGrowthIndicatorValueRequest,
+    GrowthIndicatorValueDto,
+} from "@/core/evaluation";
+import {
+    AnthropometricCalculatorFormSchema,
+    AnthropometricCalculatorFormZodSchema,
+} from "@/src/constants/ui";
+import { usePicker } from "@/src/hooks";
+import { addAnthropometricCalculatorResult } from "@/src/store";
 import { Calculator, Check, X } from "lucide-react-native";
-import { HStack } from "@/components/ui/hstack";
+import React, { useRef, useState, useEffect } from "react";
+import { useDispatch } from "react-redux";
+import { AnthropometricCalcualtorForm } from "./AnthropometicCalculatorForm";
 import { AnthropometricCalculatorResultModal } from "./AnthropometricCalculatorResultModal";
 import { AnthropometricCalculatorSavingLabelModal } from "./AnthropometricCalculatorSavedLabelModal";
-import { useDispatch } from "react-redux";
-import { addAnthropometricCalculatorResult } from "@/src/store";
-import { usePicker } from "@/src/hooks";
+import { DiagnosticIntroModal } from "./next/DiagnosticIntroModal";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 const AnthropometricCalculatorPanelComponent = () => {
   const {
-    diagnosticServices: { growthIndicatorValue },
+    evaluationServices: { growthIndicatorValue },
   } = usePediatricApp();
   const dispatch = useDispatch();
   const { closePicker, isOpen, openPicker } = usePicker<{ label: string }>();
@@ -44,6 +46,35 @@ const AnthropometricCalculatorPanelComponent = () => {
   const [error, setError] = useState<string | null>(null);
   const [onSucess, setOnSucess] = useState<boolean>(false);
   const [showResultModal, setShowResultModal] = useState<boolean>(false);
+  const [showIntroModal, setShowIntroModal] = useState<boolean>(false);
+
+  // Check if intro modal should be shown
+  useEffect(() => {
+    const checkIntroModal = async () => {
+      try {
+        const dontShow = await AsyncStorage.getItem(
+          "anthropometric_calculator_intro_shown"
+        );
+        if (!dontShow) {
+          setShowIntroModal(true);
+        }
+      } catch (error) {
+        console.error("Error checking intro modal preference:", error);
+      }
+    };
+    checkIntroModal();
+  }, []);
+
+  const handleIntroModalClose = async (dontShowAgain: boolean) => {
+    setShowIntroModal(false);
+    if (dontShowAgain) {
+      try {
+        await AsyncStorage.setItem("anthropometric_calculator_intro_shown", "true");
+      } catch (error) {
+        console.error("Error saving intro modal preference:", error);
+      }
+    }
+  };
 
   const handleFormSubmit = React.useCallback(async () => {
     setOnSubmit(true);
@@ -153,6 +184,14 @@ const AnthropometricCalculatorPanelComponent = () => {
         onClose={value => {
           closePicker(value);
         }}
+      />
+
+      <DiagnosticIntroModal
+        isVisible={showIntroModal}
+        onClose={() => setShowIntroModal(false)}
+        title="Calculateur Anthropométrique"
+        description="Calculez les indicateurs de croissance de vos patients pédiatriques. Saisissez les mesures anthropométriques disponibles pour obtenir des percentiles et des évaluations basées sur les courbes de croissance internationales."
+        onDontShowAgain={handleIntroModalClose}
       />
     </React.Fragment>
   );

@@ -1,2 +1,3 @@
-export * from "./StorageService.expo";
-export * from "./GoogleAuthAdapter.expo";
+export * from "./FirebaseAuthAdapter";
+export * from "./StorageService";
+

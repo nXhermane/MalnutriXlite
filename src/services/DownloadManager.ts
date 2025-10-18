@@ -1,9 +1,9 @@
-import * as FileSystem from 'expo-file-system/legacy';
-import { useNotificationService } from '../context/NotificationServiceContext';
-import { NotificationType } from '../../adapter/services/Notification/NotificationService';
-import { checkFullNetworkConnectivity } from '../../utils/networkUtils';
-import { useToast } from '../context/ToastContext';
-import { ToastPlacement } from '@gluestack-ui/core/lib/esm/toast/creator/types';
+import * as FileSystem from "expo-file-system/legacy";
+import { useNotificationService } from "../context/NotificationServiceContext";
+import { NotificationType } from "../../adapter/services/Notification/NotificationService";
+import { checkFullNetworkConnectivity } from "../../utils/networkUtils";
+import { useToast } from "../context/ToastContext";
+import { ToastPlacement } from "@gluestack-ui/core/lib/esm/toast/creator/types";
 
 // Types for download configuration
 export interface DownloadConfig {
@@ -33,7 +33,10 @@ export interface DownloadResult {
 // Observer interface for external monitoring
 export interface DownloadObserver {
   onDownloadStart?: (config: DownloadConfig) => void;
-  onDownloadProgress?: (config: DownloadConfig, progress: DownloadProgress) => void;
+  onDownloadProgress?: (
+    config: DownloadConfig,
+    progress: DownloadProgress
+  ) => void;
   onDownloadComplete?: (config: DownloadConfig, result: DownloadResult) => void;
   onDownloadError?: (config: DownloadConfig, error: Error) => void;
   onDownloadCancel?: (config: DownloadConfig) => void;
@@ -52,7 +55,12 @@ interface DownloadState {
 }
 
 export interface ToastService {
-  show: (type: "Success" | "Error" | "Info" | "NetWork" | "UserCancelled", title?: string, desc?: string,placement?: ToastPlacement) => void;
+  show: (
+    type: "Success" | "Error" | "Info" | "NetWork" | "UserCancelled",
+    title?: string,
+    desc?: string,
+    placement?: ToastPlacement
+  ) => void;
 }
 
 export class DownloadManager {
@@ -77,13 +85,19 @@ export class DownloadManager {
   // Set notification service (call this in React context)
   setNotificationService(service: ReturnType<typeof useNotificationService>) {
     this.notificationService = service;
-    console.log('[DownloadManager] Notification service set:', !!service);
+    console.log("[DownloadManager] Notification service set:", !!service);
+  }
+  notificationServiceExist(): boolean {
+    return !!this.notificationService;
   }
 
   // Set toast service (call this in React context)
   setToastService(service: ToastService) {
     this.toastService = service;
-    console.log('[DownloadManager] Toast service set:', !!service);
+    console.log("[DownloadManager] Toast service set:", !!service);
+  }
+  toastServiceExist(): boolean {
+    return !!this.toastService;
   }
 
   // Add global observer for all downloads
@@ -121,40 +135,61 @@ export class DownloadManager {
 
     try {
       // Vérifier la connectivité réseau avant de commencer le téléchargement
-      console.log('[DownloadManager] Vérification de la connectivité réseau...');
+      console.log(
+        "[DownloadManager] Vérification de la connectivité réseau..."
+      );
       const connectivityResult = await checkFullNetworkConnectivity();
 
-      if (!connectivityResult.isConnected || !connectivityResult.canReachInternet) {
-        console.log('[DownloadManager] Pas de connexion internet détectée:', connectivityResult.message);
-        console.log('[DownloadManager] Toast service disponible:', !!this.toastService);
+      if (
+        !connectivityResult.isConnected ||
+        !connectivityResult.canReachInternet
+      ) {
+        console.log(
+          "[DownloadManager] Pas de connexion internet détectée:",
+          connectivityResult.message
+        );
+        console.log(
+          "[DownloadManager] Toast service disponible:",
+          !!this.toastService
+        );
 
         // Afficher le toast d'erreur réseau
         if (this.toastService) {
-          console.log('[DownloadManager] Affichage du toast de connexion...');
-          console.log('[DownloadManager] Toast service type:', typeof this.toastService.show);
+          console.log("[DownloadManager] Affichage du toast de connexion...");
+          console.log(
+            "[DownloadManager] Toast service type:",
+            typeof this.toastService.show
+          );
           this.toastService.show(
             "NetWork",
             "Connexion requise",
-            connectivityResult.message || "Vérifiez votre connexion internet avant de télécharger."
+            connectivityResult.message ||
+              "Vérifiez votre connexion internet avant de télécharger."
           );
-          console.log('[DownloadManager] Toast affiché avec succès');
+          console.log("[DownloadManager] Toast affiché avec succès");
         } else {
-          console.warn('[DownloadManager] Toast service non disponible - vérifiez que useDownloadManager est utilisé');
+          console.warn(
+            "[DownloadManager] Toast service non disponible - vérifiez que useDownloadManager est utilisé"
+          );
         }
 
         // Annuler le téléchargement et notifier les observers
-        this.notifyObservers(state, 'error', new Error('No internet connection'));
+        this.notifyObservers(
+          state,
+          "error",
+          new Error("No internet connection")
+        );
 
         // Attendre un court instant pour permettre au toast de s'afficher
-        await new Promise(resolve => setTimeout(resolve, 100));
+        await new Promise((resolve) => setTimeout(resolve, 100));
 
-        throw new Error('No internet connection available for download');
+        throw new Error("No internet connection available for download");
       }
 
-      console.log('[DownloadManager] Connectivité vérifiée avec succès');
+      console.log("[DownloadManager] Connectivité vérifiée avec succès");
 
       // Notify start
-      this.notifyObservers(state, 'start');
+      this.notifyObservers(state, "start");
 
       // Show single progress notification that auto-updates
       if (this.notificationService) {
@@ -186,7 +221,7 @@ export class DownloadManager {
       const result = await downloadResumable.downloadAsync();
 
       if (!result) {
-        throw new Error('Download failed - no result returned');
+        throw new Error("Download failed - no result returned");
       }
 
       const downloadResult: DownloadResult = {
@@ -197,7 +232,7 @@ export class DownloadManager {
       };
 
       // Notify completion
-      this.notifyObservers(state, 'complete', downloadResult);
+      this.notifyObservers(state, "complete", downloadResult);
 
       // Complete notification (will auto-hide after delay)
       if (this.notificationService && state.notificationId) {
@@ -215,10 +250,9 @@ export class DownloadManager {
       }
 
       return downloadResult;
-
     } catch (error) {
       const err = error as Error;
-      this.notifyObservers(state, 'error', err);
+      this.notifyObservers(state, "error", err);
 
       // Update notification for error
       if (this.notificationService && state.notificationId) {
@@ -240,7 +274,7 @@ export class DownloadManager {
 
     if (state && state.downloadResumable) {
       await state.downloadResumable.cancelAsync();
-      this.notifyObservers(state, 'cancel');
+      this.notifyObservers(state, "cancel");
 
       // Cancel notification
       if (this.notificationService && state.notificationId) {
@@ -252,7 +286,9 @@ export class DownloadManager {
   }
 
   // Pause a download (save resume data)
-  async pauseDownload(config: DownloadConfig): Promise<FileSystem.DownloadPauseState | null> {
+  async pauseDownload(
+    config: DownloadConfig
+  ): Promise<FileSystem.DownloadPauseState | null> {
     const downloadId = this.generateDownloadId(config);
     const state = this.downloads.get(downloadId);
 
@@ -276,7 +312,7 @@ export class DownloadManager {
       const result = await state.downloadResumable.resumeAsync();
 
       if (!result) {
-        throw new Error('Resume failed - no result returned');
+        throw new Error("Resume failed - no result returned");
       }
 
       const downloadResult: DownloadResult = {
@@ -286,11 +322,11 @@ export class DownloadManager {
         md5: result.md5,
       };
 
-      this.notifyObservers(state, 'complete', downloadResult);
+      this.notifyObservers(state, "complete", downloadResult);
       return downloadResult;
     }
 
-    throw new Error('No resumable download found to resume');
+    throw new Error("No resumable download found to resume");
   }
 
   // Get download progress
@@ -319,15 +355,15 @@ export class DownloadManager {
   // Get all active downloads
   getActiveDownloads(): DownloadConfig[] {
     return Array.from(this.downloads.values())
-      .filter(state => state.isActive)
-      .map(state => state.config);
+      .filter((state) => state.isActive)
+      .map((state) => state.config);
   }
 
   // Cancel all downloads
   async cancelAllDownloads(): Promise<void> {
     const promises = Array.from(this.downloads.values())
-      .filter(state => state.isActive)
-      .map(state => this.cancelDownload(state.config));
+      .filter((state) => state.isActive)
+      .map((state) => this.cancelDownload(state.config));
 
     await Promise.all(promises);
   }
@@ -345,25 +381,34 @@ export class DownloadManager {
     return `${FileSystem.cacheDirectory}${config.filename}`;
   }
 
-  private handleProgress(downloadId: string, downloadProgress: FileSystem.DownloadProgressData) {
+  private handleProgress(
+    downloadId: string,
+    downloadProgress: FileSystem.DownloadProgressData
+  ) {
     const state = this.downloads.get(downloadId);
     if (!state) return;
 
     const now = Date.now();
     const timeDiff = (now - state.lastProgressTime) / 1000; // seconds
-    const bytesDiff = downloadProgress.totalBytesWritten - state.lastReceivedBytes;
+    const bytesDiff =
+      downloadProgress.totalBytesWritten - state.lastReceivedBytes;
     const speed = timeDiff > 0 ? bytesDiff / timeDiff : 0;
 
     const progress: DownloadProgress = {
       totalBytes: downloadProgress.totalBytesExpectedToWrite,
       receivedBytes: downloadProgress.totalBytesWritten,
-      progress: downloadProgress.totalBytesExpectedToWrite > 0
-        ? downloadProgress.totalBytesWritten / downloadProgress.totalBytesExpectedToWrite
-        : 0,
+      progress:
+        downloadProgress.totalBytesExpectedToWrite > 0
+          ? downloadProgress.totalBytesWritten /
+            downloadProgress.totalBytesExpectedToWrite
+          : 0,
       speed,
-      estimatedTimeRemaining: speed > 0
-        ? (downloadProgress.totalBytesExpectedToWrite - downloadProgress.totalBytesWritten) / speed
-        : undefined,
+      estimatedTimeRemaining:
+        speed > 0
+          ? (downloadProgress.totalBytesExpectedToWrite -
+              downloadProgress.totalBytesWritten) /
+            speed
+          : undefined,
     };
 
     // Update state
@@ -371,77 +416,81 @@ export class DownloadManager {
     state.lastReceivedBytes = downloadProgress.totalBytesWritten;
 
     // Notify observers
-    this.notifyObservers(state, 'progress', progress);
+    this.notifyObservers(state, "progress", progress);
 
     // Update notification (single notification that auto-updates)
     if (this.notificationService && state.notificationId) {
       const progressPercent = Math.round(progress.progress * 100);
       const speedText = this.formatSpeed(speed);
-      const message = speedText ? `${progressPercent}% - ${speedText}` : `${progressPercent}%`;
+      const message = speedText
+        ? `${progressPercent}% - ${speedText}`
+        : `${progressPercent}%`;
 
-      this.notificationService.showProgressNotification(
-        state.notificationId,
-        `Téléchargement: ${state.config.filename}`,
-        { progress: progressPercent, message },
-        NotificationType.DOWNLOAD_PROGRESS
-      ).catch(() => {
-        // Ignore notification errors
-      });
+      this.notificationService
+        .showProgressNotification(
+          state.notificationId,
+          `Téléchargement: ${state.config.filename}`,
+          { progress: progressPercent, message },
+          NotificationType.DOWNLOAD_PROGRESS
+        )
+        .catch(() => {
+          // Ignore notification errors
+        });
     }
   }
 
   private notifyObservers(
     state: DownloadState,
-    event: 'start' | 'progress' | 'complete' | 'error' | 'cancel',
+    event: "start" | "progress" | "complete" | "error" | "cancel",
     data?: any
   ) {
     // Notify download-specific observers
-    state.observers.forEach(observer => {
+    state.observers.forEach((observer) => {
       try {
         switch (event) {
-          case 'start':
+          case "start":
             observer.onDownloadStart?.(state.config);
             break;
-          case 'progress':
+          case "progress":
             observer.onDownloadProgress?.(state.config, data);
             break;
-          case 'complete':
+          case "complete":
             observer.onDownloadComplete?.(state.config, data);
             break;
-          case 'error':
+          case "error":
             observer.onDownloadError?.(state.config, data);
             break;
-          case 'cancel':
+          case "cancel":
             observer.onDownloadCancel?.(state.config);
             break;
         }
       } catch (error) {
-        console.error('Error in download observer:', error);
+        console.error("Error in download observer:", error);
       }
     });
 
     // Notify global observers
-    this.globalObservers.forEach(observer => {
+    this.globalObservers.forEach((observer) => {
       try {
         switch (event) {
-          case 'start':
+          case "start":
             observer.onDownloadStart?.(state.config);
             break;
-          case 'progress':
+          case "progress":
             observer.onDownloadProgress?.(state.config, data);
             break;
-          case 'complete':
+          case "complete":
             observer.onDownloadComplete?.(state.config, data);
             break;
-          case 'error':
+          case "error":
             observer.onDownloadError?.(state.config, data);
             break;
-          case 'cancel':
+          case "cancel":
             observer.onDownloadCancel?.(state.config);
             break;
         }
       } catch (error) {
-        console.error('Error in global download observer:', error);
+        console.error("Error in global download observer:", error);
       }
     });
   }
@@ -464,10 +513,12 @@ export function useDownloadManager() {
   const downloadManager = DownloadManager.getInstance();
 
   // Set notification service when hook is used
-  downloadManager.setNotificationService(notificationService);
+  if (!downloadManager.notificationServiceExist())
+    downloadManager.setNotificationService(notificationService);
 
   // Set toast service when hook is used
-  downloadManager.setToastService(toast);
+  if (!downloadManager.toastServiceExist())
+    downloadManager.setToastService(toast);
 
   return downloadManager;
 }

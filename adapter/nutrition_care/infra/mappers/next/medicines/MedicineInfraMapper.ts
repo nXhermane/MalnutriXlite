@@ -8,8 +8,7 @@ import { MedicinePersistenceDto } from "../../../dtos/next/medicines";
 
 export class MedicineInfraMapper
   implements
-    InfrastructureMapper<NextNutritionCare.Medicine, MedicinePersistenceDto>
-{
+  InfrastructureMapper<NextNutritionCare.Medicine, MedicinePersistenceDto> {
   toPersistence(entity: NextNutritionCare.Medicine): MedicinePersistenceDto {
     return {
       id: entity.id,
@@ -17,7 +16,15 @@ export class MedicineInfraMapper
       name: entity.getName(),
       category: entity.getCategory(),
       administrationRoutes: entity.getAdministrationRoutes(),
-      dosageCases: entity.getDosageCases(),
+      dosageCases: entity.getDosageCases().map(dosageCase => ({
+        base: dosageCase.base.unpack(),
+        condition: {
+          condition: dosageCase.condition.getCondition(),
+          description: dosageCase.condition.getDescription(),
+          variablesExplanation: dosageCase.condition.getVariablesExplanation()
+        },
+        ranges: dosageCase.ranges.map(range => range.unpack())
+      })),
       warnings: entity.getWarings(),
       contraindications: entity.getContraIndications(),
       interactions: entity.getInteractions(),

@@ -1,11 +1,11 @@
 import { usePediatricApp } from "@/adapter";
+import { AnthroSystemCodes } from "@/core/constants";
 import { useMemo } from "react";
 import { VariableUsageMap } from "./useClinicalSignReferenceDataCombinator";
-import { AnthroSystemCodes } from "@/core/constants";
 
 export function useClinicalSignAnalyser() {
   const {
-    diagnosticServices: { clinicalNutritionalAnalysis },
+    evaluationServices: { clinicalNutritionalAnalysis },
   } = usePediatricApp();
 
   const submit = useMemo(

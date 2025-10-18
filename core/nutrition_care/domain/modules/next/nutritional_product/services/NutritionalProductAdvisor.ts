@@ -208,10 +208,7 @@ export class NutritionalProductAdvisorService
     adjustmentPercentage: number = 100
   ): Result<RecommendedQuantity> {
     try {
-      const weight =
-        dosageScenario.isAdmissionWeight === true
-          ? context[admissionVariable(AnthroSystemCodes.WEIGHT)]
-          : context[AnthroSystemCodes.WEIGHT];
+      const weight = context[dosageScenario.isAdmissionWeight ? admissionVariable(AnthroSystemCodes.WEIGHT) : AnthroSystemCodes.WEIGHT];
       const dosageRes = this.getDosageByWeight(dosageScenario.dosages, weight);
       if (dosageRes.isFailure) {
         return Result.fail(
@@ -251,7 +248,7 @@ export class NutritionalProductAdvisorService
       let leftIndex = 0;
       let rightIndex = dosages.length - 1;
       while (leftIndex <= rightIndex) {
-        const midIndex = Math.floor(leftIndex + rightIndex) / 2;
+        const midIndex = Math.floor((leftIndex + rightIndex) / 2);
         const midValue = dosages[midIndex]?.getWeight();
         const midLeftValue = dosages[midIndex - 1]?.getWeight();
         const midRightValue = dosages[midIndex + 1]?.getWeight();

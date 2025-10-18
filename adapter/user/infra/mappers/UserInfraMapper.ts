@@ -21,7 +21,7 @@ export class UserInfraMapper
       id: entity.id as string,
       email: entity.getEmail(),
       fullName: entity.getName(),
-      googleId: entity.getGoogleId(),
+      firebaseId: entity.getFirebaseId(),
       lastLoginAt: entity.getLastLoginAt(),
       profile: profile
         ? {
@@ -133,7 +133,7 @@ export class UserInfraMapper
       createdAt: record.createdAt,
       updatedAt: record.updatedAt,
       props: {
-        googleId: record.googleId,
+        firebaseId: record.firebaseId,
         email: emailRes.val,
         name: fullnameRes.val,
         lastLoginAt: lastLoginAtRes.val,

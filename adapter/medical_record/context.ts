@@ -1,65 +1,64 @@
 import {
-  ApplicationMapper,
-  GenerateUniqueId,
-  IEventBus,
-  InfrastructureMapper,
-  UseCase,
+    ApplicationMapper,
+    GenerateUniqueId,
+    IEventBus,
+    InfrastructureMapper,
+    UseCase,
 } from "@shared";
 
 import {
-  AddDataToMedicalRecordRequest,
-  AddDataToMedicalRecordResponse,
-  AddDataToMedicalRecordUseCase,
-  AfterPatientCreatedMedicalHandler,
-  AfterPatientDeletedMedicalRecordHandler,
-  CreateMedicalRecordRequest,
-  CreateMedicalRecordResponse,
-  CreateMedicalRecordUseCase,
-  DeleteDataFromMedicalRecordRequest,
-  DeleteDataFromMedicalRecordResponse,
-  DeleteDataFromMedicalRecordUseCase,
-  DeleteMedicalRecordRequest,
-  DeleteMedicalRecordResponse,
-  DeleteMedicalRecordUseCase,
-  GetLatestValuesUntilDateRequest,
-  GetLatestValuesUntilDateResponse,
-  GetLatestValuesUntilDateUseCase,
-  GetMedicalRecordRequest,
-  GetMedicalRecordResponse,
-  GetMedicalRecordUseCase,
-  GetNormalizedAnthropometricDataRequest,
-  GetNormalizedAnthropometricDataResponse,
-  GetNormalizedAnthropometricDataUseCase,
-  IClinicalSignDataInterpretationACL,
-  IMedicalRecordService,
-  INormalizeAnthropometricDataACL,
-  INormalizeDataFieldResponseAcl,
-  MeasurementValidationACL,
-  MedicalRecord,
-  MedicalRecordDto,
-  MedicalRecordMapper,
-  MedicalRecordRepository,
-  MedicalRecordService,
-  PatientACL,
-  UpdateMedicalRecordRequest,
-  UpdateMedicalRecordResponse,
-  UpdateMedicalRecordUseCase,
+    AddDataToMedicalRecordRequest,
+    AddDataToMedicalRecordResponse,
+    AddDataToMedicalRecordUseCase,
+    AfterPatientCreatedMedicalHandler,
+    AfterPatientDeletedMedicalRecordHandler,
+    CreateMedicalRecordRequest,
+    CreateMedicalRecordResponse,
+    CreateMedicalRecordUseCase,
+    DeleteDataFromMedicalRecordRequest,
+    DeleteDataFromMedicalRecordResponse,
+    DeleteDataFromMedicalRecordUseCase,
+    DeleteMedicalRecordRequest,
+    DeleteMedicalRecordResponse,
+    DeleteMedicalRecordUseCase,
+    GetLatestValuesUntilDateRequest,
+    GetLatestValuesUntilDateResponse,
+    GetLatestValuesUntilDateUseCase,
+    GetMedicalRecordRequest,
+    GetMedicalRecordResponse,
+    GetMedicalRecordUseCase,
+    GetNormalizedAnthropometricDataRequest,
+    GetNormalizedAnthropometricDataResponse,
+    GetNormalizedAnthropometricDataUseCase,
+    IClinicalSignDataInterpretationACL,
+    IMedicalRecordService,
+    INormalizeAnthropometricDataACL,
+    INormalizeDataFieldResponseAcl,
+    MeasurementValidationACL,
+    MedicalRecord,
+    MedicalRecordDto,
+    MedicalRecordMapper,
+    MedicalRecordRepository,
+    MedicalRecordService,
+    PatientACL,
+    UpdateMedicalRecordRequest,
+    UpdateMedicalRecordResponse,
+    UpdateMedicalRecordUseCase,
 } from "@core/medical_record";
 
-import {
-  MedicalRecordPersistenceDto,
-  MedicalRecordInfraMapper,
-  MedicalRecordRepositoryWebImpl,
-  MedicalRecordRepositoryFirebase,
-  MedicalRecordRepositoryExpoImpl,
-} from "./infra";
+import { IAppetiteTestAppService } from "@/core/evaluation";
+import { SQLiteDatabase } from "expo-sqlite";
+import { GenerateUUID, IndexedDBConnection, isWebEnv } from "../shared";
 import { ActionQueue } from "../shared/sync/ActionQueue";
 import { QueueStorageSQLite } from "../shared/sync/QueueStorageSQLite";
+import {
+    MedicalRecordInfraMapper,
+    MedicalRecordPersistenceDto,
+    MedicalRecordRepositoryExpoImpl,
+    MedicalRecordRepositoryWebImpl
+} from "./infra";
 import { medical_records } from "./infra/repository.expo/db";
-import { IndexedDBConnection, GenerateUUID, isWebEnv } from "../shared";
-import { SQLiteDatabase } from "expo-sqlite";
-import { IAppetiteTestAppService } from "@/core/evaluation";
-import { MedicalRecordSyncPortLocal, MedicalRecordSyncPortCloud } from "./infra/sync";
+import { MedicalRecordSyncPortCloud, MedicalRecordSyncPortLocal } from "./infra/sync";
 
 export interface MedicalRecordAcls {
   patientAcl: PatientACL;
@@ -159,30 +158,6 @@ export class MedicalRecordContext {
     this.expo = expo;
     this.eventBus = eventBus;
     this.acls = alcs;
-    // this.patientACL = new PatientACLImpl(
-    //   PatientContext.init(dbConnection, expo, this.eventBus).getService()
-    // );
-    // this.measurementACl = new MeasurementValidationACLImpl(
-    //   DiagnosticContext.init(
-    //     dbConnection,
-    //     expo,
-    //     this.eventBus
-    //   ).getValidatePatientMeasurementsService()
-    // );
-    // this.clinicalSignDataInterpreterACL = new ClinicalSignDataInterpretationACL(
-    //   DiagnosticContext.init(
-    //     dbConnection,
-    //     expo,
-    //     this.eventBus
-    //   ).getMakeClinicalSignDataInterpretationService()
-    // );
-    // this.normalizeAnthropometricDataACL = new NormalizeAnthropomericDataACL(
-    //   DiagnosticContext.init(
-    //     dbConnection,
-    //     expo,
-    //     this.eventBus
-    //   ).getNormalizeAnthropomtricDataService()
-    // );
 
     this.infraMapper = new MedicalRecordInfraMapper();
     this.repository = isWebEnv()

@@ -3,8 +3,8 @@ import { Email, FullName } from "@shared";
 import { UserProfile, UserPreferences } from "../entities";
 
 export interface IUser extends EntityPropsBaseType {
-  // Données Google Auth (base)
-  googleId: string;
+  // Données Firebase Auth (base)
+  firebaseId: string;
   email: Email;
   name: FullName;
   avatar?: string;
@@ -18,8 +18,8 @@ export interface IUser extends EntityPropsBaseType {
 }
 
 export class User extends AggregateRoot<IUser> {
-  getGoogleId(): string {
-    return this.props.googleId;
+  getFirebaseId(): string {
+    return this.props.firebaseId;
   }
 
   getEmail(): string {
@@ -77,8 +77,8 @@ export class User extends AggregateRoot<IUser> {
   public validate(): void {
     this._isValid = false;
 
-    if (!this.props.googleId || this.props.googleId.trim().length === 0) {
-      throw new ArgumentNotProvidedException("L'ID Google est requis");
+    if (!this.props.firebaseId || this.props.firebaseId.trim().length === 0) {
+      throw new ArgumentNotProvidedException("L'ID Firebase est requis");
     }
 
     // Les Value Objects Email et FullName sont déjà validés

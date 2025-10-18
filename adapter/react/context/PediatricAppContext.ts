@@ -1,126 +1,131 @@
+import { UserContext } from "@/adapter/user";
 import { createContext } from "react";
-import { DiagnosticContext } from "../../evaluation";
-import { MedicalRecordContext } from "../../medical_record";
-import { NutritionCareContext } from "../../nutrition_care";
-import { PatientContext } from "../../patient";
-import { UnitContext } from "../../units";
-import { ReminderContext } from "./../../reminders";
+import { EvaluationContext } from "../../evaluation";
 import {
-  PatientSyncPortLocal,
+  NextNutritionalDiagnosticSyncPortCloud,
+  NextNutritionalDiagnosticSyncPortLocal,
+  NutritionalAssessmentResultSyncPortCloud,
+  NutritionalAssessmentResultSyncPortLocal,
+  NutritionalDiagnosticSyncPortCloud,
+  NutritionalDiagnosticSyncPortLocal,
+  PatientDiagnosticDataSyncPortCloud,
+  PatientDiagnosticDataSyncPortLocal,
+} from "../../evaluation/infra/sync";
+import { MedicalRecordContext } from "../../medical_record";
+import {
+  MedicalRecordSyncPortCloud,
+  MedicalRecordSyncPortLocal,
+} from "../../medical_record/infra/sync";
+import * as MedicalNextSync from "../../medical_record/next/infra/sync";
+import { NutritionCareContext } from "../../nutrition_care";
+import {
+  CarePhaseSyncPortCloud,
+  CarePhaseSyncPortLocal,
+  DailyCareActionSyncPortCloud,
+  DailyCareActionSyncPortLocal,
+  DailyCareJournalSyncPortCloud,
+  DailyCareJournalSyncPortLocal,
+  DailyCareRecordSyncPortCloud,
+  DailyCareRecordSyncPortLocal,
+  DailyMonitoringTaskSyncPortCloud,
+  DailyMonitoringTaskSyncPortLocal,
+  MessageSyncPortCloud,
+  MessageSyncPortLocal,
+  MonitoringParameterSyncPortCloud,
+  MonitoringParameterSyncPortLocal,
+  OnGoingTreatmentSyncPortCloud,
+  OnGoingTreatmentSyncPortLocal,
+  PatientCareSessionCoreSyncPortCloud,
+  PatientCareSessionCoreSyncPortLocal,
+  PatientCareSessionNextSyncPortCloud,
+  PatientCareSessionNextSyncPortLocal,
+  PatientCurrentStateSyncPortCloud,
+  PatientCurrentStateSyncPortLocal,
+} from "../../nutrition_care/infra/sync";
+import { PatientContext } from "../../patient";
+import {
   PatientSyncPortCloud,
+  PatientSyncPortLocal,
 } from "../../patient/infra/sync";
 import {
-  MedicalRecordSyncPortLocal,
-  MedicalRecordSyncPortCloud,
-} from "../../medical_record/infra/sync";
-import {
-  NutritionalDiagnosticSyncPortLocal,
-  NutritionalDiagnosticSyncPortCloud,
-  PatientDiagnosticDataSyncPortLocal,
-  PatientDiagnosticDataSyncPortCloud,
-  NutritionalAssessmentResultSyncPortLocal,
-  NutritionalAssessmentResultSyncPortCloud,
-} from "../../evaluation/infra/sync";
-import {
-  PatientCareSessionCoreSyncPortLocal,
-  PatientCareSessionCoreSyncPortCloud,
-  PatientCurrentStateSyncPortLocal,
-  PatientCurrentStateSyncPortCloud,
-  DailyCareJournalSyncPortLocal,
-  DailyCareJournalSyncPortCloud,
-  DailyMonitoringTaskSyncPortLocal,
-  DailyMonitoringTaskSyncPortCloud,
-  PatientCareSessionNextSyncPortLocal,
-  PatientCareSessionNextSyncPortCloud,
-  DailyCareRecordSyncPortLocal,
-  DailyCareRecordSyncPortCloud,
-  DailyCareActionSyncPortLocal,
-  DailyCareActionSyncPortCloud,
-  OnGoingTreatmentSyncPortLocal,
-  OnGoingTreatmentSyncPortCloud,
-  CarePhaseSyncPortLocal,
-  CarePhaseSyncPortCloud,
-  MessageSyncPortLocal,
-  MessageSyncPortCloud,
-  MonitoringParameterSyncPortLocal,
-  MonitoringParameterSyncPortCloud,
-} from "../../nutrition_care/infra/sync";
-import {
-  ReminderSyncPortLocal,
   ReminderSyncPortCloud,
+  ReminderSyncPortLocal,
 } from "../../reminders/infra/sync";
+import { UnitContext } from "../../units";
+import { ReminderContext } from "./../../reminders";
+import { NextMedicalRecordContext } from "@/adapter/medical_record/next";
 
 export interface PediatricAppContextType {
   // Services from Patient BC
   patientService: ReturnType<typeof PatientContext.prototype.getService>;
 
   // Services from Diagnostic BC
-  diagnosticServices: {
+  evaluationServices: {
     anthropometricMeasure: ReturnType<
-      typeof DiagnosticContext.prototype.getAnthropometricMeasureService
+      typeof EvaluationContext.prototype.getAnthropometricMeasureService
     >;
     indicator: ReturnType<
-      typeof DiagnosticContext.prototype.getIndicatorService
+      typeof EvaluationContext.prototype.getIndicatorService
     >;
     growthChart: ReturnType<
-      typeof DiagnosticContext.prototype.getGrowthReferenceChartService
+      typeof EvaluationContext.prototype.getGrowthReferenceChartService
     >;
     growthTable: ReturnType<
-      typeof DiagnosticContext.prototype.getGrowthReferenceTableService
+      typeof EvaluationContext.prototype.getGrowthReferenceTableService
     >;
     growthIndicatorValue: ReturnType<
-      typeof DiagnosticContext.prototype.getGrowthIndicatorValueService
+      typeof EvaluationContext.prototype.getGrowthIndicatorValueService
     >;
     clinicalSign: ReturnType<
-      typeof DiagnosticContext.prototype.getClinicalSignReferenceService
+      typeof EvaluationContext.prototype.getClinicalSignReferenceService
     >;
     clinicalNutritionalAnalysis: ReturnType<
-      typeof DiagnosticContext.prototype.getClinicalNutritionalAnalysisService
+      typeof EvaluationContext.prototype.getClinicalNutritionalAnalysisService
     >;
     nutritionalRisk: ReturnType<
-      typeof DiagnosticContext.prototype.getNutritionalRiskFactorService
+      typeof EvaluationContext.prototype.getNutritionalRiskFactorService
     >;
     biochemicalReference: ReturnType<
-      typeof DiagnosticContext.prototype.getBiochemicalReferenceService
+      typeof EvaluationContext.prototype.getBiochemicalReferenceService
     >;
     biologicalAnalysis: ReturnType<
-      typeof DiagnosticContext.prototype.getBiologicalAnalysisService
+      typeof EvaluationContext.prototype.getBiologicalAnalysisService
     >;
     diagnosticRule: ReturnType<
-      typeof DiagnosticContext.prototype.getDiagnosticRuleService
+      typeof EvaluationContext.prototype.getDiagnosticRuleService
     >;
     nutritionalDiagnostic: ReturnType<
-      typeof DiagnosticContext.prototype.getNutritionalDiagnosticService
+      typeof EvaluationContext.prototype.getNutritionalDiagnosticService
     >;
     validateMeasurements: ReturnType<
-      typeof DiagnosticContext.prototype.getValidatePatientMeasurementsService
+      typeof EvaluationContext.prototype.getValidatePatientMeasurementsService
     >;
     dataFields: ReturnType<
-      typeof DiagnosticContext.prototype.getDataFieldService
+      typeof EvaluationContext.prototype.getDataFieldService
     >;
     nextClinicalRefs: ReturnType<
-      typeof DiagnosticContext.prototype.getNextClinicalRefService
+      typeof EvaluationContext.prototype.getNextClinicalRefService
     >;
     nextClinicalAnalysis: ReturnType<
-      typeof DiagnosticContext.prototype.getNextClinicalAnalysis
+      typeof EvaluationContext.prototype.getNextClinicalAnalysis
     >;
     nextNutritionalRiskFactors: ReturnType<
-      typeof DiagnosticContext.prototype.getNextNutritionalRiskFactorService
+      typeof EvaluationContext.prototype.getNextNutritionalRiskFactorService
     >;
     appetiteTest: ReturnType<
-      typeof DiagnosticContext.prototype.getAppetiteTest
+      typeof EvaluationContext.prototype.getAppetiteTest
     >;
     patientOrchestrator: ReturnType<
-      typeof DiagnosticContext.prototype.getPatientOrchestrator
+      typeof EvaluationContext.prototype.getPatientOrchestrator
     >;
     formulaField: ReturnType<
-      typeof DiagnosticContext.prototype.getFormulaFieldService
+      typeof EvaluationContext.prototype.getFormulaFieldService
     >;
     makeClinicalSignInterpretation: ReturnType<
-      typeof DiagnosticContext.prototype.getMakeClinicalSignDataInterpretationService
+      typeof EvaluationContext.prototype.getMakeClinicalSignDataInterpretationService
     >;
     normalizeData: ReturnType<
-      typeof DiagnosticContext.prototype.getNormalizeDataService
+      typeof EvaluationContext.prototype.getNormalizeDataService
     >;
   };
 
@@ -128,6 +133,7 @@ export interface PediatricAppContextType {
   medicalRecordService: ReturnType<
     typeof MedicalRecordContext.prototype.getMedicalRecordService
   >;
+  nextMedicalRecordService: ReturnType<typeof NextMedicalRecordContext.prototype.getService>
 
   // Services from NutritionCare BC
   nutritionCareServices: {
@@ -197,12 +203,18 @@ export interface PediatricAppContextType {
   reminderService: ReturnType<
     typeof ReminderContext.prototype.getReminderService
   >;
+  user: {
+    service: ReturnType<typeof UserContext.prototype.getService>
+    firebaseAuth: ReturnType<typeof UserContext.prototype.getFirebaseAuthAdapter>
+  }
 
   // Sync Ports for synchronization
   syncPorts: {
     patient: { local: PatientSyncPortLocal; cloud: PatientSyncPortCloud };
     medical_record: { local: MedicalRecordSyncPortLocal; cloud: MedicalRecordSyncPortCloud };
+    next_medical_record: { local: MedicalNextSync.MedicalRecordSyncPortLocal; cloud: MedicalNextSync.MedicalRecordSyncPortCloud };
     nutritional_diagnostic: { local: NutritionalDiagnosticSyncPortLocal; cloud: NutritionalDiagnosticSyncPortCloud };
+    next_nutritional_diagnostic: {local: NextNutritionalDiagnosticSyncPortLocal,cloud: NextNutritionalDiagnosticSyncPortCloud};
     patient_diagnostic_data: { local: PatientDiagnosticDataSyncPortLocal; cloud: PatientDiagnosticDataSyncPortCloud };
     nutritional_assessment_result: { local: NutritionalAssessmentResultSyncPortLocal; cloud: NutritionalAssessmentResultSyncPortCloud };
     patient_care_session: { local: PatientCareSessionCoreSyncPortLocal; cloud: PatientCareSessionCoreSyncPortCloud };

@@ -1,13 +1,13 @@
 import { usePediatricApp } from "@/adapter";
 import {
-  ClinicalSignReferenceDto,
-  GetClinicalSignReferenceRequest,
+    ClinicalSignReferenceDto,
+    GetClinicalSignReferenceRequest,
 } from "@/core/evaluation";
 import { useEffect, useState } from "react";
 
 export function useClinicalReference(req?: GetClinicalSignReferenceRequest) {
   const {
-    diagnosticServices: { clinicalSign },
+    evaluationServices: { clinicalSign },
   } = usePediatricApp();
   const [clinicalSignRefList, setClinicalSignRefList] = useState<
     ClinicalSignReferenceDto[]

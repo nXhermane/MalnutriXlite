@@ -1,7 +1,6 @@
 import { FadeInCardY } from "@/components/custom/motion";
 import {
   GrowthIndicatorValueDto,
-  GrowthReferenceTableDto,
   IndicatorDto,
 } from "@/core/evaluation";
 import {
@@ -36,8 +35,7 @@ export const PatientMeasurementPanel: React.FC<
     if (data) {
       const result = await submit(data as any);
       if (result) {
-        setGrowthIndicatorValue(result.growthIndicatorValue);
-        console.log(result.growthIndicatorValue);
+        setGrowthIndicatorValue(result.growthIndicatorValue)
       } else {
         toast.show(
           "Error",

@@ -1,17 +1,17 @@
 import { GenerateUniqueId, Email, FullName, DomainDateTime, Result, formatError, handleError } from "@shared";
-import { User, UserPreferences, GoogleUserInfo } from "../models";
+import { User, UserPreferences, FirebaseUserInfo } from "../models";
 
 export class UserFactory {
   constructor(private idGenerator: GenerateUniqueId) {}
 
-  createFromGoogleAuth(googleUser: GoogleUserInfo): Result<User> {
+  createFromFirebase(firebaseUser: FirebaseUserInfo): Result<User> {
     try {
       const userId = String(this.idGenerator.generate().toValue());
       const preferencesId = String(this.idGenerator.generate().toValue());
 
       // Créer les Value Objects
-      const emailResult = Email.create(googleUser.email);
-      const nameResult = FullName.create(googleUser.name || '');
+      const emailResult = Email.create(firebaseUser.email || '');
+      const nameResult = FullName.create(firebaseUser.displayName || '');
 
       const combinedRes = Result.combine([emailResult, nameResult]);
       if (combinedRes.isFailure) {
@@ -28,10 +28,10 @@ export class UserFactory {
       const user = new User({
         id: userId,
         props: {
-          googleId: googleUser.sub,
+          firebaseId: firebaseUser.uid,
           email: emailResult.val,
           name: nameResult.val,
-          avatar: googleUser.picture || undefined,
+          avatar: firebaseUser.photoURL || undefined,
           preferences: preferencesResult.val,
           lastLoginAt: now,
         },
@@ -46,10 +46,10 @@ export class UserFactory {
 
 
   createUserWithProfile(
-    googleUser: GoogleUserInfo,
+    firebaseUser: FirebaseUserInfo,
     profileData: { specialty: string; institution?: string }
   ): Result<User> {
-    const userResult = this.createFromGoogleAuth(googleUser);
+    const userResult = this.createFromFirebase(firebaseUser);
 
     if (userResult.isFailure) {
       return userResult;

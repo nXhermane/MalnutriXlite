@@ -3,9 +3,9 @@ import { User } from "../../models";
 
 export interface IUserRepository extends Repository<User> {
   /**
-   * Trouve un utilisateur par son Google ID
+   * Trouve un utilisateur par son Firebase ID
    */
-  findByGoogleId(googleId: string): Promise<User | null>;
+  findByFirebaseId(firebaseId: string): Promise<User | null>;
 
   /**
    * Trouve un utilisateur par son email

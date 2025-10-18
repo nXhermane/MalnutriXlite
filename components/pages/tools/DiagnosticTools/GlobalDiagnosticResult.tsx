@@ -1,26 +1,26 @@
-import { useWizard, useWizardStep } from "@/components/custom/Wizard";
-import { Loading } from "@/components/custom/Loading";
-import { Text } from "@/components/ui/text";
-import React, { useEffect, useMemo, useState } from "react";
 import { usePediatricApp } from "@/adapter";
-import {
-  GetDiagnosticRuleRequest,
-  GlobalDiagnosticDto,
-  NutritionalAssessmentResultDto,
-} from "@/core/evaluation";
-import { useToast } from "@/src/context";
-import { VStack } from "@/components/ui/vstack";
-import { AnthropometricCalculatorResult } from "./AnthropometricCalculatorResult";
-import { ClinicalEvaluationResult } from "./ClinicalEvaluationResult";
-import { BiologicalInterpretationResults } from "./BiologicalInterpretationResults";
-import { ScrollView } from "react-native";
-import { useDiagnosticRules } from "@/src/hooks";
-import { HStack } from "@/components/ui/hstack";
-import { Heading } from "@/components/ui/heading";
-import { Center } from "@/components/ui/center";
+import { Loading } from "@/components/custom/Loading";
+import { useWizard, useWizardStep } from "@/components/custom/Wizard";
 import { Badge, BadgeText } from "@/components/ui/badge";
-import { GLOBAL_DIAGNOSTIC_UI_INDICATOR } from "@/src/constants/ui";
+import { Center } from "@/components/ui/center";
 import { Divider } from "@/components/ui/divider";
+import { Heading } from "@/components/ui/heading";
+import { HStack } from "@/components/ui/hstack";
+import { Text } from "@/components/ui/text";
+import { VStack } from "@/components/ui/vstack";
+import {
+    GetDiagnosticRuleRequest,
+    GlobalDiagnosticDto,
+    NutritionalAssessmentResultDto,
+} from "@/core/evaluation";
+import { GLOBAL_DIAGNOSTIC_UI_INDICATOR } from "@/src/constants/ui";
+import { useToast } from "@/src/context";
+import { useDiagnosticRules } from "@/src/hooks";
+import React, { useEffect, useMemo, useState } from "react";
+import { ScrollView } from "react-native";
+import { AnthropometricCalculatorResult } from "./AnthropometricCalculatorResult";
+import { BiologicalInterpretationResults } from "./BiologicalInterpretationResults";
+import { ClinicalEvaluationResult } from "./ClinicalEvaluationResult";
 
 export interface GlobalDiagnosticResultProps {}
 
@@ -29,7 +29,7 @@ export const GlobalDiagnosticResult: React.FC<
 > = ({}) => {
   const toast = useToast();
   const {
-    diagnosticServices: { nutritionalDiagnostic },
+    evaluationServices: { nutritionalDiagnostic },
   } = usePediatricApp();
   const { onPrev, onNext, data, error, setData, setError } = useWizardStep();
   const { wizardStates } = useWizard();

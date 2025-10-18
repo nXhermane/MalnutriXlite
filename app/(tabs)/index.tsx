@@ -10,13 +10,13 @@ import {
 import { Box } from "@/components/ui/box";
 import React, { useEffect, useState } from "react";
 import { ScrollView } from "react-native";
-import { useGoogleAuth, useInitialization } from "@/src/context";
+import { useFirebaseAuth, useGoogleAuth, useInitialization } from "@/src/context";
 import { FadeInCardY as FadeInCard } from "@/components/custom/motion";
 
 export default function Home() {
   const [showInitializationSheet, setShowInitializationSheet] =
     useState<boolean>(false);
-  const { user } = useGoogleAuth();
+  const { user } = useFirebaseAuth();
   const { isInitialized } = useInitialization();
 
   useEffect(() => {

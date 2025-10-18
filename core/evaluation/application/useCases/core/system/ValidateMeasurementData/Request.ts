@@ -2,6 +2,7 @@ import {
   AnthropometricDataDto,
   ClinicalSignDto,
   BiologicalTestResultDto,
+  DataFieldResponseDto,
 } from "../../../../dtos";
 
 import { AggregateID } from "@shared";
@@ -11,4 +12,5 @@ export type ValidateMeasurementsRequest = {
   anthropometricData: AnthropometricDataDto;
   clinicalData: ClinicalSignDto<object>[];
   biologicalTestResults: BiologicalTestResultDto[];
+  dataFields: DataFieldResponseDto[]
 };

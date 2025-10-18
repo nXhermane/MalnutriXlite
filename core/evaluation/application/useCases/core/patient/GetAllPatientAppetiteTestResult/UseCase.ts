@@ -1,6 +1,5 @@
 import {
   AggregateID,
-  DomainDate,
   DomainDateTime,
   formatError,
   handleError,

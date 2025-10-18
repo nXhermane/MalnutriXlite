@@ -1,13 +1,13 @@
 import { usePediatricApp } from "@/adapter";
 import {
-  GetGrowthReferenceChartRequest,
-  GrowthReferenceChartDto,
+    GetGrowthReferenceChartRequest,
+    GrowthReferenceChartDto,
 } from "@/core/evaluation";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 
 export function useGrowthCharts(request?: GetGrowthReferenceChartRequest) {
   const {
-    diagnosticServices: { growthChart },
+    evaluationServices: { growthChart },
   } = usePediatricApp();
   const [growthChartList, setGrowthChartList] = useState<
     GrowthReferenceChartDto[]

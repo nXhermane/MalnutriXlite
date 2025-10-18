@@ -18,7 +18,7 @@ import { ScrollView } from "@/components/ui/scroll-view";
 
 export const SuggestMilkPanel = () => {
   const {
-    nutritionCareServices: { milk },
+    nutritionCareServices: { milk},
   } = usePediatricApp();
   const toast = useToast();
   const [suggestionResult, setSuggestionResult] =

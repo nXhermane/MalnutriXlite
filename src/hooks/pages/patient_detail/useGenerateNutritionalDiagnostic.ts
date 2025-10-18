@@ -1,7 +1,7 @@
 import { usePediatricApp } from "@/adapter";
 import {
-  GLOBAL_DIAGNOSTIC_UI_INDICATOR,
-  PATIENT_STATE,
+    GLOBAL_DIAGNOSTIC_UI_INDICATOR,
+    PATIENT_STATE,
 } from "@/src/constants/ui";
 import { usePatientDetail } from "@/src/context/pages";
 import { Interaction, recordInteraction } from "@/src/store";
@@ -11,7 +11,7 @@ import { useDispatch, useSelector } from "react-redux";
 
 export function useGenerateNutritionalDiagnostic() {
   const {
-    diagnosticServices: { nutritionalDiagnostic },
+    evaluationServices: { nutritionalDiagnostic },
   } = usePediatricApp();
   const { patient } = usePatientDetail();
   const [error, setError] = useState<string | null>(null);

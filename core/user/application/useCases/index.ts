@@ -3,7 +3,7 @@ export * from "./User/Get";
 export * from "./User/Update";
 export * from "./User/Delete";
 export * from "./User/FindByEmail";
-export * from "./User/FindByGoogleId";
+export * from "./User/FindByFirebaseId";
 export * from "./User/Authenticate";
 export * from "./User/Exists";
 export * from "./User/GetProfile";

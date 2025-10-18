@@ -43,25 +43,25 @@ export class UserRepositoryExpoImpl
     }
   }
 
-  async findByGoogleId(googleId: string): Promise<User | null> {
+  async findByFirebaseId(firebaseId: string): Promise<User | null> {
     try {
       const record = await this.db
         .select()
         .from(this.table)
-        .where(eq(this.table.googleId, googleId))
+        .where(eq(this.table.firebaseId, firebaseId))
         .limit(1);
 
       if (!record) {
         return null;
       }
 
-      return this.mapper.toDomain(record as unknown as UserPersistenceDto);
+      return this.mapper.toDomain(record[0] as unknown as UserPersistenceDto);
     } catch (e: unknown) {
       if (e instanceof InfraMapToDomainError) {
         throw e;
       } else {
         throw new RepositoryException(
-          `[findByGoogleId]: Repository getting internal error`,
+          `[findByFirebaseId]: Repository getting internal error`,
           e as Error
         );
       }

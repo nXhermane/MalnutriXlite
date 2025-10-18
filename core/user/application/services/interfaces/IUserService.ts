@@ -6,7 +6,7 @@ import {
   UpdateUserRequest,
   DeleteUserRequest,
   FindByEmailRequest,
-  FindByGoogleIdRequest,
+  FindByFirebaseIdRequest,
   ExistsRequest,
   GetUserProfileRequest,
   GetUserPreferencesRequest,
@@ -41,8 +41,8 @@ export interface IUserService {
     req: FindByEmailRequest
   ): Promise<AppServiceResponse<UserDto | null> | Message>;
 
-  findByGoogleId(
-    req: FindByGoogleIdRequest
+  findByFirebaseId(
+    req: FindByFirebaseIdRequest
   ): Promise<AppServiceResponse<UserDto | null> | Message>;
 
   exists(

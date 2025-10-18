@@ -1,40 +1,42 @@
-import React from "react";
-import { SuggestMilkPanel } from "./SuggestMilkPanel";
-import { MedicineDosagePanel } from "./MedicineDosagePanel";
-import { SceneMap, TabBar, TabView } from "react-native-tab-view";
-import { Dimensions, useWindowDimensions } from "react-native";
-import { TabBarItem } from "../../shared";
+import React, { memo } from "react";
+import {
+  ToolDrawerNavigatorContent,
+  ToolDrawerNavigatorHeader,
+} from "../../shared";
+import { createDrawerNavigator } from "@react-navigation/drawer";
+import { VStack } from "@/components/ui/vstack";
+import { NavigationIndependentTree } from "@react-navigation/native";
+import { NutritionalProductDosageScreen } from "./NutritionalProductDosageScreen";
+import { MedicineDosageScreen } from "./MedicineDosageScreen";
 
-const renderScene = SceneMap({
-  first: SuggestMilkPanel,
-  second: MedicineDosagePanel,
-});
+const Drawer = createDrawerNavigator();
 
-const routes = [
-  { key: "first", title: "Suggestion du lait" },
-  { key: "second", title: "Dosage de médicament" },
-];
-export interface CalculToolsProps {}
-
-export const CalculTools: React.FC<CalculToolsProps> = ({}) => {
-  const layout = useWindowDimensions();
-  const [index, setIndex] = React.useState(0);
+export const CalculTools: React.NamedExoticComponent = memo(() => {
   return (
-    <TabView
-      navigationState={{ index, routes }}
-      renderScene={renderScene}
-      onIndexChange={setIndex}
-      lazy={true}
-      lazyPreloadDistance={2}
-      initialLayout={{ width: Dimensions.get("window").width }}
-      renderTabBar={tabBarProps => (
-        <TabBar
-          {...tabBarProps}
-          renderTabBarItem={({ key, ...otherProps }) => (
-            <TabBarItem {...otherProps} key={key} />
-          )}
-        />
-      )}
-    />
+    <React.Fragment>
+      <VStack className="flex-1">
+        <NavigationIndependentTree>
+          <Drawer.Navigator
+            screenOptions={{
+              headerShown: true,
+              header: (props) => <ToolDrawerNavigatorHeader {...props} />,
+              drawerStyle: {
+                backgroundColor: "transparent",
+                width: "100%",
+              },
+              drawerStatusBarAnimation: "none",
+              drawerPosition: "right",
+            }}
+            drawerContent={(props) => <ToolDrawerNavigatorContent {...props} />}
+          >
+            <Drawer.Screen name="Dosage Produit Nutritionnel" component={NutritionalProductDosageScreen} />
+            <Drawer.Screen
+              name="Dosage Médicamenteux"
+              component={MedicineDosageScreen}
+            />
+          </Drawer.Navigator>
+        </NavigationIndependentTree>
+      </VStack>
+    </React.Fragment>
   );
-};
+});

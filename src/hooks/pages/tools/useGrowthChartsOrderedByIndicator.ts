@@ -1,12 +1,12 @@
-import { useCallback } from "react";
-import {
-  ChartUiDataType,
-  GROWTH_INDICATORS,
-  IndicatorUIType,
-} from "@/src/constants/ui";
-import { GrowthReferenceChartDto } from "@/core/evaluation";
-import { useQuery } from "@tanstack/react-query";
 import { usePediatricApp } from "@/adapter";
+import { GrowthReferenceChartDto } from "@/core/evaluation";
+import {
+    ChartUiDataType,
+    GROWTH_INDICATORS,
+    IndicatorUIType,
+} from "@/src/constants/ui";
+import { useQuery } from "@tanstack/react-query";
+import { useCallback } from "react";
 
 export type GrowthChartListOrderedByIndicatorType = {
   indicator: IndicatorUIType;
@@ -15,7 +15,7 @@ export type GrowthChartListOrderedByIndicatorType = {
 
 export function useGrowthChartsOrderedByIndicator() {
   const {
-    diagnosticServices: { growthChart },
+    evaluationServices: { growthChart },
   } = usePediatricApp();
 
   const orderedByIndicator = useCallback((data: GrowthReferenceChartDto[]) => {

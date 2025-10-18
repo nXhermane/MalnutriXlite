@@ -13,6 +13,7 @@ import {
   TableTools,
   ToolDetailScreenHeader,
 } from "@/components/pages/tools";
+import { AppetiteTestToolNext } from "@/components/pages/tools/CalculationTools/next";
 
 const Tool = () => {
   const { tool: toolCode } = useLocalSearchParams<{ tool: string }>();
@@ -23,7 +24,7 @@ const Tool = () => {
   ) => {
     switch (code) {
       case "appetite_test_tools":
-        return <AppetiteTestTool />;
+        return <AppetiteTestToolNext />;
       case "chart_tools":
         return <ChartTools />;
       case "tables_tools":
@@ -58,7 +59,7 @@ const Tool = () => {
           animationMatchesGesture: true,
         }}
       />
-      {tool?.code !== "diagnostic_tools" && (
+      {!["diagnostic_tools","calculs_tools"].includes(tool?.code as string) && (
         <ToolDetailScreenHeader name={tool?.name || "Oops! Tool Not Found"} />
       )}
 

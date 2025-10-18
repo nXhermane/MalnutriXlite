@@ -1,23 +1,23 @@
-import { ChartDetailMenuOtpionData } from "@/src/constants/ui";
-import { useCallback, useState } from "react";
-import { usePicker } from "../../utils/usePicker";
-import {
-  addNewSerie,
-  AppDispatch,
-  ChartMeasurementSerie,
-  deleteMeasureFromSerie,
-  deleteSerie,
-} from "@/src/store";
-import { useDispatch, useSelector } from "react-redux";
-import { GrowthRefChartAndTableCodes } from "@/core/constants";
-import {
-  addMeasureToSerie,
-  ChartMeasurement,
-} from "@/src/store/chartToolStore";
-import { useToast } from "@/src/context";
-import { Alert } from "react-native";
 import { usePediatricApp } from "@/adapter";
+import { GrowthRefChartAndTableCodes } from "@/core/constants";
 import { Sex } from "@/core/shared";
+import { ChartDetailMenuOtpionData } from "@/src/constants/ui";
+import { useToast } from "@/src/context";
+import {
+    addNewSerie,
+    AppDispatch,
+    ChartMeasurementSerie,
+    deleteMeasureFromSerie,
+    deleteSerie,
+} from "@/src/store";
+import {
+    addMeasureToSerie,
+    ChartMeasurement,
+} from "@/src/store/chartToolStore";
+import { useCallback, useState } from "react";
+import { Alert } from "react-native";
+import { useDispatch, useSelector } from "react-redux";
+import { usePicker } from "../../utils/usePicker";
 
 export type SelectedChartMeasurementSerie = Omit<
   ChartMeasurementSerie,
@@ -53,7 +53,7 @@ export function useMeasurementSeriesManager(
     SelectedChartMeasurementSerie[]
   >([]);
   const {
-    diagnosticServices: { growthIndicatorValue },
+    evaluationServices: { growthIndicatorValue },
   } = usePediatricApp();
 
   // useEffect(() => {
@@ -227,6 +227,8 @@ export function useMeasurementSeriesManager(
                 indicatorCode: indicatorCode,
                 sex: sex,
               });
+              console.log(result)
+              console.log(data)
               if ("data" in result) {
                 dispatch(
                   addMeasureToSerie({

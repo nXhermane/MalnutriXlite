@@ -1,52 +1,50 @@
-import { User, IUserRepository, UserFactory } from "@core/user";
+import { IFirebaseAuthAdapter, IStorageService, IUserRepository, User, UserFactory } from "@core/user";
 import {
-  UserService,
-  CreateUserUseCase,
-  GetUserUseCase,
-  UpdateUserUseCase,
-  DeleteUserUseCase,
-  FindByEmailUseCase,
-  FindByGoogleIdUseCase,
-  AuthenticateUserUseCase,
-  ExistsUseCase,
-  GetUserProfileUseCase,
-  GetUserPreferencesUseCase,
-  UserMapper,
-  CreateUserRequest,
-  CreateUserResponse,
-  GetUserRequest,
-  GetUserResponse,
-  UpdateUserRequest,
-  UpdateUserResponse,
-  DeleteUserRequest,
-  DeleteUserResponse,
-  FindByEmailRequest,
-  FindByEmailResponse,
-  FindByGoogleIdRequest,
-  FindByGoogleIdResponse,
   AuthenticateUserRequest,
   AuthenticateUserResponse,
+  AuthenticateUserUseCase,
+  CreateUserRequest,
+  CreateUserResponse,
+  CreateUserUseCase,
+  DeleteUserRequest,
+  DeleteUserResponse,
+  DeleteUserUseCase,
   ExistsRequest,
   ExistsResponse,
-  GetUserProfileRequest,
-  GetUserProfileResponse,
+  ExistsUseCase,
+  FindByEmailRequest,
+  FindByEmailResponse,
+  FindByEmailUseCase,
+  FindByFirebaseIdRequest,
+  FindByFirebaseIdResponse,
+  FindByFirebaseIdUseCase,
   GetUserPreferencesRequest,
   GetUserPreferencesResponse,
+  GetUserPreferencesUseCase,
+  GetUserProfileRequest,
+  GetUserProfileResponse,
+  GetUserProfileUseCase,
+  GetUserRequest,
+  GetUserResponse,
+  GetUserUseCase,
+  UpdateUserRequest,
+  UpdateUserResponse,
+  UpdateUserUseCase,
+  UserDto,
+  UserMapper,
+  UserService,
 } from "@core/user/application";
-import { IEventBus, InfrastructureMapper, ApplicationMapper, UseCase } from "@shared";
-import {
-  UserInfraMapper,
-  UserRepositoryExpoImpl,
-  users,
-  StorageServiceExpoImpl,
-  GoogleAuthAdapterExpoImpl,
-} from "./infra";
-import { IStorageService, IGoogleAuthAdapter } from "@core/user";
-import { UserPersistenceDto } from "./infra";
-import { UserDto } from "@core/user/application";
-import { IndexedDBConnection, GenerateUUID, isWebEnv } from "../shared";
+import { ApplicationMapper, IEventBus, InfrastructureMapper, UseCase } from "@shared";
 import { SQLiteDatabase } from "expo-sqlite";
-
+import { GenerateUUID, IndexedDBConnection, isWebEnv } from "../shared";
+import {
+  StorageServiceExpoImpl,
+  UserInfraMapper,
+  UserPersistenceDto,
+  UserRepositoryExpoImpl,
+  users
+} from "./infra";
+import { FirebaseAuthAdapterExpoImpl } from "./infra/services/FirebaseAuthAdapter";
 export interface UserAcls {
   // Pour dépendances futures (Patient, MedicalRecord, etc.)
   // patientAcl?: PatientACL;
@@ -60,7 +58,7 @@ export class UserContext {
   private readonly eventBus: IEventBus;
   private readonly userInfraMapper: InfrastructureMapper<User, UserPersistenceDto>;
   private readonly userRepository: IUserRepository;
-  private readonly googleAuthAdapter: IGoogleAuthAdapter;
+  private readonly firebaseAuthAdapter: IFirebaseAuthAdapter;
   private readonly infraService: IStorageService;
 
   // Application
@@ -72,7 +70,7 @@ export class UserContext {
   private readonly updateUseCase: UseCase<UpdateUserRequest, UpdateUserResponse>;
   private readonly deleteUseCase: UseCase<DeleteUserRequest, DeleteUserResponse>;
   private readonly findByEmailUseCase: UseCase<FindByEmailRequest, FindByEmailResponse>;
-  private readonly findByGoogleIdUseCase: UseCase<FindByGoogleIdRequest, FindByGoogleIdResponse>;
+  private readonly findByFirebaseIdUseCase: UseCase<FindByFirebaseIdRequest, FindByFirebaseIdResponse>;
   private readonly authenticateUseCase: UseCase<AuthenticateUserRequest, AuthenticateUserResponse>;
   private readonly existsUseCase: UseCase<ExistsRequest, ExistsResponse>;
   private readonly getProfileUseCase: UseCase<GetUserProfileRequest, GetUserProfileResponse>;
@@ -113,7 +111,7 @@ export class UserContext {
       users,
       this.eventBus
     );
-    this.googleAuthAdapter = new GoogleAuthAdapterExpoImpl();
+    this.firebaseAuthAdapter = new FirebaseAuthAdapterExpoImpl();
     this.infraService = new StorageServiceExpoImpl();
 
     // Application Layer
@@ -121,7 +119,6 @@ export class UserContext {
 
     // Use Cases
     this.createUseCase = new CreateUserUseCase(
-      new GenerateUUID(),
       new UserFactory(new GenerateUUID()),
       this.userRepository
     );
@@ -132,7 +129,7 @@ export class UserContext {
     this.updateUseCase = new UpdateUserUseCase(this.userRepository, this.userAppMapper);
     this.deleteUseCase = new DeleteUserUseCase(this.userRepository);
     this.findByEmailUseCase = new FindByEmailUseCase(this.userRepository, this.userAppMapper);
-    this.findByGoogleIdUseCase = new FindByGoogleIdUseCase(this.userRepository, this.userAppMapper);
+    this.findByFirebaseIdUseCase = new FindByFirebaseIdUseCase(this.userRepository, this.userAppMapper);
     this.authenticateUseCase = new AuthenticateUserUseCase(
       this.userRepository,
       this.userAppMapper
@@ -148,7 +145,7 @@ export class UserContext {
       updateUC: this.updateUseCase,
       deleteUC: this.deleteUseCase,
       findByEmailUC: this.findByEmailUseCase,
-      findByGoogleIdUC: this.findByGoogleIdUseCase,
+      findByFirebaseIdUC: this.findByFirebaseIdUseCase,
       authenticateUC: this.authenticateUseCase,
       existsUC: this.existsUseCase,
       getProfileUC: this.getProfileUseCase,
@@ -185,8 +182,8 @@ export class UserContext {
     return this.userInfraService;
   }
 
-  getGoogleAuthAdapter(): IGoogleAuthAdapter {
-    return this.googleAuthAdapter;
+  getFirebaseAuthAdapter(): IFirebaseAuthAdapter {
+    return this.firebaseAuthAdapter;
   }
 
   dispose(): void {

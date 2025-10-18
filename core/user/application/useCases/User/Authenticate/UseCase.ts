@@ -18,8 +18,8 @@ export class AuthenticateUserUseCase implements UseCase<AuthenticateUserRequest,
 
   async execute(request: AuthenticateUserRequest): Promise<AuthenticateUserResponse> {
     try {
-      // Recherche par Google ID
-      const user = await this.userRepository.findByGoogleId(request.data.googleId);
+      // Recherche par Firebase ID
+      const user = await this.userRepository.findByFirebaseId(request.data.firebaseId);
 
       if (!user) {
         return left(new Error("User not found"));

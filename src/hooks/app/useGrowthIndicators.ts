@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 
 export function useGrowthIndicators(request?: GetIndicatorRequest) {
   const {
-    diagnosticServices: { indicator },
+    evaluationServices: { indicator },
   } = usePediatricApp();
   const [indicatorList, setIndicatorList] = useState<IndicatorDto[]>([]);
   const [error, setError] = useState<string | null>(null);

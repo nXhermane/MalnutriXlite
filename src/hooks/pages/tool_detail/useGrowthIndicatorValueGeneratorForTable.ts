@@ -7,7 +7,7 @@ export function useGrowthIndicatorValueGeneratorForTable(
   indicatorCode: string
 ) {
   const {
-    diagnosticServices: { growthIndicatorValue },
+    evaluationServices: { growthIndicatorValue },
   } = usePediatricApp();
   const submit = useCallback(
     async (data: ChartMeasurement["data"]) => {

@@ -4,7 +4,7 @@ import { Button, ButtonText } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Heading } from "@/components/ui/heading";
 import { VStack } from "@/components/ui/vstack";
-import { useGoogleAuth } from "@/src/context";
+import { useFirebaseAuth, useGoogleAuth } from "@/src/context";
 import { Edit } from "lucide-react-native";
 import React from "react";
 
@@ -19,7 +19,7 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
   memberSince = "2018",
   onEditPress,
 }) => {
-  const { user } = useGoogleAuth();
+  const { user } = useFirebaseAuth();
 
   // Retourner le nom complet pour l'avatar
   const getDisplayName = (name: string | null | undefined) => {
@@ -32,12 +32,12 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
       <VStack space="md" className="items-center">
         <Avatar size="lg" className="bg-primary-c_light">
           <AvatarFallbackText className="text-sm text-white font-semibold text-center">
-            {getDisplayName(user?.name)}
+            {getDisplayName(user?.displayName)}
           </AvatarFallbackText>
-          {user?.picture && (
+          {user?.photoURL && (
             <AvatarImage
               source={{
-                uri: user.picture,
+                uri: user.photoURL,
               }}
             />
           )}
@@ -45,7 +45,7 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
 
         <VStack space="sm" className="items-center">
           <Heading size="lg" className="text-typography-primary text-center">
-            {user?.name || "Utilisateur"}
+            {user?.displayName || "Utilisateur"}
           </Heading>
           <Heading size="sm" className="text-typography-primary_light text-center">
             {title}

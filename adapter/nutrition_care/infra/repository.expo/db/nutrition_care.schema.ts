@@ -26,7 +26,7 @@ import {
 import { integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
 import { UserResponseSummaryPersistenceDto } from "../../dtos/next/core";
 import { CreateCriterion } from "@/core/shared";
-import { CreateDosageScenario } from "@/core/nutrition_care/domain/modules/next";
+import { CreateDosageCase, CreateDosageScenario } from "@/core/nutrition_care/domain/modules/next";
 
 // Type definitions for JSON fields
 type NutritionalOrMedicalAction =
@@ -220,10 +220,10 @@ export const patient_current_states = sqliteTable("patient_current_states", {
   otherData: text("other_data", { mode: "json" })
     .$type<{
       [TREATMENT_HISTORY_VARIABLES_CODES.PREVIOUS_TREATMENT]:
-        | "ORIENTATION_HOME"
-        | "ORIENTATION_CRENAM"
-        | "ORIENTATION_CNT"
-        | "ORIENTATION_CNA";
+      | "ORIENTATION_HOME"
+      | "ORIENTATION_CRENAM"
+      | "ORIENTATION_CNT"
+      | "ORIENTATION_CNA";
     }>()
     .notNull(),
 });
@@ -256,12 +256,12 @@ export const next_medicines = sqliteTable("next_medicines", {
   category: text("category").notNull(),
   administrationRoutes: text("administration_routes", {
     mode: "json",
-  }).notNull(),
-  dosageCases: text("dosage_cases", { mode: "json" }).notNull(),
-  warnings: text("warnings", { mode: "json" }).notNull(),
-  contraindications: text("contraindications", { mode: "json" }).notNull(),
-  interactions: text("interactions", { mode: "json" }).notNull(),
-  notes: text("notes", { mode: "json" }).notNull(),
+  }).$type<AdministrationRoute[]>().notNull(),
+  dosageCases: text("dosage_cases", { mode: "json" }).$type<CreateDosageCase[]>().notNull(),
+  warnings: text("warnings", { mode: "json" }).$type<string[]>().notNull(),
+  contraindications: text("contraindications", { mode: "json" }).$type<string[]>().notNull(),
+  interactions: text("interactions", { mode: "json" }).$type<string[]>().notNull(),
+  notes: text("notes", { mode: "json" }).$type<string[]>().notNull(),
   createdAt: text("created_at").notNull(),
   updatedAt: text("updated_at").notNull(),
 });

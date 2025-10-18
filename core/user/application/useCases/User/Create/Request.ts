@@ -1,5 +1,5 @@
-import { GoogleUserInfo } from "../../../../domain";
+import { FirebaseUserInfo } from "../../../../domain";
 
 export type CreateUserRequest = {
-  data: GoogleUserInfo;
+  data: FirebaseUserInfo;
 };

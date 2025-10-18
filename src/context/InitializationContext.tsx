@@ -1,22 +1,22 @@
 import {
-  InitializationProgress,
-  PediatricSoftwareDataManager,
-  usePediatricApp
+    InitializationProgress,
+    PediatricSoftwareDataManager,
+    usePediatricApp
 } from "@/adapter";
 import { CORE_CONFIG } from "@config/core";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import {
-  allowedExtensions,
-  IZipProcessorObserver,
+    allowedExtensions,
+    IZipProcessorObserver,
 } from "@services/ZipProcessor";
 import ZipProcessor from "@services/ZipProcessor/ZipProcessor";
 import * as FileSystem from "expo-file-system/legacy";
 import React, {
-  createContext,
-  ReactNode,
-  useContext,
-  useEffect,
-  useState,
+    createContext,
+    ReactNode,
+    useContext,
+    useEffect,
+    useState,
 } from "react";
 import { useDownloadManager } from "../services/DownloadManager";
 
@@ -100,7 +100,7 @@ export interface InitializationProviderProps {
 export const InitializationProvider: React.FC<InitializationProviderProps> = ({
   children,
 }) => {
-  const { diagnosticServices, nutritionCareServices, unitService } = usePediatricApp();
+  const { evaluationServices, nutritionCareServices, unitService } = usePediatricApp();
   const downloadManager = useDownloadManager();
 
   // State management
@@ -272,24 +272,24 @@ export const InitializationProvider: React.FC<InitializationProviderProps> = ({
 
     // Use the new PediatricSoftwareDataManager with state management
     const pediatricDataManager = new PediatricSoftwareDataManager({
-      anthropometricService: diagnosticServices.anthropometricMeasure,
+      anthropometricService: evaluationServices.anthropometricMeasure,
       appetiteTestRefService: nutritionCareServices.appetiteTest,
-      biochemicalRefService: diagnosticServices.biochemicalReference,
-      clinicalRefService: diagnosticServices.clinicalSign,
+      biochemicalRefService: evaluationServices.biochemicalReference,
+      clinicalRefService: evaluationServices.clinicalSign,
       complicationService: nutritionCareServices.complication,
-      diagnosticRuleService: diagnosticServices.diagnosticRule,
-      growthChartService: diagnosticServices.growthChart,
-      growthTableService: diagnosticServices.growthTable,
-      indicatorService: diagnosticServices.indicator,
+      diagnosticRuleService: evaluationServices.diagnosticRule,
+      growthChartService: evaluationServices.growthChart,
+      growthTableService: evaluationServices.growthTable,
+      indicatorService: evaluationServices.indicator,
       medicineService: nutritionCareServices.medicine,
       milkService: nutritionCareServices.milk,
-      nutritionalRiskService: diagnosticServices.nutritionalRisk,
+      nutritionalRiskService: evaluationServices.nutritionalRisk,
       orientationService: nutritionCareServices.orientation,
       unitService: unitService,
-      dataFieldService: diagnosticServices.dataFields,
-      evaluationAppetiteTest: diagnosticServices.appetiteTest,
-      nextClinicalRefService: diagnosticServices.nextClinicalRefs,
-      nextNutritionalRiskRefService: diagnosticServices.nextNutritionalRiskFactors,
+      dataFieldService: evaluationServices.dataFields,
+      evaluationAppetiteTest: evaluationServices.appetiteTest,
+      nextClinicalRefService: evaluationServices.nextClinicalRefs,
+      nextNutritionalRiskRefService: evaluationServices.nextNutritionalRiskFactors,
       carePhaseReferenceService: nutritionCareServices.carePhaseReference,
       nextMedicineService: nutritionCareServices.nextMedicine,
       nextMilkService: nutritionCareServices.nextMilk,
@@ -395,24 +395,24 @@ export const InitializationProvider: React.FC<InitializationProviderProps> = ({
     }
 
     const pediatricDataManager = new PediatricSoftwareDataManager({
-      anthropometricService: diagnosticServices.anthropometricMeasure,
+      anthropometricService: evaluationServices.anthropometricMeasure,
       appetiteTestRefService: nutritionCareServices.appetiteTest,
-      biochemicalRefService: diagnosticServices.biochemicalReference,
-      clinicalRefService: diagnosticServices.clinicalSign,
+      biochemicalRefService: evaluationServices.biochemicalReference,
+      clinicalRefService: evaluationServices.clinicalSign,
       complicationService: nutritionCareServices.complication,
-      diagnosticRuleService: diagnosticServices.diagnosticRule,
-      growthChartService: diagnosticServices.growthChart,
-      growthTableService: diagnosticServices.growthTable,
-      indicatorService: diagnosticServices.indicator,
+      diagnosticRuleService: evaluationServices.diagnosticRule,
+      growthChartService: evaluationServices.growthChart,
+      growthTableService: evaluationServices.growthTable,
+      indicatorService: evaluationServices.indicator,
       medicineService: nutritionCareServices.medicine,
       milkService: nutritionCareServices.milk,
-      nutritionalRiskService: diagnosticServices.nutritionalRisk,
+      nutritionalRiskService: evaluationServices.nutritionalRisk,
       orientationService: nutritionCareServices.orientation,
       unitService: unitService,
-      dataFieldService: diagnosticServices.dataFields,
-      evaluationAppetiteTest: diagnosticServices.appetiteTest,
-      nextClinicalRefService: diagnosticServices.nextClinicalRefs,
-      nextNutritionalRiskRefService: diagnosticServices.nextNutritionalRiskFactors,
+      dataFieldService: evaluationServices.dataFields,
+      evaluationAppetiteTest: evaluationServices.appetiteTest,
+      nextClinicalRefService: evaluationServices.nextClinicalRefs,
+      nextNutritionalRiskRefService: evaluationServices.nextNutritionalRiskFactors,
       carePhaseReferenceService: nutritionCareServices.carePhaseReference,
       nextMedicineService: nutritionCareServices.nextMedicine,
       nextMilkService: nutritionCareServices.nextMilk,
@@ -595,24 +595,24 @@ export const InitializationProvider: React.FC<InitializationProviderProps> = ({
       });
 
       const pediatricDataManager = new PediatricSoftwareDataManager({
-        anthropometricService: diagnosticServices.anthropometricMeasure,
+        anthropometricService: evaluationServices.anthropometricMeasure,
         appetiteTestRefService: nutritionCareServices.appetiteTest,
-        biochemicalRefService: diagnosticServices.biochemicalReference,
-        clinicalRefService: diagnosticServices.clinicalSign,
+        biochemicalRefService: evaluationServices.biochemicalReference,
+        clinicalRefService: evaluationServices.clinicalSign,
         complicationService: nutritionCareServices.complication,
-        diagnosticRuleService: diagnosticServices.diagnosticRule,
-        growthChartService: diagnosticServices.growthChart,
-        growthTableService: diagnosticServices.growthTable,
-        indicatorService: diagnosticServices.indicator,
+        diagnosticRuleService: evaluationServices.diagnosticRule,
+        growthChartService: evaluationServices.growthChart,
+        growthTableService: evaluationServices.growthTable,
+        indicatorService: evaluationServices.indicator,
         medicineService: nutritionCareServices.medicine,
         milkService: nutritionCareServices.milk,
-        nutritionalRiskService: diagnosticServices.nutritionalRisk,
+        nutritionalRiskService: evaluationServices.nutritionalRisk,
         orientationService: nutritionCareServices.orientation,
         unitService: unitService,
-        dataFieldService: diagnosticServices.dataFields,
-        evaluationAppetiteTest: diagnosticServices.appetiteTest,
-        nextClinicalRefService: diagnosticServices.nextClinicalRefs,
-        nextNutritionalRiskRefService: diagnosticServices.nextNutritionalRiskFactors,
+        dataFieldService: evaluationServices.dataFields,
+        evaluationAppetiteTest: evaluationServices.appetiteTest,
+        nextClinicalRefService: evaluationServices.nextClinicalRefs,
+        nextNutritionalRiskRefService: evaluationServices.nextNutritionalRiskFactors,
         carePhaseReferenceService: nutritionCareServices.carePhaseReference,
         nextMedicineService: nutritionCareServices.nextMedicine,
         nextMilkService: nutritionCareServices.nextMilk,

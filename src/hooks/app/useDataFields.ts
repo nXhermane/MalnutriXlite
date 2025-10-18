@@ -3,7 +3,7 @@ import { DataFieldReferenceDto, GetDataFieldRefRequest } from "@/core/evaluation
 import { useCallback, useEffect, useState } from "react";
 
 export function useDataFields(req?: GetDataFieldRefRequest) {
-    const { diagnosticServices: { dataFields: dataFieldService } } = usePediatricApp();
+    const { evaluationServices: { dataFields: dataFieldService } } = usePediatricApp();
     const [dataFields, setDataFields] = useState<DataFieldReferenceDto[]>([]);
     const [error, setError] = useState<string | null>(null);
     const [onLoading, setOnLoading] = useState<boolean>(false);

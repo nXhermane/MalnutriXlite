@@ -49,7 +49,8 @@ export const PatientMeasurementPanel: React.FC<
   const handleSubmitAddForm = async () => {
     const data = await dynamicFormRef.current?.submit();
     if (data) {
-      const result = await handleSeriesAction("addMeasure")(data as any);
+      const {age,...otherData} = data;
+      const result = await handleSeriesAction("addMeasure")({...age,...otherData} as any);
       if (result) dynamicFormRef.current?.reset();
     }
   };

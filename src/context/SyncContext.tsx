@@ -17,6 +17,8 @@ import {
   PatientDiagnosticDataSyncPortCloud,
   NutritionalAssessmentResultSyncPortLocal,
   NutritionalAssessmentResultSyncPortCloud,
+  NextNutritionalDiagnosticSyncPortCloud,
+  NextNutritionalDiagnosticSyncPortLocal,
 } from '../../adapter/evaluation/infra/sync';
 import {
   PatientCareSessionCoreSyncPortLocal,
@@ -46,26 +48,29 @@ import {
   ReminderSyncPortLocal,
   ReminderSyncPortCloud,
 } from '../../adapter/reminders/infra/sync';
+import * as MedicalNextSync from "@/adapter/medical_record/next/infra/sync";
 
 // Type pour les ports de synchronisation
 export interface SyncPortsType {
   patient: { local: PatientSyncPortLocal; cloud: PatientSyncPortCloud };
-  medical_record: { local: MedicalRecordSyncPortLocal; cloud: MedicalRecordSyncPortCloud };
-  nutritional_diagnostic: { local: NutritionalDiagnosticSyncPortLocal; cloud: NutritionalDiagnosticSyncPortCloud };
-  patient_diagnostic_data: { local: PatientDiagnosticDataSyncPortLocal; cloud: PatientDiagnosticDataSyncPortCloud };
-  nutritional_assessment_result: { local: NutritionalAssessmentResultSyncPortLocal; cloud: NutritionalAssessmentResultSyncPortCloud };
-  patient_care_session: { local: PatientCareSessionCoreSyncPortLocal; cloud: PatientCareSessionCoreSyncPortCloud };
-  patient_current_state: { local: PatientCurrentStateSyncPortLocal; cloud: PatientCurrentStateSyncPortCloud };
-  daily_care_journal: { local: DailyCareJournalSyncPortLocal; cloud: DailyCareJournalSyncPortCloud };
-  daily_monitoring_task: { local: DailyMonitoringTaskSyncPortLocal; cloud: DailyMonitoringTaskSyncPortCloud };
-  patient_care_session_next: { local: PatientCareSessionNextSyncPortLocal; cloud: PatientCareSessionNextSyncPortCloud };
-  daily_care_record: { local: DailyCareRecordSyncPortLocal; cloud: DailyCareRecordSyncPortCloud };
-  daily_care_action: { local: DailyCareActionSyncPortLocal; cloud: DailyCareActionSyncPortCloud };
-  on_going_treatment: { local: OnGoingTreatmentSyncPortLocal; cloud: OnGoingTreatmentSyncPortCloud };
-  care_phase: { local: CarePhaseSyncPortLocal; cloud: CarePhaseSyncPortCloud };
-  message: { local: MessageSyncPortLocal; cloud: MessageSyncPortCloud };
-  monitoring_parameter: { local: MonitoringParameterSyncPortLocal; cloud: MonitoringParameterSyncPortCloud };
-  reminder: { local: ReminderSyncPortLocal; cloud: ReminderSyncPortCloud };
+    medical_record: { local: MedicalRecordSyncPortLocal; cloud: MedicalRecordSyncPortCloud };
+    next_medical_record: { local: MedicalNextSync.MedicalRecordSyncPortLocal; cloud: MedicalNextSync.MedicalRecordSyncPortCloud };
+    nutritional_diagnostic: { local: NutritionalDiagnosticSyncPortLocal; cloud: NutritionalDiagnosticSyncPortCloud };
+    next_nutritional_diagnostic: {local: NextNutritionalDiagnosticSyncPortLocal,cloud: NextNutritionalDiagnosticSyncPortCloud};
+    patient_diagnostic_data: { local: PatientDiagnosticDataSyncPortLocal; cloud: PatientDiagnosticDataSyncPortCloud };
+    nutritional_assessment_result: { local: NutritionalAssessmentResultSyncPortLocal; cloud: NutritionalAssessmentResultSyncPortCloud };
+    patient_care_session: { local: PatientCareSessionCoreSyncPortLocal; cloud: PatientCareSessionCoreSyncPortCloud };
+    patient_current_state: { local: PatientCurrentStateSyncPortLocal; cloud: PatientCurrentStateSyncPortCloud };
+    daily_care_journal: { local: DailyCareJournalSyncPortLocal; cloud: DailyCareJournalSyncPortCloud };
+    daily_monitoring_task: { local: DailyMonitoringTaskSyncPortLocal; cloud: DailyMonitoringTaskSyncPortCloud };
+    patient_care_session_next: { local: PatientCareSessionNextSyncPortLocal; cloud: PatientCareSessionNextSyncPortCloud };
+    daily_care_record: { local: DailyCareRecordSyncPortLocal; cloud: DailyCareRecordSyncPortCloud };
+    daily_care_action: { local: DailyCareActionSyncPortLocal; cloud: DailyCareActionSyncPortCloud };
+    on_going_treatment: { local: OnGoingTreatmentSyncPortLocal; cloud: OnGoingTreatmentSyncPortCloud };
+    care_phase: { local: CarePhaseSyncPortLocal; cloud: CarePhaseSyncPortCloud };
+    message: { local: MessageSyncPortLocal; cloud: MessageSyncPortCloud };
+    monitoring_parameter: { local: MonitoringParameterSyncPortLocal; cloud: MonitoringParameterSyncPortCloud };
+    reminder: { local: ReminderSyncPortLocal; cloud: ReminderSyncPortCloud };
 }
 
 export interface SyncContextType {

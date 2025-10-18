@@ -1,16 +1,16 @@
-import { useRef, useState } from "react";
 import { usePediatricApp } from "@/adapter";
-import { useDispatch } from "react-redux";
-import { AppDispatch, recordInteraction } from "@/src/store";
-import { useToast } from "@/src/context";
-import { AggregateID, DateManager, Message } from "@/core/shared";
-import { PatientDto } from "@/core/patient";
 import {
-  AnthroSystemCodes,
-  CLINICAL_SIGNS,
-  OBSERVATIONS,
+    AnthroSystemCodes,
+    CLINICAL_SIGNS,
+    OBSERVATIONS,
 } from "@/core/constants";
+import { PatientDto } from "@/core/patient";
+import { AggregateID, Message } from "@/core/shared";
 import { PATIENT_STATE } from "@/src/constants/ui";
+import { useToast } from "@/src/context";
+import { AppDispatch, recordInteraction } from "@/src/store";
+import { useRef, useState } from "react";
+import { useDispatch } from "react-redux";
 
 export function useDiagnosticDataForm(
   patientId: AggregateID,
@@ -18,7 +18,7 @@ export function useDiagnosticDataForm(
 ) {
   const isSubmit = useRef<boolean>(false);
   const dispatch = useDispatch<AppDispatch>();
-  const { diagnosticServices, medicalRecordService, patientService } =
+  const { evaluationServices, medicalRecordService, patientService } =
     usePediatricApp();
   const toast = useToast();
 
@@ -72,7 +72,7 @@ export function useDiagnosticDataForm(
       const patientDto = patientRes.data[0] as PatientDto;
       // Create a NutritionalDiagnostic Object of patient
       const nutritionalDiag =
-        await diagnosticServices.nutritionalDiagnostic.create({
+        await evaluationServices.nutritionalDiagnostic.create({
           patientId,
           patientDiagnosticData: {
             sex: patientDto.gender,

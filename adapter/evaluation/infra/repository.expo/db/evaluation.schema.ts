@@ -10,7 +10,7 @@ import {
 } from "@core/constants";
 import { IFormula, Sex } from "@shared";
 import { integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
-import { NutritionalAssessmentResultPersistenceDto } from "../../dtos";
+import { NextNutritionalAssessmentResultPersistenceDto, NutritionalAssessmentResultPersistenceDto } from "../../dtos";
 
 export const anthropometric_measures = sqliteTable("anthropometric_measures", {
   id: text("anthropometric_measure_id").primaryKey(),
@@ -449,5 +449,34 @@ export const next_appetite_test_references = sqliteTable(
         }[]
       >()
       .notNull(),
-  }
-);
+  })
+/**
+ * @version v0.1.7-next
+ **/
+export const next_nutritional_diagnostics = sqliteTable("next_nutritional_diagnostics", {
+  id: text("next_nutritional_diagnostic_id").primaryKey(),
+  createdAt: text("created_at", { length: 50 }).notNull(),
+  updatedAt: text("updated_at", { length: 50 }).notNull(),
+  patientId: text("patient_id", { length: 50 }).notNull(),
+  result: text("next_nutritional_diagnostic_result", { mode: "json" })
+    .$type<NextNutritionalAssessmentResultPersistenceDto | undefined>().notNull(),
+  date: text("next_nutritional_diagnostic_date", { length: 50 }).notNull(),
+  notes: text("next_nutritional_diagnostic_notes", { mode: "json" })
+    .$type<{ id: string; content: string; createdAt: string; updatedAt: string }[]>()
+    .notNull(),
+  atInit: integer("next_nutritional_diagnostic_at_init", {
+    mode: "boolean",
+  }).notNull(),
+  modificationHistories: text("next_nutritional_diagnostic_modification_histories", {
+    mode: "json",
+  })
+    .$type<
+      {
+        prevResult: NextNutritionalAssessmentResultPersistenceDto;
+        nextResult: NextNutritionalAssessmentResultPersistenceDto;
+        date: string;
+        reason: string;
+      }[]
+    >()
+    .notNull(),
+});

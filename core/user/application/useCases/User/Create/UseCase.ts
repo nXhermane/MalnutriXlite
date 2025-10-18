@@ -14,7 +14,6 @@ export class CreateUserUseCase
   implements UseCase<CreateUserRequest, CreateUserResponse>
 {
   constructor(
-    private readonly idGenerator: GenerateUniqueId,
     private readonly userFactory: UserFactory,
     private readonly userRepository: IUserRepository
   ) {}
@@ -22,7 +21,7 @@ export class CreateUserUseCase
   async execute(request: CreateUserRequest): Promise<CreateUserResponse> {
     try {
       // Créer l'utilisateur via la factory
-      const userResult = this.userFactory.createFromGoogleAuth(request.data);
+      const userResult = this.userFactory.createFromFirebase(request.data);
 
       if (userResult.isFailure) {
         return left(userResult);

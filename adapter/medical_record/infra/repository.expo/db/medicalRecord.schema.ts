@@ -39,3 +39,4 @@ export const medical_records = sqliteTable("medical_records", {
     .$type<OrientationRecordPersistenceDto[]>()
     .notNull(),
 });
+

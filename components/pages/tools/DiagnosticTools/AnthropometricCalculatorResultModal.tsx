@@ -64,29 +64,33 @@ export const AnthropometricCalculatorResultModal: React.FC<
             );
           } else onClose();
         }}
-        snapPoints={["60%"]}
+        snapPoints={["50%", "70%", "85%"]}
         ref={bottomSheetModalRef}
         handleIndicatorStyle={{
           backgroundColor:
             colorMode === "light" ? colors.gray["300"] : colors.gray["500"],
         }}
-        handleComponent={props => <BottomSheetDragIndicator {...props} />}
-        backdropComponent={props => (
-          <BottomSheetBackdrop
-            {...props}
-            style={{
-              backgroundColor: "red",
-              width: "100%",
-              height: "100%",
-            }}
-          />
-        )}
-        backgroundComponent={props => {
+        handleComponent={(props) => <BottomSheetDragIndicator {...props} />}
+        backgroundComponent={(props) => {
           return (
-            <VStack {...props} className="rounded-2xl bg-background-primary" />
+            <VStack
+              {...props}
+              className="rounded-3xl bg-background-secondary"
+            ></VStack>
           );
         }}
-        enablePanDownToClose={true}
+        backdropComponent={(props) => (
+          <BottomSheetBackdrop
+            {...props}
+            opacity={0.5}
+            appearsOnIndex={0}
+            disappearsOnIndex={-1}
+          />
+        )}
+        enableDynamicSizing={false}
+        enableContentPanningGesture={false}
+        detached={false}
+        bottomInset={0}
       >
         <BottomSheetScrollView showsVerticalScrollIndicator={false}>
           {results && (

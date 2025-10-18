@@ -10,7 +10,7 @@ import { KeyboardProvider } from "react-native-keyboard-controller";
 import {
   AppStateProvider,
   DatabaseProvider,
-  GoogleAuthProvider,
+  FirebaseAuthProvider,
   InitializationProvider,
   PediatricAppProvider,
   ToastProvider,
@@ -23,6 +23,7 @@ import { useAppInitialization } from "@/src/hooks/useAppInitialization";
 import { Box } from "@/components/ui/box";
 import * as SplashScreen from "expo-splash-screen";
 import { SyncProvider } from "@/src/context/SyncContext";
+import { BottomSheetModalProvider } from "@gorhom/bottom-sheet";
 
 export default function RootLayout() {
   const { onLayoutRootView, appIsReady } = useAppInitialization();
@@ -42,19 +43,23 @@ export default function RootLayout() {
             <AppStateProvider>
               <EventProvider>
                 <DatabaseProvider>
-                  <GoogleAuthProvider>
-                    <NotificationProvider>
-                      <NotificationServiceProvider>
-                        <PediatricAppProvider>
+                  {/* <GoogleAuthProvider> */}
+                  <NotificationProvider>
+                    <NotificationServiceProvider>
+                      <PediatricAppProvider>
+                        <FirebaseAuthProvider>
                           <InitializationProvider>
                             <SyncProvider>
+                              <BottomSheetModalProvider>
                               <RootStack />
+                              </BottomSheetModalProvider>
                             </SyncProvider>
                           </InitializationProvider>
-                        </PediatricAppProvider>
-                      </NotificationServiceProvider>
-                    </NotificationProvider>
-                  </GoogleAuthProvider>
+                        </FirebaseAuthProvider>
+                      </PediatricAppProvider>
+                    </NotificationServiceProvider>
+                  </NotificationProvider>
+                  {/* </GoogleAuthProvider> */}
                 </DatabaseProvider>
               </EventProvider>
             </AppStateProvider>
@@ -83,12 +88,8 @@ function RootStack() {
       />
 
       {/* Le dossier (screens) gère ses propres routes via son _layout.tsx */}
-      <Stack.Screen
-        name="(screens)"
-        options={{
-          headerShown: false,
-        }}
-      />
+      <Stack.Screen name="(screens)"/>
+
     </Stack>
   );
 }

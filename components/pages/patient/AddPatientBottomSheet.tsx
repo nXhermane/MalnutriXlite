@@ -22,7 +22,12 @@ import { Check, X } from "lucide-react-native";
 import { useToast, useUI } from "@/src/context";
 import { recordUiState } from "@/src/store/uiState";
 import { useAddPatientFormHandle } from "@/src/hooks";
-import BottomSheet, { BottomSheetModal, BottomSheetModalProvider, BottomSheetScrollView } from "@gorhom/bottom-sheet";
+import BottomSheet, {
+  BottomSheetBackdrop,
+  BottomSheetModal,
+  BottomSheetModalProvider,
+  BottomSheetScrollView,
+} from "@gorhom/bottom-sheet";
 import colors from "tailwindcss/colors";
 import { BottomSheetDragIndicator } from "@/components/ui/bottomsheet";
 
@@ -80,8 +85,8 @@ export const AddPatientBottomSheet: React.FC<AddPatientBottomSheetProps> = ({
 
   return (
     <BottomSheetModal
-     onDismiss={() => onClose && onClose()}
-      snapPoints={["95%"]}
+      onDismiss={() => onClose && onClose()}
+      snapPoints={["90%"]}
       ref={bottomSheetModalRef}
       handleIndicatorStyle={{
         backgroundColor:
@@ -90,13 +95,21 @@ export const AddPatientBottomSheet: React.FC<AddPatientBottomSheetProps> = ({
       handleComponent={(props) => <BottomSheetDragIndicator {...props} />}
       backgroundComponent={(props) => {
         return (
-          <VStack {...props} className="rounded-2xl bg-background-secondary" />
+          <VStack {...props} className="rounded-3xl bg-background-secondary" />
         );
       }}
       enablePanDownToClose={true}
       enableDynamicSizing={false}
       bottomInset={0}
       detached={true}
+      backdropComponent={(props) => (
+        <BottomSheetBackdrop
+          {...props}
+          opacity={0.5} // Changez cette valeur (0 à 1)
+          appearsOnIndex={0}
+          disappearsOnIndex={-1}
+        />
+      )}
     >
       <VStack className="flex-1 bg-background-primary">
         <VStack className="px-7 bg-background-secondary">
@@ -144,6 +157,5 @@ export const AddPatientBottomSheet: React.FC<AddPatientBottomSheetProps> = ({
         </FakeBlur>
       </VStack>
     </BottomSheetModal>
-    
   );
 };

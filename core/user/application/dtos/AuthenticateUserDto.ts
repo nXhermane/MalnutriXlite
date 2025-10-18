@@ -1,4 +1,4 @@
 export interface AuthenticateUserDto {
-  googleId: string;
+  firebaseId: string;
   email: string;
 }

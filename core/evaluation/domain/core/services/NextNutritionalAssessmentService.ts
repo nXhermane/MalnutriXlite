@@ -52,7 +52,7 @@ export type NextGlobalDiagnosticVariable = AnthropometricVariableObject &
   BiologicalVariableObject;
 
 /**
- * Service responsible for performing nutritional assessments by evaluating anthropometric,
+ * Service responsible forMedicalRecordACL performing nutritional assessments by evaluating anthropometric,
  * clinical, and biological data to generate comprehensive nutritional diagnostics using next clinical services
  */
 export class NextNutritionalAssessmentService

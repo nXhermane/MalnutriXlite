@@ -2,15 +2,19 @@ import { AggregateID, AppServiceResponse, Message } from "@shared";
 import {
   AddNoteToNutritionalDiagnosticRequest,
   CorrectDiagnosticResultRequest,
+  CreateNextNutritionalDiagnosticRequest,
   CreateNutritionalDiagnosticRequest,
   DeleteNutritionalDiagnosticRequest,
   GenerateDiagnosticResultRequest,
+  GetNextNutritionalDiagnosticRequest,
   GetNutritionalDiagnosticRequest,
   MakeIndependantDiagnosticRequest,
   MakeNextIndependentDiagnosticRequest,
+  NextGenerateDiagnosticResultRequest,
   UpdatePatientDiagnosticDataRequest,
 } from "../../useCases";
 import {
+  NextNutritionalDiagnosticDto,
   NutritionalAssessmentResultDto,
   NutritionalDiagnosticDto,
   PatientDiagnosticDataDto,
@@ -23,6 +27,15 @@ export interface INutritionalDiagnosticService {
   get(
     req: GetNutritionalDiagnosticRequest
   ): Promise<AppServiceResponse<NutritionalDiagnosticDto[]> | Message>;
+  nextGenerateDiagnosticResult(
+    req: NextGenerateDiagnosticResultRequest
+  ): Promise<AppServiceResponse<NutritionalAssessmentResultDto> | Message>
+  createNext(
+    req: CreateNextNutritionalDiagnosticRequest
+  ): Promise<AppServiceResponse<{ id: AggregateID }> | Message>
+  getNext(
+    req: GetNextNutritionalDiagnosticRequest
+  ): Promise<AppServiceResponse<NextNutritionalDiagnosticDto[]> | Message>
   updatePatientDiagnosticData(
     req: UpdatePatientDiagnosticDataRequest
   ): Promise<AppServiceResponse<PatientDiagnosticDataDto> | Message>;

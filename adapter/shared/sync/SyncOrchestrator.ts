@@ -24,7 +24,9 @@ export class SyncOrchestrator {
 
     // Entities depending on patient
     'medical_record',
+    'next_medical_record',
     'nutritional_diagnostic',
+    'next_nutritional_diagnostic',
     'patient_diagnostic_data',
     'nutritional_assessment_result',
 

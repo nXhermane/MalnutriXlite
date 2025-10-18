@@ -1,12 +1,9 @@
 import {
-  Birthday,
   formatError,
-  Gender,
   handleError,
   left,
   Result,
   right,
-  Sex,
   UseCase,
 } from "@/core/shared";
 import { MakeClinicalEvaluationRequest } from "./Request";
@@ -14,15 +11,12 @@ import { MakeClinicalEvaluationResponse } from "./Response";
 import {
   DataFieldResponse,
   DataFieldResponseValue,
-  EvaluationContext,
   IDataFieldValidatationService,
   NextClinicalDomain,
 } from "@/core/evaluation/domain";
 import { DataFieldResponseDto } from "@/core/evaluation/application/dtos";
 import {
-  AnthroSystemCodes,
   DATA_FIELD_CODE_TYPE,
-  DAY_IN_MONTHS,
 } from "@/core/constants";
 
 export class MakeClinicalEvaluationUseCase
@@ -76,13 +70,10 @@ export class MakeClinicalEvaluationUseCase
       if (combinedRes.isFailure) {
         return left(combinedRes);
       }
-      const contextRes = this.generateEvaluationContext(request.context);
-      if (contextRes.isFailure) {
-        return left(contextRes);
-      }
+  
       const evaluationRes = await this.clinicalEvaluationService.evaluate(
         clinicalDataRes.map(res => res.val),
-        contextRes.val
+        request.context
       );
       if (evaluationRes.isFailure) {
         return left(evaluationRes);
@@ -119,23 +110,5 @@ export class MakeClinicalEvaluationUseCase
     data: DataFieldResponse[]
   ): Promise<Result<void>> {
     return this.dataFieldValidationService.validate(data);
-  }
-  private generateEvaluationContext(
-    context: MakeClinicalEvaluationRequest["context"]
-  ): Result<EvaluationContext> {
-    const birthDayRes = Birthday.create(context.birthday);
-    const genderRes = Gender.create(context.sex);
-    const combinedRes = Result.combine([birthDayRes, genderRes]);
-    if (combinedRes.isFailure) {
-      return Result.fail(
-        formatError(combinedRes, MakeClinicalEvaluationUseCase.name)
-      );
-    }
-    const ageInDays = birthDayRes.val.getAgeInDays();
-    return Result.ok({
-      [AnthroSystemCodes.AGE_IN_DAY]: ageInDays,
-      [AnthroSystemCodes.AGE_IN_MONTH]: ageInDays / DAY_IN_MONTHS,
-      [AnthroSystemCodes.SEX]: genderRes.val.sex as Sex,
-    });
   }
 }

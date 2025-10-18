@@ -1,34 +1,44 @@
-import { Heading } from "@/components/ui/heading";
-import { HStack } from "@/components/ui/hstack";
-import { VStack } from "@/components/ui/vstack";
-import { Text } from "@/components/ui/text";
-import React, { useCallback, useRef, useState } from "react";
-import {
-  Button,
-  ButtonIcon,
-  ButtonSpinner,
-  ButtonText,
-} from "@/components/ui/button";
-import { Check, Microscope, Plus, X, RotateCcw, Trash2 } from "lucide-react-native";
-import { ClinicalDataFieldSelectorModal } from "./ClinicalDataFieldSelectorModal";
+import { usePediatricApp } from "@/adapter";
 import {
   DynamicFormGenerator,
   FakeBlur,
   FormHandler,
   Loading,
 } from "@/components/custom";
-import { useDataFields, useClinicalFieldSelector } from "@/src/hooks";
-import { AggregateID } from "@/core/shared";
-import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
-import { ScrollView } from "react-native";
-import { useDataFieldForm } from "@/src/hooks/app/useDataFieldForm";
-import { usePediatricApp } from "@/adapter";
-import { ClinicalEvaluationResultDto } from "@/core/evaluation/application/dtos/next/clinical";
-import { ClinicalEvaluationResultModal } from "./ClinicalEvaluationResultModal";
-import { NextClinicalDtos } from "@/core/evaluation";
-import { ClinicalInterpretationResultModal } from "./ClinicalInterpretationResultModal";
-import { CLINICAL_DEFAULT_TEMPLATE } from "@/src/constants/ui";
 import { Badge, BadgeText } from "@/components/ui/badge";
+import {
+  Button,
+  ButtonIcon,
+  ButtonSpinner,
+  ButtonText,
+} from "@/components/ui/button";
+import { Heading } from "@/components/ui/heading";
+import { HStack } from "@/components/ui/hstack";
+import { Text } from "@/components/ui/text";
+import { VStack } from "@/components/ui/vstack";
+import { NextClinicalDtos } from "@/core/evaluation";
+import { ClinicalEvaluationResultDto } from "@/core/evaluation/application/dtos/next/clinical";
+import { CLINICAL_DEFAULT_TEMPLATE } from "@/src/constants/ui";
+import { useClinicalFieldSelector, useDataFields } from "@/src/hooks";
+import { useDataFieldForm } from "@/src/hooks/app/useDataFieldForm";
+import {
+  Check,
+  Microscope,
+  Plus,
+  RotateCcw,
+  Trash2,
+  X,
+} from "lucide-react-native";
+import React, { useCallback, useRef, useState } from "react";
+import { ScrollView } from "react-native";
+import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
+import { ClinicalDataFieldSelectorModal } from "./ClinicalDataFieldSelectorModal";
+import { ClinicalInterpretationResultModal } from "./ClinicalInterpretationResultModal";
+import { ClinicalEvaluationResultModal } from "./ClinicalEvaluationResultModal";
+import { ClinicalEvaluationSavingLabelModal } from "./ClinicalEvaluationSavedLabelModal";
+import { useDispatch } from "react-redux";
+import { addClinicalEvaluationResult } from "@/src/store/clinicalEvaluationResultStore";
+import { Sex } from "@/core/shared";
 
 export interface ClinicalEvaluationPanelProps {}
 
@@ -36,7 +46,7 @@ export const ClinicalEvaluationPanel: React.FC<
   ClinicalEvaluationPanelProps
 > = () => {
   const {
-    diagnosticServices: { nextClinicalAnalysis },
+    evaluationServices: { nextClinicalAnalysis },
   } = usePediatricApp();
   const { data, onLoading, error: loadingError, reload } = useDataFields();
 
@@ -48,11 +58,12 @@ export const ClinicalEvaluationPanel: React.FC<
     clearAll,
     isLoading: selectorLoading,
     error: selectorError,
-    totalSelected
+    totalSelected,
   } = useClinicalFieldSelector();
 
   const [showSelectionModal, setShowSelectionModal] = useState<boolean>(false);
   const [showResultModal, setShowResultModal] = useState<boolean>(false);
+  const [showSaveLabelModal, setShowSaveLabelModal] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
   const [onSubmit, setOnSubmit] = useState<boolean>(false);
   const [onSucess, setOnSucess] = useState<boolean>(false);
@@ -61,6 +72,12 @@ export const ClinicalEvaluationPanel: React.FC<
   >([]);
   const [clinicalInterpretationResults, setClinicalInterpretationResults] =
     useState<NextClinicalDtos.ClinicalNutritionalAnalysisDto[]>([]);
+  const [patientContext, setPatientContext] = useState<{
+       age_in_day:number,
+        age_in_month:number,
+        sex:Sex,
+  } | null>(null);
+  const dispatch = useDispatch();
 
   // Filtrage par code au lieu d'ID
   const { formSchema } = useDataFieldForm(
@@ -81,14 +98,12 @@ export const ClinicalEvaluationPanel: React.FC<
         age_in_month,
         sex,
       };
+      setPatientContext(context);
       const dataFieldsResponse = Object.entries(fieldData).map(
         ([code, value]) => ({ value, code })
       );
       const response = await nextClinicalAnalysis.evaluate({
-        context: {
-          birthday,
-          sex,
-        },
+        context,
         data: dataFieldsResponse,
       });
       if ("data" in response) {
@@ -98,11 +113,11 @@ export const ClinicalEvaluationPanel: React.FC<
             birthday,
             sex,
           },
-          data: response.data.filter(result => result.isPresent),
+          data: response.data.filter((result) => result.isPresent),
         });
         if ("data" in interpretationResult) {
-            setClinicalInterpretationResults(interpretationResult.data);
-            setShowResultModal(true);
+          setClinicalInterpretationResults(interpretationResult.data);
+          setShowResultModal(true);
         } else {
           const _errorContent = JSON.parse(interpretationResult.content);
           setError(_errorContent);
@@ -114,6 +129,35 @@ export const ClinicalEvaluationPanel: React.FC<
     }
     setOnSubmit(false);
   }, [nextClinicalAnalysis]);
+
+  const handleSaveResult = useCallback(() => {
+    setShowSaveLabelModal(true);
+  }, []);
+
+  const handleSaveLabelConfirm = useCallback(
+    (labelData: { label: string } | null) => {
+      setShowSaveLabelModal(false);
+      if (labelData && patientContext) {
+        dispatch(
+          addClinicalEvaluationResult({
+            name: labelData.label,
+            patientContext,
+            selectedFields: selectedFields,
+            evaluationResults: clinicalEvaluationResult,
+            interpretationResults: clinicalInterpretationResults,
+          })
+        );
+        setShowResultModal(false);
+      }
+    },
+    [
+      dispatch,
+      patientContext,
+      selectedFields,
+      clinicalEvaluationResult,
+      clinicalInterpretationResults,
+    ]
+  );
 
   if (onLoading || loadingError)
     return (
@@ -134,13 +178,16 @@ export const ClinicalEvaluationPanel: React.FC<
                 Évaluation clinique
               </Heading>
               {selectedFields.length === CLINICAL_DEFAULT_TEMPLATE.length && (
-                <Badge className="bg-green-100 rounded-xl right-0" >
-                  <BadgeText className="text-green-700 text-2xs">Recommandée</BadgeText>
+                <Badge className="bg-green-100 rounded-xl right-0">
+                  <BadgeText className="text-green-700 text-2xs">
+                    Recommandée
+                  </BadgeText>
                 </Badge>
               )}
             </HStack>
             <Text className="font-body text-xs font-normal text-typography-primary_light mb-1">
-              6 signes cliniques essentiels pré-sélectionnés pour l'évaluation nutritionnelle.
+              6 signes cliniques essentiels pré-sélectionnés pour l'évaluation
+              nutritionnelle.
             </Text>
             <Text className="font-body text-xs font-medium text-primary-c_light">
               {selectedFields.length} champ(s) sélectionné(s)
@@ -156,7 +203,6 @@ export const ClinicalEvaluationPanel: React.FC<
       </VStack>
 
       {/* Barre d'actions fixe */}
-    
 
       {/* ScrollView du formulaire avec gestion clavier */}
       <KeyboardAwareScrollView
@@ -169,18 +215,23 @@ export const ClinicalEvaluationPanel: React.FC<
         }}
         keyboardShouldPersistTaps="handled"
       >
-         
         <HStack className="justify-between items-center px-4 py-2 bg-background-secondary rounded-xl mb-3">
           <Button
             variant="outline"
             size="sm"
             className="flex-1 mr-2 rounded-xl"
             onPress={resetToDefault}
-            isDisabled={selectedFields.length === CLINICAL_DEFAULT_TEMPLATE.length &&
-                       CLINICAL_DEFAULT_TEMPLATE.every(field => selectedFields.includes(field))}
+            isDisabled={
+              selectedFields.length === CLINICAL_DEFAULT_TEMPLATE.length &&
+              CLINICAL_DEFAULT_TEMPLATE.every((field) =>
+                selectedFields.includes(field)
+              )
+            }
           >
             <ButtonIcon as={RotateCcw} className="text-primary-c_light" />
-            <ButtonText className="text-primary-c_light text-xs font-body">Réinitialiser</ButtonText>
+            <ButtonText className="text-primary-c_light text-xs font-body">
+              Réinitialiser
+            </ButtonText>
           </Button>
 
           <Button
@@ -191,16 +242,17 @@ export const ClinicalEvaluationPanel: React.FC<
             isDisabled={selectedFields.length === 0}
           >
             <ButtonIcon as={Trash2} className="text-red-500" />
-            <ButtonText className="text-red-500 text-xs font-body">Tout vider</ButtonText>
+            <ButtonText className="text-red-500 text-xs font-body">
+              Tout vider
+            </ButtonText>
           </Button>
         </HStack>
-      
+
         {/* Formulaire dans le scroll */}
         <VStack className="rounded-xl bg-background-secondary p-3">
           <ScrollView
             showsVerticalScrollIndicator={false}
             scrollEnabled={false}
-          
           >
             <DynamicFormGenerator
               schema={formSchema.schema}
@@ -249,12 +301,16 @@ export const ClinicalEvaluationPanel: React.FC<
         selectedFields={selectedFields}
         onClose={() => setShowSelectionModal(false)}
       />
-      {/* <ClinicalEvaluationResultModal
+      <ClinicalInterpretationResultModal
         isVisible={showResultModal}
         onClose={() => setShowResultModal(false)}
-        results={clinicalEvaluationResult}
-      /> */}
-      <ClinicalInterpretationResultModal isVisible={showResultModal} onClose={() => setShowResultModal(false)} results={clinicalInterpretationResults}  />
+        results={clinicalInterpretationResults}
+        onSave={handleSaveResult}
+      />
+      <ClinicalEvaluationSavingLabelModal
+        isOpen={showSaveLabelModal}
+        onClose={handleSaveLabelConfirm}
+      />
     </React.Fragment>
   );
 };

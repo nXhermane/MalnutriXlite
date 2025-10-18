@@ -1,39 +1,46 @@
-import { useWizard, useWizardStep } from "@/components/custom/Wizard";
-import { Loading } from "@/components/custom/Loading";
-import { Text } from "@/components/ui/text";
-import React, { useEffect, useMemo, useState } from "react";
 import { usePediatricApp } from "@/adapter";
-import {
-  GetDiagnosticRuleRequest,
-  GlobalDiagnosticDto,
-  NutritionalAssessmentResultDto,
-} from "@/core/evaluation";
-import { useToast } from "@/src/context";
-import { VStack } from "@/components/ui/vstack";
-import { AnthropometricCalculatorResult } from "../AnthropometricCalculatorResult";
-import { ClinicalEvaluationResult } from "../ClinicalEvaluationResult";
-import { BiologicalInterpretationResults } from "../BiologicalInterpretationResults";
-import { ScrollView } from "react-native";
-import { useDiagnosticRules } from "@/src/hooks";
-import { HStack } from "@/components/ui/hstack";
-import { Heading } from "@/components/ui/heading";
-import { Center } from "@/components/ui/center";
+import { Loading } from "@/components/custom/Loading";
+import { useWizard, useWizardStep } from "@/components/custom/Wizard";
 import { Badge, BadgeText } from "@/components/ui/badge";
-import { GLOBAL_DIAGNOSTIC_UI_INDICATOR } from "@/src/constants/ui";
+import { Button, ButtonIcon } from "@/components/ui/button";
+import { Center } from "@/components/ui/center";
 import { Divider } from "@/components/ui/divider";
+import { Heading } from "@/components/ui/heading";
+import { HStack } from "@/components/ui/hstack";
+import { Text } from "@/components/ui/text";
+import { VStack } from "@/components/ui/vstack";
+import {
+    GetDiagnosticRuleRequest,
+    GlobalDiagnosticDto,
+    NutritionalAssessmentResultDto,
+} from "@/core/evaluation";
+import { GLOBAL_DIAGNOSTIC_UI_INDICATOR } from "@/src/constants/ui";
+import { useToast } from "@/src/context";
+import { useDiagnosticRules } from "@/src/hooks";
+import { useDispatch } from "react-redux";
+import { addNextGlobalDiagnosticResult } from "@/src/store";
+import React, { useEffect, useMemo, useState } from "react";
+import { ScrollView } from "react-native";
+import { AnthropometricCalculatorResult } from "../AnthropometricCalculatorResult";
+import { BiologicalInterpretationResults } from "../BiologicalInterpretationResults";
+import { ClinicalEvaluationResult } from "../ClinicalEvaluationResult";
+import { Save } from "lucide-react-native";
+import { NextGlobalDiagnosticSavingLabelModal } from "./NextGlobalDiagnosticSavedLabelModal";
 
 export interface NextGlobalResultProps {}
 
 export const NextGlobalResult: React.FC<NextGlobalResultProps> = ({}) => {
   const toast = useToast();
+  const dispatch = useDispatch();
   const {
-    diagnosticServices: { nutritionalDiagnostic },
+    evaluationServices: { nutritionalDiagnostic },
   } = usePediatricApp();
   const { onPrev, onNext, data, error, setData, setError } = useWizardStep();
   const { wizardStates } = useWizard();
   const [diagnosticResult, setDiagnosticResult] =
     useState<NutritionalAssessmentResultDto | null>(null);
   const [onAnalysis, setOnAnalisis] = useState<boolean>(true);
+  const [showSaveModal, setShowSaveModal] = useState<boolean>(false);
   const handlePerformDiagnostic = async () => {
     setOnAnalisis(true);
     setData(null);
@@ -66,15 +73,49 @@ export const NextGlobalResult: React.FC<NextGlobalResultProps> = ({}) => {
     }
     setOnAnalisis(false);
   };
+  const handleSaveResult = (label: string) => {
+    if (diagnosticResult) {
+      const context = wizardStates[1].data.data.context;
+      const anthropometricData = wizardStates[1].data.data.anthropometricData;
+      const clinicalData = wizardStates[2].data.data;
+      const biologicalData = wizardStates[3].data.data;
+
+      dispatch(addNextGlobalDiagnosticResult({
+        name: label,
+        patientContext: {
+          birthday: context.birthday,
+          sex: context.sex,
+        },
+        usedData: {
+          context,
+          anthropometricData,
+          clinicalData,
+          biologicalData,
+        },
+        result: {
+          globalDiagnostics: diagnosticResult.globalDiagnostics,
+          growthIndicatorValues: diagnosticResult.growthIndicatorValues,
+          clinicalAnalysis: diagnosticResult.clinicalAnalysis as any,
+          biologicalInterpretation: diagnosticResult.biologicalInterpretation,
+        },
+      }));
+
+      toast.show("Success", "Résultat sauvegardé avec succès");
+      setShowSaveModal(false);
+    }
+  };
+
   useEffect(() => {
     // Exécuter le diagnostic lors du montage du composant
     handlePerformDiagnostic();
 
     onNext(async (e) => {
+      setShowSaveModal(true)
+      // Le bouton de sauvegarde sera géré ici
     });
     onPrev((e) => {});
   }, []);
-  return (
+  const content = (
     <ScrollView showsVerticalScrollIndicator={false} className="flex-1 ">
       <VStack className="flex-1">
         {diagnosticResult === null && <Center className="flex-1">
@@ -121,6 +162,29 @@ export const NextGlobalResult: React.FC<NextGlobalResultProps> = ({}) => {
       }
       </VStack>
     </ScrollView>
+  );
+  return (
+    <React.Fragment>
+      {content}
+      {/* {diagnosticResult && (
+        <Button
+          className="absolute right-4 top-3 rounded-full bg-primary-c_light p-3"
+          onPress={() => setShowSaveModal(true)}
+        >
+          <ButtonIcon as={Save} className="text-white" />
+        </Button>
+      )} */}
+      <NextGlobalDiagnosticSavingLabelModal
+        isOpen={showSaveModal}
+        onClose={(value) => {
+          if (value) {
+            handleSaveResult(value.label);
+          } else {
+            setShowSaveModal(false);
+          }
+        }}
+      />
+    </React.Fragment>
   );
 };
 

@@ -4,7 +4,8 @@ import { Toast, ToastTitle, ToastDescription } from "../ui/toast";
 import { VStack } from "../ui/vstack";
 import { Icon } from "../ui/icon";
 import { Button, ButtonText } from "../ui/button";
-import * as Linking from 'expo-linking';
+import * as Linking from "expo-linking";
+import * as IntentLauncher from "expo-intent-launcher";
 import { Platform } from "react-native";
 
 export interface NetworkErrorToastProps {
@@ -18,59 +19,20 @@ export const NetworkErrorToast: React.FC<NetworkErrorToastProps> = ({
   id,
   title = "Problème de connexion",
   desc = "Vérifiez votre connexion internet",
-  showSettingsButton = true
+  showSettingsButton = true,
 }) => {
   const toastId = "toast-" + id;
-
   const openNetworkSettings = async () => {
     try {
-      // Méthode 1: URL spécifique suggérée par l'utilisateur pour Android
-      if (Platform.OS === 'android') {
-        try {
-          // URL spécifique pour les paramètres Wi-Fi Android
-          await Linking.openURL('package:com.android.settings');// TODO: this not work like the expectation so i have the possibilitie to use expo-intent-launcher 
-          console.log('Paramètres Wi-Fi ouverts avec succès');
-          return;
-        } catch (androidError) {
-          console.log('URL spécifique Android non supportée, essai des URLs génériques...');
-
-          // Essayer les URLs génériques Android
-          const androidUrls = [
-            'android.settings.WIFI_SETTINGS',
-            'android.settings.WIRELESS_SETTINGS',
-            'android.settings.DATA_USAGE_SETTINGS',
-          ];
-
-          for (const url of androidUrls) {
-            try {
-              await Linking.openURL(url);
-              console.log(`Paramètres ouverts avec: ${url}`);
-              return;
-            } catch (urlError) {
-              console.log(`URL ${url} non supportée`);
-            }
-          }
-        }
+      if (Platform.OS === "android") {
+        await IntentLauncher.startActivityAsync(
+          IntentLauncher.ActivityAction.PANEL_INTERNET_CONNECTIVITY
+        );
+      } else {
+        Linking.openSettings();
       }
-
-      // Méthode 2: Paramètres généraux pour iOS ou fallback Android
-      console.log('Utilisation des paramètres généraux');
-      await Linking.openSettings();
-
-    } catch (error) {
-      console.warn('Toutes les méthodes d\'ouverture des paramètres ont échoué:', error);
-
-      // Méthode 3: Dernier fallback
-      try {
-        if (Platform.OS === 'ios') {
-          await Linking.openURL('app-settings:');
-        } else {
-          // Pour Android, essayer une dernière fois les paramètres généraux
-          await Linking.openSettings();
-        }
-      } catch (finalError) {
-        console.error('Impossible d\'ouvrir les paramètres système:', finalError);
-      }
+    } catch (e) {
+      console.log(e);
     }
   };
 

@@ -74,7 +74,7 @@ export const GoogleAuthProvider: React.FC<GoogleAuthProviderProps> = ({
           return false;
         }
 
-        const googleCredential = FireBaseGoogleAuthProvider.credential(tokenData.idToken);
+        const googleCredential = auth.GoogleAuthProvider.credential(tokenData.idToken);
         await signInWithCredential(getAuth(), googleCredential);
         setTokens(tokenData);
 

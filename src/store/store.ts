@@ -5,6 +5,12 @@ import { patientInteractionReducer } from "./patientInteractions";
 import { uiReducer } from "./uiState";
 import { chartToolStoreReducer } from "./chartToolStore";
 import { anthropometricCalculatorResultReducer } from "./anthropometricCalculatorResultStore";
+import { nutritionalProductDosageResultReducer } from "./nutritionalProductDosageResultStore";
+import { medicineDosageResultReducer } from "./medicineDosageResultStore";
+import { clinicalEvaluationResultReducer } from "./clinicalEvaluationResultStore";
+import { biologicalInterpretationResultReducer } from "./biologicalInterpretationResultStore";
+import { nextGlobalDiagnosticResultReducer } from "./nextGlobalDiagnosticResultStore";
+import { appetiteTestResultReducer } from "./appetiteTestResultStore";
 const persistConfig = {
   key: "root",
   storage: AsyncStorage,
@@ -15,6 +21,12 @@ export const rootReducer = combineReducers({
   uiReducer,
   chartToolStoreReducer,
   anthropometricCalculatorResultReducer,
+  nutritionalProductDosageResultReducer,
+  medicineDosageResultReducer,
+  clinicalEvaluationResultReducer,
+  biologicalInterpretationResultReducer,
+  nextGlobalDiagnosticResultReducer,
+  appetiteTestResultReducer,
 });
 const persistedReducer = persistReducer(persistConfig, rootReducer);
 

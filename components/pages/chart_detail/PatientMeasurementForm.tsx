@@ -36,7 +36,7 @@ export const PatientMeasurementForm: React.FC<PatientMeasurementFormProps> = ({
           {title}
         </Heading>
       </HStack>
-      <KeyboardAwareScrollView>
+      <KeyboardAwareScrollView showsVerticalScrollIndicator={false}>
         {!schema ? (
           <Loading />
         ) : (

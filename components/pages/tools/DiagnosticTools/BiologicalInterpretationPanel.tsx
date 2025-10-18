@@ -1,34 +1,37 @@
+import { usePediatricApp } from "@/adapter";
 import {
-  DynamicFormGenerator,
-  FakeBlur,
-  FormHandler,
+    DynamicFormGenerator,
+    FakeBlur,
+    FormHandler,
 } from "@/components/custom";
+import { Badge, BadgeText } from "@/components/ui/badge";
 import {
-  Button,
-  ButtonIcon,
-  ButtonSpinner,
-  ButtonText,
+    Button,
+    ButtonIcon,
+    ButtonSpinner,
+    ButtonText,
 } from "@/components/ui/button";
 import { Heading } from "@/components/ui/heading";
 import { HStack } from "@/components/ui/hstack";
 import { Text } from "@/components/ui/text";
 import { VStack } from "@/components/ui/vstack";
 import {
-  BiochemicalReferenceDto,
-  BiologicalAnalysisInterpretationDto,
-  BiologicalTestResult,
+    BiochemicalReferenceDto,
+    BiologicalAnalysisInterpretationDto
 } from "@/core/evaluation";
-import { useBiologicalInterpretationFormManager, useBiologicalFieldSelector } from "@/src/hooks";
-import React, { useCallback, useEffect, useRef, useState } from "react";
-import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
-import { ScrollView } from "react-native";
-import { BiologicalInterpretationBiomakerSelectorModal } from "./BiologicalInterpretationBiomakerSelectorModal";
-import { Check, Microscope, Plus, X, RotateCcw, Trash2 } from "lucide-react-native";
-import { usePediatricApp } from "@/adapter";
-import { useToast } from "@/src/context";
-import { BiologicalInterpretationResultModal } from "./BiologicalInterpretationResultModal";
 import { BIOLOGICAL_DEFAULT_TEMPLATE } from "@/src/constants/ui";
-import { Badge, BadgeText } from "@/components/ui/badge";
+import { useToast } from "@/src/context";
+import { useBiologicalFieldSelector, useBiologicalInterpretationFormManager, useBiochemicalReference } from "@/src/hooks";
+import { Check, Microscope, Plus, RotateCcw, Trash2, X } from "lucide-react-native";
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import { ScrollView } from "react-native";
+import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
+import { BiologicalInterpretationBiomakerSelectorModal } from "./BiologicalInterpretationBiomakerSelectorModal";
+import { BiologicalInterpretationResultModal } from "./BiologicalInterpretationResultModal";
+import { DiagnosticIntroModal } from "./next/DiagnosticIntroModal";
+import { useDispatch } from "react-redux";
+import { addBiologicalInterpretationResult } from "@/src/store/biologicalInterpretationResultStore";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 export interface BiologicalInterpretationPanelProps {
   biochemicalDtos?: BiochemicalReferenceDto[];
@@ -38,8 +41,10 @@ export const BiologicalInterpretationPanel: React.FC<
   BiologicalInterpretationPanelProps
 > = ({ biochemicalDtos }) => {
   const toast = useToast();
+  const dispatch = useDispatch();
+  const { data: biochemicalData } = useBiochemicalReference();
   const {
-    diagnosticServices: { biologicalAnalysis },
+    evaluationServices: { biologicalAnalysis },
   } = usePediatricApp();
   const [showSelectionModal, setShowSelectionModal] = useState<boolean>(false);
 
@@ -55,7 +60,7 @@ export const BiologicalInterpretationPanel: React.FC<
   } = useBiologicalFieldSelector();
 
   const { formSchema, zodValidation } = useBiologicalInterpretationFormManager(
-    biochemicalDtos?.filter((field) => selectedBioMarker.includes(field.code)),
+    (biochemicalDtos || biochemicalData)?.filter((field) => selectedBioMarker.includes(field.code)),
     true
   );
   const dynamicFormRef = useRef<FormHandler<any>>(null);
@@ -65,6 +70,37 @@ export const BiologicalInterpretationPanel: React.FC<
   const [biologicalInterpretationResults, setBiologicalInterpretationResults] =
     useState<BiologicalAnalysisInterpretationDto[]>([]);
   const [showResultModal, setShowResultModal] = useState<boolean>(false);
+  const [patientData, setPatientData] = useState<any>(null);
+  const [biomarkerValues, setBiomarkerValues] = useState<Record<string, any>>({});
+  const [showIntroModal, setShowIntroModal] = useState<boolean>(false);
+
+  // Check if intro modal should be shown
+  useEffect(() => {
+    const checkIntroModal = async () => {
+      try {
+        const dontShow = await AsyncStorage.getItem(
+          "biological_interpretation_intro_shown"
+        );
+        if (!dontShow) {
+          setShowIntroModal(true);
+        }
+      } catch (error) {
+        console.error("Error checking intro modal preference:", error);
+      }
+    };
+    checkIntroModal();
+  }, []);
+
+  const handleIntroModalClose = async (dontShowAgain: boolean) => {
+    setShowIntroModal(false);
+    if (dontShowAgain) {
+      try {
+        await AsyncStorage.setItem("biological_interpretation_intro_shown", "true");
+      } catch (error) {
+        console.error("Error saving intro modal preference:", error);
+      }
+    }
+  };
 
   const handleSubmitForm = useCallback(async () => {
     setOnSubmit(true);
@@ -72,7 +108,9 @@ export const BiologicalInterpretationPanel: React.FC<
     setOnSucess(false);
     const data = await dynamicFormRef.current?.submit();
     if (data) {
-      const { age_in_day, age_in_month, sex,birthday, ...biologicalTestValues } = data;
+      const { age_in_day, age_in_month, sex, birthday, ...biologicalTestValues } = data;
+      setPatientData({ age_in_day, age_in_month, sex, birthday });
+      setBiomarkerValues(biologicalTestValues);
       const results = await biologicalAnalysis.makeInterpretation({
         age_in_day,
         age_in_month,
@@ -217,7 +255,7 @@ export const BiologicalInterpretationPanel: React.FC<
       
 
       <BiologicalInterpretationBiomakerSelectorModal
-        biomarkers={biochemicalDtos ?? []}
+        biomarkers={(biochemicalDtos || biochemicalData) ?? []}
         isVisible={showSelectionModal}
         onClose={() => setShowSelectionModal(false)}
         selectedBiomarkers={selectedBioMarker}
@@ -227,6 +265,29 @@ export const BiologicalInterpretationPanel: React.FC<
         isVisible={showResultModal}
         results={biologicalInterpretationResults}
         onClose={() => setShowResultModal(false)}
+        onSave={(label) => {
+          if (patientData && biomarkerValues) {
+            dispatch(addBiologicalInterpretationResult({
+              name: label,
+              usedData: {
+                patientInfo: patientData,
+                selectedBiomarkers: selectedBioMarker,
+                biomarkerValues: biomarkerValues,
+              },
+              result: biologicalInterpretationResults,
+            }));
+            toast.show("Success", "Résultat sauvegardé", "Le résultat a été ajouté à l'historique.");
+            setShowResultModal(false);
+          }
+        }}
+      />
+
+      <DiagnosticIntroModal
+        isVisible={showIntroModal}
+        onClose={() => setShowIntroModal(false)}
+        title="Interprétation Biologique"
+        description="Analysez les marqueurs biologiques de vos patients pour évaluer leur état nutritionnel. Sélectionnez les biomarqueurs pertinents et saisissez leurs valeurs pour obtenir une interprétation complète basée sur les normes médicales."
+        onDontShowAgain={handleIntroModalClose}
       />
     </React.Fragment>
   );

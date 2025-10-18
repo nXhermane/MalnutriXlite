@@ -3,8 +3,9 @@ import {
   MEDICINE_CODES,
   MedicineCategory,
 } from "@/core/constants";
+import { CreateDosageCase } from "@/core/nutrition_care/domain/modules/next";
 import { AggregateID } from "@/core/shared";
-import { IDosageCase } from "../../../../../core/nutrition_care/domain/modules/next/medicines/models/valueObjects";
+
 
 export interface MedicinePersistenceDto {
   id: AggregateID;
@@ -12,7 +13,7 @@ export interface MedicinePersistenceDto {
   name: string;
   category: MedicineCategory;
   administrationRoutes: AdministrationRoute[];
-  dosageCases: IDosageCase[];
+  dosageCases: CreateDosageCase[];
   warnings: string[];
   contraindications: string[];
   interactions: string[];

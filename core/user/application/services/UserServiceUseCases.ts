@@ -12,14 +12,14 @@ import {
   DeleteUserResponse,
   FindByEmailRequest,
   FindByEmailResponse,
-  FindByGoogleIdRequest,
-  FindByGoogleIdResponse,
   ExistsRequest,
   ExistsResponse,
   GetUserProfileRequest,
   GetUserProfileResponse,
   GetUserPreferencesRequest,
   GetUserPreferencesResponse,
+  FindByFirebaseIdRequest,
+  FindByFirebaseIdResponse,
 } from "../useCases";
 
 export interface UserServiceUseCases {
@@ -29,7 +29,7 @@ export interface UserServiceUseCases {
   updateUC: UseCase<UpdateUserRequest, UpdateUserResponse>;
   deleteUC: UseCase<DeleteUserRequest, DeleteUserResponse>;
   findByEmailUC: UseCase<FindByEmailRequest, FindByEmailResponse>;
-  findByGoogleIdUC: UseCase<FindByGoogleIdRequest, FindByGoogleIdResponse>;
+  findByFirebaseIdUC: UseCase<FindByFirebaseIdRequest, FindByFirebaseIdResponse>;
   existsUC: UseCase<ExistsRequest, ExistsResponse>;
   getProfileUC: UseCase<GetUserProfileRequest, GetUserProfileResponse>;
   getPreferencesUC: UseCase<GetUserPreferencesRequest, GetUserPreferencesResponse>;

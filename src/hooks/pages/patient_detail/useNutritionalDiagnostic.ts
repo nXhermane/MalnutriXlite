@@ -6,7 +6,7 @@ import { useCallback, useEffect, useState } from "react";
 
 export function useNutritionalDiagnostic() {
   const {
-    diagnosticServices: { nutritionalDiagnostic: nutritionalDiagnosticService },
+    evaluationServices: { nutritionalDiagnostic: nutritionalDiagnosticService },
   } = usePediatricApp();
   const [error, setError] = useState<string | null>(null);
   const [onLoading, setOnLoading] = useState<boolean>(false);

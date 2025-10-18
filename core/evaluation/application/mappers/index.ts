@@ -6,6 +6,8 @@ export * from "./GrowthReferenceTableMapper";
 export * from "./IndicatorMapper";
 export * from "./NutritionalAssessmentResultMapper";
 export * from "./NutritionalDiagnosticMapper";
+export * from "./NextNutritionalDiagnosticMapper";
+export * from "./NextNextNutritionalAssessmentResultMapper";
 export * from "./PatientDiagnosticDataMapper";
 export * from "./DiagnosticRuleMapper";
 export * from "./DataFieldReferenceMapper";

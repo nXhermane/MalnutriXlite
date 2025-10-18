@@ -5,6 +5,8 @@ import {
 } from "@/core/constants";
 import z from "zod";
 import {
+  AgeField,
+  AgeZodSchema,
   BirthDateField,
   dateZodSchema,
   HeadCircumferenceField,
@@ -149,30 +151,8 @@ export function getAnthropDataFormSchemaWithCode(code: AnthroSystemCodes) {
     case AnthroSystemCodes.AGE_IN_MONTH: {
       return {
         code: AnthroSystemCodes.AGE_IN_MONTH,
-        field: [BirthDateField, RegisterDateField],
-        zodSchema: z
-          .object({
-            birthDate: dateZodSchema(
-              "La date de naissance est invalide.",
-              "birthDate"
-            ),
-            registerDate: dateZodSchema(
-              "La date d'enregistrement est invalide.",
-              "registerData"
-            ),
-          })
-          .transform(data => {
-            const date1 = new Date(data.birthDate);
-            const date2 = new Date(data.registerDate);
-            const diffInMs = date2.getTime() - date1.getTime();
-            const dayAfterBirthDay = diffInMs / (1000 * 60 * 60 * 24);
-            const monthAfterBirthDay = dayAfterBirthDay / DAY_IN_MONTHS;
-            const yearAfterBirthDay = dayAfterBirthDay / DAY_IN_YEARS;
-            return {
-              [AnthroSystemCodes.AGE_IN_DAY]: dayAfterBirthDay,
-              [AnthroSystemCodes.AGE_IN_MONTH]: monthAfterBirthDay,
-            };
-          }),
+        field: [AgeField],
+        zodSchema:AgeZodSchema
       };
     }
     default: {

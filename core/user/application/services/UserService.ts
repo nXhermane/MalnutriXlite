@@ -6,7 +6,7 @@ import {
   UpdateUserRequest,
   DeleteUserRequest,
   FindByEmailRequest,
-  FindByGoogleIdRequest,
+  FindByFirebaseIdRequest,
   ExistsRequest,
   GetUserProfileRequest,
   GetUserPreferencesRequest,
@@ -66,10 +66,10 @@ export class UserService implements IUserService {
     else return new Message("error", JSON.stringify((res.value as any)?.err));
   }
 
-  async findByGoogleId(
-    req: FindByGoogleIdRequest
+  async findByFirebaseId(
+    req: FindByFirebaseIdRequest
   ): Promise<AppServiceResponse<UserDto | null> | Message> {
-    const res = await this.ucs.findByGoogleIdUC.execute(req);
+    const res = await this.ucs.findByFirebaseIdUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
     else return new Message("error", JSON.stringify((res.value as any)?.err));
   }

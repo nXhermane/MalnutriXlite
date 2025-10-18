@@ -19,9 +19,11 @@ import {
 } from "@/src/hooks";
 import { useClinicalSignAnalyser } from "@/src/hooks/pages/tools/useClinicalSignAnlyser";
 import { Check, Stethoscope, X } from "lucide-react-native";
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
 import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
 import { ClinicalEvaluationResultModal } from "./ClinicalEvaluationResultModal";
+import { DiagnosticIntroModal } from "./next/DiagnosticIntroModal";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 export function ClinicalEvaluationScreen() {
   const { data, onLoading, error } = useClinicalReference();
@@ -39,6 +41,35 @@ export function ClinicalEvaluationScreen() {
     ClinicalNutritionalAnalysisResultDto[] | null
   >(null);
   const [showResultModal, setShowResultModal] = useState<boolean>(false);
+  const [showIntroModal, setShowIntroModal] = useState<boolean>(false);
+
+  // Check if intro modal should be shown
+  useEffect(() => {
+    const checkIntroModal = async () => {
+      try {
+        const dontShow = await AsyncStorage.getItem(
+          "clinical_evaluation_intro_shown"
+        );
+        if (!dontShow) {
+          setShowIntroModal(true);
+        }
+      } catch (error) {
+        console.error("Error checking intro modal preference:", error);
+      }
+    };
+    checkIntroModal();
+  }, []);
+
+  const handleIntroModalClose = async (dontShowAgain: boolean) => {
+    setShowIntroModal(false);
+    if (dontShowAgain) {
+      try {
+        await AsyncStorage.setItem("clinical_evaluation_intro_shown", "true");
+      } catch (error) {
+        console.error("Error saving intro modal preference:", error);
+      }
+    }
+  };
   const handleSubmitForm = async () => {
     setOnSubmit(true);
     setOnError(false);
@@ -106,6 +137,14 @@ export function ClinicalEvaluationScreen() {
         isVisible={showResultModal}
         results={clinicalEvaluationResult!}
         onClose={() => setShowResultModal(false)}
+      />
+
+      <DiagnosticIntroModal
+        isVisible={showIntroModal}
+        onClose={() => setShowIntroModal(false)}
+        title="Évaluation Clinique"
+        description="Évaluez l'état nutritionnel de vos patients en analysant leurs signes cliniques. Saisissez les données cliniques pertinentes pour obtenir une évaluation complète et des recommandations personnalisées basées sur les normes médicales."
+        onDontShowAgain={handleIntroModalClose}
       />
     </HStack>
   );

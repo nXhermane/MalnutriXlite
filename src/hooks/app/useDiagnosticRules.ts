@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 
 export function useDiagnosticRules(request?: GetDiagnosticRuleRequest) {
   const {
-    diagnosticServices: { diagnosticRule },
+    evaluationServices: { diagnosticRule },
   } = usePediatricApp();
   const [diagnosticRules, setDiagnosticRules] = useState<DiagnosticRuleDto[]>(
     []

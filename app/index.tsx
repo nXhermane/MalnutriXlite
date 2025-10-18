@@ -2,7 +2,7 @@ import { Text } from "@/components/ui/text";
 import React, { useEffect } from "react";
 import { Center } from "@/components/ui/center";
 import { useRouter } from "expo-router";
-import { useGoogleAuth } from "@/src/context";
+import { useFirebaseAuth } from "@/src/context";
 import { VStack } from "@/components/ui/vstack";
 import { Heading } from "@/components/ui/heading";
 import { AppConstants } from "@/src/constants";
@@ -10,7 +10,7 @@ import { AppLogo } from "@/components/custom";
 
 export default function Index() {
   const router = useRouter();
-  const { user } = useGoogleAuth();
+  const { user } = useFirebaseAuth();
 
   useEffect(() => {
     // Délai pour afficher le branding de l'app, puis navigation

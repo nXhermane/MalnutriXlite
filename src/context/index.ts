@@ -6,3 +6,4 @@ export * from "./GoogleAuthContext";
 export * from "./NotificationContext";
 export * from "./UiContext";
 export * from "./ToastContext";
+export * from "./FirebaseAuthContext";

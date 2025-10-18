@@ -1,7 +1,7 @@
 import { usePediatricApp } from "@/adapter";
 import {
-  AnthropometricMeasureDto,
-  GetAnthropometricMeasureRequest,
+    AnthropometricMeasureDto,
+    GetAnthropometricMeasureRequest,
 } from "@/core/evaluation";
 import { useEffect, useState } from "react";
 
@@ -9,7 +9,7 @@ export function useAnthropometricMeasure(
   req?: GetAnthropometricMeasureRequest
 ) {
   const {
-    diagnosticServices: { anthropometricMeasure },
+    evaluationServices: { anthropometricMeasure },
   } = usePediatricApp();
   const [anthropometricMeasures, setAnthropometricMeasure] = useState<
     AnthropometricMeasureDto[]

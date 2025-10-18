@@ -1,13 +1,13 @@
 import { usePediatricApp } from "@/adapter";
 import {
-  BiochemicalReferenceDto,
-  GetBiochemicalReferenceRequest,
+    BiochemicalReferenceDto,
+    GetBiochemicalReferenceRequest,
 } from "@/core/evaluation";
 import { useEffect, useState } from "react";
 
 export function useBiochemicalReference(req?: GetBiochemicalReferenceRequest) {
   const {
-    diagnosticServices: { biochemicalReference },
+    evaluationServices: { biochemicalReference },
   } = usePediatricApp();
   const [biochemicalRefList, setBiochemicalRefList] = useState<
     BiochemicalReferenceDto[]

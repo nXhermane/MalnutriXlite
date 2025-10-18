@@ -15,26 +15,33 @@ export interface MedicalRecordDto {
   anthropometricData: (CreateAnthropometricRecord & {
     recordedAt: string;
     id: AggregateID;
+    updatedAt: string;
+
   })[];
   biologicalData: (CreateBiologicalValueRecord & {
     recordedAt: string;
     id: AggregateID;
+    updatedAt: string;
   })[];
   clinicalData: (CreateClinicalSignDataRecord & {
     recordedAt: string;
     id: AggregateID;
+    updatedAt: string;
   })[];
   dataFieldResponse: (Omit<CreateDataFieldResponse, "recordAt"> & {
     recordedAt: string;
     id: AggregateID;
+    updatedAt: string;
   })[];
   appetiteTests: (Omit<CreateAppetiteTestRecord, "recordAt"> & {
     recordedAt: string;
     id: AggregateID;
+    updatedAt: string;
   })[];
   complicationData: (CreateComplicationDataRecord & {
     recordedAt: string;
     id: AggregateID;
+    updatedAt: string;
   })[];
   orientationRecords: (CreateOrientationRecord & {
     recordedAt: string;

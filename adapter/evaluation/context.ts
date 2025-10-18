@@ -1,12 +1,4 @@
 import {
-  ApplicationMapper,
-  Factory,
-  GenerateUniqueId,
-  IEventBus,
-  InfrastructureMapper,
-  UseCase,
-} from "@shared";
-import {
   AddNoteToNutritionalDiagnosticRequest,
   AddNoteToNutritionalDiagnosticResponse,
   AddNoteToNutritionalDiagnosticUseCase,
@@ -67,10 +59,12 @@ import {
   CreateDataFieldRefRequest,
   CreateDataFieldRefResponse,
   CreateDataFieldRefUseCase,
-  CreateFormulaFieldReferenceUseCase,
   CreateDiagnosticRuleRequest,
   CreateDiagnosticRuleResponse,
   CreateDiagnosticRuleUseCase,
+  CreateFormulaFieldReferenceRequest,
+  CreateFormulaFieldReferenceResponse,
+  CreateFormulaFieldReferenceUseCase,
   CreateGrowthReferenceChartRequest,
   CreateGrowthReferenceChartResponse,
   CreateGrowthReferenceChartUseCase,
@@ -80,8 +74,8 @@ import {
   CreateIndicatorRequest,
   CreateIndicatorResponse,
   CreateIndicatorUseCase,
-  CreateNutritionalAssessmentResultProps,
   CreateNextNutritionalAssessmentResultProps,
+  CreateNutritionalAssessmentResultProps,
   CreateNutritionalDiagnosticProps,
   CreateNutritionalDiagnosticRequest,
   CreateNutritionalDiagnosticResponse,
@@ -94,7 +88,6 @@ import {
   DataFieldReferenceMapper,
   DataFieldReferenceRepository,
   DataFieldReferenceService,
-  FormulaFieldReferenceService,
   DataFieldValidationService,
   DeleteAnthropometricMeasureRequest,
   DeleteAnthropometricMeasureResponse,
@@ -128,9 +121,17 @@ import {
   EvaluateAppetiteRequest,
   EvaluateAppetiteResponse,
   EvaluateAppetiteUseCase,
+  FormulaFieldReference,
+  FormulaFieldReferenceDto,
+  FormulaFieldReferenceMapper,
+  FormulaFieldReferenceService,
+  FormulaFieldRefrenceRepo,
   GenerateDiagnosticResultRequest,
   GenerateDiagnosticResultResponse,
   GenerateDiagnosticResultUseCase,
+  NextGenerateDiagnosticResultRequest,
+  NextGenerateDiagnosticResultResponse,
+  NextGenerateDiagnosticResultUseCase,
   GetAllPatientAppetiteTestResultRequest,
   GetAllPatientAppetiteTestResultResponse,
   GetAllPatientAppetiteTestResultUseCase,
@@ -149,10 +150,12 @@ import {
   GetDataFieldRefRequest,
   GetDataFieldRefResponse,
   GetDataFieldRefUseCase,
-  GetFormulaFieldReferenceUseCase,
   GetDiagnosticRuleRequest,
   GetDiagnosticRuleResponse,
   GetDiagnosticRuleUseCase,
+  GetFormulaFieldReferenceRequest,
+  GetFormulaFieldReferenceResponse,
+  GetFormulaFieldReferenceUseCase,
   GetGrowthReferenceChartRequest,
   GetGrowthReferenceChartResponse,
   GetGrowthReferenceChartUseCase,
@@ -201,6 +204,7 @@ import {
   IClinicalVariableGeneratorService,
   IDataFieldReferenceService,
   IDiagnosticRuleService,
+  IFormulaFieldReferenceService,
   IGrowthIndicatorService,
   IGrowthIndicatorValueAppService,
   IGrowthReferenceChartService,
@@ -212,10 +216,10 @@ import {
   IndicatorMapper,
   IndicatorRepository,
   IndicatorService,
-  INormalizeDataAppService,
-  INormalizeAnthropometricDataService,
-  INormalizeDataFieldResponseService,
   INextNutritionalAssessmentService,
+  INormalizeAnthropometricDataService,
+  INormalizeDataAppService,
+  INormalizeDataFieldResponseService,
   INutritionalAssessmentService,
   INutritionalDiagnosticService,
   INutritionalRiskFactorService,
@@ -224,14 +228,6 @@ import {
   IReferenceSelectionService,
   IValidatePatientMeasurementsService,
   IZScoreCalculationService,
-  FormulaFieldReference,
-  FormulaFieldReferenceDto,
-  CreateFormulaFieldReferenceRequest,
-  CreateFormulaFieldReferenceResponse,
-  GetFormulaFieldReferenceRequest,
-  GetFormulaFieldReferenceResponse,
-  IFormulaFieldReferenceService,
-  FormulaFieldRefrenceRepo,
   IZScoreInterpretationService,
   LenheiBasedStrategy,
   MakeBiologicalInterpretationRequest,
@@ -255,11 +251,18 @@ import {
   NextClinicalDomain,
   NextClinicalDtos,
   NextMappers,
-  NormalizeDataAppService,
+  NextMedicalRecordACL,
+  NextNutritionalAssessmentResult,
+  NextNutritionalAssessmentResultFactory,
+  NextNutritionalAssessmentResultMapper,
+  NormalizeAndFillDefaultDataFieldResponseRequest,
+  NormalizeAndFillDefaultDataFieldResponseResponse,
+  NormalizeAndFillDefaultDataFieldResponseUseCase,
   NormalizeAnthropometricDataRequest,
   NormalizeAnthropometricDataResponse,
   NormalizeAnthropometricDataService,
   NormalizeAnthropometricDataUseCase,
+  NormalizeDataAppService,
   NormalizeDataFieldResponseService,
   NutritionalAssessmentResult,
   NutritionalAssessmentResultDto,
@@ -319,27 +322,56 @@ import {
   ValidatePatientMeasurementsService,
   ZScoreCalculationService,
   ZScoreInterpretationService,
-  FormulaFieldReferenceMapper,
-  NormalizeAndFillDefaultDataFieldResponseRequest,
-  NormalizeAndFillDefaultDataFieldResponseResponse,
-  NormalizeAndFillDefaultDataFieldResponseUseCase,
-  NextNutritionalAssessmentResult,
-  NextNutritionalAssessmentResultMapper,
-  NextNutritionalAssessmentResultFactory,
+  NextNutritionalDiagnostic,
+  NextNutritionalDiagnosticRepository,
+  CreateNextNutritionalDiagnosticProps,
+  CreateNextNutritionalDiagnosticRequest,
+  CreateNextNutritionalDiagnosticResponse,
+  GetNextNutritionalDiagnosticRequest,
+  GetNextNutritionalDiagnosticResponse,
+  NextNutritionalDiagnosticDto,
+  NextNutritionalDiagnosticFactory,
+  NextNutritionalDiagnosticMapper,
+  NextNextNutritionalAssessmentResultMapper,
+  CreateNextNutritionalDiagnosticUseCase,
+  GetNextNutritionalDiagnosticUseCase,
 } from "@/core/evaluation";
+import {
+  NextNutritionalAssessmentService,
+  NutritionalAssessmentService,
+  PatientDataValidationService,
+} from "@/core/evaluation/domain/core/services";
+import {
+  MedicalRecordACLImpl,
+  NextMedicalRecordACLImpl,
+  PatientACLImpl,
+  UnitACLImpl,
+} from "@core/sharedAcl";
+import {
+  ApplicationMapper,
+  Factory,
+  GenerateUniqueId,
+  IEventBus,
+  InfrastructureMapper,
+  UseCase,
+} from "@shared";
+import { ActionQueue } from "../shared/sync/ActionQueue";
+import { QueueStorageSQLite } from "../shared/sync/QueueStorageSQLite";
+import { UnitContext } from "../units/context";
 import {
   AnthropometricMeasurePersistenceDto,
   BiochemicalReferencePersistenceDto,
   ClinicalSignReferencePersistenceDto,
   DiagnosticRulePersistenceDto,
+  FormulaFieldReferencePersistenceDto,
   GrowthReferenceChartPersistenceDto,
   GrowthReferenceTablePersistenceDto,
   IndicatorPersistenceDto,
+  NextNutritionalDiagnosticPersistenceDto,
   NutritionalAssessmentResultPersistenceDto,
   NutritionalDiagnosticPersistenceDto,
   NutritionalRiskFactorPersistenceDto,
   PatientDiagnosticDataPersistenceDto,
-  FormulaFieldReferencePersistenceDto,
 } from "./infra/dtos";
 import {
   AnthropometricMeasureInfraMapper,
@@ -348,104 +380,92 @@ import {
   ClinicalSignReferenceInfraMapper,
   DataFieldReferenceInfraMapper,
   DiagnosticRuleInfraMapper,
+  FormulaFieldReferenceInfraMapper,
   GrowthReferenceChartInfraMapper,
   GrowthReferenceTableInfraMapper,
   IndicatorInfraMapper,
   NextClinicalInfraMappers,
+  NextNutritionalAssessmentResultInfraMapper,
+  NextNutritionalDiagnosticInfraMapper,
   NutritionalAssessmentResultInfraMapper,
   NutritionalDiagnosticInfraMapper,
   NutritionalRiskFactorInfraMapper,
   PatientDiagnosticDataInfraMapper,
-  FormulaFieldReferenceInfraMapper,
 } from "./infra/mappers";
 import {
-  NutritionalAssessmentService,
-  NextNutritionalAssessmentService,
-  PatientDataValidationService,
-} from "@/core/evaluation/domain/core/services";
-import {
-  NutritionalDiagnosticRepositoryFirebase,
-  PatientDiagnosticDataRepositoryFirebase,
-  NutritionalAssessmentResultRepositoryFirebase,
-} from "./infra/repository.firebase";
-import {
-  NutritionalDiagnosticRepositoryExpoImpl,
+  NextNutritionalDiagnosticRepositoryExpoImpl,
   NutritionalAssessmentResultRepositoryExpoImpl,
+  NutritionalDiagnosticRepositoryExpoImpl,
   PatientDiagnosticDataRepositoryExpoImpl,
 } from "./infra/repository.expo/core";
-import { ActionQueue } from "../shared/sync/ActionQueue";
-import { QueueStorageSQLite } from "../shared/sync/QueueStorageSQLite";
-import { nutritional_diagnostics, patient_diagnostic_data, nutritional_assessment_results } from "./infra/repository.expo/db";
-import {
-  MedicalRecordACLImpl,
-  PatientACLImpl,
-  UnitACLImpl,
-} from "@core/sharedAcl";
-import { UnitContext } from "../units/context";
+import { next_nutritional_diagnostics, nutritional_assessment_results, nutritional_diagnostics, patient_diagnostic_data } from "./infra/repository.expo/db";
 
-import { PatientContext } from "../patient/context";
 import {
   AfterAnthropometricDataAddedDiagnosticHandler,
   AfterBiologicalValueAddedDiagnosticHandler,
   AfterClinicalSignDataAddedDiagnosticHandler,
   AfterPatientCareSessionCreatedHandler,
 } from "@/core/evaluation/application/subscribers";
-import { GenerateUUID, IndexedDBConnection, isWebEnv } from "../shared";
+import { NextClinicalUseCase } from "@/core/evaluation/application/useCases/next";
 import { SQLiteDatabase } from "expo-sqlite";
-import {
-  NutritionalDiagnosticSyncPortLocal,
-  NutritionalDiagnosticSyncPortCloud,
-  PatientDiagnosticDataSyncPortLocal,
-  PatientDiagnosticDataSyncPortCloud,
-  NutritionalAssessmentResultSyncPortLocal,
-  NutritionalAssessmentResultSyncPortCloud,
-} from "./infra/sync";
+import { MedicalRecordContext } from "../medical_record";
+import { PatientContext } from "../patient/context";
+import { GenerateUUID, IndexedDBConnection, isWebEnv } from "../shared";
 import {
   anthropometric_measures,
   AnthropometricMeasureRepositoryExpoImpl,
+  AnthropometricMeasureRepositoryWebImpl,
   AppetiteTestReferencePersistenceDto,
   AppetiteTestRefRepositoryExpoImpl,
+  AppetiteTestRefRepositoryWebImpl,
   biochemical_references,
   BiochemicalReferenceRepositoryExpoImpl,
+  BiochemicalReferenceRepositoryWebImpl,
   clinical_sign_references,
   ClinicalSignReferenceRepositoryExpoImpl,
+  ClinicalSignReferenceRepositoryWebImpl,
   data_field_references,
   DataFieldReferencePersistenceDto,
+  DataFieldReferenceRepositoryWebImpl,
   DataFieldRepositoryExpoImpl,
   diagnostic_rules,
   DiagnosticRuleRepositoryExpoImpl,
+  DiagnosticRuleRepositoryWebImpl,
+  formula_field_references,
+  FormulaFieldReferenceExpoRepo,
+  FormulaFieldReferenceRepositoryWebImpl,
   growth_reference_charts,
   growth_reference_tables,
   GrowthReferenceChartRepositoryExpoImpl,
+  GrowthReferenceChartRepositoryWebImpl,
   GrowthReferenceTableRepositoryExpoImpl,
+  GrowthReferenceTableRepositoryWebImpl,
   IndicatorRepositoryExpoImpl,
+  IndicatorRepositoryWebImpl,
   indicators,
   next_appetite_test_references,
   next_clinical_sign_references,
   NextClinicalInfraDtos,
   NextClinicalInfraRepo,
   nutritional_risk_factors,
-  NutritionalRiskFactorRepositoryExpoImpl,
-  formula_field_references,
-  FormulaFieldReferenceExpoRepo,
   NutritionalDiagnosticRepositoryWebImpl,
-  AnthropometricMeasureRepositoryWebImpl,
-  IndicatorRepositoryWebImpl,
-  GrowthReferenceTableRepositoryWebImpl,
-  GrowthReferenceChartRepositoryWebImpl,
-  ClinicalSignReferenceRepositoryWebImpl,
-  BiochemicalReferenceRepositoryWebImpl,
-  DataFieldReferenceRepositoryWebImpl,
-  FormulaFieldReferenceRepositoryWebImpl,
-  DiagnosticRuleRepositoryWebImpl,
+  NutritionalRiskFactorRepositoryExpoImpl,
   NutritionalRiskFactorRepoWebImpl,
-  AppetiteTestRefRepositoryWebImpl,
 } from "./infra";
-import { MedicalRecordContext } from "../medical_record";
-import { NextClinicalUseCase } from "@/core/evaluation/application/useCases/next";
+import {
+  NextNutritionalDiagnosticSyncPortCloud,
+  NextNutritionalDiagnosticSyncPortLocal,
+  NutritionalAssessmentResultSyncPortCloud,
+  NutritionalAssessmentResultSyncPortLocal,
+  NutritionalDiagnosticSyncPortCloud,
+  NutritionalDiagnosticSyncPortLocal,
+  PatientDiagnosticDataSyncPortCloud,
+  PatientDiagnosticDataSyncPortLocal,
+} from "./infra/sync";
+import { NextMedicalRecordContext } from "../medical_record/next";
 
-export class DiagnosticContext {
-  private static instance: DiagnosticContext | null = null;
+export class EvaluationContext {
+  private static instance: EvaluationContext | null = null;
   private readonly dbConnection: IndexedDBConnection | null;
   private readonly expo: SQLiteDatabase | null;
   private readonly idGenerator: GenerateUniqueId;
@@ -456,6 +476,8 @@ export class DiagnosticContext {
     NutritionalDiagnostic,
     NutritionalDiagnosticPersistenceDto
   >;
+  private readonly nextNutritionalDiagnosticInfraMapper: InfrastructureMapper<NextNutritionalDiagnostic, NextNutritionalDiagnosticPersistenceDto>;
+
   private readonly patientDiagnosticDataInfraMapper: InfrastructureMapper<
     PatientDiagnosticData,
     PatientDiagnosticDataPersistenceDto
@@ -521,6 +543,7 @@ export class DiagnosticContext {
   // private readonly patientDiagnosticDataRepo: PatientDiagnosticDataRepository
   // private readonly nutritionalAssessmentRepo: NutritionalAssessmentResultRepository
   private readonly nutritionalDiagnosticRepo: NutritionalDiagnosticRepository;
+  private readonly nextNutritionalDiagnosticRepo: NextNutritionalDiagnosticRepository;
   private readonly anthroMeasureRepo: AnthropometricMeasureRepository;
   private readonly indicatorRepo: IndicatorRepository;
   private readonly growthRefTableRepo: GrowthReferenceTableRepository;
@@ -575,8 +598,13 @@ export class DiagnosticContext {
     CreateNutritionalDiagnosticProps,
     NutritionalDiagnostic
   >;
+  private readonly nextNutritionalDiagnosticFactory: Factory<CreateNextNutritionalDiagnosticProps, NextNutritionalDiagnostic>
 
   // Application Mapper
+  private readonly nextNutritionalAssessmentAppMapper: ApplicationMapper<
+    NextNutritionalAssessmentResult,
+    NutritionalAssessmentResultDto
+  >;
   private readonly anthroMeasureAppMapper: ApplicationMapper<
     AnthropometricMeasure,
     AnthropometricMeasureDto
@@ -621,6 +649,7 @@ export class DiagnosticContext {
     NutritionalDiagnostic,
     NutritionalDiagnosticDto
   >;
+  private readonly nextNutritionalDiagnosticAppMapper: ApplicationMapper<NextNutritionalDiagnostic, NextNutritionalDiagnosticDto>
   private readonly patientDiagnosticDataAppMapper: ApplicationMapper<
     PatientDiagnosticData,
     PatientDiagnosticDataDto
@@ -850,10 +879,12 @@ export class DiagnosticContext {
     CreateNutritionalDiagnosticRequest,
     CreateNutritionalDiagnosticResponse
   >;
+  private readonly createNextNutritionalDiagnosticUC: UseCase<CreateNextNutritionalDiagnosticRequest, CreateNextNutritionalDiagnosticResponse>
   private readonly getNutritionalDiagnosticUC: UseCase<
     GetNutritionalDiagnosticRequest,
     GetNutritionalDiagnosticResponse
   >;
+  private readonly getNextNutritionalDiagnosticUC: UseCase<GetNextNutritionalDiagnosticRequest, GetNextNutritionalDiagnosticResponse>
   private readonly deleteNutritionalDiagnosticUC: UseCase<
     DeleteNutritionalDiagnosticRequest,
     DeleteNutritionalDiagnosticResponse
@@ -902,6 +933,10 @@ export class DiagnosticContext {
     GetLastPatientAppetiteTestResultRequest,
     GetLastPatientAppetiteTestResultResponse
   >;
+  private readonly nextGenerateDiagnosticResultUC: UseCase<
+    NextGenerateDiagnosticResultRequest,
+    NextGenerateDiagnosticResultResponse
+  >;
   // Subscribers
   private readonly afterPatientCareSessionCreated: AfterPatientCareSessionCreatedHandler;
   private readonly afterAnthropometricDataAdded: AfterAnthropometricDataAddedDiagnosticHandler;
@@ -935,12 +970,17 @@ export class DiagnosticContext {
   private readonly unitAcl: UnitAcl;
   private readonly patientAcl: PatientACL;
   private readonly medicalRecordAcl: MedicalRecordACL;
+  private readonly nextMedicalRecordAcl: NextMedicalRecordACL;
 
   // Sync Ports
   private readonly evaluationSyncPorts: {
     nutritional_diagnostic: {
       local: NutritionalDiagnosticSyncPortLocal;
       cloud: NutritionalDiagnosticSyncPortCloud;
+    };
+    next_nutritional_diagnostic: {
+      local: NextNutritionalDiagnosticSyncPortLocal
+      cloud: NextNutritionalDiagnosticSyncPortCloud
     };
     patient_diagnostic_data: {
       local: PatientDiagnosticDataSyncPortLocal;
@@ -983,6 +1023,7 @@ export class DiagnosticContext {
         this.eventBus
       ).getMedicalRecordService()
     );
+    this.nextMedicalRecordAcl = new NextMedicalRecordACLImpl(NextMedicalRecordContext.init(dbConnection, expo, this.eventBus).getService())
 
     // Initialiser les mappers d'infrastructure
     this.patientDiagnosticDataInfraMapper =
@@ -994,6 +1035,7 @@ export class DiagnosticContext {
         this.patientDiagnosticDataInfraMapper,
         this.nutritionalAssessmentResultInfraMapper
       );
+    this.nextNutritionalDiagnosticInfraMapper = new NextNutritionalDiagnosticInfraMapper(new NextNutritionalAssessmentResultInfraMapper())
     this.anthroMeasureInfraMapper = new AnthropometricMeasureInfraMapper();
     this.indicatorInfraMapper = new IndicatorInfraMapper();
     this.growthRefTableInfraMapper = new GrowthReferenceTableInfraMapper();
@@ -1013,180 +1055,186 @@ export class DiagnosticContext {
     // Initialiser les repositories
     this.nutritionalDiagnosticRepo = isWebEnv()
       ? new NutritionalDiagnosticRepositoryWebImpl(
-          this.dbConnection as IndexedDBConnection,
-          this.nutritionalDiagnosticInfraMapper,
-          this.eventBus
-        )
+        this.dbConnection as IndexedDBConnection,
+        this.nutritionalDiagnosticInfraMapper,
+        this.eventBus
+      )
       : new NutritionalDiagnosticRepositoryExpoImpl(
-          this.expo as SQLiteDatabase,
-          this.nutritionalDiagnosticInfraMapper,
-          nutritional_diagnostics,
-          this.eventBus,
-          {
-            diagnosticData: new PatientDiagnosticDataRepositoryExpoImpl(
-              this.expo as SQLiteDatabase,
-              this.patientDiagnosticDataInfraMapper,
-              patient_diagnostic_data,
-              this.eventBus,
-              ActionQueue.getInstance(new QueueStorageSQLite(this.expo as SQLiteDatabase))
-            ),
-            result: new NutritionalAssessmentResultRepositoryExpoImpl(
-              this.expo as SQLiteDatabase,
-              this.nutritionalAssessmentResultInfraMapper,
-              nutritional_assessment_results,
-              this.eventBus,
-              ActionQueue.getInstance(new QueueStorageSQLite(this.expo as SQLiteDatabase))
-            )
-          },
-          {
-            diagnosticData: this.patientDiagnosticDataInfraMapper,
-            result: this.nutritionalAssessmentResultInfraMapper
-          },
-          ActionQueue.getInstance(new QueueStorageSQLite(this.expo as SQLiteDatabase))
-        )
-      
+        this.expo as SQLiteDatabase,
+        this.nutritionalDiagnosticInfraMapper,
+        nutritional_diagnostics,
+        this.eventBus,
+        {
+          diagnosticData: new PatientDiagnosticDataRepositoryExpoImpl(
+            this.expo as SQLiteDatabase,
+            this.patientDiagnosticDataInfraMapper,
+            patient_diagnostic_data,
+            this.eventBus,
+            ActionQueue.getInstance(new QueueStorageSQLite(this.expo as SQLiteDatabase))
+          ),
+          result: new NutritionalAssessmentResultRepositoryExpoImpl(
+            this.expo as SQLiteDatabase,
+            this.nutritionalAssessmentResultInfraMapper,
+            nutritional_assessment_results,
+            this.eventBus,
+            ActionQueue.getInstance(new QueueStorageSQLite(this.expo as SQLiteDatabase))
+          )
+        },
+        {
+          diagnosticData: this.patientDiagnosticDataInfraMapper,
+          result: this.nutritionalAssessmentResultInfraMapper
+        },
+        ActionQueue.getInstance(new QueueStorageSQLite(this.expo as SQLiteDatabase))
+      )
+    this.nextNutritionalDiagnosticRepo = new NextNutritionalDiagnosticRepositoryExpoImpl(
+      this.expo as SQLiteDatabase,
+      this.nextNutritionalDiagnosticInfraMapper,
+      next_nutritional_diagnostics,
+      this.eventBus,
+      ActionQueue.getInstance(new QueueStorageSQLite(this.expo as SQLiteDatabase))
+    )
 
     this.anthroMeasureRepo = isWebEnv()
       ? new AnthropometricMeasureRepositoryWebImpl(
-          this.dbConnection as IndexedDBConnection,
-          this.anthroMeasureInfraMapper
-        )
+        this.dbConnection as IndexedDBConnection,
+        this.anthroMeasureInfraMapper
+      )
       : new AnthropometricMeasureRepositoryExpoImpl(
-          this.expo as SQLiteDatabase,
-          this.anthroMeasureInfraMapper,
-          anthropometric_measures,
-          this.eventBus
-        );
+        this.expo as SQLiteDatabase,
+        this.anthroMeasureInfraMapper,
+        anthropometric_measures,
+        this.eventBus
+      );
     this.indicatorRepo = isWebEnv()
       ? new IndicatorRepositoryWebImpl(
-          this.dbConnection as IndexedDBConnection,
-          this.indicatorInfraMapper
-        )
+        this.dbConnection as IndexedDBConnection,
+        this.indicatorInfraMapper
+      )
       : new IndicatorRepositoryExpoImpl(
-          this.expo as SQLiteDatabase,
-          this.indicatorInfraMapper,
-          indicators,
-          this.eventBus
-        );
+        this.expo as SQLiteDatabase,
+        this.indicatorInfraMapper,
+        indicators,
+        this.eventBus
+      );
     this.growthRefTableRepo = isWebEnv()
       ? new GrowthReferenceTableRepositoryWebImpl(
-          this.dbConnection as IndexedDBConnection,
-          this.growthRefTableInfraMapper
-        )
+        this.dbConnection as IndexedDBConnection,
+        this.growthRefTableInfraMapper
+      )
       : new GrowthReferenceTableRepositoryExpoImpl(
-          this.expo as SQLiteDatabase,
-          this.growthRefTableInfraMapper,
-          growth_reference_tables,
-          this.eventBus
-        );
+        this.expo as SQLiteDatabase,
+        this.growthRefTableInfraMapper,
+        growth_reference_tables,
+        this.eventBus
+      );
     this.growthRefChartRepo = isWebEnv()
       ? new GrowthReferenceChartRepositoryWebImpl(
-          this.dbConnection as IndexedDBConnection,
-          this.growthRefChartInfraMapper
-        )
+        this.dbConnection as IndexedDBConnection,
+        this.growthRefChartInfraMapper
+      )
       : new GrowthReferenceChartRepositoryExpoImpl(
-          this.expo as SQLiteDatabase,
-          this.growthRefChartInfraMapper,
-          growth_reference_charts,
-          this.eventBus
-        );
+        this.expo as SQLiteDatabase,
+        this.growthRefChartInfraMapper,
+        growth_reference_charts,
+        this.eventBus
+      );
     this.clinicalRefRepo = isWebEnv()
       ? new ClinicalSignReferenceRepositoryWebImpl(
-          this.dbConnection as IndexedDBConnection,
-          this.clinicalRefInfraMapper
-        )
+        this.dbConnection as IndexedDBConnection,
+        this.clinicalRefInfraMapper
+      )
       : new ClinicalSignReferenceRepositoryExpoImpl(
-          this.expo as SQLiteDatabase,
-          this.clinicalRefInfraMapper,
-          clinical_sign_references,
-          this.eventBus
-        );
+        this.expo as SQLiteDatabase,
+        this.clinicalRefInfraMapper,
+        clinical_sign_references,
+        this.eventBus
+      );
     this.biochemicalRefRepo = isWebEnv()
       ? new BiochemicalReferenceRepositoryWebImpl(
-          this.dbConnection as IndexedDBConnection,
-          this.biochemicalRefInfraMapper
-        )
+        this.dbConnection as IndexedDBConnection,
+        this.biochemicalRefInfraMapper
+      )
       : new BiochemicalReferenceRepositoryExpoImpl(
-          this.expo as SQLiteDatabase,
-          this.biochemicalRefInfraMapper,
-          biochemical_references,
-          this.eventBus
-        );
+        this.expo as SQLiteDatabase,
+        this.biochemicalRefInfraMapper,
+        biochemical_references,
+        this.eventBus
+      );
     this.dataFieldRefRepo = isWebEnv()
       ? new DataFieldReferenceRepositoryWebImpl(
-          this.dbConnection as IndexedDBConnection,
-          this.dataFieldRefInfraMapper
-        )
+        this.dbConnection as IndexedDBConnection,
+        this.dataFieldRefInfraMapper
+      )
       : new DataFieldRepositoryExpoImpl(
-          this.expo as SQLiteDatabase,
-          this.dataFieldRefInfraMapper,
-          data_field_references,
-          this.eventBus
-        );
+        this.expo as SQLiteDatabase,
+        this.dataFieldRefInfraMapper,
+        data_field_references,
+        this.eventBus
+      );
     this.formulaFieldRefRepo = isWebEnv()
       ? new FormulaFieldReferenceRepositoryWebImpl(
-          this.dbConnection as IndexedDBConnection,
-          this.formulaFieldRefInfraMapper
-        )
+        this.dbConnection as IndexedDBConnection,
+        this.formulaFieldRefInfraMapper
+      )
       : new FormulaFieldReferenceExpoRepo(
-          this.expo as SQLiteDatabase,
-          this.formulaFieldRefInfraMapper,
-          formula_field_references
-        );
+        this.expo as SQLiteDatabase,
+        this.formulaFieldRefInfraMapper,
+        formula_field_references
+      );
     this.diagnosticRuleRepo = isWebEnv()
       ? new DiagnosticRuleRepositoryWebImpl(
-          this.dbConnection as IndexedDBConnection,
-          this.diagnosticRuleInfraMapper
-        )
+        this.dbConnection as IndexedDBConnection,
+        this.diagnosticRuleInfraMapper
+      )
       : new DiagnosticRuleRepositoryExpoImpl(
-          this.expo as SQLiteDatabase,
-          this.diagnosticRuleInfraMapper,
-          diagnostic_rules,
-          this.eventBus
-        );
+        this.expo as SQLiteDatabase,
+        this.diagnosticRuleInfraMapper,
+        diagnostic_rules,
+        this.eventBus
+      );
     this.nutritionalRiskFactorRepo = isWebEnv()
       ? new NutritionalRiskFactorRepoWebImpl(
-          this.dbConnection as IndexedDBConnection,
-          this.nutritionalRiskFactorInfraMapper
-        )
+        this.dbConnection as IndexedDBConnection,
+        this.nutritionalRiskFactorInfraMapper
+      )
       : new NutritionalRiskFactorRepositoryExpoImpl(
-          this.expo as SQLiteDatabase,
-          this.nutritionalRiskFactorInfraMapper,
-          nutritional_risk_factors,
-          this.eventBus
-        );
+        this.expo as SQLiteDatabase,
+        this.nutritionalRiskFactorInfraMapper,
+        nutritional_risk_factors,
+        this.eventBus
+      );
     this.nextClinicalSignRefRepo = isWebEnv()
       ? (new ClinicalSignReferenceRepositoryWebImpl(
-          this.dbConnection as IndexedDBConnection,
-          this.clinicalRefInfraMapper
-        ) as any)
+        this.dbConnection as IndexedDBConnection,
+        this.clinicalRefInfraMapper
+      ) as any)
       : new NextClinicalInfraRepo.ClinicalSignReferenceRepositoryExpoImpl(
-          this.expo as SQLiteDatabase,
-          this.nextClinicalSignRefInfraMapper,
-          next_clinical_sign_references,
-          this.eventBus
-        );
+        this.expo as SQLiteDatabase,
+        this.nextClinicalSignRefInfraMapper,
+        next_clinical_sign_references,
+        this.eventBus
+      );
     this.nextNutritionalRiskFactorRepo = isWebEnv()
       ? (new NutritionalRiskFactorRepoWebImpl(
-          this.dbConnection as IndexedDBConnection,
-          this.nutritionalRiskFactorInfraMapper
-        ) as any)
+        this.dbConnection as IndexedDBConnection,
+        this.nutritionalRiskFactorInfraMapper
+      ) as any)
       : new NextClinicalInfraRepo.NutritionalRiskFactorRepositoryExpoImpl(
-          this.expo as SQLiteDatabase,
-          this.nextNutritionalRiskFactorInfraMapper,
-          nutritional_risk_factors,
-          this.eventBus
-        );
+        this.expo as SQLiteDatabase,
+        this.nextNutritionalRiskFactorInfraMapper,
+        nutritional_risk_factors,
+        this.eventBus
+      );
     this.appetiteTestRepo = isWebEnv()
       ? new AppetiteTestRefRepositoryWebImpl(
-          this.dbConnection as IndexedDBConnection,
-          this.appetiteTestInfraMapper
-        )
+        this.dbConnection as IndexedDBConnection,
+        this.appetiteTestInfraMapper
+      )
       : new AppetiteTestRefRepositoryExpoImpl(
-          this.expo as SQLiteDatabase,
-          this.appetiteTestInfraMapper,
-          next_appetite_test_references
-        );
+        this.expo as SQLiteDatabase,
+        this.appetiteTestInfraMapper,
+        next_appetite_test_references
+      );
     // Initialiser les services de domaine
     const anthroComputingHelper = new AnthroComputingHelper();
     const zScoreStrategies = [
@@ -1315,6 +1363,7 @@ export class DiagnosticContext {
       this.idGenerator,
       this.patientDataValidationService
     );
+    this.nextNutritionalDiagnosticFactory = new NextNutritionalDiagnosticFactory(this.idGenerator);
 
     // Initialiser les mappers d'application
     this.anthroMeasureAppMapper = new AnthropometricMeasureMapper();
@@ -1333,12 +1382,14 @@ export class DiagnosticContext {
       this.patientDiagnosticDataAppMapper,
       this.nutritionalAssessmentAppMapper
     );
+    this.nextNutritionalDiagnosticAppMapper = new NextNutritionalDiagnosticMapper(new NextNextNutritionalAssessmentResultMapper());
     this.nutritionalRiskFactorAppMapper = new NutritionalRiskFactorMapper();
     this.nextClinicalSignRefAppMapper =
       new NextMappers.ClinicalSignReferenceMapper();
     this.nextNutritionalRiskFactorAppMapper =
       new NextMappers.NutritionalRiskFactorMapper();
     this.appetiteTestAppMapper = new AppetiteTestReferenceMapper();
+    this.nextNutritionalAssessmentAppMapper = new NextNutritionalAssessmentResultMapper();
     // Initialiser les cas d'utilisation
     this.createMeasureUC = new CreateAnthropometricMeasureUseCase(
       this.idGenerator,
@@ -1574,10 +1625,16 @@ export class DiagnosticContext {
       this.nutritionalDiagnosticRepo,
       this.patientAcl
     );
+    this.createNextNutritionalDiagnosticUC = new CreateNextNutritionalDiagnosticUseCase(
+      this.nextNutritionalDiagnosticFactory,
+      this.nextNutritionalDiagnosticRepo,
+      this.patientAcl
+    )
     this.getNutritionalDiagnosticUC = new GetNutritionalDiagnosticUseCase(
       this.nutritionalDiagnosticRepo,
       this.nutritionalDiagnosticAppMapper
     );
+    this.getNextNutritionalDiagnosticUC = new GetNextNutritionalDiagnosticUseCase(this.nextNutritionalDiagnosticRepo, this.nextNutritionalDiagnosticAppMapper);
     this.deleteNutritionalDiagnosticUC = new DeleteNutritionalDiagnosticUseCase(
       this.nutritionalDiagnosticRepo,
       this.nutritionalDiagnosticAppMapper
@@ -1621,7 +1678,8 @@ export class DiagnosticContext {
     );
     this.validateMeasurementDataUC = new ValidateMeasurementsUseCase(
       this.nutritionalDiagnosticRepo,
-      this.patientDataValidationService
+      this.patientDataValidationService,
+      this.dataFieldValidationService
     );
     this.makeClinicalSignInterpretationUC =
       new MakeClinicalSignDataInterpretationUseCase(
@@ -1648,6 +1706,12 @@ export class DiagnosticContext {
         this.medicalRecordAcl,
         this.normalizeAnthropometricDataUC
       );
+    this.nextGenerateDiagnosticResultUC = new NextGenerateDiagnosticResultUseCase(
+      this.nextMedicalRecordAcl,
+      this.nextNutritionalAssessmentService,
+      this.dataFieldValidationService,
+      this.nextClinicalSignRefRepo, this.nextNutritionalDiagnosticRepo, this.nextNutritionalDiagnosticFactory, new NextNextNutritionalAssessmentResultMapper()
+    );
     // Subscribers
     this.afterPatientCareSessionCreated =
       new AfterPatientCareSessionCreatedHandler(
@@ -1771,7 +1835,9 @@ export class DiagnosticContext {
     });
     this.nutritionalDiagnosticAppService = new NutritionalDiagnosticService({
       createUC: this.createNutritionalDiagnosticUC,
+      createNextUC: this.createNextNutritionalDiagnosticUC,
       getUC: this.getNutritionalDiagnosticUC,
+      getNextUC: this.getNextNutritionalDiagnosticUC,
       deleteUC: this.deleteNutritionalDiagnosticUC,
       addNotesUC: this.addNotesUC,
       generateDiagnosticResultUC: this.generateDiagnosticResultUC,
@@ -1779,6 +1845,7 @@ export class DiagnosticContext {
       correctDiagnosticResultUC: this.correctDiagnosticUC,
       makeIndependanteDiagnosticUC: this.makeIndependanteDiagnosticUC,
       makeNextIndependentDiagnosticUC: this.makeNextIndependentDiagnosticUC,
+      nextGenerateDiagnosticResultUC: this.nextGenerateDiagnosticResultUC,
     });
     this.validatePatientMeasurementsAppService =
       new ValidatePatientMeasurementsService({
@@ -1805,6 +1872,11 @@ export class DiagnosticContext {
           local: new NutritionalDiagnosticSyncPortLocal(this.expo),
           cloud: new NutritionalDiagnosticSyncPortCloud(),
         },
+        next_nutritional_diagnostic: {
+          local: new NextNutritionalDiagnosticSyncPortLocal(this.expo),
+          cloud: new NextNutritionalDiagnosticSyncPortCloud()
+        },
+
         patient_diagnostic_data: {
           local: new PatientDiagnosticDataSyncPortLocal(this.expo),
           cloud: new PatientDiagnosticDataSyncPortCloud(),
@@ -1826,9 +1898,9 @@ export class DiagnosticContext {
     eventBus: IEventBus
   ) {
     if (!this.instance) {
-      this.instance = new DiagnosticContext(dbConnection, expo, eventBus);
+      this.instance = new EvaluationContext(dbConnection, expo, eventBus);
     }
-    return this.instance as DiagnosticContext;
+    return this.instance as EvaluationContext;
   }
   // Méthodes d'accès aux services d'application
   getAnthropometricMeasureService(): IAnthropometricMeasureService {
@@ -1905,11 +1977,7 @@ export class DiagnosticContext {
     return this.patientEvaluationOrchestrator;
   }
 
-  getSyncPorts(): {
-    nutritional_diagnostic: { local: NutritionalDiagnosticSyncPortLocal; cloud: NutritionalDiagnosticSyncPortCloud };
-    patient_diagnostic_data: { local: PatientDiagnosticDataSyncPortLocal; cloud: PatientDiagnosticDataSyncPortCloud };
-    nutritional_assessment_result: { local: NutritionalAssessmentResultSyncPortLocal; cloud: NutritionalAssessmentResultSyncPortCloud };
-  } {
+  getSyncPorts() {
     return this.evaluationSyncPorts;
   }
 
@@ -1919,6 +1987,6 @@ export class DiagnosticContext {
     this.eventBus.unsubscribe(this.afterAnthropometricDataAdded);
     this.eventBus.unsubscribe(this.afterClinicalSignAdded);
     this.eventBus.unsubscribe(this.afterBiologicalValueAdded);
-    DiagnosticContext.instance = null;
+    EvaluationContext.instance = null;
   }
 }

@@ -2,7 +2,7 @@ import { AggregateID } from "@shared";
 
 export interface UserDto {
   id: AggregateID;
-  googleId: string;
+  firebaseId: string;
   email: string;
   name: string;
   avatar?: string;

@@ -1,27 +1,33 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { AggregateID, AppServiceResponse, Message, UseCase } from "@shared";
 import {
   AddNoteToNutritionalDiagnosticRequest,
   AddNoteToNutritionalDiagnosticResponse,
   CorrectDiagnosticResultRequest,
   CorrectDiagnosticResultResponse,
+  CreateNextNutritionalDiagnosticRequest,
+  CreateNextNutritionalDiagnosticResponse,
   CreateNutritionalDiagnosticRequest,
   CreateNutritionalDiagnosticResponse,
   DeleteNutritionalDiagnosticRequest,
   DeleteNutritionalDiagnosticResponse,
   GenerateDiagnosticResultRequest,
   GenerateDiagnosticResultResponse,
+  GetNextNutritionalDiagnosticRequest,
+  GetNextNutritionalDiagnosticResponse,
   GetNutritionalDiagnosticRequest,
   GetNutritionalDiagnosticResponse,
   MakeIndependantDiagnosticRequest,
   MakeIndependantDiagnosticResponse,
   MakeNextIndependentDiagnosticRequest,
   MakeNextIndependentDiagnosticResponse,
+  NextGenerateDiagnosticResultRequest,
+  NextGenerateDiagnosticResultResponse,
   UpdatePatientDiagnosticDataRequest,
   UpdatePatientDiagnosticDataResponse,
 } from "../useCases";
 import { INutritionalDiagnosticService } from "./interfaces";
 import {
+  NextNutritionalDiagnosticDto,
   NutritionalAssessmentResultDto,
   NutritionalDiagnosticDto,
   PatientDiagnosticDataDto,
@@ -63,6 +69,18 @@ export interface NutritionalDiagnosticServiceUseCases {
   makeNextIndependentDiagnosticUC: UseCase<
     MakeNextIndependentDiagnosticRequest,
     MakeNextIndependentDiagnosticResponse
+  >;
+  nextGenerateDiagnosticResultUC: UseCase<
+    NextGenerateDiagnosticResultRequest,
+    NextGenerateDiagnosticResultResponse
+  >;
+  createNextUC: UseCase<
+    CreateNextNutritionalDiagnosticRequest,
+    CreateNextNutritionalDiagnosticResponse
+  >;
+  getNextUC: UseCase<
+    GetNextNutritionalDiagnosticRequest,
+    GetNextNutritionalDiagnosticResponse
   >;
 }
 
@@ -130,6 +148,27 @@ export class NutritionalDiagnosticService
     req: MakeNextIndependentDiagnosticRequest
   ): Promise<AppServiceResponse<NutritionalAssessmentResultDto> | Message> {
     const res = await this.ucs.makeNextIndependentDiagnosticUC.execute(req);
+    if (res.isRight()) return { data: res.value.val };
+    else return new Message("error", JSON.stringify((res.value as any)?.err));
+  }
+  async nextGenerateDiagnosticResult(
+    req: NextGenerateDiagnosticResultRequest
+  ): Promise<AppServiceResponse<NutritionalAssessmentResultDto> | Message> {
+    const res = await this.ucs.nextGenerateDiagnosticResultUC.execute(req);
+    if (res.isRight()) return { data: res.value.val };
+    else return new Message("error", JSON.stringify((res.value as any)?.err));
+  }
+  async createNext(
+    req: CreateNextNutritionalDiagnosticRequest
+  ): Promise<AppServiceResponse<{ id: AggregateID }> | Message> {
+    const res = await this.ucs.createNextUC.execute(req);
+    if (res.isRight()) return { data: res.value.val };
+    else return new Message("error", JSON.stringify((res.value as any)?.err));
+  }
+  async getNext(
+    req: GetNextNutritionalDiagnosticRequest
+  ): Promise<AppServiceResponse<NextNutritionalDiagnosticDto[]> | Message> {
+    const res = await this.ucs.getNextUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
     else return new Message("error", JSON.stringify((res.value as any)?.err));
   }

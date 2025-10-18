@@ -1,12 +1,14 @@
 import { FormHandler } from "@/components/custom/DynamicFormGenerator";
 import { useWizardStep } from "@/components/custom/Wizard";
 import { VStack } from "@/components/ui/vstack";
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { AnthropometricCalcualtorForm } from "../AnthropometicCalculatorForm";
 import {
   AnthropometricCalculatorFormSchema,
   AnthropometricCalculatorFormZodSchema,
 } from "@/src/constants/ui";
+import { DiagnosticIntroModal } from "./DiagnosticIntroModal";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 export interface NextGlobalAnthropometricStepProps {}
 
@@ -16,6 +18,35 @@ export const NextGlobalAnthropometricStep: React.FC<
   const { onNext, setError, setData, data } = useWizardStep();
   const formRef =
     useRef<FormHandler<typeof AnthropometricCalculatorFormSchema>>(null);
+  const [showIntroModal, setShowIntroModal] = useState<boolean>(false);
+
+  // Check if intro modal should be shown
+  useEffect(() => {
+    const checkIntroModal = async () => {
+      try {
+        const dontShow = await AsyncStorage.getItem(
+          "next_global_anthropometric_intro_shown"
+        );
+        if (!dontShow) {
+          setShowIntroModal(true);
+        }
+      } catch (error) {
+        console.error("Error checking intro modal preference:", error);
+      }
+    };
+    checkIntroModal();
+  }, []);
+
+  const handleIntroModalClose = async (dontShowAgain: boolean) => {
+    setShowIntroModal(false);
+    if (dontShowAgain) {
+      try {
+        await AsyncStorage.setItem("next_global_anthropometric_intro_shown", "true");
+      } catch (error) {
+        console.error("Error saving intro modal preference:", error);
+      }
+    }
+  };
 
   useEffect(() => {
     onNext(async e => {
@@ -54,6 +85,14 @@ export const NextGlobalAnthropometricStep: React.FC<
           />
         </VStack>
       </VStack>
+
+      <DiagnosticIntroModal
+        isVisible={showIntroModal}
+        onClose={() => setShowIntroModal(false)}
+        title="Étape Anthropométrique - Diagnostic Global"
+        description="Commencez votre diagnostic global en saisissant les mesures anthropométriques du patient. Ces données sont essentielles pour évaluer la croissance et établir un diagnostic nutritionnel complet."
+        onDontShowAgain={handleIntroModalClose}
+      />
     </React.Fragment>
   );
 };

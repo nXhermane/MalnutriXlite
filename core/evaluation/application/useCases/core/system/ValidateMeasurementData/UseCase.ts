@@ -15,22 +15,27 @@ import {
   AnthropometricData,
   BiologicalTestResult,
   ClinicalData,
+  DataFieldResponse,
+  IDataFieldValidatationService,
   IPatientDataValidationService,
   NutritionalDiagnosticRepository,
   PatientDiagnosticData,
+  ValidateResult,
 } from "../../../../../domain";
 
 type MeasurementsData = {
   anthropometricData: AnthropometricData;
   clinicalData: ClinicalData;
   biologicalResults: BiologicalTestResult[];
+  dataFields: DataFieldResponse[]
 };
 export class ValidateMeasurementsUseCase
   implements UseCase<ValidateMeasurementsRequest, ValidateMeasurementsResponse>
 {
   constructor(
     private readonly nutritionalDiagnosticRepo: NutritionalDiagnosticRepository,
-    private readonly patientValidationService: IPatientDataValidationService
+    private readonly patientValidationService: IPatientDataValidationService,
+    private readonly dataFieldValidationService: IDataFieldValidatationService
   ) {}
 
   async execute(
@@ -46,8 +51,7 @@ export class ValidateMeasurementsUseCase
         .getProps();
 
       const measuresResult = await this.buildMeasurements(
-        request,
-        clinicalSigns
+        request
       );
       if (measuresResult.isFailure) return left(measuresResult);
 
@@ -57,7 +61,14 @@ export class ValidateMeasurementsUseCase
         birthday,
         measuresResult.val
       );
-      return await this.validatePatientData(patientData);
+      const patientDataValidationResult =  await this.validatePatientData(patientData);
+      const dataFieldsValidationResult = await this.dataFieldValidationService.validate(measuresResult.val.dataFields);
+      const combinedRes = Result.combine([patientDataValidationResult,dataFieldsValidationResult as any]);
+      if(combinedRes.isFailure) {
+        return left(combinedRes);
+      }
+      const isValid = patientDataValidationResult.val.isValid &&  dataFieldsValidationResult.isSuccess;
+      return right(Result.ok(isValid));
     } catch (error) {
       return left(handleError(error));
     }
@@ -65,7 +76,6 @@ export class ValidateMeasurementsUseCase
 
   private async buildMeasurements(
     request: ValidateMeasurementsRequest,
-    clinicalSigns: ClinicalData
   ): Promise<Result<MeasurementsData>> {
     const anthropometricData = AnthropometricData.create({
       anthropometricMeasures: request.anthropometricData.data,
@@ -78,10 +88,12 @@ export class ValidateMeasurementsUseCase
     const biologicalData = request.biologicalTestResults.map(
       BiologicalTestResult.create
     );
+    const dataFieldsRes = request.dataFields.map(props => DataFieldResponse.create(props));
     const combinedRes = Result.combine([
       anthropometricData,
       clinicalData,
       ...biologicalData,
+      ...dataFieldsRes
     ]);
 
     if (combinedRes.isFailure)
@@ -93,6 +105,7 @@ export class ValidateMeasurementsUseCase
       anthropometricData: anthropometricData.val,
       clinicalData: clinicalData.val,
       biologicalResults: biologicalData.map(r => r.val),
+      dataFields: dataFieldsRes.map(r => r.val)
     });
   }
 
@@ -116,10 +129,7 @@ export class ValidateMeasurementsUseCase
 
   private async validatePatientData(
     patientData: PatientDiagnosticData
-  ): Promise<ValidateMeasurementsResponse> {
-    const validationResult =
-      await this.patientValidationService.validate(patientData);
-    if (validationResult.isFailure) return left(validationResult);
-    return right(Result.ok(true));
+  ): Promise<Result<ValidateResult>> {
+      return this.patientValidationService.validate(patientData);
   }
 }

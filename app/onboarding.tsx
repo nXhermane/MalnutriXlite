@@ -1,4 +1,4 @@
-import { AppLogo } from "@/components/custom";
+import { AppLogo, UserSetupBottomSheet } from "@/components/custom";
 import { PublicRoute } from "@/components/pages/shared";
 import { Box } from "@/components/ui/box";
 import { Button, ButtonSpinner, ButtonText } from "@/components/ui/button";
@@ -12,7 +12,7 @@ import { Text } from "@/components/ui/text";
 import { VStack } from "@/components/ui/vstack";
 import { isMobile, rnS, rnVs } from "@/scaling";
 import { AppConstants } from "@/src/constants";
-import { useGoogleAuth } from "@/src/context";
+import { useFirebaseAuth } from "@/src/context/FirebaseAuthContext";
 import { useRouter } from "expo-router";
 import React, { useRef, useState } from "react";
 import { Image as RNImage, useColorScheme } from "react-native";
@@ -22,6 +22,21 @@ export default function Layout() {
   const pagerRef = useRef<PagerView>(null);
   const [hideNextBtn, setHideNextBtn] = useState<boolean>(false);
   const [currentPage, setCurrentPage] = useState<number>(0);
+  // const [showUserSetup, setShowUserSetup] = useState<boolean>(false);
+  const router = useRouter();
+
+  const handleLoginSuccess = () => {
+      router.replace("/(tabs)");
+  };
+
+  // const handleUserSetupSuccess = () => {
+  //   setShowUserSetup(false);
+  
+  // };
+
+  // const handleUserSetupClose = () => {
+  //   setShowUserSetup(false);
+  // };
 
   return (
     <PublicRoute>
@@ -53,7 +68,7 @@ export default function Layout() {
               {/** OnBoarding 3 */}
               <OnBoardingThirdScreen />
               {/** OnBoarding 4 */}
-              <OnBoardingLoginScreen />
+              <OnBoardingLoginScreen onLoginSuccess={handleLoginSuccess} />
             </PagerView>
 
             {/* Custom Dots Indicator */}
@@ -149,25 +164,14 @@ const OnBoardingScreenFooter: React.FC<OnBoardingScreenFooterProps> = props => {
   );
 };
 
-const OnBoardingLoginScreen = () => {
-  const { login } = useGoogleAuth();
-  const [onLogin, setOnLogin] = useState<boolean>(false);
-  const router = useRouter();
+const OnBoardingLoginScreen = ({ onLoginSuccess }: { onLoginSuccess?: () => void }) => {
+  const { login, loginLoading } = useFirebaseAuth();
 
-  const handleLogin = () => {
-    setOnLogin(true);
-    login()
-      .then(success => {
-        if (success) {
-          router.replace("/(tabs)");
-        }
-      })
-      .catch(() => {
-        // Error handling is done elsewhere
-      })
-      .finally(() => {
-        setOnLogin(false);
-      });
+  const handleLogin = async () => {
+    const success = await login();
+    if (success && onLoginSuccess) {
+      onLoginSuccess();
+    }
   };
   return (
     <VStack className={"native:pt-v-12 items-center gap-v-3"}>
@@ -197,9 +201,9 @@ const OnBoardingLoginScreen = () => {
         <Button
           className={`mx-4 h-v-10 rounded-xl bg-primary-c_light`}
           onPress={() => handleLogin()}
-          isDisabled={onLogin}
+          isDisabled={loginLoading}
         >
-          {onLogin ? (
+          {loginLoading ? (
             <ButtonSpinner
               size={"small"}
               className="data-[active=true]:text-primary-c_light"

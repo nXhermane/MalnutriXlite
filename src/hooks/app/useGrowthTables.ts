@@ -1,13 +1,13 @@
 import { usePediatricApp } from "@/adapter";
 import {
-  GetGrowthReferenceTableRequest,
-  GrowthReferenceTableDto,
+    GetGrowthReferenceTableRequest,
+    GrowthReferenceTableDto,
 } from "@/core/evaluation";
 import { useEffect, useState } from "react";
 
 export function useGrowthTables(request?: GetGrowthReferenceTableRequest) {
   const {
-    diagnosticServices: { growthTable },
+    evaluationServices: { growthTable },
   } = usePediatricApp();
   const [growthTableList, setGrowthTableList] = useState<
     GrowthReferenceTableDto[]

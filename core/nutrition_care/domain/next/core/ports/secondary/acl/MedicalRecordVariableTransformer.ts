@@ -6,6 +6,7 @@ export enum ConsecutiveVariableType {
   CLINICAL = "clinical",
   BIOLOGICAL = "biological",
   DATA_FIELD = "data_fields",
+  CLINICAL_EVALUATION = "clinical_evaluation",
 }
 export type MedicalRecordVariables = Record<string, number | string>;
 export interface MedicalRecordVariableTransformerAcl {

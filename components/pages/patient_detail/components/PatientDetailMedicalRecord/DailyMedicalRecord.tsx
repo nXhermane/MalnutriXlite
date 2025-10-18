@@ -1,47 +1,47 @@
-import { HStack } from "@/components/ui/hstack";
-import { VStack } from "@/components/ui/vstack";
-import { Text } from "@/components/ui/text";
-import React, { useMemo, useState } from "react";
-import { HumanDateFormatter } from "@/utils";
+import { usePediatricApp } from "@/adapter";
+import { Loading } from "@/components/custom";
 import {
-  GetAnthropometricMeasureRequest,
-  GetBiochemicalReferenceRequest,
-  GetClinicalSignReferenceRequest,
+    Accordion,
+    AccordionContent,
+    AccordionHeader,
+    AccordionIcon,
+    AccordionItem,
+    AccordionTrigger,
+} from "@/components/ui/accordion";
+import { Box } from "@/components/ui/box";
+import { Center } from "@/components/ui/center";
+import { HStack } from "@/components/ui/hstack";
+import { Icon } from "@/components/ui/icon";
+import { Pressable } from "@/components/ui/pressable";
+import { Text } from "@/components/ui/text";
+import { VStack } from "@/components/ui/vstack";
+import {
+    GetAnthropometricMeasureRequest,
+    GetBiochemicalReferenceRequest,
+    GetClinicalSignReferenceRequest,
 } from "@/core/evaluation";
 import { MedicalRecordDto } from "@/core/medical_record";
-import {
-  MedicalRecordDataOrdoredByDay,
-  useAnthropometricMeasure,
-  useBiochemicalReference,
-  useClinicalReference,
-  useComplicationRefs,
-} from "@/src/hooks";
-import { Loading } from "@/components/custom";
-import { Icon } from "@/components/ui/icon";
-import {
-  ChevronDownIcon,
-  ChevronUpIcon,
-  FlaskConical,
-  PillBottle,
-  Ruler,
-  Stethoscope,
-} from "lucide-react-native";
-import { Center } from "@/components/ui/center";
-import { usePediatricApp } from "@/adapter";
 import { DateManager } from "@/core/shared";
-import { Box } from "@/components/ui/box";
 import {
-  Accordion,
-  AccordionContent,
-  AccordionHeader,
-  AccordionIcon,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
-import { Pressable } from "@/components/ui/pressable";
+    MedicalRecordDataOrdoredByDay,
+    useAnthropometricMeasure,
+    useBiochemicalReference,
+    useClinicalReference,
+    useComplicationRefs,
+} from "@/src/hooks";
+import { HumanDateFormatter } from "@/utils";
 import {
-  DailyMedicalRecordDataActionModal,
-  MedicalRecordDataType,
+    ChevronDownIcon,
+    ChevronUpIcon,
+    FlaskConical,
+    PillBottle,
+    Ruler,
+    Stethoscope,
+} from "lucide-react-native";
+import React, { useMemo, useState } from "react";
+import {
+    DailyMedicalRecordDataActionModal,
+    MedicalRecordDataType,
 } from "./DailyMedicalRecordDataActionBottomSheet";
 
 interface DailyMedicalRecordDataProps {
@@ -455,7 +455,7 @@ export function ClinicalItemComponent({
   onPress = () => void 0,
 }: ClinicalItemComponentProps) {
   const {
-    diagnosticServices: { clinicalNutritionalAnalysis },
+    evaluationServices: { clinicalNutritionalAnalysis },
   } = usePediatricApp();
 
   const getClinicalRefReq = useMemo<GetClinicalSignReferenceRequest>(

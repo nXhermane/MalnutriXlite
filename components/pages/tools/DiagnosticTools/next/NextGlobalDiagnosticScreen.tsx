@@ -1,7 +1,14 @@
+import * as React from "react";
+import { useWindowDimensions, BackHandler } from "react-native";
+import { useNavigation } from "@react-navigation/native";
+import { TabView, SceneMap, TabBar } from "react-native-tab-view";
 import { VStack } from "@/components/ui/vstack";
 import { Wizard, WizardRef, WizardStepProps } from "@/components/custom/Wizard";
-import React, { Suspense, lazy, useRef } from "react";
+import { Suspense, lazy, useRef } from "react";
 import { Loading } from "@/components/custom/Loading";
+import { NextGlobalDiagnosticHistory } from "./NextGlobalDiagnosticHistory";
+import { TabBarItem } from "@/components/pages/shared/TopTabBarItem";
+import { router } from "expo-router";
 
 // Lazy loading des steps pour améliorer les performances
 const NextGlobalAnthropometricStep = lazy(() => import("./NextGlobalAnthropometricStep").then(module => ({ default: module.NextGlobalAnthropometricStep })));
@@ -50,21 +57,67 @@ export const NEXT_GLOBAL_DIAGNOSTIC_WORKFLOW: Record<string, WizardStepProps> = 
         <NextGlobalResult />
       </Suspense>
     ),
-    hideNextBtn: true,
-    nextBtnLabel: "Analyser",
+    hideNextBtn: false,
+    nextBtnLabel: "Sauvegarder",
     prevBtnLabel: "Précedente",
   },
 };
 
-export function NextGlobalDiagnosticScreen() {
-  const wizardRef = useRef<WizardRef>(null);
-  return (
+const renderScene = SceneMap({
+  first: () => (
     <VStack className="flex-1 bg-background-primary">
-      <Wizard startStep={1} ref={wizardRef}>
+      <Wizard startStep={1} ref={useRef<WizardRef>(null)}>
         {Object.values(NEXT_GLOBAL_DIAGNOSTIC_WORKFLOW).map(step => (
           <Wizard.Step key={step.stepNumber} {...step} />
         ))}
       </Wizard>
     </VStack>
+  ),
+  second: NextGlobalDiagnosticHistory,
+});
+
+const routes = [
+  { key: "first", title: "Calcul" },
+  { key: "second", title: "Historique" },
+];
+
+export function NextGlobalDiagnosticScreen() {
+  const layout = useWindowDimensions();
+  const [index, setIndex] = React.useState(0);
+  const navigation = useNavigation();
+
+  React.useEffect(() => {
+    const backAction = () => {
+      if (navigation.canGoBack()) {
+        navigation.goBack();
+      } else {
+        router.back();
+      }
+      return true;
+    };
+
+    const backHandler = BackHandler.addEventListener(
+      "hardwareBackPress",
+      backAction
+    );
+
+    return () => backHandler.remove();
+  }, [navigation]);
+
+  return (
+    <TabView
+      navigationState={{ index, routes }}
+      renderScene={renderScene}
+      onIndexChange={setIndex}
+      initialLayout={{ width: layout.width }}
+      renderTabBar={tabBarProps => (
+        <TabBar
+          {...tabBarProps}
+          renderTabBarItem={({ key, ...otherProps }) => (
+            <TabBarItem {...otherProps} key={key} />
+          )}
+        />
+      )}
+    />
   );
 }

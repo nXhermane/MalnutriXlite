@@ -6,7 +6,7 @@ export class UserMapper implements ApplicationMapper<User, UserDto> {
   toResponse(user: User): UserDto {
     return {
       id: user.id,
-      googleId: user.getGoogleId(),
+      firebaseId: user.getFirebaseId(),
       email: user.getEmail(),
       name: user.getName(),
       avatar: user.getAvatar(),
