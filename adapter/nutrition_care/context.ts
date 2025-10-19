@@ -12,6 +12,7 @@ import {
   CompleteActionUseCase,
   CompleteTaskUseCase,
   GenerateDailyCarePlanUseCase,
+  GenerateInitialPatientOrientationUseCase,
   GetCareMessageUseCase,
   GetDailyCareActionUseCase,
   GetDailyCareRecordUseCase,
@@ -719,6 +720,10 @@ export class NutritionCareContext {
   private readonly nextGetPatientCareSessionUC: UseCase<
     NextCoreUseCases.GetPatientCareSessionRequest,
     NextCoreUseCases.GetPatientCareSessionResponse
+  >;
+  private readonly nextGenerateInitialPatientOrientationUC: UseCase<
+    NextCoreUseCases.GenerateInitialPatientOrientationRequest,
+    NextCoreUseCases.GenerateInitialPatientOrientationResponse
   >;
 
   private readonly createMilkUC: UseCase<CreateMilkRequest, CreateMilkResponse>;
@@ -1629,6 +1634,11 @@ export class NutritionCareContext {
       this.nextPatientCareSessionRepo,
       this.nextPatientCareSessionMapper
     );
+    this.nextGenerateInitialPatientOrientationUC =
+      new GenerateInitialPatientOrientationUseCase(
+        this.medicalRecordVariableTransformerAcl,
+        this.nextOrientationService
+      );
 
     // Next Core Modules;
 
@@ -1730,6 +1740,9 @@ export class NutritionCareContext {
     });
     this.nextPatientCareSessionAppService = new PatientCareSessionService({
       getPatientCareSessionUC: this.nextGetPatientCareSessionUC,
+      getPatientCareSessionStatusUC: this.nextGetPatientCareSessionStateUC,
+      createPatientCareSessionUC: this.nextCreatePatientCareSessionUC,
+      generateInitialPatientOrientationUC: this.nextGenerateInitialPatientOrientationUC,
     });
 
     // Subscribers
