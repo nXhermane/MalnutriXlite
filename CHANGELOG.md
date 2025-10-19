@@ -19,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - TypeScript strict configuration for type safety
 - ESLint configuration for code quality
 - Provider hierarchy for dependency injection and app initialization
+- Auto documentation update system (auto_doc_update) for automated documentation maintenance
 
 ### Changed
 - Complete architectural rewrite from legacy system
