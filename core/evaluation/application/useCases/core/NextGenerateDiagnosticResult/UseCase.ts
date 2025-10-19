@@ -7,12 +7,11 @@ import {
   UseCase,
   formatError,
   Sex,
-  GenerateUniqueId,
   Factory,
 } from "@/core/shared";
 import { NextGenerateDiagnosticResultRequest } from "./Request";
 import { NextGenerateDiagnosticResultResponse } from "./Response";
-import { NextNutritionalAssessmentResultDto, NutritionalAssessmentResultDto } from "../../../dtos";
+import { NextNutritionalAssessmentResultDto } from "../../../dtos";
 import {
   AnthropometricData,
   BiologicalTestResult,
