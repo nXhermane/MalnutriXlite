@@ -2,12 +2,15 @@ import {
   PatientHeader,
   PatientControls,
   PatientSelectionAction,
+  AddPatientFab,
+  PatientFilterModal,
+  PatientList,
+  PatientsPageProvider,
+  AddPatientModal,
 } from '@/components/pages/next_patient';
 import { VStack } from '@/components/ui/vstack';
 import React from 'react';
-import { PatientsPageProvider } from '@/components/pages/next_patient/PatientsPageContext';
-import { PatientList } from '@/components/pages/next_patient/PatientList';
-import { PatientFilterModal } from '@/components/pages/next_patient/PatientFilterModal';
+
 
 export default function Patients() {
   return (
@@ -18,8 +21,10 @@ export default function Patients() {
           <PatientControls />
           <PatientList />
           <PatientFilterModal />
+          <AddPatientFab />
+          <PatientSelectionAction />
+          <AddPatientModal />
         </VStack>
-        <PatientSelectionAction />
       </React.Fragment>
     </PatientsPageProvider>
   );

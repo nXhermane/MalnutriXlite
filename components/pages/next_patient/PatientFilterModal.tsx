@@ -43,7 +43,7 @@ export const PatientFilterModal: React.NamedExoticComponent = memo(() => {
         isVisible={isVisible}
         onClose={() => {
           setVisible(false);
-          setFilterTag(PatientFilterByDateRangeTag.ALL);
+          // setFilterTag(PatientFilterByDateRangeTag.ALL);
         }}
         snapPoints={['70%']}
       >

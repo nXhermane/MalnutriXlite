@@ -26,7 +26,6 @@ export const BottomSheetModal: React.NamedExoticComponent<BottomSheetModalProps>
       const bottomSheetModalRef = useRef<GHBottomSheetModal>(null);
 
       React.useEffect(() => {
-        console.log(isVisible);
         if (isVisible) {
           bottomSheetModalRef.current?.present();
         } else {

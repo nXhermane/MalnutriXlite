@@ -108,6 +108,8 @@ export interface PatientsPageState {
   lastUpdated: Date | null;
   /** Indicateur de visibilité des contrôles de filtrage et tri */
   showControls: boolean;
+  /** Indicateur de visibilité du bottom sheet pour ajouter le patient */
+  showAddPatientBottomSheet: boolean;
   /** Critère de tri actuellement sélectionné */
   sortBy: SortBy;
   /** Ordre de tri (ascendant ou descendant) */
@@ -142,6 +144,8 @@ export interface PatientsPageContextType extends PatientsPageState {
   clearSelection: () => void;
   /** Bascule la visibilité des contrôles */
   toggleControlsVisibility: () => void;
+  /** Basucle de la visibilité du bottom sheets */
+  toggleAddPatientBottomSheet: () => void; 
   /** Efface l'erreur actuelle */
   clearError: () => void;
   /** Déclenche le rafraîchissement des données patients */
@@ -170,48 +174,6 @@ export interface PatientsPageContextType extends PatientsPageState {
   selectedCount: number;
 }
 
-// Interfaces TypeScript
-export interface PatientsPageState {
-  patients: PatientDto[];
-  loading: boolean;
-  error: string | null;
-  searchText: string;
-  filterTag: PatientFilterByDateRangeTag;
-  selectedPatientIds: string[];
-  lastUpdated: Date | null;
-  showControls: boolean;
-  sortBy: SortBy;
-  sortOrder: SortOrder;
-  genderFilter: GenderFilter;
-  ageRangeFilter: AgeRangeFilter;
-}
-
-export interface PatientsPageContextType extends PatientsPageState {
-  // Actions
-  setPatients: (patients: PatientDto[]) => void;
-  setLoading: (loading: boolean) => void;
-  setError: (error: string | null) => void;
-  setSearchText: (text: string) => void;
-  setFilterTag: (tag: PatientFilterByDateRangeTag) => void;
-  setSelectedPatientIds: (ids: string[]) => void;
-  togglePatientSelection: (id: string) => void;
-  clearSelection: () => void;
-  toggleControlsVisibility: () => void;
-  clearError: () => void;
-  refreshPatients: () => void;
-  setSortBy: (sortBy: SortBy) => void;
-  setSortOrder: (sortOrder: SortOrder) => void;
-  setGenderFilter: (genderFilter: GenderFilter) => void;
-  setAgeRangeFilter: (ageRangeFilter: AgeRangeFilter) => void;
-
-  // Sélecteurs optimisés
-  filteredPatients: PatientDto[];
-  selectedPatients: PatientDto[];
-  hasPatients: boolean;
-  patientsCount: number;
-  filteredCount: number;
-  selectedCount: number;
-}
 
 /**
  * Énumération définissant tous les types d'actions disponibles dans le reducer
@@ -237,6 +199,8 @@ export enum PatientsPageActionType {
   CLEAR_SELECTION = 'CLEAR_SELECTION',
   /** Bascule la visibilité des contrôles */
   TOGGLE_CONTROLS_VISIBILITY = 'TOGGLE_CONTROLS_VISIBILITY',
+   /** Bascule la visibilité du bottom sheet d'ajout de patient */
+   TOGGLE_ADD_PATIENT_MODAL_VISIBILITY = 'TOGGLE_ADD_PATIENT_MODAL_VISIBILITY',
   /** Efface l'erreur actuelle */
   CLEAR_ERROR = 'CLEAR_ERROR',
   /** Déclenche le rafraîchissement des patients */
@@ -275,7 +239,8 @@ const initialState: PatientsPageState = {
   filterTag: PatientFilterByDateRangeTag.ALL,
   selectedPatientIds: [],
   lastUpdated: null,
-  showControls: true,
+  showControls: false,
+  showAddPatientBottomSheet: false,
   sortBy: SortBy.CREATED_AT,
   sortOrder: SortOrder.DESC,
   genderFilter: GenderFilter.ALL,
@@ -356,6 +321,10 @@ function patientsPageReducer(
         ...state,
         showControls: !state.showControls,
       };
+    case PatientsPageActionType.TOGGLE_ADD_PATIENT_MODAL_VISIBILITY: return {
+      ...state,
+      showAddPatientBottomSheet: !state.showAddPatientBottomSheet
+    };
 
     case PatientsPageActionType.CLEAR_ERROR:
       return {
@@ -455,6 +424,10 @@ export const patientsPageActions = {
   /** Crée une action pour basculer la visibilité des contrôles */
   toggleControlsVisibility: () => ({
     type: PatientsPageActionType.TOGGLE_CONTROLS_VISIBILITY,
+  }),
+   /** Crée une action pour basculer la visibilité du bottom sheet d'ajout de patient */
+  toggleAddPatientBottomSheet: () => ({
+    type: PatientsPageActionType.TOGGLE_ADD_PATIENT_MODAL_VISIBILITY,
   }),
 
   /** Crée une action pour effacer l'erreur actuelle */
@@ -729,6 +702,9 @@ export const PatientsPageProvider: React.FC<PatientsPageProviderProps> = ({ chil
   const toggleControlsVisibility = useCallback(() => {
     dispatch(patientsPageActions.toggleControlsVisibility());
   }, []);
+  const toggleAddPatientBottomSheet = useCallback(() => {
+    dispatch(patientsPageActions.toggleAddPatientBottomSheet());
+  }, []);
 
   const clearError = useCallback(() => {
     dispatch(patientsPageActions.clearError());
@@ -804,6 +780,7 @@ export const PatientsPageProvider: React.FC<PatientsPageProviderProps> = ({ chil
     togglePatientSelection,
     clearSelection,
     toggleControlsVisibility,
+    toggleAddPatientBottomSheet,
     clearError,
     refreshPatients,
     setSortBy,
@@ -861,6 +838,7 @@ export const usePatientsPageState = () => {
     selectedPatientIds: context.selectedPatientIds,
     lastUpdated: context.lastUpdated,
     showControls: context.showControls,
+    showAddPatientBottomSheet:context.showAddPatientBottomSheet,
     sortBy: context.sortBy,
     sortOrder: context.sortOrder,
     genderFilter: context.genderFilter,
@@ -874,6 +852,7 @@ export const usePatientsPageState = () => {
     context.selectedPatientIds,
     context.lastUpdated,
     context.showControls,
+    context.showAddPatientBottomSheet,
     context.sortBy,
     context.sortOrder,
     context.genderFilter,
@@ -900,6 +879,7 @@ export const usePatientsPageActions = () => {
     togglePatientSelection: context.togglePatientSelection,
     clearSelection: context.clearSelection,
     toggleControlsVisibility: context.toggleControlsVisibility,
+    toggleAddPatientBottomSheet: context.toggleAddPatientBottomSheet,
     clearError: context.clearError,
     refreshPatients: context.refreshPatients,
     setSortBy: context.setSortBy,
@@ -916,6 +896,7 @@ export const usePatientsPageActions = () => {
     context.togglePatientSelection,
     context.clearSelection,
     context.toggleControlsVisibility,
+    context.toggleAddPatientBottomSheet,
     context.clearError,
     context.refreshPatients,
     context.setSortBy,

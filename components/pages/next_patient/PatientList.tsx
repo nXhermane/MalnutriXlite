@@ -4,7 +4,7 @@ import {
   usePatientsPageSelectors,
   usePatientsPageState,
 } from './PatientsPageContext';
-import { usePatients } from '@/src/hooks';
+
 import { VStack } from '@/components/ui/vstack';
 import { PatientListHeader } from './PatientListHeader';
 import { FlatList } from '@/components/ui/flat-list';
@@ -12,21 +12,26 @@ import { FadeInCardY } from '@/components/custom/motion';
 import { PatientListItem } from './PatientListItem';
 import { SessionEmpty } from '../home/shared/SessionEmpty';
 import { Box } from '@/components/ui/box';
-import { Spinner } from '@/components/ui/spinner';
-import { ActivityIndicator } from 'react-native';
 import { Loading } from '@/components/custom';
+import { usePatients } from '@/src/hooks/app/next';
+import { uiBus } from '@/uiBus';
 
 export const PatientList: React.NamedExoticComponent = memo(() => {
   const { setLoading, setPatients } = usePatientsPageActions();
   const { filteredPatients } = usePatientsPageSelectors();
   const { loading } = usePatientsPageState();
-
-  const { data, error, onLoading } = usePatients();
-
+  const { data, error, isLoading, refetch } = usePatients();
   useEffect(() => {
-    setLoading(onLoading);
-    setPatients(data);
-  }, [onLoading, data]);
+    uiBus.on('patient:list:update', async () =>
+      refetch({ cancelRefetch: false })
+    );
+    setLoading(isLoading);
+    if (data != undefined) setPatients(data);
+    return () =>
+      uiBus.off('patient:list:update', async () =>
+        refetch({ cancelRefetch: false })
+      );
+  }, [isLoading, data]);
 
   return (
     <React.Fragment>
@@ -34,7 +39,7 @@ export const PatientList: React.NamedExoticComponent = memo(() => {
         <PatientListHeader />
         <FlatList
           refreshing={loading}
-          className={'pt-4 px-2'}
+          className={'px-2 pt-4'}
           contentContainerClassName="pb-v-8"
           initialNumToRender={10}
           maxToRenderPerBatch={10}
@@ -48,16 +53,16 @@ export const PatientList: React.NamedExoticComponent = memo(() => {
             </FadeInCardY>
           )}
           ListEmptyComponent={() => {
-            if(loading) return <Loading />
-            return <SessionEmpty
-              message={
-                'Aucun patient pour le moment.Veillez ajouter un patient.'
-              }
-              iconName={'UserLock'}
-            />
-          }
-        
-        }
+            if (loading) return <Loading />;
+            return (
+              <SessionEmpty
+                message={
+                  'Aucun patient pour le moment.Veillez ajouter un patient.'
+                }
+                iconName={'UserLock'}
+              />
+            );
+          }}
           ItemSeparatorComponent={() => <Box className={'h-v-3'} />}
           showsVerticalScrollIndicator={false}
         />
