@@ -1,4 +1,12 @@
-import 'react-native-gesture-handler/jestSetup';
+// Désactiver les mocks React Native pour les tests React
+jest.mock('react-native', () => {
+  const RN = jest.requireActual('react-native');
+  RN.Platform.OS = 'android';
+  return RN;
+});
+
+// Désactiver le setup React Native pour les tests React
+// import 'react-native-gesture-handler/jestSetup';
 
 // Mock pour expo-sqlite
 jest.mock('expo-sqlite', () => ({
