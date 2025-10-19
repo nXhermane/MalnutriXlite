@@ -1,11 +1,10 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { AppServiceResponse, Message, UseCase } from "@shared";
 import { IPatientCareSessionServiceNext } from "../../interfaces";
 import {
   GetPatientCareSessionRequest,
   GetPatientCareSessionResponse,
 } from "../../../useCases/next/core/patientCareSession";
-import { PatientCareSessionAggregateDto } from "../../../dtos";
+import { PatientCareSessionAggregateDto } from "../../../dtos/next/core";
 
 export interface PatientCareSessionServiceUseCases {
   getPatientCareSessionUC: UseCase<
