@@ -76,7 +76,7 @@ export const PatientListSession: React.FC<PatientListSessionProps> = ({
         data={searchResults}
         keyExtractor={(item, index) => item.id?.toString() || index.toString()}
         renderItem={({ item, index }) => (
-          <FadeInCardY delayNumber={index + 3}>
+          <FadeInCardY delayNumber={index + 3} opacityDisabled={true}>
             <PatientCard
               name={item.name}
               createdAt={item.createdAt}

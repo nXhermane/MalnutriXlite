@@ -2,13 +2,17 @@ import { Box } from '@/components/ui/box';
 import { HStack } from '@/components/ui/hstack';
 import { Text } from '@/components/ui/text';
 import React, { memo } from 'react';
-import { usePatientsPage } from './PatientsPageContext';
+import {
+  usePatientsPageActions,
+  usePatientsPageState,
+} from './PatientsPageContext';
 import { Pressable } from '@/components/ui/pressable';
 import { Icon } from '@/components/ui/icon';
-import { EyeIcon, EyeOffIcon } from 'lucide-react-native';
+import { Search, SearchX } from 'lucide-react-native';
 
 export const PatientHeader: React.NamedExoticComponent = memo(() => {
-  const { showControls, toggleControlsVisibility } = usePatientsPage();
+  const { showControls } = usePatientsPageState();
+  const { toggleControlsVisibility } = usePatientsPageActions();
 
   return (
     <React.Fragment>
@@ -25,7 +29,7 @@ export const PatientHeader: React.NamedExoticComponent = memo(() => {
         <Box>
           <Pressable onPress={toggleControlsVisibility}>
             <Icon
-              as={showControls ? EyeIcon : EyeOffIcon}
+              as={showControls ? SearchX : Search}
               size="md"
               className="text-typography-primary"
             />

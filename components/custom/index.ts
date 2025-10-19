@@ -11,3 +11,4 @@ export * from "./Wizard";
 export * from "./SyncButton";
 export * from "./UserSetupBottomSheet";
 export * from "./FormButtom";
+export * from "./BottomSheetModal";

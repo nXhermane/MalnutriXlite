@@ -6,25 +6,30 @@ import {
   PatientFilterByDateRangeTag,
   PatientFilterItems,
 } from '@/src/constants/ui';
-import { usePatientsPage } from './PatientsPageContext';
+import {
+  usePatientsPageActions,
+  usePatientsPageState,
+} from './PatientsPageContext';
 
 export interface PatientControlsProps {}
 export const PatientControls: React.NamedExoticComponent<PatientControlsProps> =
   memo<PatientControlsProps>(({}) => {
-    const { searchText, filterTag, setSearchText, setFilterTag } = usePatientsPage();
-
+    const { setSearchText, setFilterTag } = usePatientsPageActions();
+    const { showControls, searchText, filterTag } = usePatientsPageState();
     return (
       <React.Fragment>
-        <VStack className=" w-full gap-v-2 border-t-[1px] border-b-[1px] border-primary-border/5 bg-background-secondary py-3">
-          <VStack className="h-fit w-full px-4">
-            <SearchBar
-              fieldProps={{
-                placeholder: 'Rechercher une courbe...',
-                onChangeText: setSearchText,
-                value: searchText,
-              }}
-            />
-          </VStack>
+        <VStack className="w-full gap-v-2 border-b-[1px] border-t-[1px] border-primary-border/5 bg-background-secondary py-3">
+          {showControls && (
+            <VStack className="h-fit w-full px-4">
+              <SearchBar
+                fieldProps={{
+                  placeholder: 'Rechercher une courbe...',
+                  onChangeText: setSearchText,
+                  value: searchText,
+                }}
+              />
+            </VStack>
+          )}
           <HStack>
             <FilterChips<PatientFilterByDateRangeTag>
               data={PatientFilterItems}

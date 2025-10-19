@@ -266,6 +266,46 @@ export class HumanDateFormatter {
   }
 
   /**
+   * Formate l'âge en mois (sans "aujourd'hui")
+   */
+  static formatAgeInMonths(birthDateString: string): string {
+    try {
+      const birthDate = this.parseDate(birthDateString);
+      const now = new Date();
+
+      if (birthDate > now) {
+        throw new Error("La date de naissance ne peut pas être dans le futur");
+      }
+
+      const months = this.getMonthsDifference(birthDate, now);
+      return `${months} mois`;
+    } catch (error: unknown) {
+      throw new Error(`Erreur lors du formatage de l'âge en mois : ${error}`);
+    }
+  }
+
+  /**
+   * Formate une date de suivi en format abrégé (jour mois abrégé)
+   */
+  static formatFollowUpDate(dateString: string): string {
+    try {
+      const date = this.parseDate(dateString);
+      const day = date.getDate();
+      const monthIndex = date.getMonth();
+
+      const shortMonths = [
+        "jan", "fév", "mar", "avr", "mai", "jun",
+        "jul", "aoû", "sep", "oct", "nov", "déc"
+      ];
+
+      const shortMonth = shortMonths[monthIndex];
+      return `${day} ${shortMonth}.`;
+    } catch (error: unknown) {
+      throw new Error(`Erreur lors du formatage de la date de suivi : ${error}`);
+    }
+  }
+
+  /**
    * Formate la durée depuis le début du suivi
    */
   static toFollowUpDate(sinceDateString: string): string {
