@@ -24,6 +24,9 @@ export default function Layout() {
             <TabTrigger name="Home" href="/(tabs)" asChild>
               <CustomTabButton name={"Accueil"} icon={"House"} />
             </TabTrigger>
+             <TabTrigger name="(Next)Patients" href="/(tabs)/next_patient" asChild>
+              <CustomTabButton name={"(Next)Patients"} icon={"Users"} />
+              </TabTrigger>
             <TabTrigger name="Patients" href="/(tabs)/patients" asChild>
               <CustomTabButton name={"Patients"} icon={"Users"} />
             </TabTrigger>

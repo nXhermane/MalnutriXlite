@@ -11,3 +11,4 @@ export * from "./GlobalDiagnosticData";
 export * from "./DataFieldCategory";
 export * from "./ClinicalDefaultTemplate";
 export * from "./BiologicalDefaultTemplate";
+export * from "./PatientFilterData";
