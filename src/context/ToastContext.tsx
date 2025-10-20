@@ -36,7 +36,7 @@ export const ToastProvider: React.FC<ToastProviderProps> = ({ children }) => {
     setToastId(newId);
 
     console.log(`[ToastContext] Showing ${type} toast with id: ${newId}`);
-
+  if (!toast.isActive(toastId))
     toast.show({
       id: newId,
       placement:placement,

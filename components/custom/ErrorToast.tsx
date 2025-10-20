@@ -1,30 +1,39 @@
-import { X } from "lucide-react-native";
-import { HStack } from "../ui/hstack";
-import { Toast, ToastTitle, ToastDescription } from "../ui/toast";
-import { VStack } from "../ui/vstack";
-import { Icon } from "../ui/icon";
+import { X } from 'lucide-react-native';
+import { HStack } from '../ui/hstack';
+import { Toast, ToastTitle, ToastDescription, useToast } from '../ui/toast';
+import { VStack } from '../ui/vstack';
+import { Icon } from '../ui/icon';
+import { Pressable } from '../ui/pressable';
 export interface ErrorToastProps {
   id: string;
   title?: string;
   desc?: string;
 }
 export const ErrorToast: React.FC<ErrorToastProps> = ({ id, title, desc }) => {
-  const toastId = "toast-" + id;
+  const toast = useToast();
   return (
     <Toast
-      nativeID={toastId}
+      nativeID={id}
       style={{
-        alignSelf: "center",
+        alignSelf: 'center',
       }}
       className={
-        "elevation-sm w-[95%] overflow-hidden rounded-2xl border border-primary-border/5 bg-background-secondary p-4"
+        'elevation-sm w-[95%] overflow-hidden rounded-2xl border border-primary-border/5 bg-background-secondary p-4'
       }
     >
+      <Pressable
+        onPress={() => {
+          toast.closeAll();
+        }}
+        className={'absolute right-3 top-3'}
+      >
+        <Icon as={X} size={'md'} className={''} />
+      </Pressable>
       <HStack className="gap-3">
         <Icon
           as={X}
           className={
-            "h-6 w-6 items-center justify-center rounded-full bg-red-700 text-white dark:bg-red-500"
+            'h-6 w-6 items-center justify-center rounded-full bg-red-700 text-white dark:bg-red-500'
           }
         />
 
@@ -32,7 +41,7 @@ export const ErrorToast: React.FC<ErrorToastProps> = ({ id, title, desc }) => {
           {title && (
             <ToastTitle
               className={
-                "text-base font-semibold text-red-700 dark:text-red-400"
+                'text-base font-semibold text-red-700 dark:text-red-400'
               }
             >
               {title}
@@ -41,7 +50,7 @@ export const ErrorToast: React.FC<ErrorToastProps> = ({ id, title, desc }) => {
           {desc && (
             <ToastDescription
               className={
-                "mt-1 text-sm text-typography-primary_light dark:text-gray-300"
+                'mt-1 text-sm text-typography-primary_light dark:text-gray-300'
               }
             >
               {desc}

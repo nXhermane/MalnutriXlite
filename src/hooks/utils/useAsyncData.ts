@@ -21,5 +21,5 @@ export function useAsyncData<T>(fetchingFn: () => Promise<T>,deps:DependencyList
         fn();
     }, [fn])
 
-    return { error, onError: !!error, onLoading: loading, data };
+    return { error, onError: !!error, onLoading: loading, data,refresh: fn };
 }

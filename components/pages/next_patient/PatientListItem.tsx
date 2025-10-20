@@ -11,19 +11,35 @@ import { Text } from '@/components/ui/text';
 import { VStack } from '@/components/ui/vstack';
 import { PatientDto } from '@/core/patient';
 import { HumanDateFormatter } from '@/utils';
-import { ChevronRight } from 'lucide-react-native';
+import { ChevronRight, RotateCcw } from 'lucide-react-native';
 import { MotiView } from 'moti';
-import React, { memo, useState } from 'react';
+import React, { memo, useEffect, useState } from 'react';
 import {
   usePatientsPageActions,
   usePatientsPageSelectors,
   usePatientsPageState,
 } from './PatientsPageContext';
+import { usePatientNutritionalDiagnostic } from '@/src/hooks/pages/next_patients';
+import { DIAGNOSTIC_CODES } from '@/core/constants';
+import { Pressable } from '@/components/ui/pressable';
+import { Spinner } from '@/components/ui/spinner';
 
 export interface PatientListItemProps {
   data: PatientDto;
 }
+export enum PatientItemStatus {
+  NO_FOLLOW = 'no_follow',
+  NORMAL = 'normal',
+  RISK = 'risk',
+  ATTENTION = 'attention',
+}
 
+const statusColorMap: Record<PatientItemStatus, string> = {
+  [PatientItemStatus.NO_FOLLOW]: 'bg-gray-500',
+  [PatientItemStatus.NORMAL]: 'bg-blue-500',
+  [PatientItemStatus.RISK]: 'bg-orange-500',
+  [PatientItemStatus.ATTENTION]: 'bg-red-500',
+};
 export const PatientListItem: React.NamedExoticComponent<PatientListItemProps> =
   memo<PatientListItemProps>(({ data }) => {
     const [pressed, setPressed] = useState<boolean>(false);
@@ -31,7 +47,46 @@ export const PatientListItem: React.NamedExoticComponent<PatientListItemProps> =
     const { selectedCount } = usePatientsPageSelectors();
     const { selectedPatientIds } = usePatientsPageState();
     const isSelected = selectedPatientIds.includes(data.id.toString());
-
+    const [status, setStatus] = useState<PatientItemStatus>(
+      PatientItemStatus.ATTENTION
+    );
+    const {
+      data: diagnostic,
+      error,
+      onError,
+      onLoading,
+      refresh,
+    } = usePatientNutritionalDiagnostic(data.id);
+    useEffect(() => {
+      if (error) console.log(error);
+    }, [onError]);
+    useEffect(() => {
+      if (diagnostic != undefined && diagnostic.result) {
+        const isAttention = diagnostic.result.globalDiagnostics.some(
+          ({ code }) =>
+            [
+              DIAGNOSTIC_CODES.SEVERE_ACUTE_MALNUTRITION,
+              DIAGNOSTIC_CODES.SEVERE_CHRONIC_MALNUTRITION,
+              DIAGNOSTIC_CODES.SEVERE_UNDERWEIGHT,
+              DIAGNOSTIC_CODES.OBESITY,
+            ].includes(code as any)
+        );
+        const isRisk = diagnostic.result.globalDiagnostics.some(({ code }) =>
+          [
+            DIAGNOSTIC_CODES.MODERATE_ACUTE_MALNUTRITION,
+            DIAGNOSTIC_CODES.MODERATE_CHRONIC_MALNUTRITION,
+            DIAGNOSTIC_CODES.MODERATE_UNDERWEIGHT,
+          ].includes(code as any)
+        );
+        setStatus(
+          isAttention
+            ? PatientItemStatus.ATTENTION
+            : isRisk
+              ? PatientItemStatus.RISK
+              : PatientItemStatus.NORMAL
+        );
+      }
+    }, [diagnostic]);
     return (
       <React.Fragment>
         <CardPressEffect
@@ -52,7 +107,25 @@ export const PatientListItem: React.NamedExoticComponent<PatientListItemProps> =
                 <AvatarFallbackText className="font-h3 text-base font-semibold text-white">
                   {data.name}
                 </AvatarFallbackText>
-                <AvatarBadge className="border-0" />
+                {status != PatientItemStatus.NO_FOLLOW && (
+                  <AvatarBadge
+                    className={`border-0 ${statusColorMap[status]}`}
+                  />
+                )}
+                {(onError || onLoading) && (
+                  <AvatarBadge className="items-center justify-center border-0 bg-background-secondary">
+                    {onError && (
+                      <Pressable onPress={refresh}>
+                        <Icon
+                          as={RotateCcw}
+                          size={'md'}
+                          className="text-typography-primary"
+                        />
+                      </Pressable>
+                    )}
+                    {onLoading && <Spinner />}
+                  </AvatarBadge>
+                )}
               </Avatar>
               <VStack>
                 <Text className="font-h4 text-base font-medium text-typography-primary">

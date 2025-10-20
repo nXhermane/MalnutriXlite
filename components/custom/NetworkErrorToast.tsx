@@ -1,12 +1,13 @@
-import { WifiOff, Settings } from "lucide-react-native";
+import { WifiOff, Settings, X } from "lucide-react-native";
 import { HStack } from "../ui/hstack";
-import { Toast, ToastTitle, ToastDescription } from "../ui/toast";
+import { Toast, ToastTitle, ToastDescription, useToast } from "../ui/toast";
 import { VStack } from "../ui/vstack";
 import { Icon } from "../ui/icon";
 import { Button, ButtonText } from "../ui/button";
 import * as Linking from "expo-linking";
 import * as IntentLauncher from "expo-intent-launcher";
 import { Platform } from "react-native";
+import { Pressable } from "../ui/pressable";
 
 export interface NetworkErrorToastProps {
   id: string;
@@ -21,7 +22,8 @@ export const NetworkErrorToast: React.FC<NetworkErrorToastProps> = ({
   desc = "Vérifiez votre connexion internet",
   showSettingsButton = true,
 }) => {
-  const toastId = "toast-" + id;
+  const toastId = id;
+  const toast = useToast()
   const openNetworkSettings = async () => {
     try {
       if (Platform.OS === "android") {
@@ -41,12 +43,20 @@ export const NetworkErrorToast: React.FC<NetworkErrorToastProps> = ({
       nativeID={toastId}
       style={{
         alignSelf: "center",
-        zIndex: 10000, // Très élevé pour apparaître au-dessus des action sheets
+       
       }}
       className={
         "elevation-sm w-[95%] overflow-hidden rounded-2xl border border-primary-border/5 bg-background-secondary p-4"
       }
     >
+        <Pressable
+        onPress={() => {
+          toast.closeAll();
+        }}
+        className={'absolute right-3 top-3'}
+      >
+        <Icon as={X} size={'md'} className={''} />
+      </Pressable>
       <VStack className="gap-3">
         <HStack className="gap-3">
           <Icon
