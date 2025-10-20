@@ -1,6 +1,6 @@
-import { FormHandler, FormSchema } from "@/components/custom";
-import { useToast } from "@/src/context";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { FormHandler, FormSchema } from '@/components/custom';
+import { useToast } from '@/src/context';
+import { useCallback, useEffect, useRef, useState } from 'react';
 export interface UseFormArgs<T> {
   submitFn: (data: T) => Promise<void>;
 }
@@ -13,6 +13,11 @@ export function useForm<T extends FormSchema, FormData = any>(
   const [error, setError] = useState<string | null>(null);
   const toast = useToast();
   const formRef = useRef<FormHandler<T>>(null);
+  const reset = () => {
+    setError(null);
+    setOnSucess(false);
+    setOnSubmit(false)
+  }
   const submit = useCallback(async () => {
     setError(null);
     setOnSucess(false);
@@ -23,7 +28,7 @@ export function useForm<T extends FormSchema, FormData = any>(
         await args.submitFn(data as FormData);
         setOnSucess(true);
       } else {
-        setError("Erreur lors de la validation du formulaire.");
+        setError('Erreur lors de la validation du formulaire.');
       }
     } catch (error: any) {
       setError(error.message);
@@ -34,7 +39,7 @@ export function useForm<T extends FormSchema, FormData = any>(
   useEffect(() => {
     setOnError(!!error);
     if (error) {
-      toast.show("Error", "Erreur de soumission", error,"top");
+      toast.show('Error', 'Erreur de soumission', error, 'top');
     }
   }, [error]);
   return {
@@ -43,5 +48,6 @@ export function useForm<T extends FormSchema, FormData = any>(
     onSucess,
     handleSubmit: submit,
     formRef,
+    reset
   };
 }

@@ -4,7 +4,7 @@ import {
   FakeBlur,
   FormButton,
 } from '@/components/custom';
-import React, { useEffect } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import { memo } from 'react';
 import {
   usePatientsPageActions,
@@ -35,6 +35,7 @@ export const AddPatientModal: React.NamedExoticComponent = memo(() => {
     onError,
     onSubmit,
     onSucess,
+    reset
   } = useAddPatientFormHandle();
 
   useEffect(() => {
@@ -44,7 +45,11 @@ export const AddPatientModal: React.NamedExoticComponent = memo(() => {
         'Patient enregistré',
         `Les informations de ${addedPatientInfo.fullname} ont été sauvegardées avec succès`
       );
-       if (showAddPatientBottomSheet) toggleAddPatientBottomSheet();
+      // Fermer le modal après un délai pour permettre au toast de s'afficher
+      setTimeout(() => {
+        reset()
+        toggleAddPatientBottomSheet(false);
+      }, 100);
     }
   }, [onSucess, addedPatientInfo]);
 
@@ -53,7 +58,7 @@ export const AddPatientModal: React.NamedExoticComponent = memo(() => {
       <BottomSheetModal
         isVisible={showAddPatientBottomSheet}
         onClose={() => {
-        //   if (showAddPatientBottomSheet) toggleAddPatientBottomSheet();
+          toggleAddPatientBottomSheet(false);
         }}
         snapPoints={['85%']}
       >

@@ -33,7 +33,7 @@ export const AddPatientFab: React.NamedExoticComponent = memo(() => {
           delay: 300,
         }}
         className="bg-primary-c_light"
-        onPress={toggleAddPatientBottomSheet}
+        onPress={() => toggleAddPatientBottomSheet()}
       >
         <FabIcon as={Plus} size={'md'} className="text-white" />
       </MotiFab>

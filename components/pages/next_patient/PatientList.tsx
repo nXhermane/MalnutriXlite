@@ -15,58 +15,76 @@ import { Box } from '@/components/ui/box';
 import { Loading } from '@/components/custom';
 import { usePatients } from '@/src/hooks/app/next';
 import { uiBus } from '@/uiBus';
+import { PatientDto } from '@/core/patient';
 
 export const PatientList: React.NamedExoticComponent = memo(() => {
   const { setLoading, setPatients } = usePatientsPageActions();
   const { filteredPatients } = usePatientsPageSelectors();
   const { loading } = usePatientsPageState();
   const { data, error, isLoading, refetch } = usePatients();
+
+  // Separate useEffect for uiBus to avoid re-registering on every data change
   useEffect(() => {
-    uiBus.on('patient:list:update', async () =>
-      refetch({ cancelRefetch: false })
-    );
+    const handleUpdate = async () => refetch({ cancelRefetch: false });
+    uiBus.on('patient:list:update', handleUpdate);
+    return () => uiBus.off('patient:list:update', handleUpdate);
+  }, [refetch]);
+
+  // Separate useEffect for loading state
+  useEffect(() => {
     setLoading(isLoading);
-    if (data != undefined) setPatients(data);
-    return () =>
-      uiBus.off('patient:list:update', async () =>
-        refetch({ cancelRefetch: false })
-      );
-  }, [isLoading, data]);
+  }, [isLoading, setLoading]);
+
+  // Separate useEffect for data updates
+  useEffect(() => {
+    if (data != undefined) {
+      setPatients(data);
+    }
+  }, [data, setPatients]);
 
   return (
     <React.Fragment>
       <VStack className="flex-1 bg-background-primary">
         <PatientListHeader />
-        <FlatList
-          refreshing={loading}
-          className={'px-2 pt-4'}
-          contentContainerClassName="pb-v-8"
-          initialNumToRender={10}
-          maxToRenderPerBatch={10}
-          windowSize={5}
-          removeClippedSubviews
-          data={filteredPatients}
-          keyExtractor={(item, index) => item.id.toString()}
-          renderItem={({ item, index }) => (
-            <FadeInCardY delayNumber={index + 3}>
-              <PatientListItem data={item} />
-            </FadeInCardY>
-          )}
-          ListEmptyComponent={() => {
-            if (loading) return <Loading />;
-            return (
-              <SessionEmpty
-                message={
-                  'Aucun patient pour le moment.Veillez ajouter un patient.'
-                }
-                iconName={'UserLock'}
-              />
-            );
-          }}
-          ItemSeparatorComponent={() => <Box className={'h-v-3'} />}
-          showsVerticalScrollIndicator={false}
-        />
+        {loading ? <Loading /> : <PatientListFlashList data={filteredPatients} />}
       </VStack>
     </React.Fragment>
   );
 });
+
+export interface PatientListFlashListProps {
+  data: PatientDto[];
+}
+
+export const PatientListFlashList: React.NamedExoticComponent<PatientListFlashListProps> =
+  memo(({ data }) => {
+    return (
+      <FlatList
+        className={'px-2 pt-4'}
+        contentContainerClassName="pb-v-8"
+        initialNumToRender={10}
+        maxToRenderPerBatch={10}
+        windowSize={5}
+        removeClippedSubviews
+        data={data}
+        keyExtractor={(item, index) => item.id.toString()}
+        renderItem={({ item, index }) => (
+          <FadeInCardY delayNumber={index + 3}>
+            <PatientListItem data={item} />
+          </FadeInCardY>
+        )}
+        ListEmptyComponent={() => {
+          return (
+            <SessionEmpty
+              message={
+                'Aucun patient pour le moment. Veuillez ajouter un patient.'
+              }
+              iconName={'UserLock'}
+            />
+          );
+        }}
+        ItemSeparatorComponent={() => <Box className={'h-v-3'} />}
+        showsVerticalScrollIndicator={false}
+      />
+    );
+  });

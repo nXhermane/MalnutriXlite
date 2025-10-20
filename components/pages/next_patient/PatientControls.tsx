@@ -10,6 +10,10 @@ import {
   usePatientsPageActions,
   usePatientsPageState,
 } from './PatientsPageContext';
+import { Pressable } from '@/components/ui/pressable';
+import { Icon } from '@/components/ui/icon';
+import { Text } from '@/components/ui/text';
+import { Filter, ParkingSquare } from 'lucide-react-native';
 
 export interface PatientControlsProps {}
 export const PatientControls: React.NamedExoticComponent<PatientControlsProps> =
@@ -23,7 +27,7 @@ export const PatientControls: React.NamedExoticComponent<PatientControlsProps> =
             <VStack className="h-fit w-full px-4">
               <SearchBar
                 fieldProps={{
-                  placeholder: 'Rechercher une courbe...',
+                  placeholder: 'Rechercher un patient...',
                   onChangeText: setSearchText,
                   value: searchText,
                 }}
@@ -35,6 +39,29 @@ export const PatientControls: React.NamedExoticComponent<PatientControlsProps> =
               data={PatientFilterItems}
               value={filterTag}
               onChange={setFilterTag}
+              rightComponent={() => {
+                return (
+                  <React.Fragment>
+                    <Pressable
+                      className="mr-4 rounded-full border-[0.5px] border-primary-c_light px-4 py-v-1"
+                      onPress={() => {
+                        setFilterTag(PatientFilterByDateRangeTag.EXTRA_FILTER);
+                      }}
+                    >
+                      <HStack className="items-center gap-1">
+                        <Icon
+                          as={Filter}
+                          size={'md'}
+                          className="text-primary-c_light"
+                        />
+                        <Text className="font-body text-sm font-normal text-primary-c_light">
+                          Filtres
+                        </Text>
+                      </HStack>
+                    </Pressable>
+                  </React.Fragment>
+                );
+              }}
             />
           </HStack>
         </VStack>

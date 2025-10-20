@@ -11,5 +11,4 @@ export const PatientFilterItems = [
     { value: PatientFilterByDateRangeTag.THIS_MONTH, label: "Ce mois" },
     { value: PatientFilterByDateRangeTag.LAST_MONTH, label: "Mois dernier" },
     { value: PatientFilterByDateRangeTag.LAST_THIRD_MONTH, label: "3 dernier mois" },
-    { value: PatientFilterByDateRangeTag.EXTRA_FILTER, label: "Filtres" }
 ]

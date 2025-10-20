@@ -31,7 +31,7 @@ export const PatientListHeader: React.NamedExoticComponent = memo(() => {
           ) : (
             <HStack className="items-center gap-2">
               <Text className="font-h4 text-base font-medium text-primary-c_light">
-                {`${selectedCount} selectionné${selectedCount > 1 ? 's' : ''}`}
+                {`${selectedCount} sélectionné${selectedCount > 1 ? 's' : ''}`}
               </Text>
               <Pressable onPress={() => clearSelection()}>
                 <Text className="rounded-xl border-[1px] border-primary-border/10 px-1 font-body text-sm font-medium text-typography-primary_light">
