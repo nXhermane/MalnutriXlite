@@ -1,13 +1,14 @@
-import { BottomSheetDragIndicator } from "@/components/ui/bottomsheet";
-import { HStack } from "@/components/ui/hstack";
-import { Pressable } from "@/components/ui/pressable";
-import { VStack } from "@/components/ui/vstack";
-import { Text } from "@/components/ui/text";
-import { DataFieldReferenceDto } from "@/core/evaluation";
-import { useUI } from "@/src/context";
-import { BottomSheetFlatList, BottomSheetModal } from "@gorhom/bottom-sheet";
-import React, { useCallback, useRef } from "react";
-import colors from "tailwindcss/colors";
+import { BottomSheetDragIndicator } from '@/components/ui/bottomsheet';
+import { HStack } from '@/components/ui/hstack';
+import { Pressable } from '@/components/ui/pressable';
+import { VStack } from '@/components/ui/vstack';
+import { Text } from '@/components/ui/text';
+import { DataFieldReferenceDto } from '@/core/evaluation';
+import { useUI } from '@/src/context';
+import React, { useCallback, useRef } from 'react';
+import colors from 'tailwindcss/colors';
+import { BottomSheetModal } from '@/components/custom';
+import { BottomSheetFlatList } from '@gorhom/bottom-sheet';
 
 export interface ClinicalDataFieldSelectorModalProps {
   selectedFields: string[];
@@ -20,9 +21,6 @@ export interface ClinicalDataFieldSelectorModalProps {
 export const ClinicalDataFieldSelectorModal: React.FC<
   ClinicalDataFieldSelectorModalProps
 > = ({ fields, isVisible, onSelect, selectedFields, onClose }) => {
-  const { colorMode } = useUI();
-  const bottomSheetModalRef = useRef<BottomSheetModal>(null);
-
   const renderItem = useCallback(
     ({ item }: { item: DataFieldReferenceDto }) => {
       return (
@@ -34,8 +32,8 @@ export const ClinicalDataFieldSelectorModal: React.FC<
           <HStack
             className={`w-full rounded-xl bg-background-secondary p-3 ${
               selectedFields.includes(item.code)
-                ? "border-[1px] border-primary-c_light/50 bg-primary-c_light/10"
-                : ""
+                ? 'border-[1px] border-primary-c_light/50 bg-primary-c_light/10'
+                : ''
             }`}
           >
             <Text>{item.label}</Text>
@@ -46,44 +44,25 @@ export const ClinicalDataFieldSelectorModal: React.FC<
     [selectedFields]
   );
 
-  React.useEffect(() => {
-    if (isVisible) {
-      bottomSheetModalRef.current?.present();
-    } else {
-      bottomSheetModalRef.current?.close();
-    }
-  }, [isVisible]);
   return (
     <React.Fragment>
       <BottomSheetModal
-        onDismiss={() => onClose && onClose()}
-        snapPoints={["60%"]}
-        ref={bottomSheetModalRef}
-
-        handleIndicatorStyle={{
-          backgroundColor:
-            colorMode === "light" ? colors.gray["300"] : colors.gray["500"],
-        }}
-        handleComponent={(props) => <BottomSheetDragIndicator {...props} />}
-        backgroundComponent={(props) => {
-          return (
-            <VStack {...props} className="rounded-2xl bg-background-primary" />
-          );
-        }}
-        enablePanDownToClose={true}
-        // enableDynamicSizing={false}
-        bottomInset={0}
-        detached={false}
-        style={{ zIndex: 50 }}
+        onClose={() => onClose && onClose()}
+        snapPoints={['60%']}
+        isVisible={isVisible}
       >
         <BottomSheetFlatList
           data={fields}
           renderItem={renderItem}
           keyExtractor={(item: any) => item.code}
           showsVerticalScrollIndicator={false}
-          contentContainerClassName={"gap-1 "}
+          contentContainerClassName={'gap-1 '}
         />
       </BottomSheetModal>
     </React.Fragment>
   );
 };
+
+/**
+ *
+ */

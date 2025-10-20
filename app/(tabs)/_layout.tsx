@@ -27,9 +27,9 @@ export default function Layout() {
              <TabTrigger name="Patients" href="/(tabs)/next_patient" asChild>
               <CustomTabButton name={"Patients"} icon={"Users"} />
               </TabTrigger>
-            <TabTrigger name="Patients" href="/(tabs)/patients" asChild>
+            {/* <TabTrigger name="Patients" href="/(tabs)/patients" asChild>
               <CustomTabButton name={"(Legacy)Patients"} icon={"Users"} />
-            </TabTrigger>
+            </TabTrigger> */}
             <TabTrigger name="Reminders" href="/(tabs)/reminders" asChild>
               <CustomTabButton name={"Rappels"} icon={"Bell"} />
             </TabTrigger>

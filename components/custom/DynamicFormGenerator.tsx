@@ -195,14 +195,14 @@ const DynamicFormGeneratorComponent = forwardRef(
 
     return (
       <VStack
-        className={`w-full flex-1 gap-y-4 bg-background-secondary px-4 py-v-4 ${className}`}
+        className={`w-full flex-1 gap-y-4 bg-background-primary px-4 py-v-4 ${className}`}
       >
         {schema.map((section, sectionIndex) => {
           return (
             <VStack
               key={sectionIndex}
               className={
-                "w-full gap-v-2 rounded-xl bg-background-primary px-3 py-v-3"
+                "w-full gap-v-2 rounded-xl bg-background-secondary px-3 py-v-3"
               }
             >
               {section.section && !disableSessionShown && (

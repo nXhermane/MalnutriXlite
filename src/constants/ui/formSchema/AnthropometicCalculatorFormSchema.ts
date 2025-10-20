@@ -1,7 +1,7 @@
 import { FormSchema } from "@/components/custom";
 import {
-  BirthDateField,
-  BirthDateToTodayZodSchema,
+  AgeField,
+  AgeZodSchema,
   HeadCircumferenceField,
   HeadCircumferenceZodSchema,
   HeightField,
@@ -26,7 +26,7 @@ import { makeOptionalSchema, validateWithSchemaPipeline } from "./utils";
 export const AnthropometricCalculatorFormSchema: FormSchema = [
   {
     section: "Informations générales",
-    fields: [BirthDateField, SexField],
+    fields: [AgeField, SexField],
   },
   {
     section: "Anthropometrie",
@@ -62,7 +62,7 @@ export const AnthropometricCalculatorFormZodSchema = {
       z.object({
         [AnthroSystemCodes.SSF]: makeOptionalSchema(SSFZodSchema),
       }),
-      BirthDateToTodayZodSchema,
+      AgeZodSchema,
       SexZodSchema,
       z
         .object({

@@ -29,12 +29,12 @@ export const PatientList: React.NamedExoticComponent = memo(() => {
     uiBus.on('patient:list:update', handleUpdate);
     return () => uiBus.off('patient:list:update', handleUpdate);
   }, [refetch]);
-// Dans PatientList
-console.log('🔄 PatientList render', { 
-  dataLength: data?.length, 
-  isLoading, 
-  filteredLength: filteredPatients.length 
-});
+  // Dans PatientList
+  console.log('🔄 PatientList render', {
+    dataLength: data?.length,
+    isLoading,
+    filteredLength: filteredPatients.length,
+  });
   // Separate useEffect for loading state
   useEffect(() => {
     setLoading(isLoading);
@@ -42,7 +42,7 @@ console.log('🔄 PatientList render', {
 
   // Separate useEffect for data updates
   useEffect(() => {
-    if (data != undefined && data.length !=0) {
+    if (data != undefined && data.length != 0) {
       setPatients(data);
     }
   }, [data]);
@@ -53,7 +53,7 @@ console.log('🔄 PatientList render', {
         <PatientListHeader />
         {loading ? (
           <Loading />
-        ) : ( 
+        ) : (
           <PatientListFlashList data={filteredPatients} />
         )}
       </VStack>
@@ -67,8 +67,6 @@ export interface PatientListFlashListProps {
 
 export const PatientListFlashList: React.NamedExoticComponent<PatientListFlashListProps> =
   memo(({ data }) => {
-    // Dans PatientListFlashList
-    console.log('📋 FlatList render', { dataLength: data.length });
     return (
       <FlatList
         className={'px-2 pt-4'}
@@ -78,11 +76,11 @@ export const PatientListFlashList: React.NamedExoticComponent<PatientListFlashLi
         windowSize={5}
         removeClippedSubviews
         data={data}
-        keyExtractor={(item, index) => item.id.toString()}
-        renderItem={({ item, index }) => (
-          <FadeInCardY delayNumber={index + 3}>
-            <PatientListItem data={item} />
-          </FadeInCardY>
+        keyExtractor={(item) => item.id.toString()}
+        renderItem={({ item }) => (
+          // <FadeInCardY delayNumber={index + 3}>
+          <PatientListItem data={item}  />
+          // </FadeInCardY>
         )}
         ListEmptyComponent={() => {
           return (

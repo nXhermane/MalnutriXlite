@@ -1,31 +1,32 @@
-import { usePediatricApp } from "@/adapter";
-import { FakeBlur, FormHandler } from "@/components/custom";
+import { usePediatricApp } from '@/adapter';
+import { FakeBlur, FormHandler } from '@/components/custom';
 import {
-    Button,
-    ButtonIcon,
-    ButtonSpinner,
-    ButtonText,
-} from "@/components/ui/button";
-import { HStack } from "@/components/ui/hstack";
-import { VStack } from "@/components/ui/vstack";
+  Button,
+  ButtonIcon,
+  ButtonSpinner,
+  ButtonText,
+} from '@/components/ui/button';
+import { HStack } from '@/components/ui/hstack';
+import { VStack } from '@/components/ui/vstack';
 import {
-    CalculateAllAvailableGrowthIndicatorValueRequest,
-    GrowthIndicatorValueDto,
-} from "@/core/evaluation";
+  AnthroSystemCodes,
+  CalculateAllAvailableGrowthIndicatorValueRequest,
+  GrowthIndicatorValueDto,
+} from '@/core/evaluation';
 import {
-    AnthropometricCalculatorFormSchema,
-    AnthropometricCalculatorFormZodSchema,
-} from "@/src/constants/ui";
-import { usePicker } from "@/src/hooks";
-import { addAnthropometricCalculatorResult } from "@/src/store";
-import { Calculator, Check, X } from "lucide-react-native";
-import React, { useRef, useState, useEffect } from "react";
-import { useDispatch } from "react-redux";
-import { AnthropometricCalcualtorForm } from "./AnthropometicCalculatorForm";
-import { AnthropometricCalculatorResultModal } from "./AnthropometricCalculatorResultModal";
-import { AnthropometricCalculatorSavingLabelModal } from "./AnthropometricCalculatorSavedLabelModal";
-import { DiagnosticIntroModal } from "./next/DiagnosticIntroModal";
-import AsyncStorage from "@react-native-async-storage/async-storage";
+  AnthropometricCalculatorFormSchema,
+  AnthropometricCalculatorFormZodSchema,
+} from '@/src/constants/ui';
+import { usePicker } from '@/src/hooks';
+import { addAnthropometricCalculatorResult } from '@/src/store';
+import { Calculator, Check, X } from 'lucide-react-native';
+import React, { useRef, useState, useEffect } from 'react';
+import { useDispatch } from 'react-redux';
+import { AnthropometricCalcualtorForm } from './AnthropometicCalculatorForm';
+import { AnthropometricCalculatorResultModal } from './AnthropometricCalculatorResultModal';
+import { AnthropometricCalculatorSavingLabelModal } from './AnthropometricCalculatorSavedLabelModal';
+import { DiagnosticIntroModal } from './next/DiagnosticIntroModal';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const AnthropometricCalculatorPanelComponent = () => {
   const {
@@ -53,13 +54,13 @@ const AnthropometricCalculatorPanelComponent = () => {
     const checkIntroModal = async () => {
       try {
         const dontShow = await AsyncStorage.getItem(
-          "anthropometric_calculator_intro_shown"
+          'anthropometric_calculator_intro_shown'
         );
         if (!dontShow) {
           setShowIntroModal(true);
         }
       } catch (error) {
-        console.error("Error checking intro modal preference:", error);
+        console.error('Error checking intro modal preference:', error);
       }
     };
     checkIntroModal();
@@ -69,9 +70,12 @@ const AnthropometricCalculatorPanelComponent = () => {
     setShowIntroModal(false);
     if (dontShowAgain) {
       try {
-        await AsyncStorage.setItem("anthropometric_calculator_intro_shown", "true");
+        await AsyncStorage.setItem(
+          'anthropometric_calculator_intro_shown',
+          'true'
+        );
       } catch (error) {
-        console.error("Error saving intro modal preference:", error);
+        console.error('Error saving intro modal preference:', error);
       }
     }
   };
@@ -84,19 +88,19 @@ const AnthropometricCalculatorPanelComponent = () => {
 
     const data = await formRef.current?.submit();
     if (data) {
-      const { sex, age_in_month, age_in_day,birthday, ...anthropometricProps } = data;
+      const { sex, age, ...anthropometricProps } = data;
       const anthropometricMeasures = Object.values(anthropometricProps).filter(
         value => !!value
       );
       const request = {
-        age_in_day,
-        age_in_month,
+        [AnthroSystemCodes.AGE_IN_DAY]: age[AnthroSystemCodes.AGE_IN_DAY],
+        [AnthroSystemCodes.AGE_IN_MONTH]: age[AnthroSystemCodes.AGE_IN_MONTH],
         sex,
         anthropometricData: { anthropometricMeasures },
       };
       const result =
         await growthIndicatorValue.calculateAllAvailableIndicator(request);
-      if ("data" in result) {
+      if ('data' in result) {
         setOnSucess(true);
         setAnthropometricCalculatorUsedData(request);
         setAnthropometricCalculatorResult(result.data);
@@ -106,7 +110,7 @@ const AnthropometricCalculatorPanelComponent = () => {
         console.error(JSON.parse(result.content));
       }
     } else {
-      setError("Des champs sont invalides.");
+      setError('Des champs sont invalides.');
     }
     setOnSubmit(false);
   }, [growthIndicatorValue]);
@@ -152,12 +156,12 @@ const AnthropometricCalculatorPanelComponent = () => {
       <HStack className="absolute bottom-0 w-full overflow-hidden rounded-xl">
         <FakeBlur className="w-full px-8 py-4">
           <Button
-            className={`h-v-10 w-full rounded-xl ${error ? "bg-red-500" : "bg-primary-c_light"}`}
+            className={`h-v-10 w-full rounded-xl ${error ? 'bg-red-500' : 'bg-primary-c_light'}`}
             onPress={handleFormSubmit}
           >
             {onSubmit ? (
               <ButtonSpinner
-                size={"small"}
+                size={'small'}
                 className="data-[active=true]:text-primary-c_light"
               />
             ) : (

@@ -2,6 +2,8 @@ import { DynamicFormZodSchemaType, FormSchema } from "@/components/custom";
 import { IField } from "@/components/custom/FormField";
 import { BiochemicalReferenceDto } from "@/core/evaluation";
 import {
+  AgeField,
+  AgeZodSchema,
   BirthDateField,
   BirthDateToTodayZodSchema,
   SexField,
@@ -23,7 +25,7 @@ export function useBiologicalInterpretationFormManager(
         ? [
             {
               section: "Informations généraux",
-              fields: [BirthDateField, SexField],
+              fields: [AgeField, SexField],
             },
           ]
         : []),
@@ -34,7 +36,7 @@ export function useBiologicalInterpretationFormManager(
     return {
       validate(data) {
         return validateWithSchemaPipeline(data, [
-          ...(withGeneralInfo ? [BirthDateToTodayZodSchema, SexZodSchema] : []),
+          ...(withGeneralInfo ? [AgeZodSchema, SexZodSchema] : []),
           ...zodSchemaList,
         ]);
       },

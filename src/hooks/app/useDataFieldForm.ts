@@ -4,7 +4,7 @@ import { IField } from "@/components/custom/FormField";
 import { ConditionResult, FieldDataType } from "@/core/constants";
 import z from 'zod';
 import { FormSchema } from '@/components/custom';
-import { BirthDateField, BirthDateToTodayZodSchema, ClinicalRefCategoryUiData, ClinicalSignRefDataCategory, DataFieldCategoryUI, SexField, SexZodSchema, validateWithSchemaPipeline } from '@/src/constants/ui';
+import { AgeField, AgeZodSchema, BirthDateField, BirthDateToTodayZodSchema, ClinicalRefCategoryUiData, ClinicalSignRefDataCategory, DataFieldCategoryUI, SexField, SexZodSchema, validateWithSchemaPipeline } from '@/src/constants/ui';
 
 
 interface UseDataFieldFormOptions {
@@ -234,7 +234,7 @@ export function useDataFieldForm(
               ClinicalRefCategoryUiData[
                 ClinicalSignRefDataCategory.DEMOGRAPHIC
               ].uiText,
-            fields: [SexField, BirthDateField],
+            fields: [AgeField, SexField],
           },
         ] : []),
         ...schema
@@ -242,7 +242,7 @@ export function useDataFieldForm(
       zod: {
         validate(data: any) {
           return validateWithSchemaPipeline(data, [...(withGeneralInfo
-            ? [SexZodSchema, BirthDateToTodayZodSchema]
+            ? [SexZodSchema, AgeZodSchema]
             : []), ...zodSchemas]);
         },
       }

@@ -543,8 +543,8 @@ const matchesDateRange = (
  */
 const fuseOptions = {
   keys: [
-    { name: 'name', weight: 0.4 },
-    { name: 'contact.email', weight: 0.3 },
+    { name: 'name', weight: 0.5 },
+    { name: 'contact.email', weight: 0.2 },
     { name: 'contact.tel', weight: 0.2 },
     { name: 'parents.mother', weight: 0.05 },
     { name: 'parents.father', weight: 0.05 },
@@ -635,7 +635,7 @@ const sortPatients = (
   sortBy: SortBy,
   sortOrder: SortOrder
 ): PatientDto[] => {
-  return [...patients].sort((a, b) => {
+  return patients.sort((a, b) => {
     let aValue: string | number;
     let bValue: string | number;
 
@@ -722,8 +722,10 @@ export interface PatientsPageProviderProps {
 
 const { Provider: TrackedProvider, useTracked } = createContainer(() => {
   const [state, dispatch] = useReducer(patientsPageReducer, initialState);
-
-  return [state, dispatch] as const;
+  const fuseInstance = useMemo(() => {
+    return new Fuse(state.patients, fuseOptions)
+  }, [state.patients]);
+  return [{ state, fuseInstance }, dispatch] as const;
 });
 
 /**
@@ -754,7 +756,7 @@ export const PatientsPageProvider: React.FC<PatientsPageProviderProps> = ({
  * @throws Error si le hook est utilisé en dehors du provider
  */
 export const usePatientsPage = () => {
-  const [state, dispatch] = useTracked();
+  const [{ state }, dispatch] = useTracked();
 
   return {
     // State - ✅ Seulement les props UTILISÉES déclenchent un re-render
@@ -798,7 +800,7 @@ export const usePatientsPage = () => {
  * @returns Objet contenant uniquement les propriétés d'état du contexte
  */
 export const usePatientsPageState = () => {
-  const [state] = useTracked();
+  const [{ state }] = useTracked();
   return state;
 };
 
@@ -813,7 +815,8 @@ export const usePatientsPageActions = () => {
   const [, dispatch] = useTracked();
 
   const setPatients = React.useCallback(
-    (patients: PatientDto[]) => dispatch(patientsPageActions.setPatients(patients)),
+    (patients: PatientDto[]) =>
+      dispatch(patientsPageActions.setPatients(patients)),
     [dispatch]
   );
 
@@ -833,7 +836,8 @@ export const usePatientsPageActions = () => {
   );
 
   const setFilterTag = React.useCallback(
-    (tag: PatientFilterByDateRangeTag) => dispatch(patientsPageActions.setFilterTag(tag)),
+    (tag: PatientFilterByDateRangeTag) =>
+      dispatch(patientsPageActions.setFilterTag(tag)),
     [dispatch]
   );
 
@@ -853,7 +857,8 @@ export const usePatientsPageActions = () => {
   );
 
   const toggleAddPatientBottomSheet = React.useCallback(
-    (val?: boolean) => dispatch(patientsPageActions.toggleAddPatientBottomSheet(val)),
+    (val?: boolean) =>
+      dispatch(patientsPageActions.toggleAddPatientBottomSheet(val)),
     [dispatch]
   );
 
@@ -863,17 +868,20 @@ export const usePatientsPageActions = () => {
   );
 
   const setSortOrder = React.useCallback(
-    (sortOrder: SortOrder) => dispatch(patientsPageActions.setSortOrder(sortOrder)),
+    (sortOrder: SortOrder) =>
+      dispatch(patientsPageActions.setSortOrder(sortOrder)),
     [dispatch]
   );
 
   const setGenderFilter = React.useCallback(
-    (genderFilter: GenderFilter) => dispatch(patientsPageActions.setGenderFilter(genderFilter)),
+    (genderFilter: GenderFilter) =>
+      dispatch(patientsPageActions.setGenderFilter(genderFilter)),
     [dispatch]
   );
 
   const setAgeRangeFilter = React.useCallback(
-    (ageRangeFilter: AgeRangeFilter) => dispatch(patientsPageActions.setAgeRangeFilter(ageRangeFilter)),
+    (ageRangeFilter: AgeRangeFilter) =>
+      dispatch(patientsPageActions.setAgeRangeFilter(ageRangeFilter)),
     [dispatch]
   );
 
@@ -919,16 +927,37 @@ export const usePatientsPageActions = () => {
  * @returns Objet contenant uniquement les sélecteurs calculés du contexte
  */
 export const usePatientsPageSelectors = () => {
-  const [state] = useTracked();
-
+  const [{ state, fuseInstance }] = useTracked();
+  const {setLoading} = usePatientsPageActions()
   const dateRange = React.useMemo(
     () => getDateRangeFilter(state.filterTag),
     [state.filterTag]
   );
   const filteredPatients = React.useMemo(() => {
-    return calculateFilteredPatients(state);
+    let filtered: PatientDto[];
+    if(state.searchText.trim() != '') {
+      filtered =   fuseInstance.search(state.searchText).map(r => r.item)
+    }else {
+      filtered = state.patients;
+    }
+
+   filtered.filter(p => {
+    // Filtre par date d'enregistrement
+    const matchesDate = matchesDateRange(p.registrationDate, dateRange);
+    if (!matchesDate) return false;
+
+    // Filtre par sexe
+    const matchesGender = matchesGenderFilter(p, state.genderFilter);
+    if (!matchesGender) return false;
+    // Filtre par tranche d'âge
+    const matchesAge = matchesAgeRangeFilter(p, state.ageRangeFilter);
+    if (!matchesAge) return false;
+    return true;
+    })
+    filtered =  sortPatients(filtered,state.sortBy,state.sortOrder)
+    return filtered
   }, [
-    state.patients,
+    fuseInstance,
     state.filterTag,
     state.searchText,
     state.genderFilter,

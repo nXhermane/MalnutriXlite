@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Patient - MalNutrix</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f9f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header - PatientDetailHeader */
+        .header {
+            background: linear-gradient(135deg, #2e7d32, #4caf50);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .patient-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .patient-avatar {
+            width: 80px;
+            height: 80px;
+            background-color: #66bb6a;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .patient-details h1 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+
+        .patient-details p {
+            opacity: 0.9;
+        }
+
+        .critical-indicators {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .indicator {
+            background-color: rgba(255,255,255,0.2);
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.9rem;
+        }
+
+        .indicator.critical {
+            background-color: #f44336;
+        }
+
+        .indicator.warning {
+            background-color: #ff9800;
+        }
+
+        /* Navigation */
+        .nav-tabs {
+            display: flex;
+            background-color: white;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .nav-tab {
+            flex: 1;
+            padding: 15px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background-color: #f8f9fa;
+            border: none;
+            font-size: 1rem;
+            font-weight: 500;
+            position: relative;
+        }
+
+        .nav-tab:hover {
+            background-color: #e8f5e8;
+        }
+
+        .nav-tab.active {
+            background-color: #4caf50;
+            color: white;
+        }
+
+        .nav-tab.notification::after {
+            content: '';
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 8px;
+            height: 8px;
+            background-color: #f44336;
+            border-radius: 50%;
+        }
+
+        /* Content */
+        .content {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Cards */
+        .card {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid #4caf50;
+        }
+
+        .card h3 {
+            color: #2e7d32;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .card.actions {
+            background-color: #fff3cd;
+            border-left-color: #ffc107;
+        }
+
+        /* Grid layouts */
+        .grid {
+            display: grid;
+            gap: 20px;
+        }
+
+        .grid-2 {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+
+        .grid-3 {
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        }
+
+        .grid-4 {
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        }
+
+        /* Metrics */
+        .metric {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .metric:last-child {
+            border-bottom: none;
+        }
+
+        .metric-value {
+            font-weight: bold;
+            color: #2e7d32;
+        }
+
+        .metric.trend-up .metric-value {
+            color: #4caf50;
+        }
+
+        .metric.trend-down .metric-value {
+            color: #f44336;
+        }
+
+        /* Status badges */
+        .status {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .status.normal {
+            background-color: #4caf50;
+            color: white;
+        }
+
+        .status.warning {
+            background-color: #ff9800;
+            color: white;
+        }
+
+        .status.critical {
+            background-color: #f44336;
+            color: white;
+        }
+
+        .status.info {
+            background-color: #2196f3;
+            color: white;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn.primary {
+            background-color: #4caf50;
+            color: white;
+        }
+
+        .btn.primary:hover {
+            background-color: #45a049;
+        }
+
+        .btn.secondary {
+            background-color: #f8f9fa;
+            color: #333;
+            border: 1px solid #dee2e6;
+        }
+
+        .btn.secondary:hover {
+            background-color: #e9ecef;
+        }
+
+        .btn.danger {
+            background-color: #f44336;
+            color: white;
+        }
+
+        .btn.danger:hover {
+            background-color: #d32f2f;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: #4caf50;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 20px;
+            padding-left: 20px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -22px;
+            top: 8px;
+            width: 12px;
+            height: 12px;
+            background-color: #4caf50;
+            border-radius: 50%;
+        }
+
+        .timeline-item.critical::before {
+            background-color: #f44336;
+        }
+
+        .timeline-item.warning::before {
+            background-color: #ff9800;
+        }
+
+        /* Progress bars */
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background-color: #e9ecef;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 5px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: #4caf50;
+            transition: width 0.3s ease;
+        }
+
+        .progress-fill.warning {
+            background-color: #ff9800;
+        }
+
+        .progress-fill.critical {
+            background-color: #f44336;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .patient-info {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .nav-tabs {
+                flex-direction: column;
+            }
+
+            .grid-2, .grid-3, .grid-4 {
+                grid-template-columns: 1fr;
+            }
+
+            .critical-indicators {
+                flex-direction: column;
+                gap: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- PatientDetailHeader -->
+        <header class="header">
+            <div class="patient-info">
+                <div class="patient-avatar">MS</div>
+                <div class="patient-details">
+                    <h1>Maria Sanchez</h1>
+                    <p>Âge: 3 ans 6 mois | Poids: 14.2 kg | Taille: 95 cm</p>
+                    <p>Dernière visite: 15 Octobre 2025 | Statut: En suivi nutritionnel</p>
+                    <div class="critical-indicators">
+                        <span class="indicator warning">Z-score critique</span>
+                        <span class="indicator critical">Risque malnutrition</span>
+                        <span class="indicator info">ACOD actif</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation Principale -->
+        <nav class="nav-tabs">
+            <button class="nav-tab active" onclick="showTab('overview')">Vue d'ensemble</button>
+            <button class="nav-tab notification" onclick="showTab('medical')">Suivi Médical</button>
+            <button class="nav-tab" onclick="showTab('diagnostic')">Diagnostic</button>
+            <button class="nav-tab" onclick="showTab('treatment')">Traitement</button>
+        </nav>
+
+        <!-- Content Sections -->
+        <main class="content">
+            <!-- PatientDetailOverviews -->
+            <div id="overview" class="tab-content active">
+                <div class="grid grid-2">
+                    <div class="card">
+                        <h3>Métriques Clés</h3>
+                        <div class="metric">
+                            <span>Z-score Poids/Âge</span>
+                            <span class="metric-value trend-down">-1.8</span>
+                        </div>
+                        <div class="metric">
+                            <span>Z-score Taille/Âge</span>
+                            <span class="metric-value trend-up">-0.5</span>
+                        </div>
+                        <div class="metric">
+                            <span>Z-score Poids/Taille</span>
+                            <span class="metric-value trend-down">-2.1</span>
+                        </div>
+                        <div class="metric">
+                            <span>État Nutritionnel</span>
+                            <span class="status critical">Risque élevé</span>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>Évolution Récente</h3>
+                        <div class="metric">
+                            <span>Prise de poids (30j)</span>
+                            <span class="metric-value trend-up">+0.3 kg</span>
+                        </div>
+                        <div class="metric">
+                            <span>Croissance (30j)</span>
+                            <span class="metric-value trend-up">+1.2 cm</span>
+                        </div>
+                        <div class="metric">
+                            <span>Appétit (moyenne)</span>
+                            <span class="status warning">Irrégulier</span>
+                        </div>
+                        <div class="metric">
+                            <span>Session ACOD</span>
+                            <span class="status info">Active</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card actions">
+                    <h3>Actions Rapides</h3>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <button class="btn primary" onclick="triggerDiagnostic()">Nouveau Diagnostic</button>
+                        <button class="btn secondary" onclick="generateDailyPlan()">Générer Plan Quotidien</button>
+                        <button class="btn secondary" onclick="addMedicalData()">Ajouter Données</button>
+                        <button class="btn danger" onclick="emergencyAlert()">Alerte Urgence</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Chronologie Récente</h3>
+                    <div class="timeline">
+                        <div class="timeline-item critical">
+                            <strong>16 Oct 2025</strong> - Diagnostic malnutrition modérée détectée
+                        </div>
+                        <div class="timeline-item warning">
+                            <strong>15 Oct 2025</strong> - Z-score poids/taille = -2.1
+                        </div>
+                        <div class="timeline-item">
+                            <strong>14 Oct 2025</strong> - Démarrage orchestration ACOD
+                        </div>
+                        <div class="timeline-item">
+                            <strong>10 Oct 2025</strong> - Contrôle anthropométrique
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PatientDetailMedicalRecord -->
+            <div id="medical" class="tab-content">
+                <div class="grid grid-3">
+                    <div class="card">
+                        <h3>Dossier Médical Quotidien</h3>
+                        <div class="metric">
+                            <span>Date</span>
+                            <span class="metric-value">16 Oct 2025</span>
+                        </div>
+                        <div class="metric">
+                            <span>Poids</span>
+                            <span class="metric-value">14.2 kg</span>
+                        </div>
+                        <div class="metric">
+                            <span>Taille</span>
+                            <span class="metric-value">95 cm</span>
+                        </div>
+                        <div class="metric">
+                            <span>Température</span>
+                            <span class="metric-value">36.8°C</span>
+                        </div>
+                        <button class="btn primary" style="width: 100%; margin-top: 10px;">Ajouter Données</button>
+                    </div>
+
+                    <div class="card">
+                        <h3>Données Anthropométriques</h3>
+                        <div style="margin-bottom: 15px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                <span>Courbe de croissance</span>
+                                <span class="status normal">Normale</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 75%;"></div>
+                            </div>
+                        </div>
+                        <div class="metric">
+                            <span>Percentile Poids</span>
+                            <span class="metric-value">15ème</span>
+                        </div>
+                        <div class="metric">
+                            <span>Percentile Taille</span>
+                            <span class="metric-value">25ème</span>
+                        </div>
+                        <button class="btn secondary" style="width: 100%; margin-top: 10px;">Voir Graphiques</button>
+                    </div>
+
+                    <div class="card">
+                        <h3>Historique Chronologique</h3>
+                        <div class="metric">
+                            <span>15 Oct 2025</span>
+                            <span class="status normal">Contrôle routine</span>
+                        </div>
+                        <div class="metric">
+                            <span>01 Oct 2025</span>
+                            <span class="status warning">Fièvre légère</span>
+                        </div>
+                        <div class="metric">
+                            <span>15 Sep 2025</span>
+                            <span class="status normal">Vaccination</span>
+                        </div>
+                        <button class="btn secondary" style="width: 100%; margin-top: 10px;">Voir Tout</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-2">
+                    <div class="card">
+                        <h3>Données Cliniques</h3>
+                        <div class="metric">
+                            <span>État Général</span>
+                            <span class="status normal">Bon</span>
+                        </div>
+                        <div class="metric">
+                            <span>Appétit</span>
+                            <span class="status warning">Irrégulier</span>
+                        </div>
+                        <div class="metric">
+                            <span>Dénutrition</span>
+                            <span class="status critical">Modérée</span>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>Données Biologiques</h3>
+                        <div class="metric">
+                            <span>Hémoglobine</span>
+                            <span class="metric-value">11.2 g/dL</span>
+                        </div>
+                        <div class="metric">
+                            <span>Fer sérique</span>
+                            <span class="metric-value">45 µg/dL</span>
+                        </div>
+                        <div class="metric">
+                            <span>Albumine</span>
+                            <span class="metric-value">3.1 g/L</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PatientDetailDiagnostic -->
+            <div id="diagnostic" class="tab-content">
+                <div class="card">
+                    <h3>Diagnostics Actifs</h3>
+                    <div class="metric">
+                        <span>Malnutrition modérée</span>
+                        <span class="status critical">Actif</span>
+                    </div>
+                    <div class="metric">
+                        <span>Déficit pondéral</span>
+                        <span class="status warning">Actif</span>
+                    </div>
+                    <div class="metric">
+                        <span>Risque anémie</span>
+                        <span class="status warning">Surveillance</span>
+                    </div>
+                    <div style="margin-top: 15px;">
+                        <button class="btn primary">Nouveau Diagnostic</button>
+                        <button class="btn secondary">Voir Historique</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-2">
+                    <div class="card">
+                        <h3>Résultats Diagnostic Global</h3>
+                        <p><strong>Indicateurs de Croissance:</strong></p>
+                        <ul style="margin-left: 20px;">
+                            <li>Z-score poids/âge: -1.8 (déficit)</li>
+                            <li>Z-score taille/âge: -0.5 (normal)</li>
+                            <li>Z-score poids/taille: -2.1 (émaciation)</li>
+                        </ul>
+                        <p style="margin-top: 10px;"><strong>Analyses Cliniques:</strong></p>
+                        <ul style="margin-left: 20px;">
+                            <li>État général: Bon</li>
+                            <li>Appétit: Irrégulier</li>
+                            <li>Signes de dénutrition: Présents</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h3>Actions de Correction</h3>
+                        <div style="display: flex; flex-direction: column; gap: 10px;">
+                            <button class="btn secondary">Ajouter Notes</button>
+                            <button class="btn secondary">Corriger Diagnostic</button>
+                            <button class="btn secondary">Partager Résultats</button>
+                            <button class="btn danger">Archiver Diagnostic</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Historique des Diagnostics</h3>
+                    <div class="timeline">
+                        <div class="timeline-item critical">
+                            <strong>16 Oct 2025</strong> - Diagnostic malnutrition modérée
+                        </div>
+                        <div class="timeline-item warning">
+                            <strong>01 Oct 2025</strong> - Risque malnutrition détecté
+                        </div>
+                        <div class="timeline-item">
+                            <strong>15 Sep 2025</strong> - État nutritionnel normal
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PatientDetailTreatment -->
+            <div id="treatment" class="tab-content">
+                <div class="card">
+                    <h3>Session de Soin Active (ACOD)</h3>
+                    <div class="metric">
+                        <span>Statut Session</span>
+                        <span class="status info">Active</span>
+                    </div>
+                    <div class="metric">
+                        <span>Phase</span>
+                        <span class="metric-value">Traitement intensif</span>
+                    </div>
+                    <div class="metric">
+                        <span>Itérations ACOD</span>
+                        <span class="metric-value">12</span>
+                    </div>
+                    <div style="margin-top: 15px;">
+                        <button class="btn primary">Synchroniser État</button>
+                        <button class="btn secondary">Voir Détails Session</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Plan de Soin Quotidien (Généré)</h3>
+                    <h4 style="color: #2e7d32; margin-bottom: 10px;">Repas principaux:</h4>
+                    <ul>
+                        <li><strong>Petit-déjeuner:</strong> Lait enrichi (250ml) + céréales + fruit</li>
+                        <li><strong>Déjeuner:</strong> Viande/poisson (60g) + légumes + féculents enrichis</li>
+                        <li><strong>Goûter:</strong> Yaourt enrichi + fruit sec + complément protéique</li>
+                        <li><strong>Dîner:</strong> Lait enrichi + compote + biscotte + huile</li>
+                    </ul>
+                    <div style="margin-top: 15px;">
+                        <button class="btn primary">Générer Nouveau Plan</button>
+                        <button class="btn secondary">Modifier Plan</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-3">
+                    <div class="card">
+                        <h3>Actions Quotidiennes</h3>
+                        <div class="metric">
+                            <span>Pesée</span>
+                            <span class="status normal">✓ Réalisée</span>
+                        </div>
+                        <div class="metric">
+                            <span>Stimulation appétit</span>
+                            <span class="status normal">✓ Réalisée</span>
+                        </div>
+                        <div class="metric">
+                            <span>Éducation familiale</span>
+                            <span class="status warning">En cours</span>
+                        </div>
+                        <div class="metric">
+                            <span>Suivi selles</span>
+                            <span class="status normal">✓ Réalisée</span>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>Monitoring Continu</h3>
+                        <div class="metric">
+                            <span>Poids cible</span>
+                            <span class="metric-value">15.5 kg</span>
+                        </div>
+                        <div class="metric">
+                            <span>Progression</span>
+                            <span class="metric-value">+0.3 kg/sem</span>
+                        </div>
+                        <div class="metric">
+                            <span>Seuil alerte</span>
+                            <span class="status critical">< 14.0 kg</span>
+                        </div>
+                        <div style="margin-top: 10px;">
+                            <div class="progress-bar">
+                                <div class="progress-fill warning" style="width: 65%;"></div>
+                            </div>
+                            <small>Progression vers objectif: 65%</small>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>Traitements en Cours</h3>
+                        <div class="metric">
+                            <span>Vitamine D</span>
+                            <span class="status normal">400 UI/jour</span>
+                        </div>
+                        <div class="metric">
+                            <span>Fer</span>
+                            <span class="status normal">3mg/kg/jour</span>
+                        </div>
+                        <div class="metric">
+                            <span>Complément protéique</span>
+                            <span class="status normal">2x/jour</span>
+                        </div>
+                        <button class="btn secondary" style="width: 100%; margin-top: 10px;">Voir Traitements</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Objectifs du Traitement</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                        <div>
+                            <strong>Z-score poids/âge > -1</strong>
+                            <div class="progress-bar" style="margin-top: 5px;">
+                                <div class="progress-fill" style="width: 40%;"></div>
+                            </div>
+                            <small>Échéance: 3 mois</small>
+                        </div>
+                        <div>
+                            <strong>Diversité alimentaire</strong>
+                            <div class="progress-bar" style="margin-top: 5px;">
+                                <div class="progress-fill warning" style="width: 70%;"></div>
+                            </div>
+                            <small>Échéance: 2 mois</small>
+                        </div>
+                        <div>
+                            <strong>Éducation familiale</strong>
+                            <div class="progress-bar" style="margin-top: 5px;">
+                                <div class="progress-fill" style="width: 55%;"></div>
+                            </div>
+                            <small>Échéance: continu</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // PatientDetailContext simulé
+        class PatientDetailContext {
+            constructor() {
+                this.patient = {
+                    id: 'patient-123',
+                    name: 'Maria Sanchez',
+                    age: '3 ans 6 mois',
+                    weight: 14.2,
+                    height: 95,
+                    lastVisit: '2025-10-15',
+                    status: 'En suivi nutritionnel'
+                };
+
+                this.medicalData = {
+                    anthropometric: {
+                        weight: 14.2,
+                        height: 95,
+                        bmi: 15.7,
+                        zScoreWeightAge: -1.8,
+                        zScoreHeightAge: -0.5,
+                        zScoreWeightHeight: -2.1
+                    },
+                    clinical: {
+                        temperature: 36.8,
+                        heartRate: 110,
+                        generalState: 'Bon',
+                        appetite: 'Irrégulier'
+                    },
+                    biological: {
+                        hemoglobin: 11.2,
+                        iron: 45,
+                        albumin: 3.1
+                    }
+                };
+
+                this.diagnosticResults = [
+                    {
+                        id: 'diag-001',
+                        type: 'Malnutrition modérée',
+                        status: 'Active',
+                        severity: 'Critical',
+                        date: '2025-10-16'
+                    }
+                ];
+
+                this.careSession = {
+                    id: 'session-456',
+                    status: 'Active',
+                    phase: 'Traitement intensif',
+                    iterations: 12,
+                    startDate: '2025-10-14'
+                };
+            }
+
+            refreshMedicalData() {
+                console.log('Refreshing medical data...');
+                // Simulation d'appel API
+                return Promise.resolve(this.medicalData);
+            }
+
+            triggerDiagnostic() {
+                console.log('Triggering diagnostic...');
+                // Simulation de GenerateDiagnosticResult
+                return Promise.resolve({
+                    success: true,
+                    message: 'Diagnostic généré avec succès'
+                });
+            }
+
+            updateCarePlan() {
+                console.log('Updating care plan...');
+                // Simulation de GenerateDailyCarePlan
+                return Promise.resolve({
+                    success: true,
+                    message: 'Plan de soin mis à jour'
+                });
+            }
+        }
+
+        // Orchestrateurs
+        class PatientDataOrchestrator {
+            constructor(context) {
+                this.context = context;
+            }
+
+            synchronizePatientState() {
+                console.log('Synchronizing patient state...');
+                return this.context.refreshMedicalData();
+            }
+
+            notifyDataChanges(changes) {
+                console.log('Notifying data changes:', changes);
+                // Simulation de notifications
+            }
+
+            validateDataConsistency() {
+                console.log('Validating data consistency...');
+                return true;
+            }
+        }
+
+        class DiagnosticOrchestrator {
+            constructor(context) {
+                this.context = context;
+            }
+
+            generateDiagnostic() {
+                console.log('Generating diagnostic...');
+                return this.context.triggerDiagnostic();
+            }
+
+            updateDiagnosticNotes(notes) {
+                console.log('Updating diagnostic notes:', notes);
+            }
+
+            correctDiagnosticResult(correction) {
+                console.log('Correcting diagnostic result:', correction);
+            }
+        }
+
+        class CareOrchestrator {
+            constructor(context) {
+                this.context = context;
+            }
+
+            startContinuousOrchestration() {
+                console.log('Starting continuous orchestration...');
+                return Promise.resolve({
+                    success: true,
+                    iterations: 12,
+                    message: 'Orchestration démarrée'
+                });
+            }
+
+            generateDailyPlan() {
+                console.log('Generating daily care plan...');
+                return this.context.updateCarePlan();
+            }
+
+            synchronizeState() {
+                console.log('Synchronizing care state...');
+                return Promise.resolve({
+                    success: true,
+                    message: 'État synchronisé'
+                });
+            }
+        }
+
+        // Initialisation du contexte et orchestrateurs
+        const patientContext = new PatientDetailContext();
+        const patientDataOrchestrator = new PatientDataOrchestrator(patientContext);
+        const diagnosticOrchestrator = new DiagnosticOrchestrator(patientContext);
+        const careOrchestrator = new CareOrchestrator(patientContext);
+
+        // Fonctions d'interaction utilisateur
+        function showTab(tabId) {
+            // Hide all tab contents
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => {
+                content.classList.remove('active');
+            });
+
+            // Remove active class from all tabs
+            const tabs = document.querySelectorAll('.nav-tab');
+            tabs.forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Show selected tab content
+            document.getElementById(tabId).classList.add('active');
+
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+        }
+
+        // Actions utilisateur
+        function triggerDiagnostic() {
+            diagnosticOrchestrator.generateDiagnostic().then(result => {
+                alert('Diagnostic déclenché: ' + result.message);
+            });
+        }
+
+        function generateDailyPlan() {
+            careOrchestrator.generateDailyPlan().then(result => {
+                alert('Plan quotidien généré: ' + result.message);
+            });
+        }
+
+        function addMedicalData() {
+            alert('Ouverture du formulaire d\'ajout de données médicales...');
+        }
+
+        function emergencyAlert() {
+            if (confirm('Confirmer l\'envoi d\'une alerte urgence?')) {
+                alert('Alerte urgence envoyée aux équipes médicales!');
+            }
+        }
+    </script>
+</body>
+</html>
