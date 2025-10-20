@@ -21,6 +21,139 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Provider hierarchy for dependency injection and app initialization
 - Auto documentation update system (auto_doc_update) for automated documentation maintenance
 
+[2025-10-20] - Added : Implémentation de la gestion complète des patients
+
+**Contexte :**
+Besoin de gérer efficacement les données des patients dans l'application nutritionnelle pour assurer un suivi médical approprié.
+
+**Changement :**
+- Développement de modules complets pour la gestion des patients (CRUD : création, lecture, mise à jour, suppression)
+- Implémentation de la validation des données patient selon les normes médicales
+- Ajout de la persistance des données patient avec SQLite et Drizzle ORM
+- Création d'interfaces utilisateur pour la gestion des patients
+
+**Impact :**
+- Amélioration significative de la gestion des données patient
+- Meilleure expérience utilisateur pour les professionnels de santé
+- Réduction des erreurs dans la saisie des données médicales
+
+**Fichiers modifiés :**
+- components/pages/patient_detail/ : nouveaux composants pour les détails patient
+- core/patient/ : logique métier pour la gestion des patients
+- adapter/patient/ : adaptateurs pour la persistance des données
+- app/(tabs)/patients/ : nouvelles routes pour la navigation patient
+
+**Tests :**
+- Tests unitaires pour la validation des données patient
+- Tests d'intégration pour les opérations CRUD
+- Tests UI pour les composants de gestion patient
+
+[2025-10-20] - Added : Améliorations de l'interface utilisateur pour les toasts et diagnostics
+
+**Contexte :**
+Nécessité d'une meilleure rétroaction visuelle et d'interfaces plus intuitives pour les diagnostics nutritionnels.
+
+**Changement :**
+- Développement de composants toast personnalisés pour les notifications utilisateur
+- Amélioration des interfaces de diagnostic avec de nouveaux composants visuels
+- Optimisation de l'expérience utilisateur dans les outils de diagnostic
+- Ajout d'animations et de transitions fluides
+
+**Impact :**
+- Amélioration de l'expérience utilisateur globale
+- Notifications plus claires et informatives
+- Interfaces de diagnostic plus intuitives et efficaces
+
+**Fichiers modifiés :**
+- components/custom/ErrorToast.tsx : composant toast d'erreur
+- components/custom/SuccessToast.tsx : composant toast de succès
+- components/custom/InfoToast.tsx : composant toast d'information
+- components/pages/tools/DiagnosticTools/ : améliorations des composants de diagnostic
+
+**Tests :**
+- Tests d'intégration pour les composants toast
+- Tests UI pour les nouvelles interfaces de diagnostic
+- Tests d'accessibilité pour les composants améliorés
+
+[2025-10-20] - Changed : Optimisation des performances avec react-tracked
+
+**Contexte :**
+Problèmes de performance identifiés dans la gestion d'état complexe de l'application, impactant l'expérience utilisateur.
+
+**Changement :**
+- Intégration de react-tracked pour une gestion d'état plus efficace et optimisée
+- Refactorisation des hooks d'état pour utiliser react-tracked
+- Optimisation des re-rendus et de la consommation mémoire
+- Amélioration de la réactivité de l'interface utilisateur
+
+**Impact :**
+- Amélioration significative des performances de l'application
+- Réduction de la latence dans les interactions utilisateur
+- Meilleure gestion des ressources mémoire
+
+**Fichiers modifiés :**
+- app/_layout.tsx : intégration de react-tracked dans la hiérarchie des providers
+- core/state/ : refactorisation des gestionnaires d'état
+- components/ : optimisation des composants utilisant l'état global
+
+**Tests :**
+- Tests de performance pour mesurer les améliorations
+- Tests d'intégration pour valider le fonctionnement avec react-tracked
+- Tests de régression pour s'assurer de l'absence de bugs
+
+[2025-10-20] - docs : Extension de la documentation avec le système auto_doc_update
+
+**Contexte :**
+Besoin de maintenir une documentation technique et fonctionnelle à jour de manière automatique pour réduire la dette documentaire.
+
+**Changement :**
+- Mise en place du système auto_doc_update pour la génération automatique de documentation
+- Création de règles et de templates pour les mises à jour documentaires
+- Extension de la documentation dans docs/ avec de nouveaux ADR et spécifications
+- Automatisation des mises à jour du CHANGELOG.md et README.md
+
+**Impact :**
+- Documentation toujours synchronisée avec le code
+- Réduction significative du temps de maintenance documentaire
+- Amélioration de la qualité et de la cohérence de la documentation
+
+**Fichiers modifiés :**
+- .kilocode/rules/auto_doc_update.md : règles du système auto_doc_update
+- docs/adr/007-auto-doc-update-system.md : ADR pour le système
+- docs/user-domain/ : extensions des spécifications fonctionnelles
+- CHANGELOG.md : mises à jour automatiques des entrées
+
+**Tests :**
+- Validation de la génération automatique des documents
+- Tests de cohérence entre code et documentation
+- Vérification de la syntaxe Markdown générée
+
+[2025-10-20] - Added : Ajout de nouvelles dépendances : react-tracked et Fuse.js
+
+**Contexte :**
+Besoin d'outils spécialisés pour l'optimisation de la gestion d'état et l'implémentation de fonctionnalités de recherche avancées.
+
+**Changement :**
+- Installation et intégration de react-tracked pour la gestion d'état optimisée
+- Ajout de Fuse.js pour les fonctionnalités de recherche floue et intelligente
+- Configuration des dépendances dans le système de build
+- Mise à jour des scripts de développement et de production
+
+**Impact :**
+- Amélioration des performances de gestion d'état
+- Nouvelles capacités de recherche pour une meilleure expérience utilisateur
+- Extension des fonctionnalités de l'application
+
+**Fichiers modifiés :**
+- package.json : ajout des nouvelles dépendances
+- app.json : configuration pour les nouvelles bibliothèques
+- metro.config.js : optimisation du bundler pour les nouvelles dépendances
+
+**Tests :**
+- Tests d'intégration pour valider le fonctionnement des nouvelles dépendances
+- Tests de performance pour mesurer l'impact sur le bundle
+- Tests de compatibilité avec l'écosystème existant
+
 ### Changed
 - Complete architectural rewrite from legacy system
 - Migration to modern React Native and Expo stack

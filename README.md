@@ -10,6 +10,25 @@ L'application est maintenant entièrement fonctionnelle en version alpha, offran
 
 ## ✨ Fonctionnalités principales
 
+### 👥 Gestion des patients
+- **Nouvelle page "(Next)Patients"** : Interface dédiée avec onglet spécialisé pour la gestion patient
+- **Filtrage avancé** : Recherche par date, genre, âge avec recherche floue via Fuse.js
+- **CRUD complet** : Ajout, modification, suppression et actions avancées pour les patients
+- **Profils patients** : Gestion des données démographiques et médicales
+- **Tests d'appétit par patient** : Historique des évaluations d'appétit
+- **Sessions de soins** : Organisation temporelle des interventions
+- **Données diagnostiques** : Stockage des données d'évaluation par patient
+
+### 🎨 Améliorations UI/UX
+- **Toasts améliorés** : Boutons de fermeture pour une meilleure expérience utilisateur
+- **Indicateurs de statut** : Affichage visuel des statuts nutritionnels des patients
+- **Gestion d'erreurs** : Fonctionnalités de rafraîchissement pour les états d'erreur
+- **Interface moderne** : Optimisations visuelles et ergonomiques
+
+### ⚡ Optimisations de performance
+- **React-tracked** : Réduction des re-rendus inutiles pour de meilleures performances
+- **Nouvelles dépendances** : Intégration de react-tracked et Fuse.js pour optimisations
+
 ### 📊 Évaluation nutritionnelle
 - **Tests d'appétit** : Évaluation structurée avec calcul automatique des résultats
 - **Mesures anthropométriques** : Gestion complète des mesures (poids, taille, périmètre crânien)
@@ -22,12 +41,6 @@ L'application est maintenant entièrement fonctionnelle en version alpha, offran
 - **Interprétation biologique** : Analyse des marqueurs biologiques nutritionnels
 - **Génération de diagnostics** : Diagnostics automatiques basés sur règles métier
 - **Suivi longitudinal** : Historique des diagnostics et évolution patient
-
-### 👥 Gestion des patients
-- **Profils patients** : Gestion des données démographiques et médicales
-- **Tests d'appétit par patient** : Historique des évaluations d'appétit
-- **Sessions de soins** : Organisation temporelle des interventions
-- **Données diagnostiques** : Stockage des données d'évaluation par patient
 
 ### 📋 Références médicales
 - **Signes cliniques** : Base de données des signes cliniques de référence
