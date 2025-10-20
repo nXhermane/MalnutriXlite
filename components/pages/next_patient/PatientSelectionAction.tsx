@@ -1,13 +1,59 @@
 import { VStack } from '@/components/ui/vstack';
-import React, { memo } from 'react';
+import React, { memo, useState } from 'react';
 import { HStack } from '@/components/ui/hstack';
 import { Button, ButtonIcon, ButtonText } from '@/components/ui/button';
 import { icons } from 'lucide-react-native';
 import { MotiView } from 'moti';
-import { usePatientsPageSelectors } from './PatientsPageContext';
+import {
+  usePatientsPageSelectors,
+  usePatientsPageActions,
+  usePatientsPageState,
+} from './PatientsPageContext';
+import { Alert } from 'react-native';
+import { DeletePatientModal } from './DeletePatientModal';
 
 export const PatientSelectionAction: React.NamedExoticComponent = memo(() => {
-  const { selectedCount } = usePatientsPageSelectors();
+  const { selectedCount, selectedPatients } = usePatientsPageSelectors();
+  const { selectedPatientIds } = usePatientsPageState();
+  const { clearSelection, setError, setLoading } = usePatientsPageActions();
+  const [loadingAction, setLoadingAction] = useState<string | null>(null);
+
+  // Fonctions d'actions asynchrones avec gestion d'état de chargement
+  const handleView = async () => {
+    if (selectedPatients.length === 0) return;
+
+    try {
+      setLoadingAction('view');
+      console.log('Navigation vers le patient:', selectedPatients[0].id);
+      clearSelection();
+    } catch (error) {
+      Alert.alert('Erreur', "Impossible d'afficher le patient sélectionné");
+    } finally {
+      setLoadingAction(null);
+    }
+  };
+
+  const handleShare = async () => {
+    if (selectedPatients.length === 0) return;
+
+    try {
+      setLoadingAction('share');
+      // Logique de partage - à implémenter selon les besoins
+      const patientNames = selectedPatients.map(p => p.name).join(', ');
+      Alert.alert('Partage', `Partage des patients: ${patientNames}`);
+      clearSelection();
+    } catch (error) {
+      Alert.alert('Erreur', 'Impossible de partager les patients sélectionnés');
+    } finally {
+      setLoadingAction(null);
+    }
+  };
+
+  const handleDelete = async () => {
+    if (selectedPatients.length === 0) return;
+    setLoadingAction('delete');
+  };
+
   if (selectedCount === 0) return null;
   return (
     <React.Fragment>
@@ -37,20 +83,34 @@ export const PatientSelectionAction: React.NamedExoticComponent = memo(() => {
               iconName={'Share2'}
               label="Partager"
               bgClassName="bg-violet-500"
+              onPress={handleShare}
+              isLoading={loadingAction === 'share'}
             />
             <ActionBtn
               iconName="ScanEye"
               label="Voir"
               bgClassName="bg-blue-500"
+              onPress={handleView}
+              isLoading={loadingAction === 'view'}
             />
             <ActionBtn
               iconName="Trash2"
               label="Supprimer"
               bgClassName="bg-red-500"
+              onPress={handleDelete}
+              isLoading={loadingAction === 'delete'}
             />
           </HStack>
         </VStack>
       </MotiView>
+      <DeletePatientModal
+        isVisible={loadingAction === 'delete'}
+        onClose={() => {
+          setLoadingAction(null);
+          clearSelection();
+        }}
+        selectedPatientIds={selectedPatientIds}
+      />
     </React.Fragment>
   );
 });
@@ -59,19 +119,27 @@ interface ActionBtnProps {
   label: string;
   iconName: keyof typeof icons;
   bgClassName: string;
+  onPress?: () => void;
+  isLoading?: boolean;
 }
 const ActionBtn: React.FC<ActionBtnProps> = ({
   label,
   iconName,
   bgClassName,
+  onPress,
+  isLoading = false,
 }) => {
   const LucideIcon = icons[iconName];
   return (
     <React.Fragment>
-      <Button className={`rounded-xl py-1 ${bgClassName}`}>
+      <Button
+        className={`rounded-xl py-1 ${bgClassName}`}
+        onPress={onPress}
+        disabled={isLoading}
+      >
         <ButtonIcon as={LucideIcon} className="h-3 w-3" />
         <ButtonText className="py-0 font-h4 text-xs font-medium">
-          {label}
+          {isLoading ? 'Chargement...' : label}
         </ButtonText>
       </Button>
     </React.Fragment>

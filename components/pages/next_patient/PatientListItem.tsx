@@ -11,7 +11,7 @@ import { Text } from '@/components/ui/text';
 import { VStack } from '@/components/ui/vstack';
 import { PatientDto } from '@/core/patient';
 import { HumanDateFormatter } from '@/utils';
-import { ChevronRight, RotateCcw } from 'lucide-react-native';
+import { ChevronRight } from 'lucide-react-native';
 import { MotiView } from 'moti';
 import React, { memo, useEffect, useState } from 'react';
 import {
@@ -21,8 +21,8 @@ import {
 } from './PatientsPageContext';
 import { usePatientNutritionalDiagnostic } from '@/src/hooks/pages/next_patients';
 import { DIAGNOSTIC_CODES } from '@/core/constants';
-import { Pressable } from '@/components/ui/pressable';
 import { Spinner } from '@/components/ui/spinner';
+import { router } from 'expo-router';
 
 export interface PatientListItemProps {
   data: PatientDto;
@@ -48,7 +48,7 @@ export const PatientListItem: React.NamedExoticComponent<PatientListItemProps> =
     const { selectedPatientIds } = usePatientsPageState();
     const isSelected = selectedPatientIds.includes(data.id.toString());
     const [status, setStatus] = useState<PatientItemStatus>(
-      PatientItemStatus.ATTENTION
+      PatientItemStatus.NO_FOLLOW
     );
     const {
       data: diagnostic,
@@ -57,9 +57,6 @@ export const PatientListItem: React.NamedExoticComponent<PatientListItemProps> =
       onLoading,
       refresh,
     } = usePatientNutritionalDiagnostic(data.id);
-    useEffect(() => {
-      if (error) console.log(error);
-    }, [onError]);
     useEffect(() => {
       if (diagnostic != undefined && diagnostic.result) {
         const isAttention = diagnostic.result.globalDiagnostics.some(
@@ -93,6 +90,10 @@ export const PatientListItem: React.NamedExoticComponent<PatientListItemProps> =
           onPress={() => {
             if (selectedCount >= 1) {
               togglePatientSelection(data.id.toString());
+            } else {
+              router.push({
+                pathname: '/(patientdetail)',
+              });
             }
           }}
           onLongPress={() => togglePatientSelection(data.id.toString())}
@@ -112,9 +113,9 @@ export const PatientListItem: React.NamedExoticComponent<PatientListItemProps> =
                     className={`border-0 ${statusColorMap[status]}`}
                   />
                 )}
-                {(onError || onLoading) && (
+                {onLoading && (
                   <AvatarBadge className="items-center justify-center border-0 bg-background-secondary">
-                    {onError && (
+                    {/* {onError && (
                       <Pressable onPress={refresh}>
                         <Icon
                           as={RotateCcw}
@@ -122,8 +123,8 @@ export const PatientListItem: React.NamedExoticComponent<PatientListItemProps> =
                           className="text-typography-primary"
                         />
                       </Pressable>
-                    )}
-                    {onLoading && <Spinner />}
+                    )} */}
+                    <Spinner />
                   </AvatarBadge>
                 )}
               </Avatar>

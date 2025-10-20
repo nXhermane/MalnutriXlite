@@ -21,6 +21,7 @@ export const FormButton: React.NamedExoticComponent<FormButtonProps> =
             onError ? 'bg-red-500' : 'bg-primary-c_light'
           }`}
           onPress={handleSubmit}
+          disabled={onSubmit}
         >
           {onSubmit ? (
             <ButtonSpinner

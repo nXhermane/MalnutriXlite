@@ -20,24 +20,24 @@ import { Center } from '@/components/ui/center';
 import { Button, ButtonText } from '@/components/ui/button';
 
 export const PatientFilterModal: React.NamedExoticComponent = memo(() => {
-   const [isVisible, setVisible] = useState<boolean>(false);
-   const { filterTag, ageRangeFilter, genderFilter, sortOrder, sortBy } =
-     usePatientsPageState();
-   const {
-     setAgeRangeFilter,
-     setGenderFilter,
-     setSortOrder,
-     setSortBy,
-     setFilterTag,
-   } = usePatientsPageActions();
+  const [isVisible, setVisible] = useState<boolean>(false);
+  const { filterTag, ageRangeFilter, genderFilter, sortOrder, sortBy } =
+    usePatientsPageState();
+  const {
+    setAgeRangeFilter,
+    setGenderFilter,
+    setSortOrder,
+    setSortBy,
+    setFilterTag,
+  } = usePatientsPageActions();
 
-   // État temporaire pour les filtres en cours de modification
-   const [tempFilters, setTempFilters] = useState({
-     ageRangeFilter,
-     genderFilter,
-     sortOrder,
-     sortBy,
-   });
+  // État temporaire pour les filtres en cours de modification
+  const [tempFilters, setTempFilters] = useState({
+    ageRangeFilter,
+    genderFilter,
+    sortOrder,
+    sortBy,
+  });
 
   useEffect(() => {
     if (filterTag === PatientFilterByDateRangeTag.EXTRA_FILTER) {
@@ -111,8 +111,6 @@ export const PatientFilterModal: React.NamedExoticComponent = memo(() => {
 
             {/* Section Filtres démographiques */}
             <VStack className="px-4 py-3">
-          
-
               <VStack className="space-y-4">
                 <VStack>
                   <HStack className="items-center justify-between pb-2">
@@ -121,14 +119,17 @@ export const PatientFilterModal: React.NamedExoticComponent = memo(() => {
                     </Text>
                   </HStack>
                   <HStack className="flex-wrap justify-center gap-3">
-                    {Object.values(AgeRangeFilter).map((item) => {
+                    {Object.values(AgeRangeFilter).map(item => {
                       return (
                         <FilterItem
                           key={item}
                           isSelected={item === tempFilters.ageRangeFilter}
                           label={item === 'all' ? 'Tous âges' : `${item} mois`}
                           onPress={() => {
-                            setTempFilters(prev => ({ ...prev, ageRangeFilter: item }));
+                            setTempFilters(prev => ({
+                              ...prev,
+                              ageRangeFilter: item,
+                            }));
                           }}
                         />
                       );
@@ -141,7 +142,14 @@ export const PatientFilterModal: React.NamedExoticComponent = memo(() => {
                     <Text className="font-h4 text-base font-medium text-typography-primary">
                       Sexe
                     </Text>
-                    <Pressable onPress={() => setTempFilters(prev => ({ ...prev, genderFilter: GenderFilter.ALL }))}>
+                    <Pressable
+                      onPress={() =>
+                        setTempFilters(prev => ({
+                          ...prev,
+                          genderFilter: GenderFilter.ALL,
+                        }))
+                      }
+                    >
                       <Text className="rounded-xl border-[1px] border-primary-border/10 px-2 py-1 font-body text-xs font-medium text-typography-primary_light">
                         Réinitialiser
                       </Text>
@@ -149,17 +157,27 @@ export const PatientFilterModal: React.NamedExoticComponent = memo(() => {
                   </HStack>
                   <HStack className="flex-wrap justify-center gap-3">
                     <FilterItem
-                      isSelected={GenderFilter.MALE === tempFilters.genderFilter}
+                      isSelected={
+                        GenderFilter.MALE === tempFilters.genderFilter
+                      }
                       label={'Masculin'}
                       onPress={() => {
-                        setTempFilters(prev => ({ ...prev, genderFilter: GenderFilter.MALE }));
+                        setTempFilters(prev => ({
+                          ...prev,
+                          genderFilter: GenderFilter.MALE,
+                        }));
                       }}
                     />
                     <FilterItem
-                      isSelected={GenderFilter.FEMALE === tempFilters.genderFilter}
+                      isSelected={
+                        GenderFilter.FEMALE === tempFilters.genderFilter
+                      }
                       label={'Féminin'}
                       onPress={() => {
-                        setTempFilters(prev => ({ ...prev, genderFilter: GenderFilter.FEMALE }));
+                        setTempFilters(prev => ({
+                          ...prev,
+                          genderFilter: GenderFilter.FEMALE,
+                        }));
                       }}
                     />
                   </HStack>
@@ -186,14 +204,20 @@ export const PatientFilterModal: React.NamedExoticComponent = memo(() => {
                       isSelected={SortOrder.ASC === tempFilters.sortOrder}
                       label={'Croissant'}
                       onPress={() => {
-                        setTempFilters(prev => ({ ...prev, sortOrder: SortOrder.ASC }));
+                        setTempFilters(prev => ({
+                          ...prev,
+                          sortOrder: SortOrder.ASC,
+                        }));
                       }}
                     />
                     <FilterItem
                       isSelected={SortOrder.DESC === tempFilters.sortOrder}
                       label={'Décroissant'}
                       onPress={() => {
-                        setTempFilters(prev => ({ ...prev, sortOrder: SortOrder.DESC }));
+                        setTempFilters(prev => ({
+                          ...prev,
+                          sortOrder: SortOrder.DESC,
+                        }));
                       }}
                     />
                   </HStack>
@@ -209,21 +233,30 @@ export const PatientFilterModal: React.NamedExoticComponent = memo(() => {
                       isSelected={SortBy.CREATED_AT === tempFilters.sortBy}
                       label={'Date'}
                       onPress={() => {
-                        setTempFilters(prev => ({ ...prev, sortBy: SortBy.CREATED_AT }));
+                        setTempFilters(prev => ({
+                          ...prev,
+                          sortBy: SortBy.CREATED_AT,
+                        }));
                       }}
                     />
                     <FilterItem
                       isSelected={SortBy.BIRTHDAY === tempFilters.sortBy}
                       label={'Âge'}
                       onPress={() => {
-                        setTempFilters(prev => ({ ...prev, sortBy: SortBy.BIRTHDAY }));
+                        setTempFilters(prev => ({
+                          ...prev,
+                          sortBy: SortBy.BIRTHDAY,
+                        }));
                       }}
                     />
                     <FilterItem
                       isSelected={SortBy.NAME === tempFilters.sortBy}
                       label={'Nom'}
                       onPress={() => {
-                        setTempFilters(prev => ({ ...prev, sortBy: SortBy.NAME }));
+                        setTempFilters(prev => ({
+                          ...prev,
+                          sortBy: SortBy.NAME,
+                        }));
                       }}
                     />
                   </HStack>
@@ -233,24 +266,28 @@ export const PatientFilterModal: React.NamedExoticComponent = memo(() => {
 
             {/* Section Actions */}
             <VStack className="px-4 py-6">
-              <HStack className="justify-between gap-4">
+              <VStack className="justify-between gap-4">
                 <Button
-                  variant="outline"
-                  className="flex-1 h-v-10 rounded-xl"
-                  onPress={handleResetAll}
-                >
-                  <Icon as={RotateCcw} size="sm" className="text-typography-primary" />
-                  <ButtonText>Réinitialiser</ButtonText>
-                </Button>
-                <Button
-                  className={`flex-1 h-v-10 rounded-xl ${hasChanges() ? 'bg-primary-c_light' : 'bg-gray-400'}`}
+                  className={`h-v-10 flex-1 rounded-xl ${hasChanges() ? 'bg-primary-c_light' : 'bg-gray-400'}`}
                   onPress={handleApplyFilters}
                   disabled={!hasChanges()}
                 >
-                  <Icon as={Check} size="sm" className=" text-white" />
+                  <Icon as={Check} size="sm" className="text-white" />
                   <ButtonText>Appliquer</ButtonText>
                 </Button>
-              </HStack>
+                <Button
+                  variant="outline"
+                  className="h-v-10 flex-1 rounded-xl"
+                  onPress={handleResetAll}
+                >
+                  <Icon
+                    as={RotateCcw}
+                    size="sm"
+                    className="text-typography-primary"
+                  />
+                  <ButtonText>Réinitialiser</ButtonText>
+                </Button>
+              </VStack>
               {hasChanges() && (
                 <Text className="mt-2 text-center text-sm text-typography-primary_light">
                   Modifications non appliquées
@@ -279,7 +316,9 @@ export const FilterItem: React.NamedExoticComponent<FilterItemProps> =
             className={`w-36 rounded-lg border-[0.5px] border-primary-border/20 bg-background-secondary px-4 py-3 ${isSelected ? 'border-[1px] border-primary-c bg-primary-c_light dark:bg-primary-c/70' : 'bg-background-secondary'}`}
           >
             <Center className="flex-1">
-              <Text className={`font-body text-sm font-normal  ${isSelected ? "text-white" : "text-typography-primary_light"}`}>
+              <Text
+                className={`font-body text-sm font-normal ${isSelected ? 'text-white' : 'text-typography-primary_light'}`}
+              >
                 {label}
               </Text>
             </Center>
