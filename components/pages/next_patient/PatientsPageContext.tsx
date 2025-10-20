@@ -31,11 +31,13 @@ import React, {
   useReducer,
   useMemo,
   useCallback,
+  useRef,
 } from 'react';
 import { PatientDto } from '@/core/patient/application/dtos/PatientDto';
 import { PatientFilterByDateRangeTag } from '@/src/constants/ui/PatientFilterData';
 import { Sex } from '@/core/shared/domain/shared/valueObjects/Gender';
 import Fuse from 'fuse.js';
+import { createContainer } from 'react-tracked';
 
 // Enums pour le tri et filtrage
 /**
@@ -660,6 +662,44 @@ const sortPatients = (
   });
 };
 
+/**
+ * Calcule la liste des patients filtrés selon tous les critères actifs
+ * Cette fonction est appelée dans le reducer pour maintenir filteredPatients à jour
+ *
+ * @param state - L'état actuel de la page des patients
+ * @returns Un tableau de patients filtrés et triés
+ */
+function calculateFilteredPatients(state: PatientsPageState): PatientDto[] {
+  // Récupérer la plage de dates selon le filtre sélectionné
+  const dateRange = getDateRangeFilter(state.filterTag);
+
+  // Appliquer tous les filtres
+  let filtered = state.patients.filter(patient => {
+    // Filtre par date d'enregistrement
+    const matchesDate = matchesDateRange(patient.registrationDate, dateRange);
+    if (!matchesDate) return false;
+
+    // Filtre par recherche textuelle
+    const matchesSearch = matchesSearchText(patient, state.searchText);
+    if (!matchesSearch) return false;
+
+    // Filtre par sexe
+    const matchesGender = matchesGenderFilter(patient, state.genderFilter);
+    if (!matchesGender) return false;
+
+    // Filtre par tranche d'âge
+    const matchesAge = matchesAgeRangeFilter(patient, state.ageRangeFilter);
+    if (!matchesAge) return false;
+
+    return true;
+  });
+
+  // Trier les patients filtrés
+  filtered = sortPatients(filtered, state.sortBy, state.sortOrder);
+
+  return filtered;
+}
+
 // Contexte
 /**
  * Contexte React pour la gestion d'état de la page des patients.
@@ -680,6 +720,12 @@ export interface PatientsPageProviderProps {
   children: React.ReactNode;
 }
 
+const { Provider: TrackedProvider, useTracked } = createContainer(() => {
+  const [state, dispatch] = useReducer(patientsPageReducer, initialState);
+
+  return [state, dispatch] as const;
+});
+
 /**
  * Provider React pour le contexte PatientsPage.
  * Encapsule la logique de gestion d'état et fournit le contexte
@@ -695,182 +741,7 @@ export interface PatientsPageProviderProps {
 export const PatientsPageProvider: React.FC<PatientsPageProviderProps> = ({
   children,
 }) => {
-  const [state, dispatch] = useReducer(patientsPageReducer, initialState);
-
-  // Actions avec useCallback pour éviter les re-renders inutiles
-  const setPatients = useCallback((patients: PatientDto[]) => {
-    dispatch(patientsPageActions.setPatients(patients));
-  }, []);
-
-  const setLoading = useCallback((loading: boolean) => {
-    dispatch(patientsPageActions.setLoading(loading));
-  }, []);
-
-  const setError = useCallback((error: string | null) => {
-    dispatch(patientsPageActions.setError(error));
-  }, []);
-
-  const setSearchText = useCallback((text: string) => {
-    dispatch(patientsPageActions.setSearchText(text));
-  }, []);
-
-  const setFilterTag = useCallback((tag: PatientFilterByDateRangeTag) => {
-    dispatch(patientsPageActions.setFilterTag(tag));
-  }, []);
-
-  const setSelectedPatientIds = useCallback((ids: string[]) => {
-    dispatch(patientsPageActions.setSelectedPatientIds(ids));
-  }, []);
-
-  const togglePatientSelection = useCallback((id: string) => {
-    dispatch(patientsPageActions.togglePatientSelection(id));
-  }, []);
-
-  const clearSelection = useCallback(() => {
-    dispatch(patientsPageActions.clearSelection());
-  }, []);
-
-  const toggleControlsVisibility = useCallback(() => {
-    dispatch(patientsPageActions.toggleControlsVisibility());
-  }, []);
-  const toggleAddPatientBottomSheet = useCallback((val?: boolean) => {
-    dispatch(patientsPageActions.toggleAddPatientBottomSheet(val));
-  }, []);
-
-  const clearError = useCallback(() => {
-    dispatch(patientsPageActions.clearError());
-  }, []);
-
-  const refreshPatients = useCallback(() => {
-    dispatch(patientsPageActions.refreshPatients());
-  }, []);
-
-  const setSortBy = useCallback((sortBy: SortBy) => {
-    dispatch(patientsPageActions.setSortBy(sortBy));
-  }, []);
-
-  const setSortOrder = useCallback((sortOrder: SortOrder) => {
-    dispatch(patientsPageActions.setSortOrder(sortOrder));
-  }, []);
-
-  const setGenderFilter = useCallback((genderFilter: GenderFilter) => {
-    dispatch(patientsPageActions.setGenderFilter(genderFilter));
-  }, []);
-
-  const setAgeRangeFilter = useCallback((ageRangeFilter: AgeRangeFilter) => {
-    dispatch(patientsPageActions.setAgeRangeFilter(ageRangeFilter));
-  }, []);
-
-  // Sélecteurs optimisés avec useMemo
-  const dateRange = useMemo(
-    () => getDateRangeFilter(state.filterTag),
-    [state.filterTag]
-  );
-
-  const filteredPatients = useMemo(() => {
-    let filtered = state.patients.filter(patient => {
-      // Filtrage par date (date d'enregistrement)
-      const matchesDate = matchesDateRange(patient.registrationDate, dateRange);
-      if (!matchesDate) return false;
-
-      // Filtrage par recherche
-      const matchesSearch = matchesSearchText(patient, state.searchText);
-      if (!matchesSearch) return false;
-
-      // Filtrage par sexe
-      const matchesGender = matchesGenderFilter(patient, state.genderFilter);
-      if (!matchesGender) return false;
-
-      // Filtrage par tranche d'âge
-      const matchesAge = matchesAgeRangeFilter(patient, state.ageRangeFilter);
-      if (!matchesAge) return false;
-
-      return true;
-    });
-
-    // Tri des patients
-    filtered = sortPatients(filtered, state.sortBy, state.sortOrder);
-
-    return filtered;
-  }, [
-    state.patients,
-    state.filterTag,
-    state.searchText,
-    state.genderFilter,
-    state.ageRangeFilter,
-    state.sortBy,
-    state.sortOrder,
-  ]);
-
-  const selectedPatients = useMemo(() => {
-    return state.patients.filter(patient =>
-      state.selectedPatientIds.includes(String(patient.id))
-    );
-  }, [state.patients, state.selectedPatientIds]);
-
-  const hasPatients = state.patients.length > 0;
-  const patientsCount = state.patients.length;
-  const filteredCount = filteredPatients.length;
-  const selectedCount = selectedPatients.length;
-
-  const contextValue: PatientsPageContextType = useMemo(
-    () => ({
-      ...state,
-      setPatients,
-      setLoading,
-      setError,
-      setSearchText,
-      setFilterTag,
-      setSelectedPatientIds,
-      togglePatientSelection,
-      clearSelection,
-      toggleControlsVisibility,
-      toggleAddPatientBottomSheet,
-      clearError,
-      refreshPatients,
-      setSortBy,
-      setSortOrder,
-      setGenderFilter,
-      setAgeRangeFilter,
-      filteredPatients,
-      selectedPatients,
-      hasPatients,
-      patientsCount,
-      filteredCount,
-      selectedCount,
-    }),
-    [
-      state,
-      setPatients,
-      setLoading,
-      setError,
-      setSearchText,
-      setFilterTag,
-      setSelectedPatientIds,
-      togglePatientSelection,
-      clearSelection,
-      toggleControlsVisibility,
-      toggleAddPatientBottomSheet,
-      clearError,
-      refreshPatients,
-      setSortBy,
-      setSortOrder,
-      setGenderFilter,
-      setAgeRangeFilter,
-      filteredPatients,
-      selectedPatients,
-      hasPatients,
-      patientsCount,
-      filteredCount,
-      selectedCount,
-    ]
-  );
-
-  return React.createElement(
-    PatientsPageContext.Provider,
-    { value: contextValue },
-    children
-  );
+  return <TrackedProvider>{children}</TrackedProvider>;
 };
 
 // Hook personnalisé avec memoization
@@ -882,14 +753,40 @@ export const PatientsPageProvider: React.FC<PatientsPageProviderProps> = ({
  * @returns L'objet contexte complet avec état, actions et sélecteurs
  * @throws Error si le hook est utilisé en dehors du provider
  */
-export const usePatientsPage = (): PatientsPageContextType => {
-  const context = useContext(PatientsPageContext);
-  if (context === undefined) {
-    throw new Error(
-      'usePatientsPage must be used within a PatientsPageProvider'
-    );
-  }
-  return context;
+export const usePatientsPage = () => {
+  const [state, dispatch] = useTracked();
+
+  return {
+    // State - ✅ Seulement les props UTILISÉES déclenchent un re-render
+    ...state,
+
+    // Actions
+    setPatients: (patients: PatientDto[]) =>
+      dispatch(patientsPageActions.setPatients(patients)),
+    setLoading: (loading: boolean) =>
+      dispatch(patientsPageActions.setLoading(loading)),
+    setError: (error: string | null) =>
+      dispatch(patientsPageActions.setError(error)),
+    setSearchText: (text: string) =>
+      dispatch(patientsPageActions.setSearchText(text)),
+    setFilterTag: (tag: PatientFilterByDateRangeTag) =>
+      dispatch(patientsPageActions.setFilterTag(tag)),
+    togglePatientSelection: (id: string) =>
+      dispatch(patientsPageActions.togglePatientSelection(id)),
+    clearSelection: () => dispatch(patientsPageActions.clearSelection()),
+    toggleControlsVisibility: () =>
+      dispatch(patientsPageActions.toggleControlsVisibility()),
+    toggleAddPatientBottomSheet: (val?: boolean) =>
+      dispatch(patientsPageActions.toggleAddPatientBottomSheet(val)),
+    setSortBy: (sortBy: SortBy) =>
+      dispatch(patientsPageActions.setSortBy(sortBy)),
+    setSortOrder: (sortOrder: SortOrder) =>
+      dispatch(patientsPageActions.setSortOrder(sortOrder)),
+    setGenderFilter: (genderFilter: GenderFilter) =>
+      dispatch(patientsPageActions.setGenderFilter(genderFilter)),
+    setAgeRangeFilter: (ageRangeFilter: AgeRangeFilter) =>
+      dispatch(patientsPageActions.setAgeRangeFilter(ageRangeFilter)),
+  };
 };
 
 // Hooks spécialisés avec memoization
@@ -901,86 +798,115 @@ export const usePatientsPage = (): PatientsPageContextType => {
  * @returns Objet contenant uniquement les propriétés d'état du contexte
  */
 export const usePatientsPageState = () => {
-  const context = usePatientsPage();
-  return useMemo(
-    () => ({
-      patients: context.patients,
-      loading: context.loading,
-      error: context.error,
-      searchText: context.searchText,
-      filterTag: context.filterTag,
-      selectedPatientIds: context.selectedPatientIds,
-      lastUpdated: context.lastUpdated,
-      showControls: context.showControls,
-      showAddPatientBottomSheet: context.showAddPatientBottomSheet,
-      sortBy: context.sortBy,
-      sortOrder: context.sortOrder,
-      genderFilter: context.genderFilter,
-      ageRangeFilter: context.ageRangeFilter,
-    }),
-    [
-      context.patients,
-      context.loading,
-      context.error,
-      context.searchText,
-      context.filterTag,
-      context.selectedPatientIds,
-      context.lastUpdated,
-      context.showControls,
-      context.showAddPatientBottomSheet,
-      context.sortBy,
-      context.sortOrder,
-      context.genderFilter,
-      context.ageRangeFilter,
-    ]
-  );
+  const [state] = useTracked();
+  return state;
 };
 
 /**
  * Hook spécialisé pour accéder uniquement aux actions du contexte PatientsPage.
- * Optimisé avec useMemo pour éviter les re-renders inutiles des composants
- * qui n'ont besoin que des fonctions d'action.
+ * Optimisé avec useCallback pour chaque fonction et useMemo pour l'objet retourné
+ * afin d'éviter les re-renders inutiles des composants qui n'ont besoin que des fonctions d'action.
  *
  * @returns Objet contenant uniquement les fonctions d'action du contexte
  */
 export const usePatientsPageActions = () => {
-  const context = usePatientsPage();
-  return useMemo(
+  const [, dispatch] = useTracked();
+
+  const setPatients = React.useCallback(
+    (patients: PatientDto[]) => dispatch(patientsPageActions.setPatients(patients)),
+    [dispatch]
+  );
+
+  const setLoading = React.useCallback(
+    (loading: boolean) => dispatch(patientsPageActions.setLoading(loading)),
+    [dispatch]
+  );
+
+  const setError = React.useCallback(
+    (error: string | null) => dispatch(patientsPageActions.setError(error)),
+    [dispatch]
+  );
+
+  const setSearchText = React.useCallback(
+    (text: string) => dispatch(patientsPageActions.setSearchText(text)),
+    [dispatch]
+  );
+
+  const setFilterTag = React.useCallback(
+    (tag: PatientFilterByDateRangeTag) => dispatch(patientsPageActions.setFilterTag(tag)),
+    [dispatch]
+  );
+
+  const togglePatientSelection = React.useCallback(
+    (id: string) => dispatch(patientsPageActions.togglePatientSelection(id)),
+    [dispatch]
+  );
+
+  const clearSelection = React.useCallback(
+    () => dispatch(patientsPageActions.clearSelection()),
+    [dispatch]
+  );
+
+  const toggleControlsVisibility = React.useCallback(
+    () => dispatch(patientsPageActions.toggleControlsVisibility()),
+    [dispatch]
+  );
+
+  const toggleAddPatientBottomSheet = React.useCallback(
+    (val?: boolean) => dispatch(patientsPageActions.toggleAddPatientBottomSheet(val)),
+    [dispatch]
+  );
+
+  const setSortBy = React.useCallback(
+    (sortBy: SortBy) => dispatch(patientsPageActions.setSortBy(sortBy)),
+    [dispatch]
+  );
+
+  const setSortOrder = React.useCallback(
+    (sortOrder: SortOrder) => dispatch(patientsPageActions.setSortOrder(sortOrder)),
+    [dispatch]
+  );
+
+  const setGenderFilter = React.useCallback(
+    (genderFilter: GenderFilter) => dispatch(patientsPageActions.setGenderFilter(genderFilter)),
+    [dispatch]
+  );
+
+  const setAgeRangeFilter = React.useCallback(
+    (ageRangeFilter: AgeRangeFilter) => dispatch(patientsPageActions.setAgeRangeFilter(ageRangeFilter)),
+    [dispatch]
+  );
+
+  return React.useMemo(
     () => ({
-      setPatients: context.setPatients,
-      setLoading: context.setLoading,
-      setError: context.setError,
-      setSearchText: context.setSearchText,
-      setFilterTag: context.setFilterTag,
-      setSelectedPatientIds: context.setSelectedPatientIds,
-      togglePatientSelection: context.togglePatientSelection,
-      clearSelection: context.clearSelection,
-      toggleControlsVisibility: context.toggleControlsVisibility,
-      toggleAddPatientBottomSheet: context.toggleAddPatientBottomSheet,
-      clearError: context.clearError,
-      refreshPatients: context.refreshPatients,
-      setSortBy: context.setSortBy,
-      setSortOrder: context.setSortOrder,
-      setGenderFilter: context.setGenderFilter,
-      setAgeRangeFilter: context.setAgeRangeFilter,
+      setPatients,
+      setLoading,
+      setError,
+      setSearchText,
+      setFilterTag,
+      togglePatientSelection,
+      clearSelection,
+      toggleControlsVisibility,
+      toggleAddPatientBottomSheet,
+      setSortBy,
+      setSortOrder,
+      setGenderFilter,
+      setAgeRangeFilter,
     }),
     [
-      context.setPatients,
-      context.setLoading,
-      context.setError,
-      context.setSearchText,
-      context.setFilterTag,
-      context.setSelectedPatientIds,
-      context.togglePatientSelection,
-      context.clearSelection,
-      context.toggleControlsVisibility,
-      context.toggleAddPatientBottomSheet,
-      context.clearError,
-      context.refreshPatients,
-      context.setSortBy,
-      context.setSortOrder,
-      context.setGenderFilter,
-      context.setAgeRangeFilter,
+      setPatients,
+      setLoading,
+      setError,
+      setSearchText,
+      setFilterTag,
+      togglePatientSelection,
+      clearSelection,
+      toggleControlsVisibility,
+      toggleAddPatientBottomSheet,
+      setSortBy,
+      setSortOrder,
+      setGenderFilter,
+      setAgeRangeFilter,
     ]
   );
 };
@@ -993,23 +919,40 @@ export const usePatientsPageActions = () => {
  * @returns Objet contenant uniquement les sélecteurs calculés du contexte
  */
 export const usePatientsPageSelectors = () => {
-  const context = usePatientsPage();
-  return useMemo(
+  const [state] = useTracked();
+
+  const dateRange = React.useMemo(
+    () => getDateRangeFilter(state.filterTag),
+    [state.filterTag]
+  );
+  const filteredPatients = React.useMemo(() => {
+    return calculateFilteredPatients(state);
+  }, [
+    state.patients,
+    state.filterTag,
+    state.searchText,
+    state.genderFilter,
+    state.ageRangeFilter,
+    state.sortBy,
+    state.sortOrder,
+    dateRange,
+  ]);
+
+  const selectedPatients = React.useMemo(() => {
+    return state.patients.filter(patient =>
+      state.selectedPatientIds.includes(String(patient.id))
+    );
+  }, [state.patients, state.selectedPatientIds]);
+
+  return React.useMemo(
     () => ({
-      filteredPatients: context.filteredPatients,
-      selectedPatients: context.selectedPatients,
-      hasPatients: context.hasPatients,
-      patientsCount: context.patientsCount,
-      filteredCount: context.filteredCount,
-      selectedCount: context.selectedCount,
+      filteredPatients,
+      selectedPatients,
+      hasPatients: state.patients.length > 0,
+      patientsCount: state.patients.length,
+      filteredCount: filteredPatients.length,
+      selectedCount: selectedPatients.length,
     }),
-    [
-      context.filteredPatients,
-      context.selectedPatients,
-      context.hasPatients,
-      context.patientsCount,
-      context.filteredCount,
-      context.selectedCount,
-    ]
+    [filteredPatients, selectedPatients, state.patients.length]
   );
 };

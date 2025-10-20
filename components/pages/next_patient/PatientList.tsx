@@ -29,24 +29,33 @@ export const PatientList: React.NamedExoticComponent = memo(() => {
     uiBus.on('patient:list:update', handleUpdate);
     return () => uiBus.off('patient:list:update', handleUpdate);
   }, [refetch]);
-
+// Dans PatientList
+console.log('🔄 PatientList render', { 
+  dataLength: data?.length, 
+  isLoading, 
+  filteredLength: filteredPatients.length 
+});
   // Separate useEffect for loading state
   useEffect(() => {
     setLoading(isLoading);
-  }, [isLoading, setLoading]);
+  }, [isLoading]);
 
   // Separate useEffect for data updates
   useEffect(() => {
-    if (data != undefined) {
+    if (data != undefined && data.length !=0) {
       setPatients(data);
     }
-  }, [data, setPatients]);
+  }, [data]);
 
   return (
     <React.Fragment>
       <VStack className="flex-1 bg-background-primary">
         <PatientListHeader />
-        {loading ? <Loading /> : <PatientListFlashList data={filteredPatients} />}
+        {loading ? (
+          <Loading />
+        ) : ( 
+          <PatientListFlashList data={filteredPatients} />
+        )}
       </VStack>
     </React.Fragment>
   );
@@ -58,6 +67,8 @@ export interface PatientListFlashListProps {
 
 export const PatientListFlashList: React.NamedExoticComponent<PatientListFlashListProps> =
   memo(({ data }) => {
+    // Dans PatientListFlashList
+    console.log('📋 FlatList render', { dataLength: data.length });
     return (
       <FlatList
         className={'px-2 pt-4'}
