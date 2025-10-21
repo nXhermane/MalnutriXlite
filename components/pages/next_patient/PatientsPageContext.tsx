@@ -25,14 +25,7 @@
  * @since 2025
  */
 
-import React, {
-  createContext,
-  useContext,
-  useReducer,
-  useMemo,
-  useCallback,
-  useRef,
-} from 'react';
+import React, { createContext, useReducer, useMemo } from 'react';
 import { PatientDto } from '@/core/patient/application/dtos/PatientDto';
 import { PatientFilterByDateRangeTag } from '@/src/constants/ui/PatientFilterData';
 import { Sex } from '@/core/shared/domain/shared/valueObjects/Gender';
@@ -117,6 +110,7 @@ export interface PatientsPageState {
   showControls: boolean;
   /** Indicateur de visibilité du bottom sheet pour ajouter le patient */
   showAddPatientBottomSheet: boolean;
+  showExtraFilterBottomSheet: boolean;
   /** Critère de tri actuellement sélectionné */
   sortBy: SortBy;
   /** Ordre de tri (ascendant ou descendant) */
@@ -153,6 +147,8 @@ export interface PatientsPageContextType extends PatientsPageState {
   toggleControlsVisibility: () => void;
   /** Basucle de la visibilité du bottom sheets */
   toggleAddPatientBottomSheet: (val?: boolean) => void;
+  /** Basucle de la visibilité du bottom sheets */
+  toggleExtraFilterBottomSheet: (val?: boolean) => void;
   /** Efface l'erreur actuelle */
   clearError: () => void;
   /** Déclenche le rafraîchissement des données patients */
@@ -207,6 +203,7 @@ export enum PatientsPageActionType {
   TOGGLE_CONTROLS_VISIBILITY = 'TOGGLE_CONTROLS_VISIBILITY',
   /** Bascule la visibilité du bottom sheet d'ajout de patient */
   TOGGLE_ADD_PATIENT_MODAL_VISIBILITY = 'TOGGLE_ADD_PATIENT_MODAL_VISIBILITY',
+  TOGGLE_EXTRA_FILTER_MODAL_VISIBILITY = 'TOGGLE_EXTRA_FILTER_MODAL_VISIBILITY',
   /** Efface l'erreur actuelle */
   CLEAR_ERROR = 'CLEAR_ERROR',
   /** Déclenche le rafraîchissement des patients */
@@ -247,6 +244,7 @@ const initialState: PatientsPageState = {
   lastUpdated: null,
   showControls: false,
   showAddPatientBottomSheet: false,
+  showExtraFilterBottomSheet: false,
   sortBy: SortBy.CREATED_AT,
   sortOrder: SortOrder.DESC,
   genderFilter: GenderFilter.ALL,
@@ -334,6 +332,14 @@ function patientsPageReducer(
           action.payload != undefined
             ? action.payload
             : !state.showAddPatientBottomSheet,
+      };
+    case PatientsPageActionType.TOGGLE_EXTRA_FILTER_MODAL_VISIBILITY:
+      return {
+        ...state,
+        showExtraFilterBottomSheet:
+          action.payload != undefined
+            ? action.payload
+            : !state.showExtraFilterBottomSheet,
       };
 
     case PatientsPageActionType.CLEAR_ERROR:
@@ -438,6 +444,10 @@ export const patientsPageActions = {
   /** Crée une action pour basculer la visibilité du bottom sheet d'ajout de patient */
   toggleAddPatientBottomSheet: (val?: boolean) => ({
     type: PatientsPageActionType.TOGGLE_ADD_PATIENT_MODAL_VISIBILITY,
+    payload: val,
+  }),
+  toggleExtraFilterBottomSheet: (val?: boolean) => ({
+    type: PatientsPageActionType.TOGGLE_EXTRA_FILTER_MODAL_VISIBILITY,
     payload: val,
   }),
 
@@ -553,25 +563,6 @@ const fuseOptions = {
   includeScore: true,
 };
 
-/**
- * Vérifie si un patient correspond au texte de recherche fourni.
- * Utilise Fuse.js pour une recherche floue et flexible sur plusieurs champs.
- *
- * @param patient - Le patient à tester
- * @param searchText - Le texte de recherche (vide pour désactiver le filtre)
- * @returns true si le patient correspond ou si aucun texte n'est fourni
- */
-const matchesSearchText = (
-  patient: PatientDto,
-  searchText: string
-): boolean => {
-  if (!searchText.trim()) return true;
-
-  const fuse = new Fuse([patient], fuseOptions);
-  const results = fuse.search(searchText);
-
-  return results.length > 0;
-};
 
 /**
  * Vérifie si un patient correspond au filtre de sexe sélectionné.
@@ -662,53 +653,7 @@ const sortPatients = (
   });
 };
 
-/**
- * Calcule la liste des patients filtrés selon tous les critères actifs
- * Cette fonction est appelée dans le reducer pour maintenir filteredPatients à jour
- *
- * @param state - L'état actuel de la page des patients
- * @returns Un tableau de patients filtrés et triés
- */
-function calculateFilteredPatients(state: PatientsPageState): PatientDto[] {
-  // Récupérer la plage de dates selon le filtre sélectionné
-  const dateRange = getDateRangeFilter(state.filterTag);
-
-  // Appliquer tous les filtres
-  let filtered = state.patients.filter(patient => {
-    // Filtre par date d'enregistrement
-    const matchesDate = matchesDateRange(patient.registrationDate, dateRange);
-    if (!matchesDate) return false;
-
-    // Filtre par recherche textuelle
-    const matchesSearch = matchesSearchText(patient, state.searchText);
-    if (!matchesSearch) return false;
-
-    // Filtre par sexe
-    const matchesGender = matchesGenderFilter(patient, state.genderFilter);
-    if (!matchesGender) return false;
-
-    // Filtre par tranche d'âge
-    const matchesAge = matchesAgeRangeFilter(patient, state.ageRangeFilter);
-    if (!matchesAge) return false;
-
-    return true;
-  });
-
-  // Trier les patients filtrés
-  filtered = sortPatients(filtered, state.sortBy, state.sortOrder);
-
-  return filtered;
-}
-
 // Contexte
-/**
- * Contexte React pour la gestion d'état de la page des patients.
- * Fournit un accès global à l'état et aux actions de gestion des patients
- * dans toute l'arborescence des composants enfants.
- */
-const PatientsPageContext = createContext<PatientsPageContextType | undefined>(
-  undefined
-);
 
 // Provider
 /**
@@ -723,7 +668,7 @@ export interface PatientsPageProviderProps {
 const { Provider: TrackedProvider, useTracked } = createContainer(() => {
   const [state, dispatch] = useReducer(patientsPageReducer, initialState);
   const fuseInstance = useMemo(() => {
-    return new Fuse(state.patients, fuseOptions)
+    return new Fuse(state.patients, fuseOptions);
   }, [state.patients]);
   return [{ state, fuseInstance }, dispatch] as const;
 });
@@ -780,6 +725,8 @@ export const usePatientsPage = () => {
       dispatch(patientsPageActions.toggleControlsVisibility()),
     toggleAddPatientBottomSheet: (val?: boolean) =>
       dispatch(patientsPageActions.toggleAddPatientBottomSheet(val)),
+    toggleExtraFilterBottomSheet: (val?: boolean) =>
+      dispatch(patientsPageActions.toggleExtraFilterBottomSheet(val)),
     setSortBy: (sortBy: SortBy) =>
       dispatch(patientsPageActions.setSortBy(sortBy)),
     setSortOrder: (sortOrder: SortOrder) =>
@@ -861,6 +808,11 @@ export const usePatientsPageActions = () => {
       dispatch(patientsPageActions.toggleAddPatientBottomSheet(val)),
     [dispatch]
   );
+  const toggleExtraFilterBottomSheet = React.useCallback(
+    (val?: boolean) =>
+      dispatch(patientsPageActions.toggleExtraFilterBottomSheet(val)),
+    [dispatch]
+  );
 
   const setSortBy = React.useCallback(
     (sortBy: SortBy) => dispatch(patientsPageActions.setSortBy(sortBy)),
@@ -896,6 +848,7 @@ export const usePatientsPageActions = () => {
       clearSelection,
       toggleControlsVisibility,
       toggleAddPatientBottomSheet,
+      toggleExtraFilterBottomSheet,
       setSortBy,
       setSortOrder,
       setGenderFilter,
@@ -928,43 +881,40 @@ export const usePatientsPageActions = () => {
  */
 export const usePatientsPageSelectors = () => {
   const [{ state, fuseInstance }] = useTracked();
-  const {setLoading} = usePatientsPageActions()
-  const dateRange = React.useMemo(
+  usePatientsPageActions();
+  const dateRange = useMemo(
     () => getDateRangeFilter(state.filterTag),
     [state.filterTag]
   );
   const filteredPatients = React.useMemo(() => {
     let filtered: PatientDto[];
-    if(state.searchText.trim() != '') {
-      filtered =   fuseInstance.search(state.searchText).map(r => r.item)
-    }else {
+    if (state.searchText.trim() != '') {
+      filtered = fuseInstance.search(state.searchText).map(r => r.item);
+    } else {
       filtered = state.patients;
     }
 
-   filtered.filter(p => {
-    // Filtre par date d'enregistrement
-    const matchesDate = matchesDateRange(p.registrationDate, dateRange);
-    if (!matchesDate) return false;
-
-    // Filtre par sexe
-    const matchesGender = matchesGenderFilter(p, state.genderFilter);
-    if (!matchesGender) return false;
-    // Filtre par tranche d'âge
-    const matchesAge = matchesAgeRangeFilter(p, state.ageRangeFilter);
-    if (!matchesAge) return false;
-    return true;
-    })
-    filtered =  sortPatients(filtered,state.sortBy,state.sortOrder)
-    return filtered
+    filtered = filtered.filter(p => {
+      // Filtre par date d'enregistrement
+      const matchesDate = matchesDateRange(p.registrationDate, dateRange);
+      if (!matchesDate) return false;
+      // Filtre par sexe
+      const matchesGender = matchesGenderFilter(p, state.genderFilter);
+      if (!matchesGender) return false;
+      // Filtre par tranche d'âge
+      const matchesAge = matchesAgeRangeFilter(p, state.ageRangeFilter);
+      if (!matchesAge) return false;
+      return true;
+    });
+    return sortPatients(filtered, state.sortBy, state.sortOrder);
   }, [
     fuseInstance,
-    state.filterTag,
+    dateRange,
     state.searchText,
     state.genderFilter,
     state.ageRangeFilter,
     state.sortBy,
     state.sortOrder,
-    dateRange,
   ]);
 
   const selectedPatients = React.useMemo(() => {

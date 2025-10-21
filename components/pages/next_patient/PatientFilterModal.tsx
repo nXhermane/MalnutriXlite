@@ -10,25 +10,30 @@ import {
 import { BottomSheetModal } from '@/components/custom';
 import { BottomSheetScrollView } from '@gorhom/bottom-sheet';
 import { VStack } from '@/components/ui/vstack';
-import { PatientFilterByDateRangeTag } from '@/src/constants/ui';
 import { Text } from '@/components/ui/text';
 import { HStack } from '@/components/ui/hstack';
 import { Pressable } from '@/components/ui/pressable';
 import { Icon } from '@/components/ui/icon';
-import { X, RotateCcw, Check } from 'lucide-react-native';
+import { X } from 'lucide-react-native';
 import { Center } from '@/components/ui/center';
 import { Button, ButtonText } from '@/components/ui/button';
 
 export const PatientFilterModal: React.NamedExoticComponent = memo(() => {
-  const [isVisible, setVisible] = useState<boolean>(false);
-  const { filterTag, ageRangeFilter, genderFilter, sortOrder, sortBy } =
-    usePatientsPageState();
+  const {
+    filterTag,
+    ageRangeFilter,
+    genderFilter,
+    sortOrder,
+    sortBy,
+    showExtraFilterBottomSheet,
+  } = usePatientsPageState();
   const {
     setAgeRangeFilter,
     setGenderFilter,
     setSortOrder,
     setSortBy,
     setFilterTag,
+    toggleExtraFilterBottomSheet,
   } = usePatientsPageActions();
 
   // État temporaire pour les filtres en cours de modification
@@ -40,19 +45,14 @@ export const PatientFilterModal: React.NamedExoticComponent = memo(() => {
   });
 
   useEffect(() => {
-    if (filterTag === PatientFilterByDateRangeTag.EXTRA_FILTER) {
-      setVisible(true);
-      // Initialiser l'état temporaire avec les valeurs actuelles du contexte
-      setTempFilters({
-        ageRangeFilter,
-        genderFilter,
-        sortOrder,
-        sortBy,
-      });
-    } else {
-      setVisible(false);
-    }
-  }, [filterTag]);
+    // Initialiser l'état temporaire avec les valeurs actuelles du contexte
+    setTempFilters({
+      ageRangeFilter,
+      genderFilter,
+      sortOrder,
+      sortBy,
+    });
+  }, []);
 
   // Fonction pour vérifier si des changements ont été apportés
   const hasChanges = () => {
@@ -79,15 +79,15 @@ export const PatientFilterModal: React.NamedExoticComponent = memo(() => {
     setGenderFilter(tempFilters.genderFilter);
     setSortOrder(tempFilters.sortOrder);
     setSortBy(tempFilters.sortBy);
-    setVisible(false);
+    toggleExtraFilterBottomSheet(false);
   };
 
   return (
     <React.Fragment>
       <BottomSheetModal
-        isVisible={isVisible}
+        isVisible={showExtraFilterBottomSheet}
         onClose={() => {
-          setVisible(false);
+          toggleExtraFilterBottomSheet(false);
         }}
         snapPoints={['85%']}
       >
@@ -102,7 +102,7 @@ export const PatientFilterModal: React.NamedExoticComponent = memo(() => {
               </Text>
               <Pressable
                 onPress={() => {
-                  setVisible(false);
+                  toggleExtraFilterBottomSheet(false);
                 }}
               >
                 <Icon as={X} size={'md'} className="text-typography-primary" />
@@ -272,20 +272,18 @@ export const PatientFilterModal: React.NamedExoticComponent = memo(() => {
                   onPress={handleApplyFilters}
                   disabled={!hasChanges()}
                 >
-                  <Icon as={Check} size="sm" className="text-white" />
-                  <ButtonText>Appliquer</ButtonText>
+                  <ButtonText className="font-h4 font-medium text-white data-[active=true]:text-primary-c_light">
+                    Appliquer
+                  </ButtonText>
                 </Button>
                 <Button
                   variant="outline"
                   className="h-v-10 flex-1 rounded-xl"
                   onPress={handleResetAll}
                 >
-                  <Icon
-                    as={RotateCcw}
-                    size="sm"
-                    className="text-typography-primary"
-                  />
-                  <ButtonText>Réinitialiser</ButtonText>
+                  <ButtonText className="font-h4 font-medium text-typography-primary data-[active=true]:text-primary-c_light">
+                    Réinitialiser
+                  </ButtonText>
                 </Button>
               </VStack>
               {hasChanges() && (

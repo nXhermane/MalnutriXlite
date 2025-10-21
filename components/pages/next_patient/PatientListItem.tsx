@@ -1,6 +1,5 @@
 import {
   CardPressEffect,
-  FadeInCardX,
   FadeInCardY,
 } from '@/components/custom/motion';
 import {
@@ -57,10 +56,7 @@ export const PatientListItem: React.NamedExoticComponent<PatientListItemProps> =
     );
     const {
       data: diagnostic,
-      error,
-      onError,
       onLoading,
-      refresh,
     } = usePatientNutritionalDiagnostic(data.id);
     useEffect(() => {
       if (diagnostic != undefined && diagnostic.result) {
@@ -98,7 +94,10 @@ export const PatientListItem: React.NamedExoticComponent<PatientListItemProps> =
                 togglePatientSelection(data.id.toString());
               } else {
                 router.push({
-                  pathname: '/(patientdetail)',
+                  pathname: '/[patientdetail]',
+                  params: {
+                    patientdetail: data.id
+                  }
                 });
               }
             }}
@@ -107,7 +106,7 @@ export const PatientListItem: React.NamedExoticComponent<PatientListItemProps> =
             onPressOut={() => setPressed(false)}
           >
             <HStack
-              className={`elevation-sm h-v-14 items-center justify-between rounded-lg bg-background-secondary ${isSelected ? 'border-[1px] border-primary-c bg-primary-c dark:bg-primary-c/70' : 'border-0'} px-2 py-2`}
+              className={`elevation-sm h-v-14 items-center justify-between rounded-xl bg-background-secondary ${isSelected ? 'border-[1px] border-primary-c bg-primary-c dark:bg-primary-c/70' : 'border-0'} px-2 py-2`}
             >
               <HStack className="items-center gap-2">
                 <Avatar className="h-10 w-10 rounded-full bg-primary-c_light">

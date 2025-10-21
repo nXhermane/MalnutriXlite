@@ -75,7 +75,7 @@ export const PatientSelectionAction: React.NamedExoticComponent = memo(() => {
           type: 'timing',
           delay: 300,
         }}
-        className={'bsolute bottom-0 h-v-14 w-full bg-background-secondary'}
+        className={'bottom-0 h-v-14 w-full bg-background-secondary rounded-s-xl elevation-2xl'}
       >
         <VStack className="w-full flex-1">
           <HStack className="flex-1 items-center justify-between px-4 py-3">
@@ -137,8 +137,8 @@ const ActionBtn: React.FC<ActionBtnProps> = ({
         onPress={onPress}
         disabled={isLoading}
       >
-        <ButtonIcon as={LucideIcon} className="h-3 w-3" />
-        <ButtonText className="py-0 font-h4 text-xs font-medium">
+        <ButtonIcon as={LucideIcon} className="h-3 w-3 text-white" />
+        <ButtonText className="py-0 font-h4 text-xs font-medium text-white">
           {isLoading ? 'Chargement...' : label}
         </ButtonText>
       </Button>

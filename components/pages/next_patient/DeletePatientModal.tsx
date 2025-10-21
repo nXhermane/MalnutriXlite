@@ -52,7 +52,7 @@ export const DeletePatientModal: React.NamedExoticComponent<DeletePatientModalPr
             </HStack>
             <VStack>
               <HStack className="px-4 py-2">
-                <Text className="text-body text-sm font-normal">
+                <Text className="text-body text-sm font-normal text-typography-primary_light">
                   Vous êtes sur le point de supprimer définitivement{' '}
                   {`${selectedPatientIds.length} patient${selectedPatientIds.length > 1 ? 's' : ''}`}
                 </Text>

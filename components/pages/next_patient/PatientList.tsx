@@ -23,24 +23,16 @@ export const PatientList: React.NamedExoticComponent = memo(() => {
   const { loading } = usePatientsPageState();
   const { data, error, isLoading, refetch } = usePatients();
 
-  // Separate useEffect for uiBus to avoid re-registering on every data change
   useEffect(() => {
     const handleUpdate = async () => refetch({ cancelRefetch: false });
     uiBus.on('patient:list:update', handleUpdate);
     return () => uiBus.off('patient:list:update', handleUpdate);
   }, [refetch]);
-  // Dans PatientList
-  console.log('🔄 PatientList render', {
-    dataLength: data?.length,
-    isLoading,
-    filteredLength: filteredPatients.length,
-  });
-  // Separate useEffect for loading state
+
   useEffect(() => {
     setLoading(isLoading);
   }, [isLoading]);
 
-  // Separate useEffect for data updates
   useEffect(() => {
     if (data != undefined && data.length != 0) {
       setPatients(data);

@@ -18,7 +18,7 @@ import { Filter, ParkingSquare } from 'lucide-react-native';
 export interface PatientControlsProps {}
 export const PatientControls: React.NamedExoticComponent<PatientControlsProps> =
   memo<PatientControlsProps>(({}) => {
-    const { setSearchText, setFilterTag } = usePatientsPageActions();
+    const { setSearchText, setFilterTag,toggleExtraFilterBottomSheet } = usePatientsPageActions();
     const { showControls, searchText, filterTag } = usePatientsPageState();
     return (
       <React.Fragment>
@@ -39,13 +39,13 @@ export const PatientControls: React.NamedExoticComponent<PatientControlsProps> =
               data={PatientFilterItems}
               value={filterTag}
               onChange={setFilterTag}
-              rightComponent={() => {
+              leftComponent={() => {
                 return (
                   <React.Fragment>
                     <Pressable
-                      className="mr-4 rounded-full border-[0.5px] border-primary-c_light px-4 py-v-1"
+                      className="ml-4 rounded-full border-[0.5px] border-primary-c_light px-4 py-v-1"
                       onPress={() => {
-                        setFilterTag(PatientFilterByDateRangeTag.EXTRA_FILTER);
+                        toggleExtraFilterBottomSheet()
                       }}
                     >
                       <HStack className="items-center gap-1">
