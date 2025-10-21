@@ -41,9 +41,6 @@ export const ClinicalEvaluationPanel: React.FC<
     toggleField,
     resetToDefault,
     clearAll,
-    isLoading: selectorLoading,
-    error: selectorError,
-    totalSelected,
   } = useClinicalFieldSelector();
 
   const [showSelectionModal, setShowSelectionModal] = useState<boolean>(false);
@@ -62,12 +59,12 @@ export const ClinicalEvaluationPanel: React.FC<
   const dispatch = useDispatch();
 
   // Filtrage par code au lieu d'ID
-  const { formSchema } = useDataFieldForm(
+  const { formSchema,zodValidation} = useDataFieldForm(
     data.filter(field => selectedFields.includes(field.code)),
     { withGeneralInfo: true }
   );
 
-  const { formRef, handleSubmit, onError, onSubmit, onSucess, reset } = useForm(
+  const { formRef, handleSubmit, onError, onSubmit, onSucess } = useForm(
     {
       submitFn: async formData => {
         const { age, sex, ...fieldData } = formData;
@@ -131,7 +128,6 @@ export const ClinicalEvaluationPanel: React.FC<
       clinicalInterpretationResults,
     ]
   );
-
   if (onLoading || loadingError)
     return (
       <Loading
@@ -217,11 +213,12 @@ export const ClinicalEvaluationPanel: React.FC<
             scrollEnabled={false}
           >
             <DynamicFormGenerator
-              schema={formSchema.schema}
-              zodSchema={formSchema.zod as any}
+              schema={formSchema}
+              zodSchema={zodValidation}
               ref={formRef}
               className="p-0 px-0"
               onChange={() => {}}
+
             />
           </ScrollView>
         </VStack>

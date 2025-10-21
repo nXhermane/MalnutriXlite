@@ -23,7 +23,7 @@ export const ToolForm: React.NamedExoticComponent<ToolFormProps> =
   memo<ToolFormProps>(({ formRef, initialState, schema, title, zodSchema }) => {
     return (
       <React.Fragment>
-        <VStack className="m-4 rounded-xl bg-background-secondary px-3 py-3">
+        <VStack className="m-4 rounded-xl bg-background-primary">
           {title && (
             <HStack className="items-center justify-between w-full">
               <Text className="font-h4 text-base font-medium text-center w-full text-typography-primary">

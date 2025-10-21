@@ -1,5 +1,4 @@
-import { Loading } from "@/components/custom";
-import { BottomSheetDragIndicator } from "@/components/ui/bottomsheet";
+import { BottomSheetModal, Loading } from "@/components/custom";
 import { HStack } from "@/components/ui/hstack";
 import { VStack } from "@/components/ui/vstack";
 import { Text } from "@/components/ui/text";
@@ -7,14 +6,7 @@ import {
   MilkDto,
   NutritionalProductDosageDto,
 } from "@/core/nutrition_care/application/dtos/next";
-import { useUI } from "@/src/context";
-import {
-  BottomSheetBackdrop,
-  BottomSheetModal,
-  BottomSheetScrollView,
-} from "@gorhom/bottom-sheet";
-import React, { memo, useRef, useState } from "react";
-import colors from "tailwindcss/colors";
+import React, { memo, useState } from "react";
 import { Divider } from "@/components/ui/divider";
 import {
   Table,
@@ -30,6 +22,7 @@ import { Box } from "@/components/ui/box";
 import { Button, ButtonIcon } from "@/components/ui/button";
 import { Save } from "lucide-react-native";
 import { Alert } from "react-native";
+import { BottomSheetScrollView } from "@gorhom/bottom-sheet";
 
 export interface NutritionalProductDosageResultModalProps {
   data?: NutritionalProductDosageDto;
@@ -45,22 +38,15 @@ export interface NutritionalProductDosageResultProps {
 export const NutritionalProductDosageResultModal: React.NamedExoticComponent<NutritionalProductDosageResultModalProps> =
   memo<NutritionalProductDosageResultModalProps>(
     ({ data, isVisible, onClose, onSave, title }) => {
-      const { colorMode } = useUI();
-      const bottomSheetModalRef = useRef<BottomSheetModal>(null);
+   
       const [isSaved, setIsSaved] = useState<boolean>(false);
 
-      React.useEffect(() => {
-        if (isVisible) {
-          bottomSheetModalRef.current?.present();
-        } else {
-          bottomSheetModalRef.current?.close();
-        }
-      }, [isVisible]);
 
       return (
         <React.Fragment>
           <BottomSheetModal
-            onDismiss={() => {
+          isVisible={isVisible}
+            onClose={() => {
               if (onSave && !isSaved) {
                 Alert.alert(
                   "Attention!",
@@ -83,15 +69,9 @@ export const NutritionalProductDosageResultModal: React.NamedExoticComponent<Nut
                 );
               } else onClose();
             }}
-            ref={bottomSheetModalRef}
+        
             snapPoints={["50%", "70%", "85%"]}
-            handleIndicatorStyle={{
-              backgroundColor:
-                colorMode === "light" ? colors.gray["300"] : colors.gray["500"],
-            }}
-            handleComponent={(props) => (
-              <BottomSheetDragIndicator {...props}>
-                {onSave && (
+           customComponentOnHandler= {onSave && (
                   <Button
                     className="absolute right-4 -top-4 rounded-full bg-primary-c_light p-3"
                     onPress={() => {
@@ -102,28 +82,7 @@ export const NutritionalProductDosageResultModal: React.NamedExoticComponent<Nut
                     <ButtonIcon as={Save} className="text-white" />
                   </Button>
                 )}
-              </BottomSheetDragIndicator>
-            )}
-            backgroundComponent={(props) => {
-              return (
-                <VStack
-                  {...props}
-                  className="rounded-3xl bg-background-secondary"
-                />
-              );
-            }}
-            backdropComponent={(props) => (
-              <BottomSheetBackdrop
-                {...props}
-                opacity={0.5}
-                appearsOnIndex={0}
-                disappearsOnIndex={-1}
-              />
-            )}
-            enableDynamicSizing={false}
-            enableContentPanningGesture={false}
-            detached={false}
-            bottomInset={0}
+       
           >
             <BottomSheetScrollView showsVerticalScrollIndicator={false}>
               <NutritionalProductDosageResult data={data} />

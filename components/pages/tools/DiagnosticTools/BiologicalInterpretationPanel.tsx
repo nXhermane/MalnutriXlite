@@ -3,13 +3,11 @@ import {
   DynamicFormGenerator,
   FakeBlur,
   FormButton,
-  FormHandler,
 } from '@/components/custom';
 import { Badge, BadgeText } from '@/components/ui/badge';
 import {
   Button,
   ButtonIcon,
-  ButtonSpinner,
   ButtonText,
 } from '@/components/ui/button';
 import { Heading } from '@/components/ui/heading';
@@ -30,14 +28,11 @@ import {
   useForm,
 } from '@/src/hooks';
 import {
-  Check,
-  Microscope,
   Plus,
   RotateCcw,
   Trash2,
-  X,
 } from 'lucide-react-native';
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ScrollView } from 'react-native';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import { BiologicalInterpretationBiomakerSelectorModal } from './BiologicalInterpretationBiomakerSelectorModal';

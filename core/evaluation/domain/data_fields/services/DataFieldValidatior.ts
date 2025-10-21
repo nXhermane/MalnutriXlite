@@ -78,7 +78,7 @@ export class DataFieldValidationService
             const dataValue: any = data.getValue();
             const isQuantityValue =
               typeof dataValue == "object" &&
-              "data" in dataValue &&
+              "value" in dataValue &&
               "unit" in dataValue;
             const haveValidUnit = findedRefs
               .getUnits()!

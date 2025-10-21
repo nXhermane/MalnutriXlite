@@ -1,14 +1,15 @@
-import { FormHandler } from "@/components/custom/DynamicFormGenerator";
-import { useWizardStep } from "@/components/custom/Wizard";
-import { VStack } from "@/components/ui/vstack";
-import React, { useEffect, useRef, useState } from "react";
-import { AnthropometricCalcualtorForm } from "../AnthropometicCalculatorForm";
+import { FormHandler } from '@/components/custom/DynamicFormGenerator';
+import { useWizardStep } from '@/components/custom/Wizard';
+import { VStack } from '@/components/ui/vstack';
+import React, { useEffect, useRef, useState } from 'react';
+import { AnthropometricCalcualtorForm } from '../AnthropometicCalculatorForm';
 import {
   AnthropometricCalculatorFormSchema,
   AnthropometricCalculatorFormZodSchema,
-} from "@/src/constants/ui";
-import { DiagnosticIntroModal } from "./DiagnosticIntroModal";
-import AsyncStorage from "@react-native-async-storage/async-storage";
+} from '@/src/constants/ui';
+import { DiagnosticIntroModal } from './DiagnosticIntroModal';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { AnthroSystemCodes } from '@/core/constants';
 
 export interface NextGlobalAnthropometricStepProps {}
 
@@ -25,13 +26,13 @@ export const NextGlobalAnthropometricStep: React.FC<
     const checkIntroModal = async () => {
       try {
         const dontShow = await AsyncStorage.getItem(
-          "next_global_anthropometric_intro_shown"
+          'next_global_anthropometric_intro_shown'
         );
         if (!dontShow) {
           setShowIntroModal(true);
         }
       } catch (error) {
-        console.error("Error checking intro modal preference:", error);
+        console.error('Error checking intro modal preference:', error);
       }
     };
     checkIntroModal();
@@ -41,9 +42,12 @@ export const NextGlobalAnthropometricStep: React.FC<
     setShowIntroModal(false);
     if (dontShowAgain) {
       try {
-        await AsyncStorage.setItem("next_global_anthropometric_intro_shown", "true");
+        await AsyncStorage.setItem(
+          'next_global_anthropometric_intro_shown',
+          'true'
+        );
       } catch (error) {
-        console.error("Error saving intro modal preference:", error);
+        console.error('Error saving intro modal preference:', error);
       }
     }
   };
@@ -54,12 +58,17 @@ export const NextGlobalAnthropometricStep: React.FC<
       setData(null);
       const data = await formRef.current?.submit();
       if (data) {
-        const { sex, age_in_month, age_in_day,birthday, ...anthropometricProps } = data;
+        const { sex, age, ...anthropometricProps } = data;
         const anthropometricMeasures = Object.values(
           anthropometricProps
         ).filter(value => !!value);
         const request = {
-          context: { age_in_day, age_in_month, sex },
+          context: {
+            [AnthroSystemCodes.AGE_IN_DAY]: age[AnthroSystemCodes.AGE_IN_DAY],
+            [AnthroSystemCodes.AGE_IN_MONTH]:
+              age[AnthroSystemCodes.AGE_IN_MONTH],
+            sex,
+          },
           anthropometricData: { anthropometricMeasures },
         };
         setData({
@@ -68,7 +77,7 @@ export const NextGlobalAnthropometricStep: React.FC<
         });
       } else {
         e.preventDefault();
-        setError("Erreur de validation de donnée");
+        setError('Erreur de validation de donnée');
       }
     });
   }, [formRef]);

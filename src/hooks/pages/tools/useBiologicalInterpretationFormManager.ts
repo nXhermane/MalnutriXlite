@@ -4,8 +4,6 @@ import { BiochemicalReferenceDto } from "@/core/evaluation";
 import {
   AgeField,
   AgeZodSchema,
-  BirthDateField,
-  BirthDateToTodayZodSchema,
   SexField,
   SexZodSchema,
   validateWithSchemaPipeline,

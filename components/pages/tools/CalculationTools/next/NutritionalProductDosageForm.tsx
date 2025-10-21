@@ -24,7 +24,7 @@ export const NutritionalProductDosageForm: React.NamedExoticComponent<Nutritiona
     ({ formRef, initialState, schema, title, zodSchema }) => {
       return (
         <React.Fragment>
-          <VStack className="m-4 gap-4 rounded-xl bg-background-secondary px-3 py-3">
+          <VStack className="m-4 gap-4 rounded-xl bg-background-primary">
             {title && (
               <HStack className="items-center justify-between">
                 <Heading className="font-h4 text-base font-medium text-typography-primary">

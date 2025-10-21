@@ -113,7 +113,7 @@ export const MedicineDosagePanel: React.NamedExoticComponent = memo(() => {
 
   return (
     <React.Fragment>
-      <VStack className="flex-1 h-full w-full bg-background-secondary">
+      <VStack className="flex-1 h-full w-full bg-background-primary">
         <ToolForm
           formRef={formRef}
           schema={data.schema}
@@ -122,7 +122,7 @@ export const MedicineDosagePanel: React.NamedExoticComponent = memo(() => {
         />
       </VStack>
       <HStack className="absolute bottom-0 w-full overflow-hidden rounded-xl">
-        <FakeBlur className="w-full px-8 py-4">
+        <FakeBlur className="w-full px-4 py-4">
           <FormButton
             handleSubmit={handleSubmit}
             onError={onError}
