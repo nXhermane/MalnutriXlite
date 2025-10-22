@@ -7,7 +7,7 @@ import {
 import { HStack } from '@/components/ui/hstack';
 import { VStack } from '@/components/ui/vstack';
 import { Text } from '@/components/ui/text';
-import React, { memo } from 'react';
+import React, { memo, useState } from 'react';
 import { Pressable } from '@/components/ui/pressable';
 import { Icon } from '@/components/ui/icon';
 import { X } from 'lucide-react-native';
@@ -19,6 +19,13 @@ import {
 import { BottomSheetScrollView } from '@gorhom/bottom-sheet';
 import { useForm } from '@/src/hooks';
 import { usePediatricApp } from '@/adapter';
+import {
+  AnthroSystemCodes,
+  CLINICAL_SIGNS,
+  OBSERVATIONS,
+} from '@/core/constants';
+import { NutritionalAssessmentResultDto } from '@/core/evaluation';
+import { QuickDiagnosticResultModal } from './QuickDiagnosticResultModal';
 
 export interface QuickDiagnosticModalProps {
   isVisible: boolean;
@@ -27,11 +34,52 @@ export interface QuickDiagnosticModalProps {
 
 export const QuickDiagnosticModal: React.NamedExoticComponent<QuickDiagnosticModalProps> =
   memo(({ isVisible, onClose }) => {
-    const {evaluationServices: {nutritionalDiagnostic}} = usePediatricApp()
+    const {
+      evaluationServices: { nutritionalDiagnostic },
+    } = usePediatricApp();
+    const [diagnosticResult, setDiagnosticResult] =
+      useState<NutritionalAssessmentResultDto | null>(null);
     const { formRef, handleSubmit, onError, onSubmit, onSucess, reset } =
       useForm({
-        submitFn: async (data) => {
-            console.log(data)
+        submitFn: async data => {
+          const entries = Object.entries(data).filter(
+            ([, val]) => val !== undefined
+          );
+          const anthroData = entries
+            .filter(([key]) =>
+              [
+                AnthroSystemCodes.WEIGHT,
+                AnthroSystemCodes.LENGTH,
+                AnthroSystemCodes.HEIGHT,
+                AnthroSystemCodes.HEAD_CIRCUMFERENCE,
+                AnthroSystemCodes.SSF,
+                AnthroSystemCodes.MUAC,
+                AnthroSystemCodes.TSF,
+              ].includes(key as AnthroSystemCodes)
+            )
+            .map(([, val]) => val);
+          const dataFields = [
+            {
+              code: OBSERVATIONS.EDEMA_PRESENCE,
+              value: data[CLINICAL_SIGNS.EDEMA] === 'no' ? false : true,
+            },
+          ];
+          const context = {
+            [AnthroSystemCodes.AGE_IN_DAY]:
+              data.age[AnthroSystemCodes.AGE_IN_DAY],
+            [AnthroSystemCodes.AGE_IN_MONTH]:
+              data.age[AnthroSystemCodes.AGE_IN_MONTH],
+            [AnthroSystemCodes.SEX]: data[AnthroSystemCodes.SEX],
+          };
+          const result =
+            await nutritionalDiagnostic.makeNextIndependentDiagnostic({
+              anthropometric: { anthropometricMeasures: anthroData as any },
+              clinical: dataFields,
+              biological: [],
+              context,
+            });
+          if ('content' in result) throw new Error(JSON.parse(result.content));
+          setDiagnosticResult(result.data);
         },
       });
     return (
@@ -79,6 +127,11 @@ export const QuickDiagnosticModal: React.NamedExoticComponent<QuickDiagnosticMod
             </KeyboardAwareScrollView>
           </VStack>
         </BottomSheetModal>
+        <QuickDiagnosticResultModal
+          isVisible={diagnosticResult !== null}
+          onClose={() => setDiagnosticResult(null)}
+          data={diagnosticResult!}
+        />
       </React.Fragment>
     );
   });

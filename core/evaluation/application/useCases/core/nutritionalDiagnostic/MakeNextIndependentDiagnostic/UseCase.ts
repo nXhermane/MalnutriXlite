@@ -31,8 +31,7 @@ import { DATA_FIELD_CODE_TYPE, AnthroSystemCodes } from "@/core/constants";
 
 export class MakeNextIndependentDiagnosticUseCase
   implements
-    UseCase<MakeNextIndependentDiagnosticRequest, MakeNextIndependentDiagnosticResponse>
-{
+  UseCase<MakeNextIndependentDiagnosticRequest, MakeNextIndependentDiagnosticResponse> {
   constructor(
     private readonly nextNutritionalAssessmentService: INextNutritionalAssessmentService,
     private readonly dataFieldValidationService: IDataFieldValidatationService,
@@ -41,7 +40,7 @@ export class MakeNextIndependentDiagnosticUseCase
       NextNutritionalAssessmentResult,
       NutritionalAssessmentResultDto
     >
-  ) {}
+  ) { }
 
   async execute(
     request: MakeNextIndependentDiagnosticRequest
@@ -91,13 +90,13 @@ export class MakeNextIndependentDiagnosticUseCase
   ): Promise<Result<NextClinicalDomain.ClinicalData[]>> {
     const dataFieldResponseRes = this.createDataFieldResponses(request.clinical);
     if (dataFieldResponseRes.isFailure) {
-      return Result.fail(formatError(dataFieldResponseRes,MakeNextIndependentDiagnosticUseCase.name));
+      return Result.fail(formatError(dataFieldResponseRes, MakeNextIndependentDiagnosticUseCase.name));
     }
     const dataFieldValidationResult = await this.validateDataFieldResponses(
       dataFieldResponseRes.val
     );
     if (dataFieldValidationResult.isFailure) {
-      return Result.fail(formatError(dataFieldValidationResult,MakeNextIndependentDiagnosticUseCase.name));
+      return Result.fail(formatError(dataFieldValidationResult, MakeNextIndependentDiagnosticUseCase.name));
     }
     const fieldObj = dataFieldResponseRes.val.reduce((acc: any, current) => {
       acc[current.getCode()] = current.getValue();
@@ -108,7 +107,7 @@ export class MakeNextIndependentDiagnosticUseCase
     for (const ref of clinicalRefs) {
       const neededDataFields = ref.getNeededDataFields();
       if (
-        neededDataFields.every(field => fieldObj[field.code] != undefined)
+        neededDataFields.every(field => fieldObj[field.code] != undefined || (fieldObj[field.code] === undefined && !field.required))
       ) {
         clinicalDataRes.push(
           NextClinicalDomain.ClinicalData.create({
@@ -116,7 +115,8 @@ export class MakeNextIndependentDiagnosticUseCase
             data: neededDataFields.reduce<
               Record<DATA_FIELD_CODE_TYPE, DataFieldResponseValue>
             >((acc, current) => {
-              acc[current.code] = fieldObj[current.code];
+              if(fieldObj[current.code] ===undefined) return acc;
+              acc[current.code] = fieldObj[current.code]
               return acc;
             }, {} as any),
           })
