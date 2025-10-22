@@ -8,3 +8,4 @@ export * from "./NextGlobalDiagnosticHistory";
 export * from "./NextGlobalDiagnosticHistoryItem";
 export * from "./NextGlobalDiagnosticSavedLabelModal";
 export * from "./NextGlobalDiagnosticResultModal";
+export * from "./QuickDiagnostic";

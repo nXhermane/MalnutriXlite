@@ -11,6 +11,7 @@ import { clinicalEvaluationResultReducer } from "./clinicalEvaluationResultStore
 import { biologicalInterpretationResultReducer } from "./biologicalInterpretationResultStore";
 import { nextGlobalDiagnosticResultReducer } from "./nextGlobalDiagnosticResultStore";
 import { appetiteTestResultReducer } from "./appetiteTestResultStore";
+import { patientUiInteractionsReducer } from "./patientUiInteraction";
 const persistConfig = {
   key: "root",
   storage: AsyncStorage,
@@ -27,6 +28,7 @@ export const rootReducer = combineReducers({
   biologicalInterpretationResultReducer,
   nextGlobalDiagnosticResultReducer,
   appetiteTestResultReducer,
+  patientUiInteractionsReducer
 });
 const persistedReducer = persistReducer(persistConfig, rootReducer);
 

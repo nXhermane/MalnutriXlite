@@ -9,12 +9,16 @@ import { Loading } from "@/components/custom/Loading";
 import { NextGlobalDiagnosticHistory } from "./NextGlobalDiagnosticHistory";
 import { TabBarItem } from "@/components/pages/shared/TopTabBarItem";
 import { router } from "expo-router";
+import { NextGlobalAnthropometricStep } from "./NextGlobalAnthropometricStep";
+import { NextGlobalBiologicalStep } from "./NextGlobalBiologicalStep";
+import { NextGlobalClinicalStep } from "./NextGlobalClinicalStep";
+import { NextGlobalResult } from "./NextGlobalResult";
 
 // Lazy loading des steps pour améliorer les performances
-const NextGlobalAnthropometricStep = lazy(() => import("./NextGlobalAnthropometricStep").then(module => ({ default: module.NextGlobalAnthropometricStep })));
-const NextGlobalClinicalStep = lazy(() => import("./NextGlobalClinicalStep").then(module => ({ default: module.NextGlobalClinicalStep })));
-const NextGlobalBiologicalStep = lazy(() => import("./NextGlobalBiologicalStep").then(module => ({ default: module.NextGlobalBiologicalStep })));
-const NextGlobalResult = lazy(() => import("./NextGlobalResult").then(module => ({ default: module.NextGlobalResult })));
+// const NextGlobalAnthropometricStep = lazy(() => import("./NextGlobalAnthropometricStep").then(module => ({ default: module.NextGlobalAnthropometricStep })));
+// const NextGlobalClinicalStep = lazy(() => import("./NextGlobalClinicalStep").then(module => ({ default: module.NextGlobalClinicalStep })));
+// const NextGlobalBiologicalStep = lazy(() => import("./NextGlobalBiologicalStep").then(module => ({ default: module.NextGlobalBiologicalStep })));
+// const NextGlobalResult = lazy(() => import("./NextGlobalResult").then(module => ({ default: module.NextGlobalResult })));
 
 export const NEXT_GLOBAL_DIAGNOSTIC_WORKFLOW: Record<string, WizardStepProps> = {
   step1: {

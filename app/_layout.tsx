@@ -23,9 +23,11 @@ import { useAppInitialization } from "@/src/hooks/useAppInitialization";
 import { Box } from "@/components/ui/box";
 import * as SplashScreen from "expo-splash-screen";
 import { SyncProvider } from "@/src/context/SyncContext";
+import { useUiBusListener } from "@/src/hooks/useUiBusListener";
 import { BottomSheetModalProvider } from "@gorhom/bottom-sheet";
 
 export default function RootLayout() {
+
   const { onLayoutRootView, appIsReady } = useAppInitialization();
 
   // Prevent splash screen from auto-hiding
@@ -71,6 +73,8 @@ export default function RootLayout() {
 }
 
 function RootStack() {
+    // Active le listener pour les événements uiBus
+  useUiBusListener();
   return (
     <Stack
       screenOptions={{

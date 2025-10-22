@@ -9,6 +9,7 @@ import { X } from 'lucide-react-native';
 import { useDeletePatients } from '@/src/hooks/pages/next_patients';
 import { AggregateID } from '@/core/shared';
 import { useToast } from '@/src/context';
+import { uiBus } from '@/uiBus';
 
 export interface DeletePatientModalProps {
   isVisible: boolean;
@@ -23,9 +24,9 @@ export const DeletePatientModal: React.NamedExoticComponent<DeletePatientModalPr
     useEffect(() => {
       if (onSucess) {
         setTimeout(() => {
-          
           toast.show('Success', 'Patients supprimés avec success.');
           onClose();
+               
           reset();
         }, 100);
       }

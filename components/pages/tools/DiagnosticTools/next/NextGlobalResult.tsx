@@ -58,6 +58,7 @@ export const NextGlobalResult: React.FC<NextGlobalResultProps> = ({}) => {
         biological: biologicalData,
       });
       if ("data" in result) {
+        console.log(JSON.stringify(result.data))
         setDiagnosticResult(result.data);
       } else {
         setError(JSON.parse(result.content));

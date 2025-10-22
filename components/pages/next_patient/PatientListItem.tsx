@@ -1,7 +1,4 @@
-import {
-  CardPressEffect,
-  FadeInCardY,
-} from '@/components/custom/motion';
+import { CardPressEffect, FadeInCardY } from '@/components/custom/motion';
 import {
   Avatar,
   AvatarBadge,
@@ -16,14 +13,16 @@ import { PatientDto } from '@/core/patient';
 import { HumanDateFormatter } from '@/utils';
 import { ChevronRight } from 'lucide-react-native';
 import { MotiView } from 'moti';
-import React, { memo, useEffect, useState } from 'react';
+import React, { memo, useState } from 'react';
 import {
   usePatientsPageActions,
   usePatientsPageSelectors,
   usePatientsPageState,
 } from './PatientsPageContext';
-import { usePatientNutritionalDiagnostic } from '@/src/hooks/pages/next_patients';
-import { DIAGNOSTIC_CODES } from '@/core/constants';
+import {
+  PatientItemStatus,
+  usePatientStatus,
+} from '@/src/hooks/pages/next_patients';
 import { Spinner } from '@/components/ui/spinner';
 import { router } from 'expo-router';
 
@@ -31,19 +30,14 @@ export interface PatientListItemProps {
   data: PatientDto;
   index?: number;
 }
-export enum PatientItemStatus {
-  NO_FOLLOW = 'no_follow',
-  NORMAL = 'normal',
-  RISK = 'risk',
-  ATTENTION = 'attention',
-}
 
-const statusColorMap: Record<PatientItemStatus, string> = {
+export const statusColorMap: Record<PatientItemStatus, string> = {
   [PatientItemStatus.NO_FOLLOW]: 'bg-gray-500',
   [PatientItemStatus.NORMAL]: 'bg-blue-500',
   [PatientItemStatus.RISK]: 'bg-orange-500',
   [PatientItemStatus.ATTENTION]: 'bg-red-500',
 };
+
 export const PatientListItem: React.NamedExoticComponent<PatientListItemProps> =
   memo<PatientListItemProps>(({ data, index = 0 }) => {
     const [pressed, setPressed] = useState<boolean>(false);
@@ -51,40 +45,8 @@ export const PatientListItem: React.NamedExoticComponent<PatientListItemProps> =
     const { selectedCount } = usePatientsPageSelectors();
     const { selectedPatientIds } = usePatientsPageState();
     const isSelected = selectedPatientIds.includes(data.id.toString());
-    const [status, setStatus] = useState<PatientItemStatus>(
-      PatientItemStatus.NO_FOLLOW
-    );
-    const {
-      data: diagnostic,
-      onLoading,
-    } = usePatientNutritionalDiagnostic(data.id);
-    useEffect(() => {
-      if (diagnostic != undefined && diagnostic.result) {
-        const isAttention = diagnostic.result.globalDiagnostics.some(
-          ({ code }) =>
-            [
-              DIAGNOSTIC_CODES.SEVERE_ACUTE_MALNUTRITION,
-              DIAGNOSTIC_CODES.SEVERE_CHRONIC_MALNUTRITION,
-              DIAGNOSTIC_CODES.SEVERE_UNDERWEIGHT,
-              DIAGNOSTIC_CODES.OBESITY,
-            ].includes(code as any)
-        );
-        const isRisk = diagnostic.result.globalDiagnostics.some(({ code }) =>
-          [
-            DIAGNOSTIC_CODES.MODERATE_ACUTE_MALNUTRITION,
-            DIAGNOSTIC_CODES.MODERATE_CHRONIC_MALNUTRITION,
-            DIAGNOSTIC_CODES.MODERATE_UNDERWEIGHT,
-          ].includes(code as any)
-        );
-        setStatus(
-          isAttention
-            ? PatientItemStatus.ATTENTION
-            : isRisk
-              ? PatientItemStatus.RISK
-              : PatientItemStatus.NORMAL
-        );
-      }
-    }, [diagnostic]);
+
+    const { status, onLoading } = usePatientStatus(data.id);
     return (
       <React.Fragment>
         <FadeInCardY delayNumber={index + 3} opacityDisabled>
@@ -96,8 +58,8 @@ export const PatientListItem: React.NamedExoticComponent<PatientListItemProps> =
                 router.push({
                   pathname: '/[patientdetail]',
                   params: {
-                    patientdetail: data.id
-                  }
+                    patientdetail: data.id,
+                  },
                 });
               }
             }}

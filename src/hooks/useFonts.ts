@@ -55,6 +55,8 @@ interface FontConfig {
 const FONT_CONFIGS: Record<FontFamily, FontConfig> = {
   'lato': {
     // Anciens noms utilisés dans Tailwind
+    'logoName': Roboto_700Bold,
+
     'SemiBold': Lato_700Bold,
     'Medium': Lato_700Bold,
     'Regular': Lato_400Regular,
@@ -69,7 +71,9 @@ const FONT_CONFIGS: Record<FontFamily, FontConfig> = {
     'BlackItalic': Lato_900Black_Italic,
   },
   'open-sans': {
-    // Anciens noms utilisés dans Tailwind
+    // Anciens noms utilisés dans Tailwind\
+    'logoName': Roboto_700Bold,
+
     'SemiBold': OpenSans_600SemiBold,
     'Medium': OpenSans_500Medium,
     'Regular': OpenSans_400Regular,
@@ -85,6 +89,7 @@ const FONT_CONFIGS: Record<FontFamily, FontConfig> = {
   },
   'roboto': {
     // Anciens noms utilisés dans Tailwind (originaux)
+    'logoName': Roboto_700Bold,
     'SemiBold': Roboto_600SemiBold,
     'Medium': Roboto_500Medium,
     'Regular': Roboto_400Regular,

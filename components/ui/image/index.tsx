@@ -45,4 +45,4 @@ const Image = React.forwardRef<
 });
 
 Image.displayName = 'Image';
-export { Image };
+export { Image, ImageProps };

@@ -286,6 +286,7 @@ module.exports = {
         },
       },
       fontFamily: {
+        logo: "logoName",
         heading: "Bold",
         body: "Regular",
         mono: "Light",

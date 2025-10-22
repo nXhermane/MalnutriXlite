@@ -168,10 +168,11 @@ export class HumanDateFormatter {
       const diffDays = Math.round(diffMs / (1000 * 60 * 60 * 24));
 
       const timeStr = withTime ? this.formatTime(targetDate) : "";
-
+      const diffMis = diffMs / (1000 * 60)
+      const diffHs = diffMis / (60)
       // Aujourd'hui
       if (diffDays === 0) {
-        return withTime && timeStr ? `Aujourd'hui à ${timeStr}` : "Aujourd'hui";
+        return `Il y a ${diffHs < 1 ? `${diffMis}min` : `${diffHs}h`}`
       }
 
       // Demain
@@ -292,14 +293,15 @@ export class HumanDateFormatter {
       const date = this.parseDate(dateString);
       const day = date.getDate();
       const monthIndex = date.getMonth();
-
+      const year = date.getFullYear();
+      const currentYear = new Date().getFullYear();
       const shortMonths = [
         "jan", "fév", "mar", "avr", "mai", "jun",
         "jul", "aoû", "sep", "oct", "nov", "déc"
       ];
 
       const shortMonth = shortMonths[monthIndex];
-      return `${day} ${shortMonth}.`;
+      return `${day} ${shortMonth}. ${year === currentYear ? '' : year.toString()}`;
     } catch (error: unknown) {
       throw new Error(`Erreur lors du formatage de la date de suivi : ${error}`);
     }

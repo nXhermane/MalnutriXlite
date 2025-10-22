@@ -12,6 +12,7 @@ import { FadeInCardY } from '@/components/custom/motion';
 import { PatientListItem } from './PatientListItem';
 import { SessionEmpty } from '../home/shared/SessionEmpty';
 import { Box } from '@/components/ui/box';
+import { Text } from '@/components/ui/text';
 import { Loading } from '@/components/custom';
 import { usePatients } from '@/src/hooks/app/next';
 import { uiBus } from '@/uiBus';
@@ -34,7 +35,7 @@ export const PatientList: React.NamedExoticComponent = memo(() => {
   }, [isLoading]);
 
   useEffect(() => {
-    if (data != undefined && data.length != 0) {
+    if (data != undefined) {
       setPatients(data);
     }
   }, [data]);
@@ -68,20 +69,22 @@ export const PatientListFlashList: React.NamedExoticComponent<PatientListFlashLi
         windowSize={5}
         removeClippedSubviews
         data={data}
-        keyExtractor={(item) => item.id.toString()}
+        keyExtractor={item => item.id.toString()}
         renderItem={({ item }) => (
           // <FadeInCardY delayNumber={index + 3}>
-          <PatientListItem data={item}  />
+          <PatientListItem data={item} />
           // </FadeInCardY>
         )}
         ListEmptyComponent={() => {
           return (
-            <SessionEmpty
-              message={
-                'Aucun patient pour le moment. Veuillez ajouter un patient.'
-              }
-              iconName={'UserLock'}
-            />
+            <VStack className="min-h-[72px] flex-1 items-center justify-center bg-background-primary px-8 py-4">
+              <Text className="text-center font-body text-xs text-typography-primary_light">
+                Aucune activité pour le moment.
+              </Text>
+              <Text className="mt-2 text-center font-body text-xs text-typography-primary_light">
+                Ajoutez un nouveau patient pour le voir apparaître ici.
+              </Text>
+            </VStack>
           );
         }}
         ItemSeparatorComponent={() => <Box className={'h-v-3'} />}
