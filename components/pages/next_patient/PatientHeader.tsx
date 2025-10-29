@@ -23,7 +23,7 @@ export const PatientHeader: React.NamedExoticComponent = memo(() => {
       >
         <Box>
           <Text className="font-h3 text-xl font-semibold text-typography-primary">
-            Patients
+           Mes Patients
           </Text>
         </Box>
         <Box>

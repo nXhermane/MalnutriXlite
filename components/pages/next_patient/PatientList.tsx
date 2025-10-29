@@ -1,4 +1,4 @@
-import React, { memo, useEffect } from 'react';
+import React, { memo, useCallback, useEffect } from 'react';
 import {
   usePatientsPageActions,
   usePatientsPageSelectors,
@@ -7,16 +7,17 @@ import {
 
 import { VStack } from '@/components/ui/vstack';
 import { PatientListHeader } from './PatientListHeader';
-import { FlatList } from '@/components/ui/flat-list';
-import { FadeInCardY } from '@/components/custom/motion';
 import { PatientListItem } from './PatientListItem';
-import { SessionEmpty } from '../home/shared/SessionEmpty';
 import { Box } from '@/components/ui/box';
 import { Text } from '@/components/ui/text';
 import { Loading } from '@/components/custom';
 import { usePatients } from '@/src/hooks/app/next';
 import { uiBus } from '@/uiBus';
 import { PatientDto } from '@/core/patient';
+import {
+  FlashList,
+  ListRenderItemInfo,
+} from '@shopify/flash-list';
 
 export const PatientList: React.NamedExoticComponent = memo(() => {
   const { setLoading, setPatients } = usePatientsPageActions();
@@ -60,21 +61,21 @@ export interface PatientListFlashListProps {
 
 export const PatientListFlashList: React.NamedExoticComponent<PatientListFlashListProps> =
   memo(({ data }) => {
+    const renderItem = useCallback(
+      ({ item, index }: ListRenderItemInfo<PatientDto>) => {
+        return <PatientListItem data={item} />;
+      },
+      []
+    );
+
     return (
-      <FlatList
+      <FlashList
         className={'px-2 pt-4'}
         contentContainerClassName="pb-v-8"
-        initialNumToRender={10}
-        maxToRenderPerBatch={10}
-        windowSize={5}
         removeClippedSubviews
         data={data}
         keyExtractor={item => item.id.toString()}
-        renderItem={({ item }) => (
-          // <FadeInCardY delayNumber={index + 3}>
-          <PatientListItem data={item} />
-          // </FadeInCardY>
-        )}
+        renderItem={renderItem}
         ListEmptyComponent={() => {
           return (
             <VStack className="min-h-[72px] flex-1 items-center justify-center bg-background-primary px-8 py-4">

@@ -108,6 +108,7 @@ export class TableBasedStrategy extends AbstractZScoreComputingStrategy {
       },
     ];
     referencePoints.sort((a, b) => a.threshold - b.threshold);
+    console.log(referencePoints)
     // Cas extrêmes
     if (value <= referencePoints[0].threshold) return referencePoints[0].zScore;
     if (value >= referencePoints[referencePoints.length - 1].threshold)
@@ -116,6 +117,7 @@ export class TableBasedStrategy extends AbstractZScoreComputingStrategy {
       const current = referencePoints[i];
       const next = referencePoints[i + 1];
       if (value >= current.threshold && value <= next.threshold) {
+        console.log("current",value,current,next)
         return this.linearInterpolation(
           value,
           current.threshold,

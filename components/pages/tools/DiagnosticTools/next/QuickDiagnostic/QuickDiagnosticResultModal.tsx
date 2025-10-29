@@ -7,7 +7,8 @@ import { Text } from '@/components/ui/text';
 import { NutritionalAssessmentResultDto } from '@/core/evaluation';
 import { X } from 'lucide-react-native';
 import React, { memo } from 'react';
-import { GlobalDiagnosticResultCard } from '../../GlobalDiagnosticResult';
+import { NutritionalAssessmentResult } from './NutritionalAssessmentResultDisplay';
+
 
 export interface QuickDiagnosticResultModalProps {
   isVisible: boolean;
@@ -41,9 +42,7 @@ export const QuickDiagnosticResultModal: React.NamedExoticComponent<QuickDiagnos
             {data === null ? (
               <Loading />
             ) : (
-              <VStack className="gap-2 px-4">
-              
-              </VStack>
+         <NutritionalAssessmentResult data={data} />
             )}
           </VStack>
         </BottomSheetModal>

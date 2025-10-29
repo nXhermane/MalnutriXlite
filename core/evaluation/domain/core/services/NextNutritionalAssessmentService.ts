@@ -277,12 +277,14 @@ export class NextNutritionalAssessmentService
         growthIndicatorValues,
         clinicalVariable.val
       );
+
       // BETA:
       const nextGlobalDiagnosticVariable = this.computeGlobalVariable(
         anthropometricVariableRes.val,
         clinicalVariable.val,
         biologicalVariable.val
       );
+      console.log(nextGlobalDiagnosticVariable)
       const diagnosticRuleRes = await this.getAllDiagnosticRule();
       if (diagnosticRuleRes.isFailure)
         return handleDiagnosticCoreError(

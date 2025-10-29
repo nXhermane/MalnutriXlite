@@ -41,11 +41,13 @@ export class ZScoreCalculationService implements IZScoreCalculationService {
       }
       const axeX = evaluateFormula(indicator.getAxeX().value, data) as number;
       const axeY = evaluateFormula(indicator.getAxeY().value, data) as number;
+    
       const zscore = strategy.computeZScore<T>({
         measurements: { x: axeX, y: axeY },
         growthReference: growthRef,
         sex: data.sex as Sex,
       });
+        console.log(data,indicator.getCode(),axeX,axeY,zscore,indicator.getZScoreComputingStrategyType())
       if (isNaN(zscore)) {
         return handleGrowthIndicatorError(
           GROWTH_INDICATOR_ERRORS.CALCULATION.INVALID_RESULT.path,
