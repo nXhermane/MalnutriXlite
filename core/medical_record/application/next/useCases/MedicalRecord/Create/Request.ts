@@ -1,3 +1,3 @@
-import { CreateMedicalRecordDto } from "../../../dtos/MedicalRecordDto";
+import { CreateMedicalRecordDto } from '../../../dtos/MedicalRecordDto';
 
 export type CreateMedicalRecordRequest = CreateMedicalRecordDto;

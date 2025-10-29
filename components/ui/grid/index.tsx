@@ -54,7 +54,7 @@ function generateResponsiveNumColumns({ gridClass }: { gridClass: string }) {
   }
   const regex = /^(?:(\w+):)?grid-cols-?(\d+)$/;
   const result: any = {};
-  numColumns.forEach((classname) => {
+  numColumns.forEach(classname => {
     const match = classname.match(regex);
     if (match) {
       const prefix = match[1] || 'default';
@@ -161,7 +161,7 @@ const Grid = forwardRef<React.ComponentRef<typeof View>, IGridProps>(
           className={gridStyle({
             class: className + ' ' + gridClassMerged,
           })}
-          onLayout={(event) => {
+          onLayout={event => {
             const paddingLeftToSubtract =
               props?.paddingStart || props?.paddingLeft || props?.padding || 0;
             const paddingRightToSubtract =
@@ -229,7 +229,7 @@ const GridItem = forwardRef<React.ComponentRef<typeof View>, IGridItemProps>(
         return 'auto';
       }
       // Find which row this item is in
-      const row = Object.keys(itemsPerRow).find((key) => {
+      const row = Object.keys(itemsPerRow).find(key => {
         return itemsPerRow[key].includes(props?.index);
       });
       if (!row) {

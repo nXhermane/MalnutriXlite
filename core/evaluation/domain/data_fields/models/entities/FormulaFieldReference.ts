@@ -8,7 +8,7 @@ import {
   IFormula,
   Result,
   SystemCode,
-} from "@/core/shared";
+} from '@/core/shared';
 
 export interface IFormulaFieldReference extends EntityPropsBaseType {
   code: SystemCode<string>;

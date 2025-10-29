@@ -1,4 +1,4 @@
-import { ClinicalDataType } from "@/core/constants";
+import { ClinicalDataType } from '@/core/constants';
 import {
   ArgumentNotProvidedException,
   EmptyStringError,
@@ -9,7 +9,7 @@ import {
   SystemCode,
   UnitCode,
   ValueObject,
-} from "@shared";
+} from '@shared';
 
 export interface IClinicalSignData {
   name: string;
@@ -45,17 +45,17 @@ export class ClinicalSignData extends ValueObject<IClinicalSignData> {
       );
     if (props.dataType == ClinicalDataType.RANGE && !props.dataRange) {
       throw new ArgumentNotProvidedException(
-        "When data type of ClinicalSignData is Range, the dataRange must be provided. Please provide dataRange and retry."
+        'When data type of ClinicalSignData is Range, the dataRange must be provided. Please provide dataRange and retry.'
       );
     }
     if (props.dataType === ClinicalDataType.ENUM && !props.enumValue) {
       throw new ArgumentNotProvidedException(
-        "When data type of clinicalSignData is enum the enumValue must be provided. Please  provide enumValue property and retry."
+        'When data type of clinicalSignData is enum the enumValue must be provided. Please  provide enumValue property and retry.'
       );
     }
     if (props.dataType === ClinicalDataType.QUANTITY && !props.units) {
       throw new ArgumentNotProvidedException(
-        "When data type of clinicalSignData is quantity the units must be provided. Please provide units property and retry."
+        'When data type of clinicalSignData is quantity the units must be provided. Please provide units property and retry.'
       );
     }
   }
@@ -81,7 +81,7 @@ export class ClinicalSignData extends ValueObject<IClinicalSignData> {
         const combinedRes = Result.combine(availableRes.concat(defaultRes));
         if (combinedRes.isFailure)
           return Result.fail(formatError(combinedRes, ClinicalSignData.name));
-        processedProps["units"] = {
+        processedProps['units'] = {
           available: availableRes.map(res => res.val),
           default: defaultRes.val,
         };

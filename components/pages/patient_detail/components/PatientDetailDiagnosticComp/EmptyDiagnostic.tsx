@@ -1,9 +1,9 @@
-import { Center } from "@/components/ui/center";
-import { Text } from "@/components/ui/text";
-import { Button, ButtonIcon, ButtonSpinner } from "@/components/ui/button";
-import { useGenerateNutritionalDiagnostic } from "@/src/hooks";
-import React from "react";
-import { RotateCcw } from "lucide-react-native";
+import { Center } from '@/components/ui/center';
+import { Text } from '@/components/ui/text';
+import { Button, ButtonIcon, ButtonSpinner } from '@/components/ui/button';
+import { useGenerateNutritionalDiagnostic } from '@/src/hooks';
+import React from 'react';
+import { RotateCcw } from 'lucide-react-native';
 
 export const EmptyDiagnostic = () => {
   const {
@@ -23,9 +23,9 @@ export const EmptyDiagnostic = () => {
         onPress={() => generate()}
       >
         {onGenerating ? (
-          <ButtonSpinner color={"#fff"} size={"small"} />
+          <ButtonSpinner color={'#fff'} size={'small'} />
         ) : (
-          <ButtonIcon as={RotateCcw} color={"#fff"} className="h-6 w-6" />
+          <ButtonIcon as={RotateCcw} color={'#fff'} className="h-6 w-6" />
         )}
       </Button>
     </Center>

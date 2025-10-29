@@ -1,7 +1,7 @@
-import { handleError, left, Result, right, UseCase } from "@shared";
-import { DeleteUnitRequest } from "./Request";
-import { DeleteUnitResponse } from "./Response";
-import { UnitRepository } from "../../../../domain";
+import { handleError, left, Result, right, UseCase } from '@shared';
+import { DeleteUnitRequest } from './Request';
+import { DeleteUnitResponse } from './Response';
+import { UnitRepository } from '../../../../domain';
 
 export class DeleteUnitUseCase
   implements UseCase<DeleteUnitRequest, DeleteUnitResponse>

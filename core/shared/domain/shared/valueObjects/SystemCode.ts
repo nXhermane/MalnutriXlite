@@ -1,6 +1,6 @@
-import { Guard, Result } from "../../../core";
-import { EmptyStringError, handleError } from "../../../exceptions";
-import { DomainPrimitive, ValueObject } from "../../common";
+import { Guard, Result } from '../../../core';
+import { EmptyStringError, handleError } from '../../../exceptions';
+import { DomainPrimitive, ValueObject } from '../../common';
 
 export class SystemCode<T extends string = string> extends ValueObject<T> {
   protected validate(props: Readonly<DomainPrimitive<string>>): void {

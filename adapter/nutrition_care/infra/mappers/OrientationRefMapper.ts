@@ -1,10 +1,10 @@
-import { OrientationReference } from "@core/nutrition_care";
+import { OrientationReference } from '@core/nutrition_care';
 import {
   formatError,
   InfraMapToDomainError,
   InfrastructureMapper,
-} from "@shared";
-import { OrientationReferencePersistenceDto } from "../dtos";
+} from '@shared';
+import { OrientationReferencePersistenceDto } from '../dtos';
 
 export class OrientationReferenceInfraMapper
   implements

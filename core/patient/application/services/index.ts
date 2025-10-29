@@ -1,2 +1,2 @@
-export * from "./PatientService";
-export * from "./interfaces";
+export * from './PatientService';
+export * from './interfaces';

@@ -37,7 +37,10 @@ export function useBiologicalFieldSelector() {
   // Sauvegarder les changements dans AsyncStorage
   const saveSelectedFields = useCallback(async (fields: string[]) => {
     try {
-      await AsyncStorage.setItem(BIOLOGICAL_STORAGE_KEY, JSON.stringify(fields));
+      await AsyncStorage.setItem(
+        BIOLOGICAL_STORAGE_KEY,
+        JSON.stringify(fields)
+      );
     } catch (err) {
       console.error('Erreur sauvegarde biomarqueurs:', err);
       setError('Erreur de sauvegarde des biomarqueurs');
@@ -45,16 +48,19 @@ export function useBiologicalFieldSelector() {
   }, []);
 
   // Basculer la sélection d'un biomarqueur
-  const toggleField = useCallback((fieldId: string) => {
-    setSelectedFields(prev => {
-      const newFields = prev.includes(fieldId)
-        ? prev.filter(id => id !== fieldId)
-        : [...prev, fieldId];
+  const toggleField = useCallback(
+    (fieldId: string) => {
+      setSelectedFields(prev => {
+        const newFields = prev.includes(fieldId)
+          ? prev.filter(id => id !== fieldId)
+          : [...prev, fieldId];
 
-      saveSelectedFields(newFields);
-      return newFields;
-    });
-  }, [saveSelectedFields]);
+        saveSelectedFields(newFields);
+        return newFields;
+      });
+    },
+    [saveSelectedFields]
+  );
 
   // Réinitialiser au template par défaut
   const resetToDefault = useCallback(() => {

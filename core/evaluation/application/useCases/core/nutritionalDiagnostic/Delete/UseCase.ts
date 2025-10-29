@@ -5,14 +5,14 @@ import {
   Result,
   right,
   UseCase,
-} from "@shared";
-import { DeleteNutritionalDiagnosticRequest } from "./Request";
-import { DeleteNutritionalDiagnosticResponse } from "./Response";
+} from '@shared';
+import { DeleteNutritionalDiagnosticRequest } from './Request';
+import { DeleteNutritionalDiagnosticResponse } from './Response';
 import {
   NutritionalDiagnostic,
   NutritionalDiagnosticRepository,
-} from "../../../../../domain";
-import { NutritionalDiagnosticDto } from "../../../../dtos";
+} from '../../../../../domain';
+import { NutritionalDiagnosticDto } from '../../../../dtos';
 
 export class DeleteNutritionalDiagnosticUseCase
   implements

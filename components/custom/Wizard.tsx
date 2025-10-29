@@ -13,16 +13,16 @@ import React, {
   memo,
   forwardRef,
   useImperativeHandle,
-} from "react";
-import { Progress, ProgressFilledTrack } from "../ui/progress";
-import { Text } from "../ui/text";
-import { VStack } from "../ui/vstack";
-import { HStack } from "../ui/hstack";
-import { View, Text as RNText, useColorScheme } from "react-native";
-import { FadeInCardY } from "./motion";
-import { Button, ButtonText } from "../ui/button";
-import { Loading } from "./Loading";
-import { Badge, BadgeText } from "../ui/badge";
+} from 'react';
+import { Progress, ProgressFilledTrack } from '../ui/progress';
+import { Text } from '../ui/text';
+import { VStack } from '../ui/vstack';
+import { HStack } from '../ui/hstack';
+import { View, Text as RNText, useColorScheme } from 'react-native';
+import { FadeInCardY } from './motion';
+import { Button, ButtonText } from '../ui/button';
+import { Loading } from './Loading';
+import { Badge, BadgeText } from '../ui/badge';
 
 interface WizardStepData<T extends {}> {
   stepNumber: string;
@@ -33,10 +33,10 @@ interface WizardStepData<T extends {}> {
 }
 
 enum WIZARD_STEP_ACTION {
-  CHANGE_DATA = "CHANGE_DATA",
-  SET_ERROR = "SET_ERROR",
-  SET_ON_NEXT = "SET_ON_NEXT",
-  SET_ON_PREV = "SET_ON_PREV",
+  CHANGE_DATA = 'CHANGE_DATA',
+  SET_ERROR = 'SET_ERROR',
+  SET_ON_NEXT = 'SET_ON_NEXT',
+  SET_ON_PREV = 'SET_ON_PREV',
 }
 
 type WizardStepAction = { stepNumber: number } & (
@@ -116,7 +116,7 @@ const wizardReducer = (
   }
 };
 
-const WIZARD_STEP_NAME = "WizardStep";
+const WIZARD_STEP_NAME = 'WizardStep';
 
 interface WizardContextType {
   changeStepNumber: (stepNumber: number) => void;
@@ -177,7 +177,7 @@ const WizardBase = forwardRef<WizardRef, WizardProps>(
       );
 
       if (validSteps.length !== allChildren.length) {
-        throw new Error("All <Wizard> children must be <Wizard.Step>");
+        throw new Error('All <Wizard> children must be <Wizard.Step>');
       }
 
       return validSteps.sort((a, b) => a.props.stepNumber - b.props.stepNumber);
@@ -185,18 +185,18 @@ const WizardBase = forwardRef<WizardRef, WizardProps>(
 
     const currentStepIndex = useMemo(() => {
       return steps.findIndex(
-        (step) => step.props.stepNumber === currentStepNumber
+        step => step.props.stepNumber === currentStepNumber
       );
     }, [steps, currentStepNumber]);
 
     // Fonction pour notifier les subscribers des changements de données
     const notifyDataSubscribers = useCallback(
       (data: any) => {
-        dataSubscribers.forEach((callback) => {
+        dataSubscribers.forEach(callback => {
           try {
             callback(data);
           } catch (error) {
-            console.error("Error in wizard data subscriber:", error);
+            console.error('Error in wizard data subscriber:', error);
           }
         });
       },
@@ -232,9 +232,9 @@ const WizardBase = forwardRef<WizardRef, WizardProps>(
         },
 
         subscribeToDataChanges: (callback: (data: any) => void) => {
-          setDataSubscribers((prev) => new Set([...prev, callback]));
+          setDataSubscribers(prev => new Set([...prev, callback]));
           return () => {
-            setDataSubscribers((prev) => {
+            setDataSubscribers(prev => {
               const newSet = new Set(prev);
               newSet.delete(callback);
               return newSet;
@@ -272,7 +272,7 @@ const WizardBase = forwardRef<WizardRef, WizardProps>(
         },
 
         goTo: async (stepNumber: number) => {
-          const stepsNumbers = steps.map((step) => step.props.stepNumber);
+          const stepsNumbers = steps.map(step => step.props.stepNumber);
           if (stepsNumbers.includes(stepNumber)) {
             // Simule la navigation via la logique interne
             // Pour goTo, on peut directement changer l'étape sans callback
@@ -315,7 +315,7 @@ const WizardBase = forwardRef<WizardRef, WizardProps>(
     // Optimisation 5: Memoize changeStepNumber avec les bonnes dépendances
     const changeStepNumber = useCallback(
       (stepNumber: number) => {
-        const stepsNumbers = steps.map((step) => step.props.stepNumber);
+        const stepsNumbers = steps.map(step => step.props.stepNumber);
         if (stepsNumbers.includes(stepNumber)) {
           setCurrentStepNumber(stepNumber);
         }
@@ -403,20 +403,20 @@ const Header = memo<WizardHeaderProps>(
     return (
       <VStack>
         <HStack className="h-v-8 w-full items-center justify-between bg-background-secondary px-2">
-          <HStack className="items-center flex-1">
+          <HStack className="flex-1 items-center">
             <FadeInCardY trigger={currentStepIndex} delayNumber={0.4}>
               <Text className="font-body text-sm font-normal text-typography-primary">
-                {currentTitle || (isTimeOut ? "Step not found" : "Loading...")}
+                {currentTitle || (isTimeOut ? 'Step not found' : 'Loading...')}
               </Text>
             </FadeInCardY>
             {/* Indicateur de statut subtil */}
             <Badge
-              action={hasData ? "success" : "muted"}
+              action={hasData ? 'success' : 'muted'}
               variant="outline"
               size="sm"
               className="ml-2"
             >
-              <BadgeText>{hasData ? "✓" : "○"}</BadgeText>
+              <BadgeText>{hasData ? '✓' : '○'}</BadgeText>
             </Badge>
           </HStack>
 
@@ -435,7 +435,7 @@ const Header = memo<WizardHeaderProps>(
   }
 );
 
-Header.displayName = "WizardHeader";
+Header.displayName = 'WizardHeader';
 
 export interface WizardBodyProps {
   component?: ReactElement<WizardStepProps>;
@@ -457,8 +457,8 @@ const Body = memo<WizardBodyProps>(({ component }) => {
   const errorViewStyle = useMemo(
     () => ({
       flex: 1,
-      justifyContent: "center" as const,
-      alignItems: "center" as const,
+      justifyContent: 'center' as const,
+      alignItems: 'center' as const,
     }),
     []
   );
@@ -466,8 +466,8 @@ const Body = memo<WizardBodyProps>(({ component }) => {
   const errorTextStyle = useMemo(
     () => ({
       fontSize: 14,
-      color: colorScheme === "light" ? "#000" : "#fff",
-      fontStyle: "italic" as const,
+      color: colorScheme === 'light' ? '#000' : '#fff',
+      fontStyle: 'italic' as const,
       fontWeight: 500 as const,
     }),
     [colorScheme]
@@ -488,7 +488,7 @@ const Body = memo<WizardBodyProps>(({ component }) => {
   );
 });
 
-Body.displayName = "WizardBody";
+Body.displayName = 'WizardBody';
 
 export interface WizardFooterProps {
   isStart?: boolean;
@@ -523,9 +523,9 @@ const Footer = memo<WizardFooterProps>(
       currentStep?.onPrev?.();
     }, [currentStep]);
 
-    const nextBtnLabel = stepProps?.nextBtnLabel || "Next";
-    const prevBtnLabel = stepProps?.prevBtnLabel || "Previous";
-    const hasError = typeof currentStep?.error === "string";
+    const nextBtnLabel = stepProps?.nextBtnLabel || 'Next';
+    const prevBtnLabel = stepProps?.prevBtnLabel || 'Previous';
+    const hasError = typeof currentStep?.error === 'string';
 
     return (
       <HStack className="justify-between gap-2 px-4 py-v-2">
@@ -543,7 +543,7 @@ const Footer = memo<WizardFooterProps>(
         {!hideNextBtn && (
           <Button
             className={`flex-grow rounded-xl ${
-              hasError ? "bg-red-500" : "bg-primary-c_light"
+              hasError ? 'bg-red-500' : 'bg-primary-c_light'
             }`}
             onPress={onNext}
           >
@@ -557,7 +557,7 @@ const Footer = memo<WizardFooterProps>(
   }
 );
 
-Footer.displayName = "WizardFooter";
+Footer.displayName = 'WizardFooter';
 
 interface WizardNavigationEvent {
   preventDefault: () => void;
@@ -715,7 +715,7 @@ export { Wizard };
 export function useWizard() {
   const context = useContext(WizardContext);
   if (!context) {
-    throw new Error("useWizard must be used inside of WizardContextProvider");
+    throw new Error('useWizard must be used inside of WizardContextProvider');
   }
   return context;
 }
@@ -736,7 +736,7 @@ export function useWizardData() {
 export function useWizardStep() {
   const context = useContext(WizardStepContext);
   if (!context) {
-    throw new Error("useWizardStep must be used inside of Wizard.Step");
+    throw new Error('useWizardStep must be used inside of Wizard.Step');
   }
   return context;
 }

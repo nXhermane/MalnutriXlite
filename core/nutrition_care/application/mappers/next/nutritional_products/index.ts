@@ -1,2 +1,2 @@
-export * from "./NutritionalProductMapper";
-export * from "./services";
+export * from './NutritionalProductMapper';
+export * from './services';

@@ -5,10 +5,10 @@ import {
   handleError,
   Result,
   ValueObject,
-} from "@/core/shared";
-import { BaseDosage } from "./BaseDosage";
-import { DosageRange, IDosageRange } from "./DosageRange";
-import { IBaseDosage } from "../../../../medicines";
+} from '@/core/shared';
+import { BaseDosage } from './BaseDosage';
+import { DosageRange, IDosageRange } from './DosageRange';
+import { IBaseDosage } from '../../../../medicines';
 
 export interface IDosageCase {
   condition: Criterion;

@@ -1,5 +1,5 @@
-import { BiologicalAnalysisInterpretationDto } from "../../../../dtos";
-import { Either, ExceptionBase, Result } from "@/core/shared";
+import { BiologicalAnalysisInterpretationDto } from '../../../../dtos';
+import { Either, ExceptionBase, Result } from '@/core/shared';
 
 export type MakeBiologicalInterpretationResponse = Either<
   ExceptionBase | unknown,

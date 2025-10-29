@@ -1,19 +1,19 @@
-import { HStack } from "../ui/hstack";
-import { VStack } from "../ui/vstack";
-import { FormField, IField } from "./FormField";
-import { Heading } from "../ui/heading";
+import { HStack } from '../ui/hstack';
+import { VStack } from '../ui/vstack';
+import { FormField, IField } from './FormField';
+import { Heading } from '../ui/heading';
 import React, {
   forwardRef,
   useCallback,
   useImperativeHandle,
   useReducer,
-} from "react";
-import { z, ZodObject } from "zod";
+} from 'react';
+import { z, ZodObject } from 'zod';
 
 enum ACTION_TYPE {
-  UPDATE_FIELD = "update_field",
-  SET_ERROR = "set_error",
-  RESET = "reset",
+  UPDATE_FIELD = 'update_field',
+  SET_ERROR = 'set_error',
+  RESET = 'reset',
 }
 
 type Action =
@@ -74,7 +74,7 @@ export type FormSchema = {
 }[];
 
 type ExtractFieldNames<T extends FormSchema> =
-  T[number]["fields"][number]["name"];
+  T[number]['fields'][number]['name'];
 type BuildZodShape<Keys extends string> = {
   [K in Keys]: z.ZodTypeAny;
 };
@@ -153,7 +153,7 @@ const DynamicFormGeneratorComponent = forwardRef(
       ) as z.infer<SchemaConstraint<T>>;
       if (zodSchema) {
         const result =
-          "safeParse" in zodSchema
+          'safeParse' in zodSchema
             ? zodSchema.safeParse(formData)
             : zodSchema.validate(formData);
         if (!result.success) {
@@ -202,14 +202,14 @@ const DynamicFormGeneratorComponent = forwardRef(
             <VStack
               key={sectionIndex}
               className={
-                "w-full gap-v-2 rounded-xl bg-background-secondary px-3 py-v-3"
+                'w-full gap-v-2 rounded-xl bg-background-secondary px-3 py-v-3'
               }
             >
               {section.section && !disableSessionShown && (
-                <HStack className={"items-center gap-2"}>
+                <HStack className={'items-center gap-2'}>
                   <Heading
                     className={
-                      "font-h4 text-base font-medium text-primary-c_light"
+                      'font-h4 text-base font-medium text-primary-c_light'
                     }
                   >
                     {section.section}

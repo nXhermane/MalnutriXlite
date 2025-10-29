@@ -1,6 +1,6 @@
-import { handleError, left, Result, right, UseCase } from "@/core/shared";
-import { MakeBiologicalInterpretationRequest } from "./Request";
-import { MakeBiologicalInterpretationResponse } from "./Response";
+import { handleError, left, Result, right, UseCase } from '@/core/shared';
+import { MakeBiologicalInterpretationRequest } from './Request';
+import { MakeBiologicalInterpretationResponse } from './Response';
 import {
   AnthroSystemCodes,
   BiologicalTestResult,
@@ -8,8 +8,8 @@ import {
   EvaluationContext,
   IBiologicalInterpretationService,
   IBiologicalValidationService,
-} from "../../../../../domain";
-import { BiologicalAnalysisInterpretationDto } from "../../../../dtos";
+} from '../../../../../domain';
+import { BiologicalAnalysisInterpretationDto } from '../../../../dtos';
 
 export class MakeBiologicalInterpretationUseCase
   implements

@@ -1,5 +1,5 @@
-import { AppServiceResponse, Message } from "@/core/shared";
-import { MakeClinicalSignDataInterpretationRequest } from "../../useCases";
+import { AppServiceResponse, Message } from '@/core/shared';
+import { MakeClinicalSignDataInterpretationRequest } from '../../useCases';
 
 export interface IMakeClinicalSignDataInterpretationService {
   interpret(

@@ -1,6 +1,6 @@
-import { formatError, GenerateUniqueId, handleError, Result } from "@shared";
-import { DailyCareJournal, PatientCareSession } from "../models";
-import { IPatientDailyJournalGenerator } from "../ports/primary";
+import { formatError, GenerateUniqueId, handleError, Result } from '@shared';
+import { DailyCareJournal, PatientCareSession } from '../models';
+import { IPatientDailyJournalGenerator } from '../ports/primary';
 
 export class PatientDailyJournalGenerator
   implements IPatientDailyJournalGenerator

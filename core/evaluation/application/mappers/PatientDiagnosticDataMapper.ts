@@ -1,10 +1,10 @@
-import { ApplicationMapper } from "@shared";
+import { ApplicationMapper } from '@shared';
 import {
   AnthropEntry,
   ClinicalSign,
   PatientDiagnosticData,
-} from "../../domain";
-import { ClinicalSignDto, PatientDiagnosticDataDto } from "../dtos";
+} from '../../domain';
+import { ClinicalSignDto, PatientDiagnosticDataDto } from '../dtos';
 
 export class PatientDiagnosticDataMapper
   implements ApplicationMapper<PatientDiagnosticData, PatientDiagnosticDataDto>

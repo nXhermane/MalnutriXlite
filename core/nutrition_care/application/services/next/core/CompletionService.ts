@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { AggregateID, AppServiceResponse, Message, UseCase } from "@shared";
-import { ICompletionService } from "../../interfaces";
+import { AggregateID, AppServiceResponse, Message, UseCase } from '@shared';
+import { ICompletionService } from '../../interfaces';
 import {
   CompleteActionRequest,
   CompleteActionResponse,
@@ -10,7 +10,7 @@ import {
   HandleCompletionResponseResponse,
   MarkRecordIncompleteRequest,
   MarkRecordIncompleteResponse,
-} from "../../../useCases/next/core/completion";
+} from '../../../useCases/next/core/completion';
 
 export interface CompletionServiceUseCases {
   completeActionUC: UseCase<CompleteActionRequest, CompleteActionResponse>;
@@ -39,7 +39,7 @@ export class CompletionService implements ICompletionService {
   > {
     const res = await this.ucs.completeActionUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
 
   async completeTask(req: CompleteTaskRequest): Promise<
@@ -53,7 +53,7 @@ export class CompletionService implements ICompletionService {
   > {
     const res = await this.ucs.completeTaskUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
 
   async handleCompletionResponse(req: HandleCompletionResponseRequest): Promise<
@@ -66,7 +66,7 @@ export class CompletionService implements ICompletionService {
   > {
     const res = await this.ucs.handleCompletionResponseUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
 
   async markRecordIncomplete(req: MarkRecordIncompleteRequest): Promise<
@@ -79,6 +79,6 @@ export class CompletionService implements ICompletionService {
   > {
     const res = await this.ucs.markRecordIncompleteUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
 }

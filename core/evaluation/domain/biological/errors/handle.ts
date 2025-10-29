@@ -1,5 +1,5 @@
-import { ErrorPath, getNestedError, Result } from "@shared";
-import { BIOLOGICAL_SERVICE_ERRORS } from "./messages";
+import { ErrorPath, getNestedError, Result } from '@shared';
+import { BIOLOGICAL_SERVICE_ERRORS } from './messages';
 
 export function handleBiologicalError(
   errorPath: ErrorPath,
@@ -11,7 +11,7 @@ export function handleBiologicalError(
     return Result.fail(`Unknown error code: ${errorPath}`);
   }
 
-  const errorMessage = `[${error.code}] ${error.message}${details ? ` - ${details}` : ""}`;
+  const errorMessage = `[${error.code}] ${error.message}${details ? ` - ${details}` : ''}`;
 
   return Result.fail(errorMessage);
 }

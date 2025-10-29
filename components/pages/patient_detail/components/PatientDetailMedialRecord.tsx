@@ -1,25 +1,25 @@
-import { VStack } from "@/components/ui/vstack";
-import React, { useCallback, useState } from "react";
+import { VStack } from '@/components/ui/vstack';
+import React, { useCallback, useState } from 'react';
 import {
   MedicalRecordDataOrdoredByDay,
   useMedicalRecord,
   useOrdoredMedicalRecordDataByDay,
-} from "@/src/hooks";
-import { Loading } from "@/components/custom";
-import { FadeInCardX } from "@/components/custom/motion";
-import { Fab, FabIcon } from "@/components/ui/fab";
-import { Plus } from "lucide-react-native";
-import { InitPatientRootSecure } from "./InitPatient";
+} from '@/src/hooks';
+import { Loading } from '@/components/custom';
+import { FadeInCardX } from '@/components/custom/motion';
+import { Fab, FabIcon } from '@/components/ui/fab';
+import { Plus } from 'lucide-react-native';
+import { InitPatientRootSecure } from './InitPatient';
 import {
   DailyMedicalRecordDataComponent,
   AddDataToMedicalRecordModal,
   AnthropometricMeasurementTrendsChart,
   PatientDetailMedicalRecordSession,
-} from "./PatientDetailMedicalRecord";
-import { ScrollView } from "react-native";
-import { SessionEmpty } from "../../home/shared/SessionEmpty";
-import { router } from "expo-router";
-import { usePatientDetail } from "@/src/context/pages";
+} from './PatientDetailMedicalRecord';
+import { ScrollView } from 'react-native';
+import { SessionEmpty } from '../../home/shared/SessionEmpty';
+import { router } from 'expo-router';
+import { usePatientDetail } from '@/src/context/pages';
 
 export interface PatientDetailMedicalRecordProps {}
 

@@ -3,6 +3,7 @@
 ## 🏗️ Architecture technique
 
 ### Structure des fichiers
+
 ```
 core/user/domain/
 ├── models/
@@ -25,6 +26,7 @@ core/user/domain/
 ```
 
 ### Métriques de complexité
+
 - **Cyclomatic Complexity** : Moyenne 3.2 (acceptable)
 - **Lines of Code** : 875 lignes total
 - **Test Coverage Target** : 95%
@@ -33,6 +35,7 @@ core/user/domain/
 ## 🔧 Interfaces et contrats
 
 ### IUserRepository
+
 ```typescript
 interface IUserRepository extends Repository<User> {
   // CRUD de base (hérité)
@@ -49,6 +52,7 @@ interface IUserRepository extends Repository<User> {
 ```
 
 ### IGoogleAuthAdapter
+
 ```typescript
 interface IGoogleAuthAdapter {
   verifyToken(token: string): Promise<Result<GoogleUserInfo>>;
@@ -57,10 +61,10 @@ interface IGoogleAuthAdapter {
 }
 
 interface GoogleUserInfo {
-  sub: string;        // Google User ID (immuable)
-  email: string;      // Email validé par Google
-  name: string;       // Nom complet
-  picture?: string;   // Avatar URL
+  sub: string; // Google User ID (immuable)
+  email: string; // Email validé par Google
+  name: string; // Nom complet
+  picture?: string; // Avatar URL
 }
 
 interface TokenPair {
@@ -71,10 +75,15 @@ interface TokenPair {
 ```
 
 ### IStorageService (Utilisateur-spécifique)
+
 ```typescript
 interface IStorageService {
   // Stockage préfixé automatiquement
-  setUserItem(userId: string, key: string, value: string): Promise<Result<void>>;
+  setUserItem(
+    userId: string,
+    key: string,
+    value: string
+  ): Promise<Result<void>>;
   getUserItem(userId: string, key: string): Promise<Result<string | null>>;
   removeUserItem(userId: string, key: string): Promise<Result<void>>;
   clearUserData(userId: string): Promise<Result<void>>;
@@ -84,6 +93,7 @@ interface IStorageService {
 ## 🎯 Implémentation des Value Objects
 
 ### Pattern commun des VO
+
 ```typescript
 abstract class ValueObject<T> {
   protected readonly _value: T;
@@ -104,15 +114,15 @@ abstract class ValueObject<T> {
 ```
 
 ### Email - Validation RFC 5322
+
 ```typescript
 export class Email extends ValueObject<string> {
-  private static readonly EMAIL_REGEX =
-    /^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/;
+  private static readonly EMAIL_REGEX = /^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/;
 
   protected validate(props: ValueObjectProps<string>): void {
     if (!Email.EMAIL_REGEX.test(props._value)) {
       throw new InvalidArgumentFormatError(
-        "The email must be in a valid format."
+        'The email must be in a valid format.'
       );
     }
   }
@@ -132,20 +142,21 @@ export class Email extends ValueObject<string> {
 ```
 
 ### FullName - Parsing automatique
+
 ```typescript
 export class FullName extends ValueObject<string> {
   protected validate(props: ValueObjectProps<string>): void {
     if (Guard.isEmpty(props._value).succeeded) {
-      throw new EmptyStringError("The name must be empty.");
+      throw new EmptyStringError('The name must be empty.');
     }
   }
 
   get firstName(): string {
-    return this._value.trim().split(" ")[0];
+    return this._value.trim().split(' ')[0];
   }
 
   get lastName(): string {
-    const parts = this._value.trim().split(" ");
+    const parts = this._value.trim().split(' ');
     return parts[parts.length - 1];
   }
 
@@ -158,6 +169,7 @@ export class FullName extends ValueObject<string> {
 ## 🏭 Factory Implementation
 
 ### UserFactory - Pattern Result<T>
+
 ```typescript
 export class UserFactory {
   constructor(private idGenerator: GenerateUniqueId) {}
@@ -206,13 +218,18 @@ export class UserFactory {
 ## 💾 Stratégies de stockage
 
 ### Préfixage automatique
+
 ```typescript
 class StorageServiceImpl implements IStorageService {
   private prefixKey(userId: string, key: string): string {
     return `user_${userId}_${key}`;
   }
 
-  async setUserItem(userId: string, key: string, value: string): Promise<Result<void>> {
+  async setUserItem(
+    userId: string,
+    key: string,
+    value: string
+  ): Promise<Result<void>> {
     const prefixedKey = this.prefixKey(userId, key);
     return this.storage.setItem(prefixedKey, value);
   }
@@ -226,6 +243,7 @@ class StorageServiceImpl implements IStorageService {
 ```
 
 ### Structure de stockage
+
 ```
 user_{userId}_preferences    -> JSON string
 user_{userId}_auth_token     -> JWT string
@@ -236,6 +254,7 @@ user_{userId}_cache_{key}    -> Cached data
 ## 🔐 Sécurité et validation
 
 ### Sanitization automatique
+
 ```typescript
 // Dans User.updateBasicInfo()
 updateBasicInfo(name: string, avatar?: string): void {
@@ -246,6 +265,7 @@ updateBasicInfo(name: string, avatar?: string): void {
 ```
 
 ### Validation en cascade
+
 ```typescript
 // Dans User.validate()
 public validate(): void {
@@ -266,12 +286,16 @@ public validate(): void {
 ## 📊 Domain Events
 
 ### Événements définis
+
 ```typescript
 export class UserCreatedEvent implements IDomainEvent {
   public readonly eventName = 'UserCreated';
   public readonly aggregateId: string;
 
-  constructor(public readonly userId: string, public readonly email: string) {
+  constructor(
+    public readonly userId: string,
+    public readonly email: string
+  ) {
     this.aggregateId = userId;
   }
 }
@@ -280,13 +304,17 @@ export class UserAuthenticatedEvent implements IDomainEvent {
   public readonly eventName = 'UserAuthenticated';
   public readonly aggregateId: string;
 
-  constructor(public readonly userId: string, public readonly timestamp: Date) {
+  constructor(
+    public readonly userId: string,
+    public readonly timestamp: Date
+  ) {
     this.aggregateId = userId;
   }
 }
 ```
 
 ### Publication automatique
+
 ```typescript
 // Dans User (Aggregate Root)
 recordLogin(): void {
@@ -298,6 +326,7 @@ recordLogin(): void {
 ## 🧪 Tests techniques
 
 ### Tests unitaires (Jest + Testing Library)
+
 ```typescript
 describe('UserFactory', () => {
   let factory: UserFactory;
@@ -306,8 +335,8 @@ describe('UserFactory', () => {
   beforeEach(() => {
     mockIdGenerator = {
       generate: jest.fn().mockReturnValue({
-        toValue: jest.fn().mockReturnValue('test-id')
-      })
+        toValue: jest.fn().mockReturnValue('test-id'),
+      }),
     };
     factory = new UserFactory(mockIdGenerator);
   });
@@ -318,7 +347,7 @@ describe('UserFactory', () => {
         sub: 'google123',
         email: 'test@example.com',
         name: 'John Doe',
-        picture: 'avatar.jpg'
+        picture: 'avatar.jpg',
       };
 
       const result = factory.createFromGoogleAuth(googleUser);
@@ -332,7 +361,7 @@ describe('UserFactory', () => {
       const invalidUser = {
         sub: 'google123',
         email: 'invalid-email',
-        name: 'John Doe'
+        name: 'John Doe',
       };
 
       const result = factory.createFromGoogleAuth(invalidUser);
@@ -345,6 +374,7 @@ describe('UserFactory', () => {
 ```
 
 ### Tests d'intégration
+
 ```typescript
 describe('User Repository Integration', () => {
   let repository: IUserRepository;
@@ -376,18 +406,21 @@ describe('User Repository Integration', () => {
 ## 📈 Performance et optimisation
 
 ### Métriques cibles
+
 - **Création utilisateur** : < 100ms
 - **Validation email** : < 10ms
 - **Recherche par email** : < 50ms (avec index)
 - **Stockage local** : < 20ms
 
 ### Optimisations implémentées
+
 1. **Lazy loading** du profil utilisateur
 2. **Caching** des préférences en mémoire
 3. **Indexing** des champs fréquemment recherchés
 4. **Batch operations** pour les mises à jour multiples
 
 ### Monitoring
+
 ```typescript
 // Métriques à surveiller
 const USER_CREATION_DURATION = 'user_creation_duration_ms';
@@ -398,25 +431,27 @@ const STORAGE_OPERATION_DURATION = 'storage_operation_duration_ms';
 ## 🔄 Migration et évolution
 
 ### Stratégie de versioning
+
 ```typescript
 interface IUserV1 extends EntityPropsBaseType {
   // Version 1
   googleId: string;
-  email: string;  // Plain string
-  name: string;   // Plain string
+  email: string; // Plain string
+  name: string; // Plain string
   // ...
 }
 
 interface IUserV2 extends EntityPropsBaseType {
   // Version 2
   googleId: string;
-  email: Email;   // Value Object
+  email: Email; // Value Object
   name: FullName; // Value Object
   // ...
 }
 ```
 
 ### Scripts de migration
+
 ```typescript
 export class UserMigrationService {
   async migrateFromV1ToV2(userV1: IUserV1): Promise<IUserV2> {
@@ -439,16 +474,19 @@ export class UserMigrationService {
 ## 📚 Dépendances externes
 
 ### Core dependencies
+
 - `@shared/core` : Result, Entity, ValueObject, Repository
 - `@shared/exceptions` : Domain exceptions
 - `@shared/common` : Guards, formatError
 
 ### External services
+
 - **Google OAuth 2.0** : Authentification
 - **AsyncStorage** (React Native) : Stockage local
 - **Database** : Persistence des utilisateurs
 
 ### Configuration
+
 ```typescript
 interface UserDomainConfig {
   googleClientId: string;
@@ -456,3 +494,4 @@ interface UserDomainConfig {
   maxLoginAttempts: number;
   storageEncryptionKey?: string;
 }
+```

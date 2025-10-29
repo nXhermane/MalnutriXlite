@@ -5,8 +5,8 @@ import {
   Result,
   SystemCode,
   ValueObject,
-} from "@shared";
-import { BiochemicalRangeStatus } from "../constants";
+} from '@shared';
+import { BiochemicalRangeStatus } from '../constants';
 
 export interface IBiologicalAnalysisInterpretation {
   code: SystemCode;

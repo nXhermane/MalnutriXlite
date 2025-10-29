@@ -1,11 +1,11 @@
-import { CardPressEffect } from "@/components/custom/motion";
-import { Box } from "@/components/ui/box";
-import { Card } from "@/components/ui/card";
-import { Divider } from "@/components/ui/divider";
-import { Heading } from "@/components/ui/heading";
-import { HStack } from "@/components/ui/hstack";
-import { Text } from "@/components/ui/text";
-import { VStack } from "@/components/ui/vstack";
+import { CardPressEffect } from '@/components/custom/motion';
+import { Box } from '@/components/ui/box';
+import { Card } from '@/components/ui/card';
+import { Divider } from '@/components/ui/divider';
+import { Heading } from '@/components/ui/heading';
+import { HStack } from '@/components/ui/hstack';
+import { Text } from '@/components/ui/text';
+import { VStack } from '@/components/ui/vstack';
 import {
   Bell,
   Edit,
@@ -13,8 +13,8 @@ import {
   HelpCircle,
   Settings,
   Shield,
-} from "lucide-react-native";
-import React from "react";
+} from 'lucide-react-native';
+import React from 'react';
 
 export interface ProfileMenuItem {
   icon: React.ComponentType<any>;
@@ -30,50 +30,50 @@ export interface ProfileMenuProps {
 }
 
 export const ProfileMenu: React.FC<ProfileMenuProps> = ({
-  title = "Paramètres du compte",
+  title = 'Paramètres du compte',
   menuItems = [
     {
       icon: Edit,
-      title: "Modifier le profil",
-      subtitle: "Informations personnelles",
-      action: "edit",
+      title: 'Modifier le profil',
+      subtitle: 'Informations personnelles',
+      action: 'edit',
     },
     {
       icon: Settings,
-      title: "Paramètres",
-      subtitle: "Préférences et configuration",
-      action: "settings",
+      title: 'Paramètres',
+      subtitle: 'Préférences et configuration',
+      action: 'settings',
     },
     {
       icon: Bell,
-      title: "Notifications",
-      subtitle: "Gérer les alertes",
-      action: "notifications",
+      title: 'Notifications',
+      subtitle: 'Gérer les alertes',
+      action: 'notifications',
     },
     {
       icon: Shield,
-      title: "Confidentialité",
-      subtitle: "Sécurité et données",
-      action: "privacy",
+      title: 'Confidentialité',
+      subtitle: 'Sécurité et données',
+      action: 'privacy',
     },
     {
       icon: FileText,
-      title: "Rapports",
-      subtitle: "Historique et statistiques",
-      action: "reports",
+      title: 'Rapports',
+      subtitle: 'Historique et statistiques',
+      action: 'reports',
     },
     {
       icon: HelpCircle,
-      title: "Aide & Support",
-      subtitle: "FAQ et contact",
-      action: "help",
+      title: 'Aide & Support',
+      subtitle: 'FAQ et contact',
+      action: 'help',
     },
   ],
 }) => {
   return (
-    <Card className="p-4 bg-background-secondary rounded-xl">
+    <Card className="rounded-xl bg-background-secondary p-4">
       <VStack space="sm">
-        <Heading size="md" className="text-typography-primary mb-2">
+        <Heading size="md" className="mb-2 text-typography-primary">
           {title}
         </Heading>
 
@@ -87,9 +87,9 @@ export const ProfileMenu: React.FC<ProfileMenuProps> = ({
               >
                 <HStack
                   space="md"
-                  className="items-center p-3 rounded-lg active:bg-background-primary"
+                  className="items-center rounded-lg p-3 active:bg-background-primary"
                 >
-                  <Box className="p-2 bg-primary-c_light/10 rounded-lg">
+                  <Box className="rounded-lg bg-primary-c_light/10 p-2">
                     <IconComponent size={20} className="text-primary-c_light" />
                   </Box>
 

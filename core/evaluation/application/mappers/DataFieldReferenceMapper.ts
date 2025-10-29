@@ -1,6 +1,6 @@
-import { ApplicationMapper } from "@/core/shared";
-import { DataFieldReference } from "../../domain";
-import { DataFieldReferenceDto } from "../dtos";
+import { ApplicationMapper } from '@/core/shared';
+import { DataFieldReference } from '../../domain';
+import { DataFieldReferenceDto } from '../dtos';
 
 export class DataFieldReferenceMapper
   implements ApplicationMapper<DataFieldReference, DataFieldReferenceDto>

@@ -1,8 +1,8 @@
-import { ErrorPath, getNestedError, Result } from "@shared";
+import { ErrorPath, getNestedError, Result } from '@shared';
 import {
   ANTHROPOMETRIC_MEASURE_ERROR,
   GROWTH_INDICATOR_ERRORS,
-} from "./messages";
+} from './messages';
 
 export function handleGrowthIndicatorError(
   errorPath: ErrorPath,
@@ -14,7 +14,7 @@ export function handleGrowthIndicatorError(
     return Result.fail(`Unknown error code: ${errorPath}`);
   }
 
-  const errorMessage = `[${error.code}] ${error.message}${details ? ` - ${details}` : ""}`;
+  const errorMessage = `[${error.code}] ${error.message}${details ? ` - ${details}` : ''}`;
 
   return Result.fail(errorMessage);
 }
@@ -29,7 +29,7 @@ export function handleAnthropometricError(
     return Result.fail(`Unknown error code: ${errorPath}`);
   }
 
-  const errorMessage = `[${error.code}] ${error.message}${details ? ` - ${details}` : ""}`;
+  const errorMessage = `[${error.code}] ${error.message}${details ? ` - ${details}` : ''}`;
 
   return Result.fail(errorMessage);
 }

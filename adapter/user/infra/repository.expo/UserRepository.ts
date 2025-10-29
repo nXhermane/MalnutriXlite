@@ -1,17 +1,17 @@
-import { User, IUserRepository } from "@core/user";
-import { Email } from "@shared";
-import { EntityBaseRepositoryExpo, RepositoryException, RepositoryNotFoundError } from "../../../shared";
-import { UserPersistenceDto } from "../dtos";
-import { users } from "./db";
-import { AggregateID, InfraMapToDomainError } from "@shared";
-import { eq } from "drizzle-orm";
+import { User, IUserRepository } from '@core/user';
+import { Email } from '@shared';
+import {
+  EntityBaseRepositoryExpo,
+  RepositoryException,
+  RepositoryNotFoundError,
+} from '../../../shared';
+import { UserPersistenceDto } from '../dtos';
+import { users } from './db';
+import { AggregateID, InfraMapToDomainError } from '@shared';
+import { eq } from 'drizzle-orm';
 
 export class UserRepositoryExpoImpl
-  extends EntityBaseRepositoryExpo<
-    User,
-    UserPersistenceDto,
-    typeof users
-  >
+  extends EntityBaseRepositoryExpo<User, UserPersistenceDto, typeof users>
   implements IUserRepository
 {
   async exist(id: AggregateID): Promise<boolean> {

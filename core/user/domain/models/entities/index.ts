@@ -1,2 +1,2 @@
-export * from "./UserProfile";
-export * from "./UserPreferences";
+export * from './UserProfile';
+export * from './UserPreferences';

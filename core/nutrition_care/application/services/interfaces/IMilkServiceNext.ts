@@ -1,5 +1,5 @@
-import { AggregateID, AppServiceResponse, Message } from "@shared";
-import { CreateMilkRequest, GetMilkRequest } from "../../useCases/next/milk";
+import { AggregateID, AppServiceResponse, Message } from '@shared';
+import { CreateMilkRequest, GetMilkRequest } from '../../useCases/next/milk';
 
 export interface IMilkServiceNext {
   create(

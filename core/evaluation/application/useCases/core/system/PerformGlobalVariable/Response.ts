@@ -1,10 +1,10 @@
-import { Either, ExceptionBase, Result, Sex } from "@shared";
+import { Either, ExceptionBase, Result, Sex } from '@shared';
 import {
   AnthroSystemCodes,
   BIOCHEMICAL_REF_CODES,
   CLINICAL_SIGNS,
   ConditionResult,
-} from "../../../../../../constants";
+} from '../../../../../../constants';
 
 export type PatientGlobalVariables = {
   anthropometricVariableObjects: Record<

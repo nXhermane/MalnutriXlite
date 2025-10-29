@@ -4,11 +4,11 @@ import {
   Result,
   SystemCode,
   ValueObject,
-} from "@shared";
+} from '@shared';
 
 export interface INutrientImpact {
   nutrient: SystemCode;
-  effect: "deficiency" | "excess";
+  effect: 'deficiency' | 'excess';
 }
 
 export class NutrientImpact extends ValueObject<INutrientImpact> {
@@ -19,7 +19,7 @@ export class NutrientImpact extends ValueObject<INutrientImpact> {
 
   static create(props: {
     nutrient: string;
-    effect: "deficiency" | "excess";
+    effect: 'deficiency' | 'excess';
   }): Result<NutrientImpact> {
     try {
       const codeRes = SystemCode.create(props.nutrient);

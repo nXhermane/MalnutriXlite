@@ -1,2 +1,2 @@
-export * from "./MonitoringElement";
-export * from "./RecommendedTreatment";
+export * from './MonitoringElement';
+export * from './RecommendedTreatment';

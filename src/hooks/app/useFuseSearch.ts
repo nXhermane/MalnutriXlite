@@ -3,8 +3,8 @@ import Fuse, {
   FuseIndex,
   FuseSearchOptions,
   IFuseOptions,
-} from "fuse.js";
-import { useMemo } from "react";
+} from 'fuse.js';
+import { useMemo } from 'react';
 
 export type SearchParams<T> = {
   list: T[];

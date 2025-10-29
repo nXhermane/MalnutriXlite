@@ -2,13 +2,13 @@ import {
   Reminder,
   ReminderTriggerInputData,
   ReminderTriggerType,
-} from "@/core/reminders";
+} from '@/core/reminders';
 import {
   formatError,
   InfraMapToDomainError,
   InfrastructureMapper,
-} from "@shared";
-import { ReminderPersistenceDto } from "../dtos";
+} from '@shared';
+import { ReminderPersistenceDto } from '../dtos';
 
 export class ReminderInfraMapper
   implements InfrastructureMapper<Reminder, ReminderPersistenceDto>
@@ -35,7 +35,7 @@ export class ReminderInfraMapper
         };
         break;
       default:
-        throw new Error("Unsupported ReminderTrigger type in toDto()");
+        throw new Error('Unsupported ReminderTrigger type in toDto()');
     }
     return {
       id: entity.id as string,

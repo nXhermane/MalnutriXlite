@@ -1,6 +1,6 @@
-import { ApplicationMapper } from "@/core/shared";
-import { NextCore } from "../../domain";
-import { OnGoingTreatmentDto } from "../dtos/next/core/OnGoingTreatmentDto";
+import { ApplicationMapper } from '@/core/shared';
+import { NextCore } from '../../domain';
+import { OnGoingTreatmentDto } from '../dtos/next/core/OnGoingTreatmentDto';
 
 export class OnGoingTreatmentMapper
   implements ApplicationMapper<NextCore.OnGoingTreatment, OnGoingTreatmentDto>

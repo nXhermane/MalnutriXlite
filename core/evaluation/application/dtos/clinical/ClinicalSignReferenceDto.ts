@@ -1,6 +1,6 @@
-import { AggregateID } from "@shared";
-import { ICondition } from "../../../domain";
-import { ClinicalSignDataDto } from "./ClinicalSignDataDto";
+import { AggregateID } from '@shared';
+import { ICondition } from '../../../domain';
+import { ClinicalSignDataDto } from './ClinicalSignDataDto';
 
 export interface ClinicalSignReferenceDto {
   id: AggregateID;

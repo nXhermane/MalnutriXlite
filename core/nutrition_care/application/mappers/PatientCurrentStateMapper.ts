@@ -1,6 +1,6 @@
-import { ApplicationMapper } from "@shared";
-import { PatientCurrentState, ValueType } from "../../domain";
-import { PatientCurrentStateDto, ValueTypeDto } from "../dtos";
+import { ApplicationMapper } from '@shared';
+import { PatientCurrentState, ValueType } from '../../domain';
+import { PatientCurrentStateDto, ValueTypeDto } from '../dtos';
 
 export class PatientCurrentStateMapper
   implements ApplicationMapper<PatientCurrentState, PatientCurrentStateDto>

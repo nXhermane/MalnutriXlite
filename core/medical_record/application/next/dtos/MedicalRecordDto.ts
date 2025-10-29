@@ -1,7 +1,14 @@
-import { AggregateID } from "@shared";
-import { AnthropometricDataContext, DataFieldContext } from "../../../domain/next/models/types";
-import { DataFieldResponseValue, TakenAmountInSachet, TakenAmountOfPot } from "@/core/medical_record/domain/next/models";
-import { DATA_FIELD_CODE_TYPE } from "@/core/constants";
+import { AggregateID } from '@shared';
+import {
+  AnthropometricDataContext,
+  DataFieldContext,
+} from '../../../domain/next/models/types';
+import {
+  DataFieldResponseValue,
+  TakenAmountInSachet,
+  TakenAmountOfPot,
+} from '@/core/medical_record/domain/next/models';
+import { DATA_FIELD_CODE_TYPE } from '@/core/constants';
 
 // DTOs d'entrée (primitives seulement)
 export interface CreateMedicalRecordDto {
@@ -37,7 +44,7 @@ export interface CreateDataFieldResponseDto {
 }
 
 export interface CreateAppetiteTestRecordDto {
-  amount:  TakenAmountInSachet | TakenAmountOfPot;
+  amount: TakenAmountInSachet | TakenAmountOfPot;
   productType: string;
   recordedAt?: string;
 }
@@ -117,7 +124,7 @@ export interface DataFieldResponseDto {
 
 export interface AppetiteTestRecordDto {
   id: AggregateID;
-  amount:  TakenAmountInSachet | TakenAmountOfPot;
+  amount: TakenAmountInSachet | TakenAmountOfPot;
   productType: string;
   fieldResponses: Record<DATA_FIELD_CODE_TYPE, DataFieldResponseValue>;
   recordedAt: string;

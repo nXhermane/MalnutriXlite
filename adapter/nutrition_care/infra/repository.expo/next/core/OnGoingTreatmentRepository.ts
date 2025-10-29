@@ -1,11 +1,11 @@
 import {
   OnGoingTreatment,
   OnGoingTreatmentRepository,
-} from "@/core/nutrition_care/domain/next/core";
-import { EntityBaseRepositoryExpo } from "../../../../../shared";
-import { OnGoingTreatmentPersistenceDto } from "../../../dtos/next/core";
-import { on_going_treatments } from "../../db";
-import { AggregateID } from "@/core/shared";
+} from '@/core/nutrition_care/domain/next/core';
+import { EntityBaseRepositoryExpo } from '../../../../../shared';
+import { OnGoingTreatmentPersistenceDto } from '../../../dtos/next/core';
+import { on_going_treatments } from '../../db';
+import { AggregateID } from '@/core/shared';
 
 export class OnGoingTreatmentRepositoryExpoImpl
   extends EntityBaseRepositoryExpo<

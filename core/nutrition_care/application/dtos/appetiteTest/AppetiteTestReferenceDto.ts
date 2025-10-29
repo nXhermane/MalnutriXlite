@@ -1,6 +1,6 @@
-import { AggregateID } from "@shared";
-import { APPETITE_TEST_PRODUCT_TYPE } from "../../../domain/modules";
-import { APPETITE_TEST_SACHET_FRACTION_PARTITION } from "../../../../constants";
+import { AggregateID } from '@shared';
+import { APPETITE_TEST_PRODUCT_TYPE } from '../../../domain/modules';
+import { APPETITE_TEST_SACHET_FRACTION_PARTITION } from '../../../../constants';
 
 export interface AppetiteTestRefDto {
   id: AggregateID;

@@ -1,8 +1,8 @@
-import { Sex } from "@/core/shared";
+import { Sex } from '@/core/shared';
 import {
   AnthroSystemCodes,
   CreateAnthropometricData,
-} from "../../../../../domain";
+} from '../../../../../domain';
 
 export type CalculateGrowthIndicatorValueRequest = {
   indicatorCode: string;

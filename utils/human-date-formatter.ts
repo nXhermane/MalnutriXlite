@@ -8,8 +8,8 @@ export class HumanDateFormatter {
    * Formats supportés: YYYY-MM-DD, DD/MM/YYYY, MM/DD/YYYY, ISO 8601
    */
   private static parseDate(dateStr: string): Date {
-    if (!dateStr || typeof dateStr !== "string") {
-      throw new Error("Date invalide : chaîne vide ou non valide");
+    if (!dateStr || typeof dateStr !== 'string') {
+      throw new Error('Date invalide : chaîne vide ou non valide');
     }
 
     const trimmed = dateStr.trim();
@@ -91,7 +91,7 @@ export class HumanDateFormatter {
       const now = new Date();
 
       if (birthDate > now) {
-        throw new Error("La date de naissance ne peut pas être dans le futur");
+        throw new Error('La date de naissance ne peut pas être dans le futur');
       }
 
       const diffMs = now.getTime() - birthDate.getTime();
@@ -102,25 +102,25 @@ export class HumanDateFormatter {
         return diffDays === 0
           ? "aujourd'hui"
           : diffDays === 1
-            ? "1 jour"
+            ? '1 jour'
             : `${diffDays} jours`;
       }
 
       // < 2 mois : en semaines
       if (diffDays < 60) {
         const weeks = Math.floor(diffDays / 7);
-        return weeks === 1 ? "1 semaine" : `${weeks} semaines`;
+        return weeks === 1 ? '1 semaine' : `${weeks} semaines`;
       }
 
       // < 5 ans : en mois
       const diffMonths = this.getMonthsDifference(birthDate, now);
       if (diffMonths < 60) {
-        return diffMonths === 1 ? "1 mois" : `${diffMonths} mois`;
+        return diffMonths === 1 ? '1 mois' : `${diffMonths} mois`;
       }
 
       // ≥ 5 ans : en années
       const years = Math.floor(diffMonths / 12);
-      return years === 1 ? "1 an" : `${years} ans`;
+      return years === 1 ? '1 an' : `${years} ans`;
     } catch (error: unknown) {
       throw new Error(`Erreur lors du calcul de l'âge : ${error}`);
     }
@@ -167,22 +167,22 @@ export class HumanDateFormatter {
       const diffMs = targetDay.getTime() - today.getTime();
       const diffDays = Math.round(diffMs / (1000 * 60 * 60 * 24));
 
-      const timeStr = withTime ? this.formatTime(targetDate) : "";
-      const diffMis = diffMs / (1000 * 60)
-      const diffHs = diffMis / (60)
+      const timeStr = withTime ? this.formatTime(targetDate) : '';
+      const diffMis = diffMs / (1000 * 60);
+      const diffHs = diffMis / 60;
       // Aujourd'hui
       if (diffDays === 0) {
-        return `Il y a ${diffHs < 1 ? `${diffMis}min` : `${diffHs}h`}`
+        return `Il y a ${diffHs < 1 ? `${diffMis}min` : `${diffHs}h`}`;
       }
 
       // Demain
       if (diffDays === 1) {
-        return withTime && timeStr ? `Demain à ${timeStr}` : "Demain";
+        return withTime && timeStr ? `Demain à ${timeStr}` : 'Demain';
       }
 
       // Hier
       if (diffDays === -1) {
-        return withTime && timeStr ? `Hier à ${timeStr}` : "Hier";
+        return withTime && timeStr ? `Hier à ${timeStr}` : 'Hier';
       }
 
       // Cette semaine (2-6 jours)
@@ -196,11 +196,11 @@ export class HumanDateFormatter {
 
       // Semaines
       if (diffDays === 7) {
-        return "Dans 1 semaine";
+        return 'Dans 1 semaine';
       }
 
       if (diffDays === -7) {
-        return "Il y a 1 semaine";
+        return 'Il y a 1 semaine';
       }
 
       if (diffDays > 7 && diffDays <= 21) {
@@ -230,14 +230,14 @@ export class HumanDateFormatter {
     const minutes = date.getMinutes();
 
     if (hours === 0 && minutes === 0) {
-      return ""; // Pas d'heure spécifiée
+      return ''; // Pas d'heure spécifiée
     }
 
     if (minutes === 0) {
       return `${hours}h`;
     }
 
-    return `${hours}h${minutes.toString().padStart(2, "0")}`;
+    return `${hours}h${minutes.toString().padStart(2, '0')}`;
   }
 
   /**
@@ -245,25 +245,25 @@ export class HumanDateFormatter {
    */
   private static formatLongDate(date: Date): string {
     const months = [
-      "janvier",
-      "février",
-      "mars",
-      "avril",
-      "mai",
-      "juin",
-      "juillet",
-      "août",
-      "septembre",
-      "octobre",
-      "novembre",
-      "décembre",
+      'janvier',
+      'février',
+      'mars',
+      'avril',
+      'mai',
+      'juin',
+      'juillet',
+      'août',
+      'septembre',
+      'octobre',
+      'novembre',
+      'décembre',
     ];
 
     const day = date.getDate();
     const month = months[date.getMonth()];
     const year = date.getFullYear();
 
-    return `le ${day}/${(date.getMonth() + 1).toString().padStart(2, "0")}/${year}`;
+    return `le ${day}/${(date.getMonth() + 1).toString().padStart(2, '0')}/${year}`;
   }
 
   /**
@@ -275,7 +275,7 @@ export class HumanDateFormatter {
       const now = new Date();
 
       if (birthDate > now) {
-        throw new Error("La date de naissance ne peut pas être dans le futur");
+        throw new Error('La date de naissance ne peut pas être dans le futur');
       }
 
       const months = this.getMonthsDifference(birthDate, now);
@@ -296,14 +296,26 @@ export class HumanDateFormatter {
       const year = date.getFullYear();
       const currentYear = new Date().getFullYear();
       const shortMonths = [
-        "jan", "fév", "mar", "avr", "mai", "jun",
-        "jul", "aoû", "sep", "oct", "nov", "déc"
+        'jan',
+        'fév',
+        'mar',
+        'avr',
+        'mai',
+        'jun',
+        'jul',
+        'aoû',
+        'sep',
+        'oct',
+        'nov',
+        'déc',
       ];
 
       const shortMonth = shortMonths[monthIndex];
       return `${day} ${shortMonth}. ${year === currentYear ? '' : year.toString()}`;
     } catch (error: unknown) {
-      throw new Error(`Erreur lors du formatage de la date de suivi : ${error}`);
+      throw new Error(
+        `Erreur lors du formatage de la date de suivi : ${error}`
+      );
     }
   }
 
@@ -317,7 +329,7 @@ export class HumanDateFormatter {
 
       if (sinceDate > now) {
         throw new Error(
-          "La date de début de suivi ne peut pas être dans le futur"
+          'La date de début de suivi ne peut pas être dans le futur'
         );
       }
 
@@ -339,7 +351,7 @@ export class HumanDateFormatter {
 
       // Hier
       if (diffDays === 1) {
-        return "Suivi depuis hier";
+        return 'Suivi depuis hier';
       }
 
       // Cette semaine (2-6 jours)
@@ -349,7 +361,7 @@ export class HumanDateFormatter {
 
       // La semaine dernière
       if (diffDays === 7) {
-        return "Suivi depuis la semaine dernière";
+        return 'Suivi depuis la semaine dernière';
       }
 
       // Semaines récentes (8-21 jours)
@@ -359,8 +371,8 @@ export class HumanDateFormatter {
       }
 
       // Date complète pour les suivis plus anciens
-      const day = sinceDate.getDate().toString().padStart(2, "0");
-      const month = (sinceDate.getMonth() + 1).toString().padStart(2, "0");
+      const day = sinceDate.getDate().toString().padStart(2, '0');
+      const month = (sinceDate.getMonth() + 1).toString().padStart(2, '0');
       const year = sinceDate.getFullYear();
 
       return `Suivi depuis le ${day}/${month}/${year}`;

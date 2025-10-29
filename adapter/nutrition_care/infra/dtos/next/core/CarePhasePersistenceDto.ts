@@ -1,8 +1,8 @@
-import { EntityPersistenceDto } from "@/adapter/shared";
-import { AggregateID } from "@/core/shared";
-import { CarePhaseStatus } from "@/core/nutrition_care/domain/next";
-import { NextCore } from "@/core/nutrition_care";
-import { CARE_PHASE_CODES } from "@/core/constants";
+import { EntityPersistenceDto } from '@/adapter/shared';
+import { AggregateID } from '@/core/shared';
+import { CarePhaseStatus } from '@/core/nutrition_care/domain/next';
+import { NextCore } from '@/core/nutrition_care';
+import { CARE_PHASE_CODES } from '@/core/constants';
 
 export interface CarePhasePersistenceDto extends EntityPersistenceDto {
   code: CARE_PHASE_CODES;

@@ -4,8 +4,8 @@ import {
   GrowthIndicatorRange,
   BiochemicalRangeStatus,
   GrowthRefChartAndTableCodes,
-} from "@core/constants";
-import { EntityPersistenceDto } from "../../../../shared";
+} from '@core/constants';
+import { EntityPersistenceDto } from '../../../../shared';
 
 export interface NutritionalAssessmentResultPersistenceDto
   extends EntityPersistenceDto {
@@ -26,7 +26,7 @@ export interface NutritionalAssessmentResultPersistenceDto
   }[];
   clinicalAnalysis: {
     clinicalSign: string;
-    suspectedNutrients: { nutrient: string; effect: "deficiency" | "excess" }[];
+    suspectedNutrients: { nutrient: string; effect: 'deficiency' | 'excess' }[];
     recommendedTests: {
       testName: string;
       reason: string;

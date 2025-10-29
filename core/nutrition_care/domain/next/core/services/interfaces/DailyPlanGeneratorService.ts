@@ -1,5 +1,5 @@
-import { AggregateID, DomainDateTime, Result } from "@/core/shared";
-import { CarePhase, DailyCareRecord } from "../../models";
+import { AggregateID, DomainDateTime, Result } from '@/core/shared';
+import { CarePhase, DailyCareRecord } from '../../models';
 
 export interface IDailyPlanGeneratorService {
   generate(

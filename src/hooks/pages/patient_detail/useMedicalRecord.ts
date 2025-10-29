@@ -1,8 +1,8 @@
-import { usePediatricApp } from "@/adapter";
-import { usePatientDetail } from "@/src/context/pages/patient";
-import { MedicalRecordDto } from "@/core/medical_record";
-import { useCallback, useEffect, useState } from "react";
-import { uiBus } from "@/uiBus";
+import { usePediatricApp } from '@/adapter';
+import { usePatientDetail } from '@/src/context/pages/patient';
+import { MedicalRecordDto } from '@/core/medical_record';
+import { useCallback, useEffect, useState } from 'react';
+import { uiBus } from '@/uiBus';
 
 export function useMedicalRecord() {
   const { medicalRecordService } = usePediatricApp();
@@ -16,7 +16,7 @@ export function useMedicalRecord() {
     const result = await medicalRecordService.get({
       patientOrMedicalRecordId: patient.id,
     });
-    if ("data" in result) {
+    if ('data' in result) {
       setMedicalRecord(result.data);
     } else {
       const _error = JSON.parse(result.content);
@@ -26,11 +26,11 @@ export function useMedicalRecord() {
     setOnLoading(false);
   }, [patient, medicalRecordService]);
   useEffect(() => {
-    uiBus.on("medical:update", async () => {
+    uiBus.on('medical:update', async () => {
       await getMedicalRecord();
     });
     getMedicalRecord();
-    return () => uiBus.off("medical:update", getMedicalRecord);
+    return () => uiBus.off('medical:update', getMedicalRecord);
   }, [getMedicalRecord]);
 
   return { data: medicalRecord, error, onLoading };

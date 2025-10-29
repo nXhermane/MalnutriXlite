@@ -1,6 +1,6 @@
-import { Result } from "@shared";
-import { EvaluationContext, ValidateResult } from "../../../../common";
-import { AnthropometricData } from "../../../models";
+import { Result } from '@shared';
+import { EvaluationContext, ValidateResult } from '../../../../common';
+import { AnthropometricData } from '../../../models';
 
 export interface IAnthropometricValidationService {
   validate(

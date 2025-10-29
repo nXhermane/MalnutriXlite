@@ -2,34 +2,34 @@ import {
   bindEventHandler,
   DomainEventMessage,
   EventHandler,
-} from "domain-eventrix";
+} from 'domain-eventrix';
 import {
   PatientGlobalVariablePerformedEventData,
   PatientGlobalVariablesPerformedEvent,
-} from "../../../evaluation/application/events";
+} from '../../../evaluation/application/events';
 import {
   ConditionResult,
   DomainDate,
   EventHandlerExecutionFailed,
   formatError,
   UseCase,
-} from "@shared";
+} from '@shared';
 import {
   AddDataToPatientCareSessionRequest,
   AddDataToPatientCareSessionResponse,
   MakePatientCareSessionReadyRequest,
   MakePatientCareSessionReadyResponse,
-} from "../useCases";
+} from '../useCases';
 import {
   ClinicalEventType,
   CreateClinicalEvent,
   CreateMonitoringEntry,
   MonitoredValueSource,
   MonitoringEntryType,
-} from "../../domain";
+} from '../../domain';
 //BETA:
 @DomainEventMessage(
-  "After patient global variable performed event: update patient care session with new variables",
+  'After patient global variable performed event: update patient care session with new variables',
   true
 )
 export class AfterPatientGlobalVariablePerformedEvent extends EventHandler<
@@ -102,14 +102,14 @@ export class AfterPatientGlobalVariablePerformedEvent extends EventHandler<
   }
 
   private generateMonitoringValues(
-    variables: PatientGlobalVariablePerformedEventData["variables"]
+    variables: PatientGlobalVariablePerformedEventData['variables']
   ): CreateMonitoringEntry[] {
     console.log(
-      "This is called on ",
+      'This is called on ',
       AfterPatientGlobalVariablePerformedEvent.name
     );
     const date: string = new DomainDate().unpack(); // Assumes unpack() returns a string representation of the date.
-    const defaultUnit = "kg"; // FIXME: adjust unit mapping as needed.
+    const defaultUnit = 'kg'; // FIXME: adjust unit mapping as needed.
 
     const biologicalEntries: CreateMonitoringEntry[] = Object.entries(
       variables.biologicalVariablesObjects

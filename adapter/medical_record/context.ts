@@ -1,64 +1,67 @@
 import {
-    ApplicationMapper,
-    GenerateUniqueId,
-    IEventBus,
-    InfrastructureMapper,
-    UseCase,
-} from "@shared";
+  ApplicationMapper,
+  GenerateUniqueId,
+  IEventBus,
+  InfrastructureMapper,
+  UseCase,
+} from '@shared';
 
 import {
-    AddDataToMedicalRecordRequest,
-    AddDataToMedicalRecordResponse,
-    AddDataToMedicalRecordUseCase,
-    AfterPatientCreatedMedicalHandler,
-    AfterPatientDeletedMedicalRecordHandler,
-    CreateMedicalRecordRequest,
-    CreateMedicalRecordResponse,
-    CreateMedicalRecordUseCase,
-    DeleteDataFromMedicalRecordRequest,
-    DeleteDataFromMedicalRecordResponse,
-    DeleteDataFromMedicalRecordUseCase,
-    DeleteMedicalRecordRequest,
-    DeleteMedicalRecordResponse,
-    DeleteMedicalRecordUseCase,
-    GetLatestValuesUntilDateRequest,
-    GetLatestValuesUntilDateResponse,
-    GetLatestValuesUntilDateUseCase,
-    GetMedicalRecordRequest,
-    GetMedicalRecordResponse,
-    GetMedicalRecordUseCase,
-    GetNormalizedAnthropometricDataRequest,
-    GetNormalizedAnthropometricDataResponse,
-    GetNormalizedAnthropometricDataUseCase,
-    IClinicalSignDataInterpretationACL,
-    IMedicalRecordService,
-    INormalizeAnthropometricDataACL,
-    INormalizeDataFieldResponseAcl,
-    MeasurementValidationACL,
-    MedicalRecord,
-    MedicalRecordDto,
-    MedicalRecordMapper,
-    MedicalRecordRepository,
-    MedicalRecordService,
-    PatientACL,
-    UpdateMedicalRecordRequest,
-    UpdateMedicalRecordResponse,
-    UpdateMedicalRecordUseCase,
-} from "@core/medical_record";
+  AddDataToMedicalRecordRequest,
+  AddDataToMedicalRecordResponse,
+  AddDataToMedicalRecordUseCase,
+  AfterPatientCreatedMedicalHandler,
+  AfterPatientDeletedMedicalRecordHandler,
+  CreateMedicalRecordRequest,
+  CreateMedicalRecordResponse,
+  CreateMedicalRecordUseCase,
+  DeleteDataFromMedicalRecordRequest,
+  DeleteDataFromMedicalRecordResponse,
+  DeleteDataFromMedicalRecordUseCase,
+  DeleteMedicalRecordRequest,
+  DeleteMedicalRecordResponse,
+  DeleteMedicalRecordUseCase,
+  GetLatestValuesUntilDateRequest,
+  GetLatestValuesUntilDateResponse,
+  GetLatestValuesUntilDateUseCase,
+  GetMedicalRecordRequest,
+  GetMedicalRecordResponse,
+  GetMedicalRecordUseCase,
+  GetNormalizedAnthropometricDataRequest,
+  GetNormalizedAnthropometricDataResponse,
+  GetNormalizedAnthropometricDataUseCase,
+  IClinicalSignDataInterpretationACL,
+  IMedicalRecordService,
+  INormalizeAnthropometricDataACL,
+  INormalizeDataFieldResponseAcl,
+  MeasurementValidationACL,
+  MedicalRecord,
+  MedicalRecordDto,
+  MedicalRecordMapper,
+  MedicalRecordRepository,
+  MedicalRecordService,
+  PatientACL,
+  UpdateMedicalRecordRequest,
+  UpdateMedicalRecordResponse,
+  UpdateMedicalRecordUseCase,
+} from '@core/medical_record';
 
-import { IAppetiteTestAppService } from "@/core/evaluation";
-import { SQLiteDatabase } from "expo-sqlite";
-import { GenerateUUID, IndexedDBConnection, isWebEnv } from "../shared";
-import { ActionQueue } from "../shared/sync/ActionQueue";
-import { QueueStorageSQLite } from "../shared/sync/QueueStorageSQLite";
+import { IAppetiteTestAppService } from '@/core/evaluation';
+import { SQLiteDatabase } from 'expo-sqlite';
+import { GenerateUUID, IndexedDBConnection, isWebEnv } from '../shared';
+import { ActionQueue } from '../shared/sync/ActionQueue';
+import { QueueStorageSQLite } from '../shared/sync/QueueStorageSQLite';
 import {
-    MedicalRecordInfraMapper,
-    MedicalRecordPersistenceDto,
-    MedicalRecordRepositoryExpoImpl,
-    MedicalRecordRepositoryWebImpl
-} from "./infra";
-import { medical_records } from "./infra/repository.expo/db";
-import { MedicalRecordSyncPortCloud, MedicalRecordSyncPortLocal } from "./infra/sync";
+  MedicalRecordInfraMapper,
+  MedicalRecordPersistenceDto,
+  MedicalRecordRepositoryExpoImpl,
+  MedicalRecordRepositoryWebImpl,
+} from './infra';
+import { medical_records } from './infra/repository.expo/db';
+import {
+  MedicalRecordSyncPortCloud,
+  MedicalRecordSyncPortLocal,
+} from './infra/sync';
 
 export interface MedicalRecordAcls {
   patientAcl: PatientACL;
@@ -170,7 +173,9 @@ export class MedicalRecordContext {
           this.infraMapper,
           medical_records,
           this.eventBus,
-          ActionQueue.getInstance(new QueueStorageSQLite(this.expo as SQLiteDatabase))
+          ActionQueue.getInstance(
+            new QueueStorageSQLite(this.expo as SQLiteDatabase)
+          )
         );
     this.idGenerator = new GenerateUUID();
 
@@ -255,7 +260,7 @@ export class MedicalRecordContext {
   }
   setAcls(acls: MedicalRecordAcls) {
     this.acls = acls;
-    console.log("Set MedicalRecord acls after instantiation without acls");
+    console.log('Set MedicalRecord acls after instantiation without acls');
 
     this.createMedicalRecordUC = new CreateMedicalRecordUseCase(
       this.idGenerator,
@@ -300,7 +305,10 @@ export class MedicalRecordContext {
     return this.medicalRecordAppService;
   }
 
-  getSyncPorts(): { local: MedicalRecordSyncPortLocal; cloud: MedicalRecordSyncPortCloud } {
+  getSyncPorts(): {
+    local: MedicalRecordSyncPortLocal;
+    cloud: MedicalRecordSyncPortCloud;
+  } {
     return this.medicalRecordSyncPorts;
   }
 

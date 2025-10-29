@@ -1,10 +1,10 @@
-import { NextNutritionCare } from "@/core/nutrition_care";
+import { NextNutritionCare } from '@/core/nutrition_care';
 import {
   formatError,
   InfraMapToDomainError,
   InfrastructureMapper,
-} from "@/core/shared";
-import { OrientationReferencePersistenceDto } from "../../../dtos/next/orientation";
+} from '@/core/shared';
+import { OrientationReferencePersistenceDto } from '../../../dtos/next/orientation';
 
 export class OrientationReferenceInfraMapper
   implements

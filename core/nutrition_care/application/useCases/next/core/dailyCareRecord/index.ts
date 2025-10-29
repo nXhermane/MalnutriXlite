@@ -1,1 +1,1 @@
-export * from "./GetDailyCareRecord";
+export * from './GetDailyCareRecord';

@@ -1,1 +1,1 @@
-export * from "./medicalRecord.schema";
+export * from './medicalRecord.schema';

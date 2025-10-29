@@ -6,18 +6,18 @@ import {
   AccordionItem,
   AccordionTitleText,
   AccordionTrigger,
-} from "@/components/ui/accordion";
-import { ChartMeasurementSerie } from "@/src/store";
-import { ChevronUp, ChevronDown } from "lucide-react-native";
-import React from "react";
-import { AnthroSystemCodes } from "@/core/constants";
-import { MeasurementItem } from "./MeasurementItem";
-import { FadeInCardY } from "@/components/custom/motion";
-import { HStack } from "@/components/ui/hstack";
-import { VStack } from "@/components/ui/vstack";
-import { Divider } from "@/components/ui/divider";
-import { Text } from "@/components/ui/text";
-import { HumanDateFormatter } from "@/utils";
+} from '@/components/ui/accordion';
+import { ChartMeasurementSerie } from '@/src/store';
+import { ChevronUp, ChevronDown } from 'lucide-react-native';
+import React from 'react';
+import { AnthroSystemCodes } from '@/core/constants';
+import { MeasurementItem } from './MeasurementItem';
+import { FadeInCardY } from '@/components/custom/motion';
+import { HStack } from '@/components/ui/hstack';
+import { VStack } from '@/components/ui/vstack';
+import { Divider } from '@/components/ui/divider';
+import { Text } from '@/components/ui/text';
+import { HumanDateFormatter } from '@/utils';
 export interface MeasurementSeriesListProps {
   series: ChartMeasurementSerie[];
   onChooseAction?: (value: { serieId: string }) => void;
@@ -51,7 +51,7 @@ export const MeasurementSeriesList: React.FC<MeasurementSeriesListProps> =
               <AccordionItem
                 value={serie.id}
                 key={serie.id}
-                className={`rounded-xl ${selectedSerie === serie.id ? "border-[1px] border-blue-500/50" : ""} ${multipleSeries.findIndex(s => s.serieId === serie.id) != -1 ? "border-[1px] border-primary-c_light" : ""} `}
+                className={`rounded-xl ${selectedSerie === serie.id ? 'border-[1px] border-blue-500/50' : ''} ${multipleSeries.findIndex(s => s.serieId === serie.id) != -1 ? 'border-[1px] border-primary-c_light' : ''} `}
               >
                 <AccordionHeader className="">
                   <AccordionTrigger
@@ -82,7 +82,7 @@ export const MeasurementSeriesList: React.FC<MeasurementSeriesListProps> =
                             <Divider className="h-[1px] bg-primary-border/5" />
                             <HStack className="justify-between pt-3">
                               <Text className="font-body text-2xs font-normal text-primary-border/50">
-                                Mise à jour:{" "}
+                                Mise à jour:{' '}
                                 {HumanDateFormatter.toRelativeDate(
                                   serie.updatedAt
                                 )}

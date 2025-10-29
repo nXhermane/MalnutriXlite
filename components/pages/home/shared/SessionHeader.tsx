@@ -1,9 +1,9 @@
-import { Box } from "@/components/ui/box";
-import { Heading } from "@/components/ui/heading";
-import { HStack } from "@/components/ui/hstack";
-import { Pressable } from "@/components/ui/pressable";
-import { Text } from "@/components/ui/text";
-import React from "react";
+import { Box } from '@/components/ui/box';
+import { Heading } from '@/components/ui/heading';
+import { HStack } from '@/components/ui/hstack';
+import { Pressable } from '@/components/ui/pressable';
+import { Text } from '@/components/ui/text';
+import React from 'react';
 
 export interface SessionHeaderProps {
   title: string;
@@ -18,9 +18,9 @@ export const SessionHeader: React.FC<SessionHeaderProps> = ({
   rightNode,
 }) => {
   return (
-    <HStack className={"items-center justify-between"}>
+    <HStack className={'items-center justify-between'}>
       <Heading
-        className={"font-h2 text-base font-bold text-typography-primary"}
+        className={'font-h2 text-base font-bold text-typography-primary'}
       >
         {title}
       </Heading>
@@ -28,7 +28,7 @@ export const SessionHeader: React.FC<SessionHeaderProps> = ({
         <Pressable onPress={onActionPress} className="p-1">
           <Text
             className={
-              "font-body text-xs font-normal text-blue-800 dark:text-blue-200"
+              'font-body text-xs font-normal text-blue-800 dark:text-blue-200'
             }
           >
             {actionName}

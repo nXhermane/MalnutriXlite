@@ -1,9 +1,9 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState } from 'react';
 import {
   PATIENT_QUICK_FILTER_ITEMS,
   PATIENT_QUICK_FILTER_TAG,
-} from "@/src/constants/ui";
-import { FilterChips } from "../shared";
+} from '@/src/constants/ui';
+import { FilterChips } from '../shared';
 
 export interface QuickFilterSessionProps {
   onChange?: (tag: PATIENT_QUICK_FILTER_TAG) => void;

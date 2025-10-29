@@ -1,4 +1,4 @@
-import { ValidationRule } from "./ValidationRule";
+import { ValidationRule } from './ValidationRule';
 
 export interface AnthropometricMeasure {
   name: string;

@@ -75,7 +75,9 @@ export const PatientSelectionAction: React.NamedExoticComponent = memo(() => {
           type: 'timing',
           delay: 300,
         }}
-        className={'bottom-0 h-v-14 w-full bg-background-secondary rounded-s-xl elevation-2xl'}
+        className={
+          'elevation-2xl bottom-0 h-v-14 w-full rounded-s-xl bg-background-secondary'
+        }
       >
         <VStack className="w-full flex-1">
           <HStack className="flex-1 items-center justify-between px-4 py-3">

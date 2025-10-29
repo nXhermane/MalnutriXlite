@@ -6,14 +6,14 @@ import {
   Result,
   right,
   UseCase,
-} from "@shared";
-import { CorrectDiagnosticResultRequest } from "./Request";
-import { CorrectDiagnosticResultResponse } from "./Response";
+} from '@shared';
+import { CorrectDiagnosticResultRequest } from './Request';
+import { CorrectDiagnosticResultResponse } from './Response';
 import {
   DiagnosticModification,
   NutritionalAssessmentResult,
   NutritionalDiagnosticRepository,
-} from "../../../../../domain";
+} from '../../../../../domain';
 
 // REFACTOR: Refactoriser ce code plus tard et le separer en plusieur methodes
 export class CorrectDiagnosticResultUseCase
@@ -37,7 +37,7 @@ export class CorrectDiagnosticResultUseCase
       if (!prevNutritionalAssessmentResult)
         return left(
           Result.fail(
-            "Please Generate an NutritionalDiagnostic before decide to modify it."
+            'Please Generate an NutritionalDiagnostic before decide to modify it.'
           )
         );
       const nutritionalAssessmentResult = NutritionalAssessmentResult.create(

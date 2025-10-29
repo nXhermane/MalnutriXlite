@@ -11,9 +11,9 @@ import {
   Result,
   SystemCode,
   UnitCode,
-} from "@/core/shared";
-import { AnthropometricDataContext } from "../types";
-import { AnthroSystemCodes } from "@/core/constants";
+} from '@/core/shared';
+import { AnthropometricDataContext } from '../types';
+import { AnthroSystemCodes } from '@/core/constants';
 
 export interface IAnthropometricRecord extends EntityPropsBaseType {
   code: SystemCode;
@@ -38,7 +38,7 @@ export class AnthropometricRecord extends Entity<IAnthropometricRecord> {
       )
     ) {
       throw new ArgumentOutOfRangeException(
-        "This anthropometric measure is not supported."
+        'This anthropometric measure is not supported.'
       );
     }
     if (Guard.isNegative(this.props.value).succeeded) {

@@ -4,20 +4,20 @@ import {
   EntityPropsBaseType,
   handleError,
   Result,
-} from "@shared";
+} from '@shared';
 import {
   GrowthIndicatorValue,
   CreateGrowthIndicatorValueProps,
-} from "../../../anthropometry";
+} from '../../../anthropometry';
 import {
   BiologicalAnalysisInterpretation,
   CreateBiologicalAnalysisInterpretationProps,
-} from "../../../biological";
-import { GlobalDiagnostic } from "../valueObjects";
+} from '../../../biological';
+import { GlobalDiagnostic } from '../valueObjects';
 import {
   ClinicalNutritionalAnalysisResult,
   CreateClinicalNutritionalAnalysisResultProps,
-} from "../../../next/clinical/models";
+} from '../../../next/clinical/models';
 
 export interface INextNutritionalAssessmentResult extends EntityPropsBaseType {
   growthIndicatorValues: GrowthIndicatorValue[];
@@ -67,8 +67,8 @@ export class NextNutritionalAssessmentResult extends Entity<INextNutritionalAsse
     ...clinicalAnalysis: ClinicalNutritionalAnalysisResult[]
   ) {
     for (const clinical of clinicalAnalysis) {
-      const clinicalIndex = this.props.clinicalAnalysis.findIndex(clinic =>
-        clinic.getSignCode() === clinical.getSignCode()
+      const clinicalIndex = this.props.clinicalAnalysis.findIndex(
+        clinic => clinic.getSignCode() === clinical.getSignCode()
       );
       if (clinicalIndex != -1)
         this.props.clinicalAnalysis[clinicalIndex] = clinical;

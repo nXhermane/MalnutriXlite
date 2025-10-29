@@ -2,12 +2,12 @@ import {
   AclAppetiteTestData,
   NextMedicalRecordACL,
   NextPatientData,
-} from "../evaluation";
-import { IMedicalRecordService } from "../medical_record/application/next/services/interfaces";
-import { Result } from "../shared/core";
-import { AggregateID, DomainDateTime } from "../shared/domain";
-import { handleError } from "../shared/exceptions";
-import { APPETITE_TEST_PRODUCT_TYPE, DATA_FIELD_CODE_TYPE } from "../constants";
+} from '../evaluation';
+import { IMedicalRecordService } from '../medical_record/application/next/services/interfaces';
+import { Result } from '../shared/core';
+import { AggregateID, DomainDateTime } from '../shared/domain';
+import { handleError } from '../shared/exceptions';
+import { APPETITE_TEST_PRODUCT_TYPE, DATA_FIELD_CODE_TYPE } from '../constants';
 
 export class NextMedicalRecordACLImpl implements NextMedicalRecordACL {
   constructor(private readonly medicalRecordService: IMedicalRecordService) {}
@@ -19,7 +19,7 @@ export class NextMedicalRecordACLImpl implements NextMedicalRecordACL {
       const result = await this.medicalRecordService.get({
         patientIdOrMedicalRecordId: data.patientId,
       });
-      if ("content" in result) {
+      if ('content' in result) {
         const _errorContent = JSON.parse(result.content);
         return Result.fail(_errorContent);
       }
@@ -53,7 +53,7 @@ export class NextMedicalRecordACLImpl implements NextMedicalRecordACL {
       const result = await this.medicalRecordService.get({
         patientIdOrMedicalRecordId: data.patientId,
       });
-      if ("content" in result) {
+      if ('content' in result) {
         const _errorContent = JSON.parse(result.content);
         return Result.fail(_errorContent);
       }
@@ -84,7 +84,7 @@ export class NextMedicalRecordACLImpl implements NextMedicalRecordACL {
       const result = await this.medicalRecordService.get({
         patientIdOrMedicalRecordId: data.patientId,
       });
-      if ("content" in result) {
+      if ('content' in result) {
         const _errorContent = JSON.parse(result.content);
         return Result.fail(_errorContent);
       }
@@ -111,9 +111,9 @@ export class NextMedicalRecordACLImpl implements NextMedicalRecordACL {
     }
   }
 
-  private getLastValues<T extends { code: string; recordedAt?: string; recordAt?: string }>(
-    array: T[]
-  ): T[] {
+  private getLastValues<
+    T extends { code: string; recordedAt?: string; recordAt?: string },
+  >(array: T[]): T[] {
     return Object.values(
       array.reduce((acc: { [code: string]: T }, current) => {
         const key = current.code;
@@ -130,10 +130,9 @@ export class NextMedicalRecordACLImpl implements NextMedicalRecordACL {
     );
   }
 
-  private getAllValueBefore<T extends { code: string; recordedAt?: string; recordAt?: string }>(
-    array: T[],
-    date: DomainDateTime
-  ): T[] {
+  private getAllValueBefore<
+    T extends { code: string; recordedAt?: string; recordAt?: string },
+  >(array: T[], date: DomainDateTime): T[] {
     return array.filter(value => {
       const recordedAt = value.recordedAt || value.recordAt;
       return recordedAt && new Date(recordedAt).getTime() < date.getTimestamp();

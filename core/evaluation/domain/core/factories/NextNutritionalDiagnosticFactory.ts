@@ -7,16 +7,18 @@ import {
   GenerateUniqueId,
   handleError,
   Result,
-} from "@shared";
-import { NextNutritionalDiagnostic } from "../models";
-import { CORE_SERVICE_ERRORS, handleDiagnosticCoreError } from "../errors";
+} from '@shared';
+import { NextNutritionalDiagnostic } from '../models';
+import { CORE_SERVICE_ERRORS, handleDiagnosticCoreError } from '../errors';
 
-export interface CreateNextNutritionalDiagnosticProps extends EntityPropsBaseType {
+export interface CreateNextNutritionalDiagnosticProps
+  extends EntityPropsBaseType {
   patientId: AggregateID;
 }
 
 export class NextNutritionalDiagnosticFactory
-  implements Factory<CreateNextNutritionalDiagnosticProps, NextNutritionalDiagnostic>
+  implements
+    Factory<CreateNextNutritionalDiagnosticProps, NextNutritionalDiagnostic>
 {
   constructor(private readonly idGenerator: GenerateUniqueId) {}
 
@@ -32,7 +34,9 @@ export class NextNutritionalDiagnosticFactory
           formatError(domainDateTime, NextNutritionalDiagnosticFactory.name)
         );
 
-      const nextNutritionalDiagnosticId = this.idGenerator.generate().toString();
+      const nextNutritionalDiagnosticId = this.idGenerator
+        .generate()
+        .toString();
       const nextNutritionalDiagnostic = new NextNutritionalDiagnostic({
         id: nextNutritionalDiagnosticId,
         props: {

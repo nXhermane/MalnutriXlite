@@ -1,5 +1,5 @@
-import { AggregateID, Repository } from "@shared";
-import { NextNutritionalDiagnostic } from "../../../models";
+import { AggregateID, Repository } from '@shared';
+import { NextNutritionalDiagnostic } from '../../../models';
 
 export interface NextNutritionalDiagnosticRepository
   extends Repository<NextNutritionalDiagnostic> {

@@ -1,1 +1,1 @@
-export * from "./DataFieldResponse";
+export * from './DataFieldResponse';

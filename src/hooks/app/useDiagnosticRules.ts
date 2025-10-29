@@ -1,6 +1,6 @@
-import { usePediatricApp } from "@/adapter";
-import { DiagnosticRuleDto, GetDiagnosticRuleRequest } from "@/core/evaluation";
-import { useEffect, useState } from "react";
+import { usePediatricApp } from '@/adapter';
+import { DiagnosticRuleDto, GetDiagnosticRuleRequest } from '@/core/evaluation';
+import { useEffect, useState } from 'react';
 
 export function useDiagnosticRules(request?: GetDiagnosticRuleRequest) {
   const {
@@ -17,7 +17,7 @@ export function useDiagnosticRules(request?: GetDiagnosticRuleRequest) {
       setError(null);
       setOnLoading(true);
       const result = await diagnosticRule.get(request ? request : {});
-      if ("data" in result) {
+      if ('data' in result) {
         setDiagnosticRules(result.data);
       } else {
         console.error(result.content);

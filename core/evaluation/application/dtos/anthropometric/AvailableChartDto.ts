@@ -1,4 +1,4 @@
-import { ICondition } from "../../../domain";
+import { ICondition } from '../../../domain';
 
 export interface AvailableChartDto {
   chartCode: string;

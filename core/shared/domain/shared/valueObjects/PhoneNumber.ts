@@ -1,9 +1,9 @@
-import { ValueObject } from "./../../common";
-import { Guard, Result } from "./../../../core";
+import { ValueObject } from './../../common';
+import { Guard, Result } from './../../../core';
 import {
   ArgumentNotProvidedException,
   handleError,
-} from "./../../../exceptions";
+} from './../../../exceptions';
 // TODO: Il faut que je prend en charge la validation par injection d'un service qui va essayer de valider le PhoneNumber
 export class PhoneNumber extends ValueObject<string> {
   constructor(number: string) {
@@ -13,7 +13,7 @@ export class PhoneNumber extends ValueObject<string> {
   protected validate(props: { _value: string }): void {
     if (Guard.isEmpty(props._value).succeeded) {
       throw new ArgumentNotProvidedException(
-        "Le numéro de téléphone ne peut pas être vide."
+        'Le numéro de téléphone ne peut pas être vide.'
       );
     }
   }
@@ -26,14 +26,14 @@ export class PhoneNumber extends ValueObject<string> {
 
   public getAreaCode(): string {
     // Récupérer le code de zone du numéro de téléphone
-    const areaCode = this.props._value.replace(/\D/g, "").slice(0, 3);
+    const areaCode = this.props._value.replace(/\D/g, '').slice(0, 3);
     return areaCode;
   }
 
   public getFormattedNumber(): string {
     // Formater le numéro de téléphone en XXX-XXX-XXXX
-    const digits = this.props._value.replace(/\D/g, "");
-    return digits.replace(/(\d{3})(\d{3})(\d{4})/, "$1-$2-$3");
+    const digits = this.props._value.replace(/\D/g, '');
+    return digits.replace(/(\d{3})(\d{3})(\d{4})/, '$1-$2-$3');
   }
 
   public toString(): string {

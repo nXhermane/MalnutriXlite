@@ -1,10 +1,14 @@
-import { Result } from "@shared";
+import { Result } from '@shared';
 
 export interface IStorageService {
   /**
    * Stocke une valeur dans le stockage local pour un utilisateur spécifique
    */
-  setUserItem(userId: string, key: string, value: string): Promise<Result<void>>;
+  setUserItem(
+    userId: string,
+    key: string,
+    value: string
+  ): Promise<Result<void>>;
 
   /**
    * Récupère une valeur du stockage local pour un utilisateur spécifique

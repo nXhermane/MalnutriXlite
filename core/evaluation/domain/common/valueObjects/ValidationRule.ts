@@ -5,7 +5,7 @@ import {
   isValidCondition,
   Result,
   ValueObject,
-} from "@shared";
+} from '@shared';
 
 export interface IValidationRule {
   condition: string;
@@ -17,12 +17,12 @@ export class ValidationRule extends ValueObject<IValidationRule> {
   protected validate(props: Readonly<IValidationRule>): void {
     if (!isValidCondition(props.condition)) {
       throw new ArgumentInvalidException(
-        "The provide condition must be valid. Please check a provided condition."
+        'The provide condition must be valid. Please check a provided condition.'
       );
     }
     if (!isValidCondition(props.rule)) {
       throw new ArgumentInvalidException(
-        "The provide rule must be valid. Please check a provided rule."
+        'The provide rule must be valid. Please check a provided rule.'
       );
     }
     if (props.variables.some(variable => Guard.isEmpty(variable).succeeded)) {

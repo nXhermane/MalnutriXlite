@@ -2,9 +2,9 @@ import {
   formatError,
   InfraMapToDomainError,
   InfrastructureMapper,
-} from "@shared";
-import { AppetiteTestReferencePersistenceDto } from "../dtos";
-import { AppetiteTestRef } from "@/core/evaluation";
+} from '@shared';
+import { AppetiteTestReferencePersistenceDto } from '../dtos';
+import { AppetiteTestRef } from '@/core/evaluation';
 
 export class AppetiteTestInfraMapper
   implements

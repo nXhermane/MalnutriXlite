@@ -1,5 +1,5 @@
-import { AggregateID, Result } from "@/core/shared";
-import { CARE_PHASE_CODES } from "@/core/constants";
+import { AggregateID, Result } from '@/core/shared';
+import { CARE_PHASE_CODES } from '@/core/constants';
 import {
   DailyMonitoringTask,
   DailyCareAction,
@@ -7,13 +7,13 @@ import {
   DailyCareRecordStatus,
   Message,
   PatientCareSession,
-} from "../../models";
+} from '../../models';
 import {
   ContinuousEvaluationContext,
   OrchestratorContext,
   OrchestratorOperation,
   OrchestratorResult,
-} from "../../services";
+} from '../../services';
 
 /**
  * PORT POUR L'ORCHESTRATEUR DE SOINS PATIENT

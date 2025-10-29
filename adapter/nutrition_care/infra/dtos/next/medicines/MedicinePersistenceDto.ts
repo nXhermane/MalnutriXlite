@@ -2,10 +2,9 @@ import {
   AdministrationRoute,
   MEDICINE_CODES,
   MedicineCategory,
-} from "@/core/constants";
-import { CreateDosageCase } from "@/core/nutrition_care/domain/modules/next";
-import { AggregateID } from "@/core/shared";
-
+} from '@/core/constants';
+import { CreateDosageCase } from '@/core/nutrition_care/domain/modules/next';
+import { AggregateID } from '@/core/shared';
 
 export interface MedicinePersistenceDto {
   id: AggregateID;

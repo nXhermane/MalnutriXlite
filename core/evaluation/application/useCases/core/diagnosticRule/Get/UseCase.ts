@@ -7,14 +7,14 @@ import {
   right,
   SystemCode,
   UseCase,
-} from "@shared";
-import { GetDiagnosticRuleRequest } from "./Request";
-import { GetDiagnosticRuleResponse } from "./Response";
+} from '@shared';
+import { GetDiagnosticRuleRequest } from './Request';
+import { GetDiagnosticRuleResponse } from './Response';
 import {
   DiagnosticRule,
   DiagnosticRuleRepository,
-} from "@/core/evaluation/domain";
-import { DiagnosticRuleDto } from "@/core/evaluation/application/dtos";
+} from '@/core/evaluation/domain';
+import { DiagnosticRuleDto } from '@/core/evaluation/application/dtos';
 
 export class GetDiagnosticRuleUseCase
   implements UseCase<GetDiagnosticRuleRequest, GetDiagnosticRuleResponse>
@@ -47,7 +47,7 @@ export class GetDiagnosticRuleUseCase
         diagnosticRules.push(...allRules);
       }
       if (diagnosticRules.length === 0) {
-        return left(Result.fail("Diagnostic Rules not found"));
+        return left(Result.fail('Diagnostic Rules not found'));
       }
 
       return right(Result.ok(diagnosticRules.map(this.mapper.toResponse)));

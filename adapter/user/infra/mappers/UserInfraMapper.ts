@@ -1,4 +1,4 @@
-import { User, UserProfile, UserPreferences } from "@core/user";
+import { User, UserProfile, UserPreferences } from '@core/user';
 import {
   DomainDateTime,
   Email,
@@ -7,8 +7,8 @@ import {
   InfraMapToDomainError,
   InfrastructureMapper,
   Result,
-} from "@core/shared";
-import { UserPersistenceDto } from "../dtos";
+} from '@core/shared';
+import { UserPersistenceDto } from '../dtos';
 
 export class UserInfraMapper
   implements InfrastructureMapper<User, UserPersistenceDto>
@@ -119,7 +119,7 @@ export class UserInfraMapper
       createdAt: preferencesProps.createdAt,
       updatedAt: preferencesProps.updatedAt,
     });
- 
+
     const combinedRes = Result.combine([emailRes, fullnameRes, lastLoginAtRes]);
 
     if (combinedRes.isFailure) {

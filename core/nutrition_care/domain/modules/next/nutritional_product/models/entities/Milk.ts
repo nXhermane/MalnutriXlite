@@ -1,4 +1,4 @@
-import { MilkType } from "@/core/constants";
+import { MilkType } from '@/core/constants';
 import {
   AggregateID,
   EmptyStringError,
@@ -9,7 +9,7 @@ import {
   handleError,
   Result,
   SystemCode,
-} from "@/core/shared";
+} from '@/core/shared';
 
 export interface IMilk extends EntityPropsBaseType {
   code: SystemCode<MilkType>;

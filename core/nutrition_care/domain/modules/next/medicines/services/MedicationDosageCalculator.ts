@@ -2,7 +2,7 @@ import {
   AnthroSystemCodes,
   DosageUnit,
   MEDICINE_CODES,
-} from "@/core/constants";
+} from '@/core/constants';
 
 import {
   SystemCode,
@@ -12,7 +12,7 @@ import {
   catchEvaluationError,
   ConditionResult,
   formatError,
-} from "@/core/shared";
+} from '@/core/shared';
 
 import {
   Amount,
@@ -20,13 +20,13 @@ import {
   IDosageCase,
   MedicationDosageResult,
   Medicine,
-} from "../models";
+} from '../models';
 
 import {
   IMedicationDosageCalculator,
   MedicationDosageContext,
   MedicineRepository,
-} from "../ports";
+} from '../ports';
 
 export class MedicationDosageCalculator implements IMedicationDosageCalculator {
   constructor(private readonly repo: MedicineRepository) {}
@@ -51,7 +51,7 @@ export class MedicationDosageCalculator implements IMedicationDosageCalculator {
         context
       );
       if (!dosageRange) {
-        return Result.fail("The dosage weight range is not supported.");
+        return Result.fail('The dosage weight range is not supported.');
       }
       return MedicationDosageResult.create({
         dailyDosage: amount,
@@ -78,11 +78,11 @@ export class MedicationDosageCalculator implements IMedicationDosageCalculator {
         const evaluationResult = catchEvaluationError(() =>
           evaluateCondition(condition.value, context as any)
         );
-        if ("result" in evaluationResult) {
+        if ('result' in evaluationResult) {
           if (evaluationResult.result === ConditionResult.True) {
             return Result.ok(dosage);
           }
-        } else if ("variables" in evaluationResult) {
+        } else if ('variables' in evaluationResult) {
           throw new Error(
             `The variable missing error. La variable ${evaluationResult.variables?.variableName} (${dosage.condition.unpack().variablesExplanation[evaluationResult.variables?.variableName as string]}) n'est pas disponible. [Error]:${evaluationResult.message}.`
           );
@@ -90,7 +90,7 @@ export class MedicationDosageCalculator implements IMedicationDosageCalculator {
           throw new Error(evaluationResult.message);
         }
       }
-      return Result.fail("dosage case not found for this context.");
+      return Result.fail('dosage case not found for this context.');
     } catch (e: unknown) {
       return handleError(e);
     }

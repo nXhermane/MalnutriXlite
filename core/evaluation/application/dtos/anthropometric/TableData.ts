@@ -1,4 +1,4 @@
-import { Sex } from "@shared";
+import { Sex } from '@shared';
 
 export interface TableDataDto {
   value: number;

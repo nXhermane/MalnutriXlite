@@ -1,2 +1,2 @@
-export * from "./NutritionalDiagnosticRepository";
-export * from "./DiagnosticRuleRepository";
+export * from './NutritionalDiagnosticRepository';
+export * from './DiagnosticRuleRepository';

@@ -1,16 +1,16 @@
-import { ApplicationMapper } from "@shared";
+import { ApplicationMapper } from '@shared';
 import {
   DiagnosticModification,
   NutritionalAssessmentResult,
   NutritionalDiagnostic,
   PatientDiagnosticData,
-} from "../../domain";
+} from '../../domain';
 import {
   DiagnosticModificationDto,
   NutritionalAssessmentResultDto,
   NutritionalDiagnosticDto,
   PatientDiagnosticDataDto,
-} from "../dtos";
+} from '../dtos';
 
 export class NutritionalDiagnosticMapper
   implements ApplicationMapper<NutritionalDiagnostic, NutritionalDiagnosticDto>

@@ -1,10 +1,10 @@
-import { DrawerHeaderProps } from "@react-navigation/drawer";
-import React, { memo } from "react";
-import { StackScreenHeader } from "./StackScreenHeader";
-import { VStack } from "@/components/ui/vstack";
-import { Pressable } from "@/components/ui/pressable";
-import { Icon } from "@/components/ui/icon";
-import { Menu } from "lucide-react-native";
+import { DrawerHeaderProps } from '@react-navigation/drawer';
+import React, { memo } from 'react';
+import { StackScreenHeader } from './StackScreenHeader';
+import { VStack } from '@/components/ui/vstack';
+import { Pressable } from '@/components/ui/pressable';
+import { Icon } from '@/components/ui/icon';
+import { Menu } from 'lucide-react-native';
 
 export type ToolDrawerNavigatorHeaderProps = DrawerHeaderProps;
 

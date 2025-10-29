@@ -1,5 +1,5 @@
-import { ICondition } from "@shared";
-import { EntityPersistenceDto } from "../../../../shared";
+import { ICondition } from '@shared';
+import { EntityPersistenceDto } from '../../../../shared';
 
 export interface BiochemicalReferencePersistenceDto
   extends EntityPersistenceDto {

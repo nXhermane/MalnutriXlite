@@ -7,17 +7,17 @@ import {
   SystemCode,
   UseCase,
   ValueType,
-} from "@shared";
-import { UpdateNutritionalRiskFactorRequest } from "./Request";
-import { UpdateNutritionalRiskFactorResponse } from "./Response";
+} from '@shared';
+import { UpdateNutritionalRiskFactorRequest } from './Request';
+import { UpdateNutritionalRiskFactorResponse } from './Response';
 import {
   Condition,
   NutrientImpact,
   NutritionalRiskFactor,
   NutritionalRiskFactorRepository,
   RecommendedTest,
-} from "../../../../../domain";
-import { NutritionalRiskFactorDto } from "../../../../dtos";
+} from '../../../../../domain';
+import { NutritionalRiskFactorDto } from '../../../../dtos';
 
 export class UpdateNutritionalRiskFactorUseCase
   implements
@@ -52,7 +52,7 @@ export class UpdateNutritionalRiskFactorUseCase
 
   private updateNutritionalRiskFactor(
     nutritionalRisk: NutritionalRiskFactor,
-    data: UpdateNutritionalRiskFactorRequest["data"]
+    data: UpdateNutritionalRiskFactorRequest['data']
   ): Result<ValueType> {
     try {
       if (data.clinicalSignCode) {

@@ -15,13 +15,13 @@ import {
   Result,
   Sex,
   ValueType,
-} from "@shared";
-import { PATIENT_MAX_AGE_IN_YEAR } from "../constants";
+} from '@shared';
+import { PATIENT_MAX_AGE_IN_YEAR } from '../constants';
 import {
   PatientAgeOrGenderUpdatedEvent,
   PatientCreatedEvent,
   PatientDeletedEvent,
-} from "../../events";
+} from '../../events';
 
 export interface IPatient extends EntityPropsBaseType {
   name: FullName;

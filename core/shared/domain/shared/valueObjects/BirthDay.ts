@@ -1,6 +1,6 @@
-import { DomainDate } from "./Date";
-import { Result } from "./../../../core";
-import { handleError } from "./../../../exceptions";
+import { DomainDate } from './Date';
+import { Result } from './../../../core';
+import { handleError } from './../../../exceptions';
 export class Birthday extends DomainDate {
   public static HOURS_IN_DAY = 24;
   public static MINUTES_IN_HOURS = 60;

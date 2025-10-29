@@ -1,10 +1,10 @@
 import {
   GrowthReferenceChart,
   GrowthReferenceChartRepository,
-} from "@/core/evaluation";
-import { SystemCode } from "@shared";
-import { EntityBaseRepositoryWeb } from "../../../../shared";
-import { GrowthReferenceChartPersistenceDto } from "../../dtos";
+} from '@/core/evaluation';
+import { SystemCode } from '@shared';
+import { EntityBaseRepositoryWeb } from '../../../../shared';
+import { GrowthReferenceChartPersistenceDto } from '../../dtos';
 
 export class GrowthReferenceChartRepositoryWebImpl
   extends EntityBaseRepositoryWeb<
@@ -13,13 +13,13 @@ export class GrowthReferenceChartRepositoryWebImpl
   >
   implements GrowthReferenceChartRepository
 {
-  protected storeName = "growth_reference_charts";
+  protected storeName = 'growth_reference_charts';
 
   async getByCode(code: SystemCode): Promise<GrowthReferenceChart> {
     try {
       const store = await this.getObjectStore();
       return new Promise((resolve, reject) => {
-        const request = store.index("code").get(code.unpack());
+        const request = store.index('code').get(code.unpack());
 
         request.onsuccess = event => {
           const result = (event.target as IDBRequest).result;
@@ -38,10 +38,10 @@ export class GrowthReferenceChartRepositoryWebImpl
 
         request.onerror = event => {
           console.error(
-            "Error fetching growth reference chart by code:",
+            'Error fetching growth reference chart by code:',
             event
           );
-          reject(new Error("Failed to fetch growth reference chart"));
+          reject(new Error('Failed to fetch growth reference chart'));
         };
       });
     } catch (error) {
@@ -54,7 +54,7 @@ export class GrowthReferenceChartRepositoryWebImpl
     try {
       const store = await this.getObjectStore();
       return new Promise((resolve, reject) => {
-        const request = store.index("code").getAllKeys();
+        const request = store.index('code').getAllKeys();
 
         request.onsuccess = event => {
           const results = (event.target as IDBRequest).result;
@@ -69,8 +69,8 @@ export class GrowthReferenceChartRepositoryWebImpl
         };
 
         request.onerror = event => {
-          console.error("Error fetching codes:", event);
-          reject(new Error("Failed to fetch codes"));
+          console.error('Error fetching codes:', event);
+          reject(new Error('Failed to fetch codes'));
         };
       });
     } catch (error) {
@@ -82,7 +82,7 @@ export class GrowthReferenceChartRepositoryWebImpl
     try {
       const store = await this.getObjectStore();
       return new Promise((resolve, reject) => {
-        const request = store.index("code").count(code.unpack());
+        const request = store.index('code').count(code.unpack());
 
         request.onsuccess = event => {
           const count = (event.target as IDBRequest).result;
@@ -90,8 +90,8 @@ export class GrowthReferenceChartRepositoryWebImpl
         };
 
         request.onerror = event => {
-          console.error("Error checking existence:", event);
-          reject(new Error("Failed to check chart existence"));
+          console.error('Error checking existence:', event);
+          reject(new Error('Failed to check chart existence'));
         };
       });
     } catch (error) {

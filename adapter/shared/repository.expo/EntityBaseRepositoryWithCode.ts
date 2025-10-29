@@ -3,19 +3,19 @@ import {
   EntityPropsBaseType,
   InfraMapToDomainError,
   SystemCode,
-} from "@shared";
-import { SQLiteColumn, SQLiteTable } from "drizzle-orm/sqlite-core";
+} from '@shared';
+import { SQLiteColumn, SQLiteTable } from 'drizzle-orm/sqlite-core';
 import {
   BaseTableFields,
   EntityBaseRepositoryExpo,
-} from "./EntityBaseRepository";
-import { AnthropometricMeasure } from "@/core/evaluation";
-import { eq } from "drizzle-orm";
-import { AnthropometricMeasurePersistenceDto } from "../../evaluation/infra";
+} from './EntityBaseRepository';
+import { AnthropometricMeasure } from '@/core/evaluation';
+import { eq } from 'drizzle-orm';
+import { AnthropometricMeasurePersistenceDto } from '../../evaluation/infra';
 import {
   RepositoryNotFoundError,
   RepositoryException,
-} from "./expo.repository.errors";
+} from './expo.repository.errors';
 
 export abstract class EntityBaseRepositoryExpoWithCodeColumn<
   DomainEntity extends Entity<EntityPropsBaseType>,

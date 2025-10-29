@@ -1,9 +1,9 @@
-import { AggregateID, IDateTime } from "@shared";
+import { AggregateID, IDateTime } from '@shared';
 import {
   IReminderAction,
   ReminderTriggerInputData,
   ReminderTriggerType,
-} from "../../domain";
+} from '../../domain';
 
 export interface ReminderDto {
   id: AggregateID;

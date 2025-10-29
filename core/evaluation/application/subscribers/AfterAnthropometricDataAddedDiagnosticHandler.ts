@@ -1,7 +1,7 @@
 import {
   LastAnthropometricDataChangedEvent,
   LastAnthropometricDataChangedEventData,
-} from "../../../medical_record";
+} from '../../../medical_record';
 import {
   bindEventHandler,
   DomainEventMessage,
@@ -9,14 +9,14 @@ import {
   EventHandlerExecutionFailed,
   formatError,
   UseCase,
-} from "@shared";
+} from '@shared';
 import {
   UpdatePatientDiagnosticDataRequest,
   UpdatePatientDiagnosticDataResponse,
-} from "../useCases";
+} from '../useCases';
 
 @DomainEventMessage(
-  "After Anthropometric Data Added to Medical Record, add it to patient diagnostic data.",
+  'After Anthropometric Data Added to Medical Record, add it to patient diagnostic data.',
   true
 )
 export class AfterAnthropometricDataAddedDiagnosticHandler extends EventHandler<
@@ -55,7 +55,7 @@ export class AfterAnthropometricDataAddedDiagnosticHandler extends EventHandler<
       },
     });
     if (result.isRight()) {
-      console.debug("Add Anthropometric Data to Patient Diagnostic Succeed.");
+      console.debug('Add Anthropometric Data to Patient Diagnostic Succeed.');
     } else {
       const error = (result.value as any).err;
       console.error(AfterAnthropometricDataAddedDiagnosticHandler.name, error);

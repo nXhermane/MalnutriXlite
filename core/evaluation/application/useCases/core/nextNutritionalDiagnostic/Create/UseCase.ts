@@ -7,16 +7,16 @@ import {
   Result,
   right,
   UseCase,
-} from "@shared";
-import { CreateNextNutritionalDiagnosticRequest } from "./Request";
-import { CreateNextNutritionalDiagnosticResponse } from "./Response";
+} from '@shared';
+import { CreateNextNutritionalDiagnosticRequest } from './Request';
+import { CreateNextNutritionalDiagnosticResponse } from './Response';
 import {
   CreateNextNutritionalDiagnosticProps,
   NextNutritionalDiagnostic,
   NextNutritionalDiagnosticRepository,
   PatientACL,
   PatientInfo,
-} from "../../../../../domain";
+} from '../../../../../domain';
 
 export class CreateNextNutritionalDiagnosticUseCase
   implements
@@ -44,7 +44,8 @@ export class CreateNextNutritionalDiagnosticUseCase
         await this.nextNutritionalDiagnosticFactory.create({
           patientId: request.patientId,
         });
-      if (nextNutritionalDiagnostic.isFailure) return left(nextNutritionalDiagnostic);
+      if (nextNutritionalDiagnostic.isFailure)
+        return left(nextNutritionalDiagnostic);
       await this.repo.save(nextNutritionalDiagnostic.val);
       return right(Result.ok({ id: nextNutritionalDiagnostic.val.id }));
     } catch (e: unknown) {
@@ -63,7 +64,7 @@ export class CreateNextNutritionalDiagnosticUseCase
 
       if (patientRes.val === null)
         return Result.fail(
-          "Patient Not found. Please the diagnostic must be create for an existing patient"
+          'Patient Not found. Please the diagnostic must be create for an existing patient'
         );
       return Result.ok(patientRes.val);
     } catch (e: unknown) {

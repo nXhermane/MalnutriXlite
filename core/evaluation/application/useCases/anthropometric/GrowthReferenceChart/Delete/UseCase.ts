@@ -5,14 +5,14 @@ import {
   Result,
   right,
   UseCase,
-} from "@shared";
-import { DeleteGrowthReferenceChartRequest } from "./Request";
-import { DeleteGrowthReferenceChartResponse } from "./Response";
+} from '@shared';
+import { DeleteGrowthReferenceChartRequest } from './Request';
+import { DeleteGrowthReferenceChartResponse } from './Response';
 import {
   GrowthReferenceChart,
   GrowthReferenceChartRepository,
-} from "../../../../../domain";
-import { GrowthReferenceChartDto } from "../../../../dtos";
+} from '../../../../../domain';
+import { GrowthReferenceChartDto } from '../../../../dtos';
 
 export class DeleteGrowthReferenceChartUseCase
   implements

@@ -1,11 +1,11 @@
-import { DomainDateTime, InfrastructureMapper } from "@/core/shared";
-import { PatientCareSession } from "@/core/nutrition_care/domain/next/core/models/aggregate";
+import { DomainDateTime, InfrastructureMapper } from '@/core/shared';
+import { PatientCareSession } from '@/core/nutrition_care/domain/next/core/models/aggregate';
 import {
   PatientCareSessionAggregatePersistenceDto,
   PatientCareSessionAggregatePersistenceRecordDto,
-} from "../../../dtos/next/core";
-import { UserResponseSummaryInfraMapper } from "./UserResponseSummaryMapper";
-import { NextCore } from "@/core/nutrition_care";
+} from '../../../dtos/next/core';
+import { UserResponseSummaryInfraMapper } from './UserResponseSummaryMapper';
+import { NextCore } from '@/core/nutrition_care';
 export class PatientCareSessionAggregateInfraMapper
   implements
     InfrastructureMapper<

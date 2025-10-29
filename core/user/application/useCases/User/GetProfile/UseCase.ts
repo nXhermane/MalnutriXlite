@@ -1,18 +1,16 @@
-import {
-  handleError,
-  left,
-  Result,
-  right,
-  UseCase,
-} from "@shared";
-import { GetUserProfileRequest } from "./Request";
-import { GetUserProfileResponse } from "./Response";
-import { IUserRepository } from "../../../../domain";
+import { handleError, left, Result, right, UseCase } from '@shared';
+import { GetUserProfileRequest } from './Request';
+import { GetUserProfileResponse } from './Response';
+import { IUserRepository } from '../../../../domain';
 
-export class GetUserProfileUseCase implements UseCase<GetUserProfileRequest, GetUserProfileResponse> {
+export class GetUserProfileUseCase
+  implements UseCase<GetUserProfileRequest, GetUserProfileResponse>
+{
   constructor(private readonly userRepository: IUserRepository) {}
 
-  async execute(request: GetUserProfileRequest): Promise<GetUserProfileResponse> {
+  async execute(
+    request: GetUserProfileRequest
+  ): Promise<GetUserProfileResponse> {
     try {
       const user = await this.userRepository.getById(request.userId);
       const profile = user.getProfile();
@@ -30,7 +28,7 @@ export class GetUserProfileUseCase implements UseCase<GetUserProfileRequest, Get
         bio: profile.getBio(),
         yearsOfExperience: profile.getYearsOfExperience(),
         createdAt: profile.createdAt,
-        updatedAt: profile.updatedAt
+        updatedAt: profile.updatedAt,
       };
 
       return right(Result.ok(profileDto));

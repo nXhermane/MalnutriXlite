@@ -5,14 +5,14 @@ import {
   GenerateUniqueId,
   handleError,
   Result,
-} from "@/core/shared";
-import { CarePhase, DailyCareRecord } from "../models";
+} from '@/core/shared';
+import { CarePhase, DailyCareRecord } from '../models';
 import {
   ICarePhaseDailyCareRecordManager,
   IDailyPlanGeneratorService,
   IDailyPlanApplicatorService,
   ICareSessionVariableGeneratorService,
-} from "./interfaces";
+} from './interfaces';
 
 export class CarePhaseDailyCareRecordManager
   implements ICarePhaseDailyCareRecordManager

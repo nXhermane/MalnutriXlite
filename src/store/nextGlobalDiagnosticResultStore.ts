@@ -1,6 +1,10 @@
-import { GlobalDiagnosticDto, GrowthIndicatorValueDto, BiologicalAnalysisInterpretationDto } from "@/core/evaluation";
-import { ClinicalEvaluationResultDto } from "@/core/evaluation/application/dtos/next/clinical";
-import { createSlice, nanoid, PayloadAction } from "@reduxjs/toolkit";
+import {
+  GlobalDiagnosticDto,
+  GrowthIndicatorValueDto,
+  BiologicalAnalysisInterpretationDto,
+} from '@/core/evaluation';
+import { ClinicalEvaluationResultDto } from '@/core/evaluation/application/dtos/next/clinical';
+import { createSlice, nanoid, PayloadAction } from '@reduxjs/toolkit';
 
 export type NextGlobalDiagnosticResultDataType = {
   name: string;
@@ -30,9 +34,9 @@ export type NextGlobalDiagnosticResultHistory = {
 
 type AddNextGlobalDiagnosticResultData = {
   name: string;
-  patientContext: NextGlobalDiagnosticResultDataType["patientContext"];
-  usedData: NextGlobalDiagnosticResultDataType["usedData"];
-  result: NextGlobalDiagnosticResultDataType["result"];
+  patientContext: NextGlobalDiagnosticResultDataType['patientContext'];
+  usedData: NextGlobalDiagnosticResultDataType['usedData'];
+  result: NextGlobalDiagnosticResultDataType['result'];
 };
 
 const initialState: NextGlobalDiagnosticResultHistory = {
@@ -40,7 +44,7 @@ const initialState: NextGlobalDiagnosticResultHistory = {
 };
 
 export const nextGlobalDiagnosticSlice = createSlice({
-  name: "nextGlobalDiagnosticResultHistory",
+  name: 'nextGlobalDiagnosticResultHistory',
   initialState,
   reducers: {
     addNextGlobalDiagnosticResult(

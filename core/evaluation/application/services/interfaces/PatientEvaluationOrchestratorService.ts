@@ -1,9 +1,9 @@
-import { AggregateID, AppServiceResponse, Message } from "@/core/shared";
+import { AggregateID, AppServiceResponse, Message } from '@/core/shared';
 import {
   AppetiteTestResultDto,
   GetAllPatientAppetiteTestResultRequest,
   GetLastPatientAppetiteTestResultRequest,
-} from "../../useCases";
+} from '../../useCases';
 
 export interface IPatientEvaluationOrchestratorService {
   getAllPatientAppetiteTest(

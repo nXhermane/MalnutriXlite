@@ -7,11 +7,11 @@ import {
   right,
   SystemCode,
   UseCase,
-} from "@shared";
-import { GetMilkRequest } from "./Request";
-import { GetMilkResponse } from "./Response";
-import { Milk, MilkRepository } from "../../../../domain";
-import { MilkDto } from "../../../dtos";
+} from '@shared';
+import { GetMilkRequest } from './Request';
+import { GetMilkResponse } from './Response';
+import { Milk, MilkRepository } from '../../../../domain';
+import { MilkDto } from '../../../dtos';
 
 export class GetMilkUseCase
   implements UseCase<GetMilkRequest, GetMilkResponse>
@@ -36,7 +36,7 @@ export class GetMilkUseCase
       }
 
       if (Guard.isEmpty(milks).succeeded) {
-        return left(Result.fail("The milk not found."));
+        return left(Result.fail('The milk not found.'));
       }
 
       return right(Result.ok(milks.map(this.mapper.toResponse)));

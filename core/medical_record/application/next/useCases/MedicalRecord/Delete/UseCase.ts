@@ -1,17 +1,10 @@
-import {
-  handleError,
-  left,
-  Result,
-  right,
-  UseCase,
-} from "@shared";
-import { DeleteMedicalRecordRequest } from "./Request";
-import { DeleteMedicalRecordResponse } from "./Response";
-import { MedicalRecordRepository } from "../../../../../domain/next/ports/secondary/repositories";
+import { handleError, left, Result, right, UseCase } from '@shared';
+import { DeleteMedicalRecordRequest } from './Request';
+import { DeleteMedicalRecordResponse } from './Response';
+import { MedicalRecordRepository } from '../../../../../domain/next/ports/secondary/repositories';
 
 export class DeleteMedicalRecordUseCase
-  implements
-    UseCase<DeleteMedicalRecordRequest, DeleteMedicalRecordResponse>
+  implements UseCase<DeleteMedicalRecordRequest, DeleteMedicalRecordResponse>
 {
   constructor(private readonly repository: MedicalRecordRepository) {}
 

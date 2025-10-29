@@ -1,1 +1,1 @@
-export * from "./OrientationReferenceRepositoryExpo";
+export * from './OrientationReferenceRepositoryExpo';

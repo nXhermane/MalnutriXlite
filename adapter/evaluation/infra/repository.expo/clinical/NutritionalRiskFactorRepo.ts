@@ -1,15 +1,15 @@
 import {
   NutritionalRiskFactor,
   NutritionalRiskFactorRepository,
-} from "@/core/evaluation";
+} from '@/core/evaluation';
 import {
   EntityBaseRepositoryExpo,
   RepositoryException,
-} from "../../../../shared";
-import { NutritionalRiskFactorPersistenceDto } from "../..";
-import { nutritional_risk_factors } from "../db";
-import { SystemCode } from "@shared";
-import { eq } from "drizzle-orm";
+} from '../../../../shared';
+import { NutritionalRiskFactorPersistenceDto } from '../..';
+import { nutritional_risk_factors } from '../db';
+import { SystemCode } from '@shared';
+import { eq } from 'drizzle-orm';
 
 export class NutritionalRiskFactorRepositoryExpoImpl
   extends EntityBaseRepositoryExpo<

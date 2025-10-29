@@ -1,7 +1,7 @@
-import { AggregateID, Sex } from "@shared";
-import { AnthropometricDataDto } from "../anthropometric";
-import { ClinicalSignDto } from "../clinical";
-import { BiologicalTestResultDto } from "../biological";
+import { AggregateID, Sex } from '@shared';
+import { AnthropometricDataDto } from '../anthropometric';
+import { ClinicalSignDto } from '../clinical';
+import { BiologicalTestResultDto } from '../biological';
 
 export interface PatientDiagnosticDataDto {
   id: AggregateID;

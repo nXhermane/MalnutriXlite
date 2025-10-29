@@ -1,32 +1,30 @@
-import { DIAGNOSTIC_CODES } from "@/core/constants";
-import { IndicatorInterpretionBadgeUiData } from "./ChartToolsData";
-import { 
-  AlertTriangle, 
-  AlertCircle, 
-  TrendingDown, 
-  TrendingUp, 
+import { DIAGNOSTIC_CODES } from '@/core/constants';
+import { IndicatorInterpretionBadgeUiData } from './ChartToolsData';
+import {
+  AlertTriangle,
+  AlertCircle,
+  TrendingDown,
+  TrendingUp,
   Scale,
   Activity,
-  type LucideIcon 
+  type LucideIcon,
 } from 'lucide-react-native';
 export const GLOBAL_DIAGNOSTIC_UI_INDICATOR = {
   [DIAGNOSTIC_CODES.MODERATE_ACUTE_MALNUTRITION]:
-    IndicatorInterpretionBadgeUiData["below -2"],
+    IndicatorInterpretionBadgeUiData['below -2'],
   [DIAGNOSTIC_CODES.MODERATE_CHRONIC_MALNUTRITION]:
-    IndicatorInterpretionBadgeUiData["below -2"],
+    IndicatorInterpretionBadgeUiData['below -2'],
   [DIAGNOSTIC_CODES.MODERATE_UNDERWEIGHT]:
-    IndicatorInterpretionBadgeUiData["below -1"],
-  [DIAGNOSTIC_CODES.OBESITY]: IndicatorInterpretionBadgeUiData["above +3"],
-  [DIAGNOSTIC_CODES.OVERWEIGHT]: IndicatorInterpretionBadgeUiData["above +2"],
+    IndicatorInterpretionBadgeUiData['below -1'],
+  [DIAGNOSTIC_CODES.OBESITY]: IndicatorInterpretionBadgeUiData['above +3'],
+  [DIAGNOSTIC_CODES.OVERWEIGHT]: IndicatorInterpretionBadgeUiData['above +2'],
   [DIAGNOSTIC_CODES.SEVERE_ACUTE_MALNUTRITION]:
-    IndicatorInterpretionBadgeUiData["below -4"],
+    IndicatorInterpretionBadgeUiData['below -4'],
   [DIAGNOSTIC_CODES.SEVERE_CHRONIC_MALNUTRITION]:
-    IndicatorInterpretionBadgeUiData["below -4"],
+    IndicatorInterpretionBadgeUiData['below -4'],
   [DIAGNOSTIC_CODES.SEVERE_UNDERWEIGHT]:
-    IndicatorInterpretionBadgeUiData["above +4"],
+    IndicatorInterpretionBadgeUiData['above +4'],
 };
-
-
 
 interface DiagnosticUIData {
   background: string;
@@ -50,7 +48,7 @@ export const getDiagnosticColor = (code: string): DiagnosticUIData => {
         darkText: 'dark:text-red-100',
         icon: AlertTriangle,
       };
-      
+
     case DIAGNOSTIC_CODES.SEVERE_CHRONIC_MALNUTRITION:
       return {
         background: 'bg-red-100',
@@ -61,7 +59,7 @@ export const getDiagnosticColor = (code: string): DiagnosticUIData => {
         darkText: 'dark:text-red-100',
         icon: AlertCircle,
       };
-      
+
     case DIAGNOSTIC_CODES.MODERATE_ACUTE_MALNUTRITION:
       return {
         background: 'bg-amber-100',
@@ -72,7 +70,7 @@ export const getDiagnosticColor = (code: string): DiagnosticUIData => {
         darkText: 'dark:text-amber-100',
         icon: TrendingDown,
       };
-      
+
     case DIAGNOSTIC_CODES.MODERATE_CHRONIC_MALNUTRITION:
       return {
         background: 'bg-amber-100',
@@ -83,7 +81,7 @@ export const getDiagnosticColor = (code: string): DiagnosticUIData => {
         darkText: 'dark:text-amber-100',
         icon: Activity,
       };
-      
+
     case DIAGNOSTIC_CODES.MODERATE_UNDERWEIGHT:
       return {
         background: 'bg-yellow-100',
@@ -94,7 +92,7 @@ export const getDiagnosticColor = (code: string): DiagnosticUIData => {
         darkText: 'dark:text-yellow-100',
         icon: TrendingDown,
       };
-      
+
     case DIAGNOSTIC_CODES.SEVERE_UNDERWEIGHT:
       return {
         background: 'bg-purple-100',
@@ -105,7 +103,7 @@ export const getDiagnosticColor = (code: string): DiagnosticUIData => {
         darkText: 'dark:text-purple-100',
         icon: AlertTriangle,
       };
-      
+
     case DIAGNOSTIC_CODES.OVERWEIGHT:
       return {
         background: 'bg-orange-100',
@@ -116,7 +114,7 @@ export const getDiagnosticColor = (code: string): DiagnosticUIData => {
         darkText: 'dark:text-orange-100',
         icon: TrendingUp,
       };
-      
+
     case DIAGNOSTIC_CODES.OBESITY:
       return {
         background: 'bg-red-100',
@@ -127,7 +125,7 @@ export const getDiagnosticColor = (code: string): DiagnosticUIData => {
         darkText: 'dark:text-red-100',
         icon: Scale,
       };
-      
+
     default:
       return {
         background: 'bg-gray-100',

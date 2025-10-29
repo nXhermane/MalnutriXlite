@@ -1,6 +1,6 @@
-import { RecommendedTreatment } from "@/core/nutrition_care";
-import { RecommendedTreatmentPersistenceDto } from "../dtos/carePhase/RecommendedTreatmentPersistenceDto";
-import { formatError, InfraMapToDomainError } from "@/core/shared";
+import { RecommendedTreatment } from '@/core/nutrition_care';
+import { RecommendedTreatmentPersistenceDto } from '../dtos/carePhase/RecommendedTreatmentPersistenceDto';
+import { formatError, InfraMapToDomainError } from '@/core/shared';
 
 export class RecommendedTreatmentInfraMapper {
   toPersistence(

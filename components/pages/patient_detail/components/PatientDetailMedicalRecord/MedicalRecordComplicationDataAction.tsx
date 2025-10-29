@@ -1,36 +1,36 @@
-import { usePediatricApp } from "@/adapter";
-import { FormHandler, Loading } from "@/components/custom";
-import { VStack } from "@/components/ui/vstack";
-import { Text } from "@/components/ui/text";
-import { MedicalRecordDto } from "@/core/medical_record";
-import { BottomSheetScrollView } from "@gorhom/bottom-sheet";
-import React, { useEffect, useRef, useState } from "react";
+import { usePediatricApp } from '@/adapter';
+import { FormHandler, Loading } from '@/components/custom';
+import { VStack } from '@/components/ui/vstack';
+import { Text } from '@/components/ui/text';
+import { MedicalRecordDto } from '@/core/medical_record';
+import { BottomSheetScrollView } from '@gorhom/bottom-sheet';
+import React, { useEffect, useRef, useState } from 'react';
 
-import { Heading } from "@/components/ui/heading";
-import { ComplicationDto } from "@/core/nutrition_care";
-import { useComplicationRefs } from "@/src/hooks";
-import { HStack } from "@/components/ui/hstack";
+import { Heading } from '@/components/ui/heading';
+import { ComplicationDto } from '@/core/nutrition_care';
+import { useComplicationRefs } from '@/src/hooks';
+import { HStack } from '@/components/ui/hstack';
 import {
   ComplicationFormItem,
   ComplicationState,
-} from "./AddComplicationToMedicalRecord";
-import { Alert } from "react-native";
+} from './AddComplicationToMedicalRecord';
+import { Alert } from 'react-native';
 import {
   Button,
   ButtonGroup,
   ButtonIcon,
   ButtonSpinner,
   ButtonText,
-} from "@/components/ui/button";
-import { Check, X } from "lucide-react-native";
+} from '@/components/ui/button';
+import { Check, X } from 'lucide-react-native';
 import {
   useDailyMedicalRecordDataActionModal,
   usePatientDetail,
-} from "@/src/context/pages";
-import { uiBus } from "@/uiBus";
+} from '@/src/context/pages';
+import { uiBus } from '@/uiBus';
 
 export interface MedicalRecordComplicationDataActionProps {
-  data: MedicalRecordDto["complicationData"][number];
+  data: MedicalRecordDto['complicationData'][number];
 }
 
 export const MedicalRecordComplicationDataAction: React.FC<
@@ -44,7 +44,7 @@ export const MedicalRecordComplicationDataAction: React.FC<
     useState<ComplicationDto | null>(null);
   const { data: complicationRefs, error, onLoading } = useComplicationRefs();
   const [complicationFormState, setComplicationFormState] =
-    useState<ComplicationState>("none");
+    useState<ComplicationState>('none');
 
   const [errorOnUpdateSubmit, setErrorOnUpdateSubmit] = useState<string | null>(
     null
@@ -60,21 +60,21 @@ export const MedicalRecordComplicationDataAction: React.FC<
     setErrorOnUpdateSubmit(null);
     setIsSuccessOnUpdateForm(false);
     setIsSubmittingUpdateForm(true);
-    if (complicationFormState != "none") {
+    if (complicationFormState != 'none') {
       const result = await medicalRecordService.update({
         medicalRecordId: patient.id,
         data: {
           complicationData: [
             {
               id: data.id,
-              isPresent: complicationFormState === "present" ? true : false,
+              isPresent: complicationFormState === 'present' ? true : false,
             },
           ],
         },
       });
-      if ("data" in result) {
+      if ('data' in result) {
         setIsSuccessOnUpdateForm(true);
-        uiBus.emit("medical:update");
+        uiBus.emit('medical:update');
       } else {
         const _errorContent = JSON.parse(result.content);
         console.error(_errorContent);
@@ -89,18 +89,18 @@ export const MedicalRecordComplicationDataAction: React.FC<
     setIsSubmittingDelete(true);
     Alert.alert(
       "Confirmation de l'action",
-      "Voulez-vous vraiment supprimer définitivement cette mesure ?",
+      'Voulez-vous vraiment supprimer définitivement cette mesure ?',
       [
         {
-          text: "Oui",
+          text: 'Oui',
           async onPress() {
             const result = await medicalRecordService.deleteData({
               medicalRecordId: patient.id,
               data: { complicationData: [data.id] },
             });
-            if ("data" in result) {
+            if ('data' in result) {
               setIsSuccessDelete(true);
-              uiBus.emit("medical:update");
+              uiBus.emit('medical:update');
             } else {
               const _errorContent = JSON.parse(result.content);
               console.error(_errorContent);
@@ -108,11 +108,11 @@ export const MedicalRecordComplicationDataAction: React.FC<
             }
           },
           isPreferred: true,
-          style: "default",
+          style: 'default',
         },
         {
-          text: "Non",
-          style: "destructive",
+          text: 'Non',
+          style: 'destructive',
           onPress: () => {
             return void 0;
           },
@@ -132,14 +132,14 @@ export const MedicalRecordComplicationDataAction: React.FC<
     setComplicationRef(complication ? complication : null);
   }, [complicationRefs, data.code]);
   useEffect(() => {
-    setComplicationFormState(data.isPresent ? "present" : "absent");
+    setComplicationFormState(data.isPresent ? 'present' : 'absent');
   }, [data.isPresent]);
 
   if (onLoading || complicationRefs.length == 0 || !complicationRef)
     return <Loading />;
   return (
     <React.Fragment>
-      <BottomSheetScrollView className={"bg-red-"}>
+      <BottomSheetScrollView className={'bg-red-'}>
         <VStack className="items-center border-b-[0.5px] border-primary-border/10 py-v-2">
           <Heading className="font-h3 text-lg font-semibold text-typography-primary">
             Gestion de la complication
@@ -159,12 +159,12 @@ export const MedicalRecordComplicationDataAction: React.FC<
               </Text>
               <Text>•</Text>
               <Text className="font-h4 text-sm font-medium text-typography-primary">
-                {data.isPresent ? "Présent" : "Absent"}
+                {data.isPresent ? 'Présent' : 'Absent'}
               </Text>
               <Text>•</Text>
               <Text className="font-body text-sm font-normal text-typography-primary_light">
-                {"Ajouté le " +
-                  new Date(data.recordedAt).toLocaleDateString("fr-FR")}
+                {'Ajouté le ' +
+                  new Date(data.recordedAt).toLocaleDateString('fr-FR')}
               </Text>
             </HStack>
           </VStack>
@@ -172,7 +172,7 @@ export const MedicalRecordComplicationDataAction: React.FC<
             <ComplicationFormItem
               data={complicationRef}
               hasChanged={
-                complicationFormState != (data.isPresent ? "present" : "absent")
+                complicationFormState != (data.isPresent ? 'present' : 'absent')
               }
               state={complicationFormState}
               onStateChange={state => setComplicationFormState(state)}
@@ -181,13 +181,13 @@ export const MedicalRecordComplicationDataAction: React.FC<
           <HStack className="h-fit w-full px-4 py-4">
             <ButtonGroup className="flex-1">
               <Button
-                isDisabled={isSuccessDelete || complicationFormState === "none"}
-                className={`h-v-10 w-full rounded-xl ${errorOnUpdateSubmit ? "bg-red-500" : "bg-primary-c_light"}`}
+                isDisabled={isSuccessDelete || complicationFormState === 'none'}
+                className={`h-v-10 w-full rounded-xl ${errorOnUpdateSubmit ? 'bg-red-500' : 'bg-primary-c_light'}`}
                 onPress={handleSubmitUpdateForm}
               >
                 {isSubmittingUpdateForm && (
                   <ButtonSpinner
-                    size={"small"}
+                    size={'small'}
                     className="data-[active=true]:text-primary-c_light"
                   />
                 )}
@@ -202,12 +202,12 @@ export const MedicalRecordComplicationDataAction: React.FC<
                 )}
               </Button>
               <Button
-                className={`h-v-10 w-full rounded-xl ${errorOnDelete ? "bg-red-800" : "bg-red-500"}`}
+                className={`h-v-10 w-full rounded-xl ${errorOnDelete ? 'bg-red-800' : 'bg-red-500'}`}
                 onPress={handleDelete}
               >
                 {isSubmittingDelete && (
                   <ButtonSpinner
-                    size={"small"}
+                    size={'small'}
                     className="data-[active=true]:text-red-500"
                   />
                 )}

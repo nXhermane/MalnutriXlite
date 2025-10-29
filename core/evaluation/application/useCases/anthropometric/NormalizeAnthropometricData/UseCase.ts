@@ -1,10 +1,10 @@
-import { handleError, left, Result, right, UseCase } from "@/core/shared";
-import { NormalizeAnthropometricDataRequest } from "./Request";
-import { NormalizeAnthropometricDataResponse } from "./Response";
+import { handleError, left, Result, right, UseCase } from '@/core/shared';
+import { NormalizeAnthropometricDataRequest } from './Request';
+import { NormalizeAnthropometricDataResponse } from './Response';
 import {
   AnthropometricData,
   INormalizeAnthropometricDataService,
-} from "../../../../domain";
+} from '../../../../domain';
 
 export class NormalizeAnthropometricDataUseCase
   implements

@@ -17,7 +17,12 @@ describe('PatientSyncPortCloud', () => {
       birthday: '2000-01-01',
       parents: { mother: 'Jane Doe', father: 'John Smith' },
       contact: { email: 'john@example.com', tel: '+1234567890' },
-      address: { street: '123 Main St', city: 'Anytown', postalCode: '12345', country: 'US' },
+      address: {
+        street: '123 Main St',
+        city: 'Anytown',
+        postalCode: '12345',
+        country: 'US',
+      },
       registrationDate: '2024-01-01',
     };
 
@@ -49,7 +54,9 @@ describe('PatientSyncPortCloud', () => {
 
     it('should handle updateRaw operation', async () => {
       const updatedData = { ...mockPatientData, name: 'Jane Doe' };
-      await expect(syncPort.updateRaw('patient-1', updatedData)).resolves.not.toThrow();
+      await expect(
+        syncPort.updateRaw('patient-1', updatedData)
+      ).resolves.not.toThrow();
     });
 
     it('should handle deleteRaw operation', async () => {

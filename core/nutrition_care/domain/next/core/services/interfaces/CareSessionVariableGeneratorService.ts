@@ -1,5 +1,5 @@
-import { AggregateID, DomainDateTime, Result } from "@/core/shared";
-import { CarePhase } from "../../models";
+import { AggregateID, DomainDateTime, Result } from '@/core/shared';
+import { CarePhase } from '../../models';
 
 export interface ICareSessionVariableGeneratorService {
   /**

@@ -1,4 +1,4 @@
-import { ICondition } from "@shared";
+import { ICondition } from '@shared';
 
 export interface DiagnosticRule {
   name: string;

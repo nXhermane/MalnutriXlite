@@ -1,11 +1,11 @@
-import { NextClinicalDtos } from "@/core/evaluation/application/dtos";
-import { NextClinicalUseCase } from "@/core/evaluation/application/useCases/next";
+import { NextClinicalDtos } from '@/core/evaluation/application/dtos';
+import { NextClinicalUseCase } from '@/core/evaluation/application/useCases/next';
 import {
   AggregateID,
   ApplicationMapper,
   AppServiceResponse,
   Message,
-} from "@/core/shared";
+} from '@/core/shared';
 
 export interface IClinicalSignRefService {
   create(

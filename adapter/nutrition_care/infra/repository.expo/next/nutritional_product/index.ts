@@ -1,2 +1,2 @@
-export * from "./NutritionalProductRepositoryExpo";
-export * from "./MilkRepositoryExpo";
+export * from './NutritionalProductRepositoryExpo';
+export * from './MilkRepositoryExpo';

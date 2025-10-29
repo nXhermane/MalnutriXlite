@@ -36,12 +36,8 @@ export const ClinicalEvaluationPanel: React.FC<
     evaluationServices: { nextClinicalAnalysis },
   } = usePediatricApp();
   const { data, onLoading, error: loadingError, reload } = useDataFields();
-  const {
-    selectedFields,
-    toggleField,
-    resetToDefault,
-    clearAll,
-  } = useClinicalFieldSelector();
+  const { selectedFields, toggleField, resetToDefault, clearAll } =
+    useClinicalFieldSelector();
 
   const [showSelectionModal, setShowSelectionModal] = useState<boolean>(false);
   const [showResultModal, setShowResultModal] = useState<boolean>(false);
@@ -59,46 +55,44 @@ export const ClinicalEvaluationPanel: React.FC<
   const dispatch = useDispatch();
 
   // Filtrage par code au lieu d'ID
-  const { formSchema,zodValidation} = useDataFieldForm(
+  const { formSchema, zodValidation } = useDataFieldForm(
     data.filter(field => selectedFields.includes(field.code)),
     { withGeneralInfo: true }
   );
 
-  const { formRef, handleSubmit, onError, onSubmit, onSucess } = useForm(
-    {
-      submitFn: async formData => {
-        const { age, sex, ...fieldData } = formData;
-        const context = {
-          [AnthroSystemCodes.AGE_IN_DAY]: age[AnthroSystemCodes.AGE_IN_DAY],
-          [AnthroSystemCodes.AGE_IN_MONTH]: age[AnthroSystemCodes.AGE_IN_MONTH],
-          sex,
-        };
-        setPatientContext(context);
-        const dataFieldsResponse = Object.entries(fieldData).map(
-          ([code, value]) => ({ value, code })
-        );
-        const response = await nextClinicalAnalysis.evaluate({
+  const { formRef, handleSubmit, onError, onSubmit, onSucess } = useForm({
+    submitFn: async formData => {
+      const { age, sex, ...fieldData } = formData;
+      const context = {
+        [AnthroSystemCodes.AGE_IN_DAY]: age[AnthroSystemCodes.AGE_IN_DAY],
+        [AnthroSystemCodes.AGE_IN_MONTH]: age[AnthroSystemCodes.AGE_IN_MONTH],
+        sex,
+      };
+      setPatientContext(context);
+      const dataFieldsResponse = Object.entries(fieldData).map(
+        ([code, value]) => ({ value, code })
+      );
+      const response = await nextClinicalAnalysis.evaluate({
+        context,
+        data: dataFieldsResponse as any,
+      });
+      if ('data' in response) {
+        setClinicalEvaluationResult(response.data);
+        const interpretationResult = await nextClinicalAnalysis.interpret({
           context,
-          data: dataFieldsResponse as any,
+          data: response.data.filter(result => result.isPresent),
         });
-        if ('data' in response) {
-          setClinicalEvaluationResult(response.data);
-          const interpretationResult = await nextClinicalAnalysis.interpret({
-            context,
-            data: response.data.filter(result => result.isPresent),
-          });
-          if ('data' in interpretationResult) {
-            setClinicalInterpretationResults(interpretationResult.data);
-            setShowResultModal(true);
-          } else {
-            throw new Error(JSON.parse(interpretationResult.content));
-          }
+        if ('data' in interpretationResult) {
+          setClinicalInterpretationResults(interpretationResult.data);
+          setShowResultModal(true);
         } else {
-          throw new Error(JSON.parse(response.content));
+          throw new Error(JSON.parse(interpretationResult.content));
         }
-      },
-    }
-  );
+      } else {
+        throw new Error(JSON.parse(response.content));
+      }
+    },
+  });
 
   const handleSaveResult = useCallback(() => {
     setShowSaveLabelModal(true);
@@ -218,7 +212,6 @@ export const ClinicalEvaluationPanel: React.FC<
               ref={formRef}
               className="p-0 px-0"
               onChange={() => {}}
-
             />
           </ScrollView>
         </VStack>

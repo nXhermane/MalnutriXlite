@@ -1,22 +1,22 @@
-import { AppLogo, UserSetupBottomSheet } from "@/components/custom";
-import { PublicRoute } from "@/components/pages/shared";
-import { Box } from "@/components/ui/box";
-import { Button, ButtonSpinner, ButtonText } from "@/components/ui/button";
-import { Center } from "@/components/ui/center";
-import { Divider } from "@/components/ui/divider";
-import { Heading } from "@/components/ui/heading";
-import { HStack } from "@/components/ui/hstack";
-import { Image } from "@/components/ui/image";
-import { Pressable } from "@/components/ui/pressable";
-import { Text } from "@/components/ui/text";
-import { VStack } from "@/components/ui/vstack";
-import { isMobile, rnS, rnVs } from "@/scaling";
-import { AppConstants } from "@/src/constants";
-import { useFirebaseAuth } from "@/src/context/FirebaseAuthContext";
-import { useRouter } from "expo-router";
-import React, { useRef, useState } from "react";
-import { Image as RNImage, useColorScheme } from "react-native";
-import PagerView from "react-native-pager-view";
+import { AppLogo, UserSetupBottomSheet } from '@/components/custom';
+import { PublicRoute } from '@/components/pages/shared';
+import { Box } from '@/components/ui/box';
+import { Button, ButtonSpinner, ButtonText } from '@/components/ui/button';
+import { Center } from '@/components/ui/center';
+import { Divider } from '@/components/ui/divider';
+import { Heading } from '@/components/ui/heading';
+import { HStack } from '@/components/ui/hstack';
+import { Image } from '@/components/ui/image';
+import { Pressable } from '@/components/ui/pressable';
+import { Text } from '@/components/ui/text';
+import { VStack } from '@/components/ui/vstack';
+import { isMobile, rnS, rnVs } from '@/scaling';
+import { AppConstants } from '@/src/constants';
+import { useFirebaseAuth } from '@/src/context/FirebaseAuthContext';
+import { useRouter } from 'expo-router';
+import React, { useRef, useState } from 'react';
+import { Image as RNImage, useColorScheme } from 'react-native';
+import PagerView from 'react-native-pager-view';
 
 export default function Layout() {
   const pagerRef = useRef<PagerView>(null);
@@ -26,12 +26,12 @@ export default function Layout() {
   const router = useRouter();
 
   const handleLoginSuccess = () => {
-      router.replace("/(tabs)");
+    router.replace('/(tabs)');
   };
 
   // const handleUserSetupSuccess = () => {
   //   setShowUserSetup(false);
-  
+
   // };
 
   // const handleUserSetupClose = () => {
@@ -40,21 +40,21 @@ export default function Layout() {
 
   return (
     <PublicRoute>
-      <Box className={"p-safe flex-1 justify-between bg-background-primary"}>
+      <Box className={'p-safe flex-1 justify-between bg-background-primary'}>
         <OnBoardingScreenHeader />
 
         <Center className="flex-1">
-          <Box className={"w-full flex-1 pb-v-3 pt-v-10"}>
+          <Box className={'w-full flex-1 pb-v-3 pt-v-10'}>
             <PagerView
               ref={pagerRef}
               style={{
-                width: "100%",
+                width: '100%',
                 flex: 1,
-                alignItems: "center",
-                justifyContent: "center",
+                alignItems: 'center',
+                justifyContent: 'center',
               }}
               initialPage={0}
-              onPageSelected={(e) => {
+              onPageSelected={e => {
                 const index = e.nativeEvent.position;
                 setCurrentPage(index);
                 if (index === 3) setHideNextBtn(true);
@@ -72,15 +72,15 @@ export default function Layout() {
             </PagerView>
 
             {/* Custom Dots Indicator */}
-            <HStack className="justify-center items-center mt-4">
-              {[0, 1, 2, 3].map((index) => (
+            <HStack className="mt-4 items-center justify-center">
+              {[0, 1, 2, 3].map(index => (
                 <Pressable
                   key={index}
                   onPress={() => pagerRef.current?.setPage(index)}
-                  className={`h-2 w-2 rounded-full mx-1 ${
+                  className={`mx-1 h-2 w-2 rounded-full ${
                     currentPage === index
-                      ? "bg-primary-c_light"
-                      : "bg-primary-border/10"
+                      ? 'bg-primary-c_light'
+                      : 'bg-primary-border/10'
                   }`}
                 />
               ))}
@@ -102,9 +102,9 @@ export default function Layout() {
 const OnBoardingScreenHeader = () => {
   return (
     <Box className={`h-v-14 w-full`}>
-      <HStack className={"flex-1 items-center justify-start gap-3 pl-4 pt-v-4"}>
-        <AppLogo className={"h-v-8 w-4"} />
-        <Heading className={"mr-3 text-2xl color-typography-primary"}>
+      <HStack className={'flex-1 items-center justify-start gap-3 pl-4 pt-v-4'}>
+        <AppLogo className={'h-v-8 w-4'} />
+        <Heading className={'mr-3 text-2xl color-typography-primary'}>
           {AppConstants.app_name}
         </Heading>
       </HStack>
@@ -126,19 +126,19 @@ const OnBoardingScreenFooter: React.FC<OnBoardingScreenFooterProps> = props => {
     hideSkipBtn = false,
   } = props;
   return (
-    <Box className={"native:h-v-16 pb-safe bottom-0 w-full web:h-20"}>
-      <HStack className={"justify-between px-6"}>
+    <Box className={'native:h-v-16 pb-safe bottom-0 w-full web:h-20'}>
+      <HStack className={'justify-between px-6'}>
         {!hideSkipBtn && (
           <Button
-            variant={"outline"}
+            variant={'outline'}
             className={
-              "rounded-xl border-[0.5px] border-primary-border/5 bg-primary-c_light/20"
+              'rounded-xl border-[0.5px] border-primary-border/5 bg-primary-c_light/20'
             }
             onPress={onSkipBtnPress}
           >
             <ButtonText
               className={
-                "border-typography-primary_light font-h4 text-base font-medium text-primary-c_light"
+                'border-typography-primary_light font-h4 text-base font-medium text-primary-c_light'
               }
             >
               Passer
@@ -147,12 +147,12 @@ const OnBoardingScreenFooter: React.FC<OnBoardingScreenFooterProps> = props => {
         )}
         {!hideNextBtn && (
           <Button
-            className={"rounded-xl bg-primary-c_light"}
+            className={'rounded-xl bg-primary-c_light'}
             onPress={onNextBtnPress}
           >
             <ButtonText
               className={
-                "font-h4 text-base font-medium text-white data-[active=true]:text-primary-c_light"
+                'font-h4 text-base font-medium text-white data-[active=true]:text-primary-c_light'
               }
             >
               Suivant
@@ -164,7 +164,11 @@ const OnBoardingScreenFooter: React.FC<OnBoardingScreenFooterProps> = props => {
   );
 };
 
-const OnBoardingLoginScreen = ({ onLoginSuccess }: { onLoginSuccess?: () => void }) => {
+const OnBoardingLoginScreen = ({
+  onLoginSuccess,
+}: {
+  onLoginSuccess?: () => void;
+}) => {
   const { login, loginLoading } = useFirebaseAuth();
 
   const handleLogin = async () => {
@@ -174,25 +178,25 @@ const OnBoardingLoginScreen = ({ onLoginSuccess }: { onLoginSuccess?: () => void
     }
   };
   return (
-    <VStack className={"native:pt-v-12 items-center gap-v-3"}>
+    <VStack className={'native:pt-v-12 items-center gap-v-3'}>
       <RNImage
-        source={require("../assets/images/onboarding/secure_signin_illustration.png")}
+        source={require('../assets/images/onboarding/secure_signin_illustration.png')}
         style={{
           width: isMobile ? rnS(300) : 500,
           height: isMobile ? rnVs(150) : 400,
         }}
-        resizeMode={"contain"}
-        alt={"secure_signin_illustration"}
+        resizeMode={'contain'}
+        alt={'secure_signin_illustration'}
       />
-      <VStack className={"w-full items-center gap-v-4"}>
+      <VStack className={'w-full items-center gap-v-4'}>
         <Heading
-          className={"font-h3 text-2xl font-semibold text-typography-primary"}
+          className={'font-h3 text-2xl font-semibold text-typography-primary'}
         >
           Commencer
         </Heading>
         <Text
           className={
-            "native:w-80 text-center font-light text-subtitle1 color-typography-primary_light web:w-11/12"
+            'native:w-80 text-center font-light text-subtitle1 color-typography-primary_light web:w-11/12'
           }
         >
           Connectez-vous pour accéder aux outils de diagnostic et de prise en
@@ -205,28 +209,28 @@ const OnBoardingLoginScreen = ({ onLoginSuccess }: { onLoginSuccess?: () => void
         >
           {loginLoading ? (
             <ButtonSpinner
-              size={"small"}
+              size={'small'}
               className="data-[active=true]:text-primary-c_light"
-              color={"#fff"}
+              color={'#fff'}
             />
           ) : (
             <Image
-              source={require("../assets/images/onboarding/icons8-google-24.png")}
-              className={"w-5"}
-              resizeMode={"contain"}
-              alt={"Goolge Icon"}
+              source={require('../assets/images/onboarding/icons8-google-24.png')}
+              className={'w-5'}
+              resizeMode={'contain'}
+              alt={'Goolge Icon'}
             />
           )}
           <ButtonText
-            className={"font-h4 text-subtitle2 font-medium text-white"}
+            className={'font-h4 text-subtitle2 font-medium text-white'}
           >
             Se Connecter avec Google
           </ButtonText>
         </Button>
 
-        <VStack className={"w-full items-center gap-3"}>
-          <Divider orientation={"horizontal"} className={"h-[1px] w-56"} />
-          <Text className={"font-light text-xs text-typography-primary_light"}>
+        <VStack className={'w-full items-center gap-3'}>
+          <Divider orientation={'horizontal'} className={'h-[1px] w-56'} />
+          <Text className={'font-light text-xs text-typography-primary_light'}>
             Application Académique
           </Text>
         </VStack>
@@ -237,25 +241,25 @@ const OnBoardingLoginScreen = ({ onLoginSuccess }: { onLoginSuccess?: () => void
 
 const OnBoardingFirstScreen = () => {
   return (
-    <VStack className={"native:pt-v-12 items-center gap-v-7"}>
+    <VStack className={'native:pt-v-12 items-center gap-v-7'}>
       <RNImage
-        source={require("../assets/images/onboarding/pediatric_diagnosis_illustration.png")}
+        source={require('../assets/images/onboarding/pediatric_diagnosis_illustration.png')}
         style={{
           width: isMobile ? rnS(300) : 500,
           height: isMobile ? rnVs(180) : 400,
         }}
-        resizeMode={"contain"}
-        alt={"pediatric_diagnosis_illustration"}
+        resizeMode={'contain'}
+        alt={'pediatric_diagnosis_illustration'}
       />
-      <VStack className={"w-full items-center gap-v-4"}>
+      <VStack className={'w-full items-center gap-v-4'}>
         <Heading
-          className={"font-h3 text-2xl font-semibold text-typography-primary"}
+          className={'font-h3 text-2xl font-semibold text-typography-primary'}
         >
           Diagnostic Précis
         </Heading>
         <Text
           className={
-            "native:w-80 text-center font-light text-subtitle1 color-typography-primary_light web:w-11/12"
+            'native:w-80 text-center font-light text-subtitle1 color-typography-primary_light web:w-11/12'
           }
         >
           Outil professionnel pour le diagnostic rapide et précis de tous les
@@ -268,25 +272,25 @@ const OnBoardingFirstScreen = () => {
 
 const OnBoardingSecondScreen = () => {
   return (
-    <VStack className={"native:pt-v-12 items-center gap-v-7"}>
+    <VStack className={'native:pt-v-12 items-center gap-v-7'}>
       <RNImage
-        source={require("../assets/images/onboarding/pediatric_nutrition_care_f75_illustration.png")}
-        resizeMode={"contain"}
+        source={require('../assets/images/onboarding/pediatric_nutrition_care_f75_illustration.png')}
+        resizeMode={'contain'}
         style={{
           width: isMobile ? rnS(143) : 200,
           height: isMobile ? rnVs(180) : 400,
         }}
-        alt={"pediatric_nutrition_care_f75_illustration"}
+        alt={'pediatric_nutrition_care_f75_illustration'}
       />
-      <VStack className={"w-full items-center gap-v-4"}>
+      <VStack className={'w-full items-center gap-v-4'}>
         <Heading
-          className={"font-h3 text-2xl font-semibold text-typography-primary"}
+          className={'font-h3 text-2xl font-semibold text-typography-primary'}
         >
           Prise en charge
         </Heading>
         <Text
           className={
-            "native:w-80 text-center font-light text-subtitle1 color-typography-primary_light web:w-11/12"
+            'native:w-80 text-center font-light text-subtitle1 color-typography-primary_light web:w-11/12'
           }
         >
           Protocoles standardisés et personnalisés pour une prise en charge
@@ -299,29 +303,29 @@ const OnBoardingSecondScreen = () => {
 
 const OnBoardingThirdScreen = () => {
   const imageSource =
-    useColorScheme() === "dark"
-      ? require("../assets/images/onboarding/child_growth_monitoring_illustration.dark.png")
-      : require("../assets/images/onboarding/child_growth_monitoring_illustration.light.png");
+    useColorScheme() === 'dark'
+      ? require('../assets/images/onboarding/child_growth_monitoring_illustration.dark.png')
+      : require('../assets/images/onboarding/child_growth_monitoring_illustration.light.png');
   return (
-    <VStack className={"native:pt-v-12 items-center gap-v-4"}>
+    <VStack className={'native:pt-v-12 items-center gap-v-4'}>
       <RNImage
         source={imageSource}
         style={{
           width: isMobile ? rnS(300) : 500,
           height: isMobile ? rnVs(180) : 400,
         }}
-        resizeMode={"contain"}
-        alt={"child_growth_monitoring_illustration"}
+        resizeMode={'contain'}
+        alt={'child_growth_monitoring_illustration'}
       />
-      <VStack className={"w-full items-center gap-v-4"}>
+      <VStack className={'w-full items-center gap-v-4'}>
         <Heading
-          className={"font-h3 text-2xl font-semibold text-typography-primary"}
+          className={'font-h3 text-2xl font-semibold text-typography-primary'}
         >
           Suivi Patient
         </Heading>
         <Text
           className={
-            "native:w-80 text-center font-light text-subtitle1 color-typography-primary_light web:w-11/12"
+            'native:w-80 text-center font-light text-subtitle1 color-typography-primary_light web:w-11/12'
           }
         >
           Interface intuitive pour le suivi personnalisé et l'évolution de

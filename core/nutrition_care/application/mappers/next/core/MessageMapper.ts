@@ -1,6 +1,6 @@
-import { ApplicationMapper } from "@shared";
-import { MessageDto } from "../../../dtos/next/core";
-import { NextCore } from "@/core/nutrition_care/domain";
+import { ApplicationMapper } from '@shared';
+import { MessageDto } from '../../../dtos/next/core';
+import { NextCore } from '@/core/nutrition_care/domain';
 
 /**
  * Mapper pour les messages utilisateur

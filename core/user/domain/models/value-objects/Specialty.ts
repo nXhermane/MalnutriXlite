@@ -1,7 +1,13 @@
-import { ValueObject, Result, handleError, ArgumentNotProvidedException, ArgumentInvalidException } from "@shared";
-import { USER_SPECIALTIES } from "../constants";
+import {
+  ValueObject,
+  Result,
+  handleError,
+  ArgumentNotProvidedException,
+  ArgumentInvalidException,
+} from '@shared';
+import { USER_SPECIALTIES } from '../constants';
 
-export type SpecialtyType = typeof USER_SPECIALTIES[number];
+export type SpecialtyType = (typeof USER_SPECIALTIES)[number];
 
 export class Specialty extends ValueObject<string> {
   constructor(value: string) {
@@ -10,14 +16,18 @@ export class Specialty extends ValueObject<string> {
 
   protected validate(props: { _value: string }): void {
     if (!props._value || props._value.trim().length === 0) {
-      throw new ArgumentNotProvidedException("La spécialité ne peut pas être vide");
+      throw new ArgumentNotProvidedException(
+        'La spécialité ne peut pas être vide'
+      );
     }
 
     const trimmedValue = props._value.trim();
 
     // Vérifier que la spécialité appartient à la liste prédéfinie
     if (!USER_SPECIALTIES.includes(trimmedValue as SpecialtyType)) {
-      throw new ArgumentInvalidException(`Spécialité invalide. Valeurs autorisées: ${USER_SPECIALTIES.join(', ')}`);
+      throw new ArgumentInvalidException(
+        `Spécialité invalide. Valeurs autorisées: ${USER_SPECIALTIES.join(', ')}`
+      );
     }
   }
 

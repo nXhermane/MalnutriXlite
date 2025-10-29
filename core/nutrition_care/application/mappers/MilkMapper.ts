@@ -1,6 +1,6 @@
-import { ApplicationMapper } from "@shared";
-import { Milk } from "../../domain";
-import { MilkDto } from "../dtos";
+import { ApplicationMapper } from '@shared';
+import { Milk } from '../../domain';
+import { MilkDto } from '../dtos';
 
 export class MilkMapper implements ApplicationMapper<Milk, MilkDto> {
   toResponse(entity: Milk): MilkDto {

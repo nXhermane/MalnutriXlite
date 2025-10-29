@@ -5,13 +5,13 @@ import {
   BIOCHEMICAL_REF_CODES,
   DATA_FIELD_CODE_TYPE,
   CLINICAL_SIGNS,
-} from "@/core/constants";
+} from '@/core/constants';
 import {
   IDuration,
   IFrequency,
-} from "@/core/nutrition_care/domain/modules/carePhase/models/valueObjects";
-import { EntityPersistenceDto } from "../../../../shared";
-import { ValueOf } from "@/utils";
+} from '@/core/nutrition_care/domain/modules/carePhase/models/valueObjects';
+import { EntityPersistenceDto } from '../../../../shared';
+import { ValueOf } from '@/utils';
 
 export type MONITORING_CODE_TYPE =
   | AnthroSystemCodes

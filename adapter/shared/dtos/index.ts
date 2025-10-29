@@ -1,1 +1,1 @@
-export * from "./EntityPersistenceDto";
+export * from './EntityPersistenceDto';

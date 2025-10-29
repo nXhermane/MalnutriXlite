@@ -1,4 +1,4 @@
-import { RecommendedMilkPerDay } from "@/core/constants";
+import { RecommendedMilkPerDay } from '@/core/constants';
 import {
   ArgumentNotProvidedException,
   Guard,
@@ -6,7 +6,7 @@ import {
   NegativeValueError,
   Result,
   ValueObject,
-} from "@/core/shared";
+} from '@/core/shared';
 
 export interface IDosageByWeight {
   weight_kg: number;

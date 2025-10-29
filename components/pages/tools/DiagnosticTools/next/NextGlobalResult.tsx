@@ -1,31 +1,31 @@
-import { usePediatricApp } from "@/adapter";
-import { Loading } from "@/components/custom/Loading";
-import { useWizard, useWizardStep } from "@/components/custom/Wizard";
-import { Badge, BadgeText } from "@/components/ui/badge";
-import { Button, ButtonIcon } from "@/components/ui/button";
-import { Center } from "@/components/ui/center";
-import { Divider } from "@/components/ui/divider";
-import { Heading } from "@/components/ui/heading";
-import { HStack } from "@/components/ui/hstack";
-import { Text } from "@/components/ui/text";
-import { VStack } from "@/components/ui/vstack";
+import { usePediatricApp } from '@/adapter';
+import { Loading } from '@/components/custom/Loading';
+import { useWizard, useWizardStep } from '@/components/custom/Wizard';
+import { Badge, BadgeText } from '@/components/ui/badge';
+import { Button, ButtonIcon } from '@/components/ui/button';
+import { Center } from '@/components/ui/center';
+import { Divider } from '@/components/ui/divider';
+import { Heading } from '@/components/ui/heading';
+import { HStack } from '@/components/ui/hstack';
+import { Text } from '@/components/ui/text';
+import { VStack } from '@/components/ui/vstack';
 import {
-    GetDiagnosticRuleRequest,
-    GlobalDiagnosticDto,
-    NutritionalAssessmentResultDto,
-} from "@/core/evaluation";
-import { GLOBAL_DIAGNOSTIC_UI_INDICATOR } from "@/src/constants/ui";
-import { useToast } from "@/src/context";
-import { useDiagnosticRules } from "@/src/hooks";
-import { useDispatch } from "react-redux";
-import { addNextGlobalDiagnosticResult } from "@/src/store";
-import React, { useEffect, useMemo, useState } from "react";
-import { ScrollView } from "react-native";
-import { AnthropometricCalculatorResult } from "../AnthropometricCalculatorResult";
-import { BiologicalInterpretationResults } from "../BiologicalInterpretationResults";
-import { ClinicalEvaluationResult } from "../ClinicalEvaluationResult";
-import { Save } from "lucide-react-native";
-import { NextGlobalDiagnosticSavingLabelModal } from "./NextGlobalDiagnosticSavedLabelModal";
+  GetDiagnosticRuleRequest,
+  GlobalDiagnosticDto,
+  NutritionalAssessmentResultDto,
+} from '@/core/evaluation';
+import { GLOBAL_DIAGNOSTIC_UI_INDICATOR } from '@/src/constants/ui';
+import { useToast } from '@/src/context';
+import { useDiagnosticRules } from '@/src/hooks';
+import { useDispatch } from 'react-redux';
+import { addNextGlobalDiagnosticResult } from '@/src/store';
+import React, { useEffect, useMemo, useState } from 'react';
+import { ScrollView } from 'react-native';
+import { AnthropometricCalculatorResult } from '../AnthropometricCalculatorResult';
+import { BiologicalInterpretationResults } from '../BiologicalInterpretationResults';
+import { ClinicalEvaluationResult } from '../ClinicalEvaluationResult';
+import { Save } from 'lucide-react-native';
+import { NextGlobalDiagnosticSavingLabelModal } from './NextGlobalDiagnosticSavedLabelModal';
 
 export interface NextGlobalResultProps {}
 
@@ -57,20 +57,20 @@ export const NextGlobalResult: React.FC<NextGlobalResultProps> = ({}) => {
         clinical: clinicalData, // DataFieldResponse[]
         biological: biologicalData,
       });
-      if ("data" in result) {
-        console.log(JSON.stringify(result.data))
+      if ('data' in result) {
+        console.log(JSON.stringify(result.data));
         setDiagnosticResult(result.data);
       } else {
         setError(JSON.parse(result.content));
         toast.show(
-          "Error",
+          'Error',
           "Erreur lors de l'analyse",
           JSON.parse(result.content)
         );
       }
     } else {
-      console.error("Something wrong!");
-      setError("Something wrongs!");
+      console.error('Something wrong!');
+      setError('Something wrongs!');
     }
     setOnAnalisis(false);
   };
@@ -81,27 +81,29 @@ export const NextGlobalResult: React.FC<NextGlobalResultProps> = ({}) => {
       const clinicalData = wizardStates[2].data.data;
       const biologicalData = wizardStates[3].data.data;
 
-      dispatch(addNextGlobalDiagnosticResult({
-        name: label,
-        patientContext: {
-          birthday: context.birthday,
-          sex: context.sex,
-        },
-        usedData: {
-          context,
-          anthropometricData,
-          clinicalData,
-          biologicalData,
-        },
-        result: {
-          globalDiagnostics: diagnosticResult.globalDiagnostics,
-          growthIndicatorValues: diagnosticResult.growthIndicatorValues,
-          clinicalAnalysis: diagnosticResult.clinicalAnalysis as any,
-          biologicalInterpretation: diagnosticResult.biologicalInterpretation,
-        },
-      }));
+      dispatch(
+        addNextGlobalDiagnosticResult({
+          name: label,
+          patientContext: {
+            birthday: context.birthday,
+            sex: context.sex,
+          },
+          usedData: {
+            context,
+            anthropometricData,
+            clinicalData,
+            biologicalData,
+          },
+          result: {
+            globalDiagnostics: diagnosticResult.globalDiagnostics,
+            growthIndicatorValues: diagnosticResult.growthIndicatorValues,
+            clinicalAnalysis: diagnosticResult.clinicalAnalysis as any,
+            biologicalInterpretation: diagnosticResult.biologicalInterpretation,
+          },
+        })
+      );
 
-      toast.show("Success", "Résultat sauvegardé avec succès");
+      toast.show('Success', 'Résultat sauvegardé avec succès');
       setShowSaveModal(false);
     }
   };
@@ -110,29 +112,31 @@ export const NextGlobalResult: React.FC<NextGlobalResultProps> = ({}) => {
     // Exécuter le diagnostic lors du montage du composant
     handlePerformDiagnostic();
 
-    onNext(async (e) => {
-      setShowSaveModal(true)
+    onNext(async e => {
+      setShowSaveModal(true);
       // Le bouton de sauvegarde sera géré ici
     });
-    onPrev((e) => {});
+    onPrev(e => {});
   }, []);
   const content = (
-    <ScrollView showsVerticalScrollIndicator={false} className="flex-1 ">
+    <ScrollView showsVerticalScrollIndicator={false} className="flex-1">
       <VStack className="flex-1">
-        {diagnosticResult === null && <Center className="flex-1">
-          <Loading
-            state={onAnalysis ? "loading" : error ? "error" : "empty"}
-            onReload={handlePerformDiagnostic}
-            reloadText="Relancer l'analyse"
-          >
-            {onAnalysis && !error && "Analyse nutritionnel en cours"}
-            {error &&
-              (typeof error === "string"
-                ? error
-                : "Une erreur s'est produite lors de l'analyse")}
-          </Loading>
-        </Center> }
-         {diagnosticResult != null &&
+        {diagnosticResult === null && (
+          <Center className="flex-1">
+            <Loading
+              state={onAnalysis ? 'loading' : error ? 'error' : 'empty'}
+              onReload={handlePerformDiagnostic}
+              reloadText="Relancer l'analyse"
+            >
+              {onAnalysis && !error && 'Analyse nutritionnel en cours'}
+              {error &&
+                (typeof error === 'string'
+                  ? error
+                  : "Une erreur s'est produite lors de l'analyse")}
+            </Loading>
+          </Center>
+        )}
+        {diagnosticResult != null && (
           // Résultats disponibles
           <VStack>
             <VStack className="pt-8">
@@ -145,7 +149,7 @@ export const NextGlobalResult: React.FC<NextGlobalResultProps> = ({}) => {
                 </Text>
               </VStack>
               <VStack className="gap-2 px-4">
-                {diagnosticResult.globalDiagnostics.map((item) => (
+                {diagnosticResult.globalDiagnostics.map(item => (
                   <GlobalDiagnosticResultCard key={item.code} results={item} />
                 ))}
               </VStack>
@@ -160,7 +164,7 @@ export const NextGlobalResult: React.FC<NextGlobalResultProps> = ({}) => {
               results={diagnosticResult.biologicalInterpretation}
             />
           </VStack>
-      }
+        )}
       </VStack>
     </ScrollView>
   );
@@ -177,7 +181,7 @@ export const NextGlobalResult: React.FC<NextGlobalResultProps> = ({}) => {
       )} */}
       <NextGlobalDiagnosticSavingLabelModal
         isOpen={showSaveModal}
-        onClose={(value) => {
+        onClose={value => {
           if (value) {
             handleSaveResult(value.label);
           } else {
@@ -245,7 +249,7 @@ export const GlobalDiagnosticResultCard: React.FC<
             Critères utilisés
           </Heading>
           <VStack className="mt-2 rounded-xl border-[0.5px] border-primary-border/5 p-2">
-            {results.criteriaUsed.map((item) => (
+            {results.criteriaUsed.map(item => (
               <Text
                 key={item}
                 className="font-light_italic text-xs text-typography-primary dark:text-typography-primary_light"

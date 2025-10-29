@@ -1,13 +1,13 @@
-import { BottomSheetModal, Loading } from "@/components/custom";
-import { HStack } from "@/components/ui/hstack";
-import { VStack } from "@/components/ui/vstack";
-import { Text } from "@/components/ui/text";
+import { BottomSheetModal, Loading } from '@/components/custom';
+import { HStack } from '@/components/ui/hstack';
+import { VStack } from '@/components/ui/vstack';
+import { Text } from '@/components/ui/text';
 import {
   MilkDto,
   NutritionalProductDosageDto,
-} from "@/core/nutrition_care/application/dtos/next";
-import React, { memo, useState } from "react";
-import { Divider } from "@/components/ui/divider";
+} from '@/core/nutrition_care/application/dtos/next';
+import React, { memo, useState } from 'react';
+import { Divider } from '@/components/ui/divider';
 import {
   Table,
   TableBody,
@@ -15,14 +15,14 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table";
-import { usePediatricApp } from "@/adapter";
-import { useAsyncData } from "@/src/hooks";
-import { Box } from "@/components/ui/box";
-import { Button, ButtonIcon } from "@/components/ui/button";
-import { Save } from "lucide-react-native";
-import { Alert } from "react-native";
-import { BottomSheetScrollView } from "@gorhom/bottom-sheet";
+} from '@/components/ui/table';
+import { usePediatricApp } from '@/adapter';
+import { useAsyncData } from '@/src/hooks';
+import { Box } from '@/components/ui/box';
+import { Button, ButtonIcon } from '@/components/ui/button';
+import { Save } from 'lucide-react-native';
+import { Alert } from 'react-native';
+import { BottomSheetScrollView } from '@gorhom/bottom-sheet';
 
 export interface NutritionalProductDosageResultModalProps {
   data?: NutritionalProductDosageDto;
@@ -38,29 +38,27 @@ export interface NutritionalProductDosageResultProps {
 export const NutritionalProductDosageResultModal: React.NamedExoticComponent<NutritionalProductDosageResultModalProps> =
   memo<NutritionalProductDosageResultModalProps>(
     ({ data, isVisible, onClose, onSave, title }) => {
-   
       const [isSaved, setIsSaved] = useState<boolean>(false);
-
 
       return (
         <React.Fragment>
           <BottomSheetModal
-          isVisible={isVisible}
+            isVisible={isVisible}
             onClose={() => {
               if (onSave && !isSaved) {
                 Alert.alert(
-                  "Attention!",
-                  "Voulez vous sauvegarder le résultat du calcul ? Sinon vous les perdrez.",
+                  'Attention!',
+                  'Voulez vous sauvegarder le résultat du calcul ? Sinon vous les perdrez.',
                   [
                     {
-                      text: "Oui",
+                      text: 'Oui',
                       onPress: async () => {
                         onSave();
                       },
                       isPreferred: true,
                     },
                     {
-                      text: "Non",
+                      text: 'Non',
                       onPress: () => {
                         onClose();
                       },
@@ -69,20 +67,20 @@ export const NutritionalProductDosageResultModal: React.NamedExoticComponent<Nut
                 );
               } else onClose();
             }}
-        
-            snapPoints={["50%", "70%", "85%"]}
-           customComponentOnHandler= {onSave && (
-                  <Button
-                    className="absolute right-4 -top-4 rounded-full bg-primary-c_light p-3"
-                    onPress={() => {
-                      onSave();
-                      setIsSaved(true);
-                    }}
-                  >
-                    <ButtonIcon as={Save} className="text-white" />
-                  </Button>
-                )}
-       
+            snapPoints={['50%', '70%', '85%']}
+            customComponentOnHandler={
+              onSave && (
+                <Button
+                  className="absolute -top-4 right-4 rounded-full bg-primary-c_light p-3"
+                  onPress={() => {
+                    onSave();
+                    setIsSaved(true);
+                  }}
+                >
+                  <ButtonIcon as={Save} className="text-white" />
+                </Button>
+              )
+            }
           >
             <BottomSheetScrollView showsVerticalScrollIndicator={false}>
               <NutritionalProductDosageResult data={data} />
@@ -107,7 +105,7 @@ export const NutritionalProductDosageResult: React.NamedExoticComponent<Nutritio
       const result = await nextMilk.get({
         code: data?.productType,
       });
-      if ("data" in result) {
+      if ('data' in result) {
         return result.data[0];
       }
       throw new Error(JSON.parse(result.content));
@@ -122,8 +120,8 @@ export const NutritionalProductDosageResult: React.NamedExoticComponent<Nutritio
 
     return (
       <React.Fragment>
-        <VStack className="flex-1 p-4 h-full w-full">
-          <HStack className="pb-v-4 justify-center">
+        <VStack className="h-full w-full flex-1 p-4">
+          <HStack className="justify-center pb-v-4">
             <Text className="font-h2 text-lg font-medium text-primary-c_light">
               {milkInfo?.name}
             </Text>
@@ -131,79 +129,79 @@ export const NutritionalProductDosageResult: React.NamedExoticComponent<Nutritio
           <Divider className="mb-3 h-[1px] w-full" />
           <VStack className="gap-v-3">
             <HStack className="border-l-2 border-blue-500 px-4">
-              <Text className="font-h4 text-xs uppercase w-full text-blue-500 font-medium">
+              <Text className="w-full font-h4 text-xs font-medium uppercase text-blue-500">
                 Prescription
               </Text>
             </HStack>
-            <VStack className="bg-background-primary p-2 rounded-xl border-[0.6px] border-primary-border/10">
-              <Text className="font-body font-normal text-xs text-typography-primary_light">
+            <VStack className="rounded-xl border-[0.6px] border-primary-border/10 bg-background-primary p-2">
+              <Text className="font-body text-xs font-normal text-typography-primary_light">
                 Quantité calculée
               </Text>
               <HStack className="justify-center py-v-1">
-                <Text className="font-h4 font-medium text-typography-primary text-base">
+                <Text className="font-h4 text-base font-medium text-typography-primary">
                   {data.calculatedQuantity.maxValue
                     ? `${data.calculatedQuantity.minValue}-${data.calculatedQuantity.maxValue} ${data.calculatedQuantity.unit}`
                     : `Au moins ${data.calculatedQuantity.minValue} ${data.calculatedQuantity.unit}`}
                 </Text>
               </HStack>
             </VStack>
-            <VStack className="bg-background-primary p-2 rounded-xl border-[0.6px] border-primary-border/10">
-              <Text className="font-body font-normal text-xs text-typography-primary_light">
+            <VStack className="rounded-xl border-[0.6px] border-primary-border/10 bg-background-primary p-2">
+              <Text className="font-body text-xs font-normal text-typography-primary_light">
                 Fréquence d'administration
               </Text>
               <HStack className="justify-center py-v-1">
-                <Text className="font-h4 font-medium text-typography-primary text-base">
-                  {data.feedingFrequencies.join("-")} fois/jour
+                <Text className="font-h4 text-base font-medium text-typography-primary">
+                  {data.feedingFrequencies.join('-')} fois/jour
                 </Text>
               </HStack>
             </VStack>
           </VStack>
           <Divider className="my-3 h-[1px] w-full" />
-          <VStack className="gap-v-3 flex-1">
+          <VStack className="flex-1 gap-v-3">
             <HStack className="border-l-2 border-blue-500 px-4">
-              <Text className="font-h4 text-xs uppercase w-full text-blue-500 font-medium">
+              <Text className="w-full font-h4 text-xs font-medium uppercase text-blue-500">
                 Protocole Posologique
               </Text>
             </HStack>
             <VStack className="w-full flex-1">
-              <Table className="flex-1 w-full">
+              <Table className="w-full flex-1">
                 <TableHeader className="">
                   <TableRow>
                     <TableHead>
-                      <Text className="font-body font-normal text-2xs text-typography-primary_light">
+                      <Text className="font-body text-2xs font-normal text-typography-primary_light">
                         Fréquence
                       </Text>
                     </TableHead>
                     <TableHead>
-                      <Text className="font-body font-normal text-2xs text-typography-primary_light">
+                      <Text className="font-body text-2xs font-normal text-typography-primary_light">
                         Volume Total
                       </Text>
                     </TableHead>
                     <TableHead>
-                      <Text className="font-body font-normal text-2xs text-typography-primary_light">
+                      <Text className="font-body text-2xs font-normal text-typography-primary_light">
                         Par Prise
                       </Text>
                     </TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {data.feedingFrequencies.map((freq) => {
+                  {data.feedingFrequencies.map(freq => {
                     const total = data.recommendedQuantity.values[freq];
                     const perMeal = calculatePerMeal(total, freq);
                     return (
                       <TableRow key={freq} className="">
                         <TableData>
-                          <Text className="font-h4 font-medium text-2xs text-typography-primary">
+                          <Text className="font-h4 text-2xs font-medium text-typography-primary">
                             {freq} repas/jour
                           </Text>
                         </TableData>
                         <TableData className="">
-                          <Text className="text-center font-h4 font-medium text-2xs text-typography-primary">
+                          <Text className="text-center font-h4 text-2xs font-medium text-typography-primary">
                             {total} {data.recommendedQuantity.unit}
                           </Text>
                         </TableData>
                         <TableData>
-                          <Text className="text-center font-h4 font-medium text-2xs text-typography-primary">
+                          <Text className="text-center font-h4 text-2xs font-medium text-typography-primary">
                             {perMeal} {data.recommendedQuantity.unit}
                           </Text>
                         </TableData>
@@ -217,17 +215,17 @@ export const NutritionalProductDosageResult: React.NamedExoticComponent<Nutritio
           <Divider className="my-3 h-[1px] w-full" />
           <VStack className="gap-v-3">
             <HStack className="border-l-2 border-blue-500 px-4">
-              <Text className="font-h4 text-xs uppercase w-full text-blue-500 font-medium">
+              <Text className="w-full font-h4 text-xs font-medium uppercase text-blue-500">
                 Info sur {milkInfo?.name}
               </Text>
             </HStack>
-            <VStack className="gap-2 p-2 border-[0.5px] border-primary-border/20 rounded-xl">
+            <VStack className="gap-2 rounded-xl border-[0.5px] border-primary-border/20 p-2">
               {milkInfo?.notes.map((item, index) => (
                 <HStack key={index} className="items-center gap-2">
                   <Box className="h-1 w-1 rounded-full bg-primary-c_light" />
                   <Text
                     key={index}
-                    className="font-body text-xs font-normal text-typography-primary w-[100%]"
+                    className="w-[100%] font-body text-xs font-normal text-typography-primary"
                   >
                     {item}
                   </Text>

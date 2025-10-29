@@ -4,14 +4,14 @@ import {
   Result,
   SystemCode,
   ValueObject,
-} from "@/core/shared";
+} from '@/core/shared';
 
 export enum MonitoringTaskCategory {
-  ANTHROP = "anthropometric",
-  CLINICAL = "clinical",
-  BIOLOGICAL = "biological",
-  DATA_FIELD = "data_field",
-  DYNAMIC_CALCUL = "dynamical_calculation",
+  ANTHROP = 'anthropometric',
+  CLINICAL = 'clinical',
+  BIOLOGICAL = 'biological',
+  DATA_FIELD = 'data_field',
+  DYNAMIC_CALCUL = 'dynamical_calculation',
 }
 export interface IMonitoringTask {
   category: MonitoringTaskCategory;

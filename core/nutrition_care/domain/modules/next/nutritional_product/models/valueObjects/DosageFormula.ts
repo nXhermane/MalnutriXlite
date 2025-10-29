@@ -1,4 +1,4 @@
-import { DosageFormulaUnit } from "@/core/constants";
+import { DosageFormulaUnit } from '@/core/constants';
 import {
   EmptyStringError,
   formatError,
@@ -8,7 +8,7 @@ import {
   IFormula,
   Result,
   ValueObject,
-} from "@/core/shared";
+} from '@/core/shared';
 
 export interface IDosageFormula {
   min: Formula;

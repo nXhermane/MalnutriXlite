@@ -1,21 +1,31 @@
-import { FadeInCardY } from "@/components/custom/motion";
-import { VStack } from "@/components/ui/vstack";
-import { TabHeader } from "@/components/pages/shared";
-import React, { useState, useRef } from "react";
-import { Box } from "@/components/ui/box";
-import { HStack } from "@/components/ui/hstack";
-import { Avatar } from "@/components/ui/avatar";
-import { Icon } from "@/components/ui/icon";
-import { Stethoscope, Clock, Calendar, Pill, Bell, ChevronDown, ChevronUp, Filter, Settings } from "lucide-react-native";
-import { Text } from "@/components/ui/text";
-import { Badge } from "@/components/ui/badge";
-import { Pressable } from "@/components/ui/pressable";
-import { ScrollView } from "react-native";
+import { FadeInCardY } from '@/components/custom/motion';
+import { VStack } from '@/components/ui/vstack';
+import { TabHeader } from '@/components/pages/shared';
+import React, { useState, useRef } from 'react';
+import { Box } from '@/components/ui/box';
+import { HStack } from '@/components/ui/hstack';
+import { Avatar } from '@/components/ui/avatar';
+import { Icon } from '@/components/ui/icon';
+import {
+  Stethoscope,
+  Clock,
+  Calendar,
+  Pill,
+  Bell,
+  ChevronDown,
+  ChevronUp,
+  Filter,
+  Settings,
+} from 'lucide-react-native';
+import { Text } from '@/components/ui/text';
+import { Badge } from '@/components/ui/badge';
+import { Pressable } from '@/components/ui/pressable';
+import { ScrollView } from 'react-native';
 import Animated, {
   useAnimatedStyle,
   useSharedValue,
   withSpring,
-} from "react-native-reanimated";
+} from 'react-native-reanimated';
 import {
   Actionsheet,
   ActionsheetContent,
@@ -24,7 +34,7 @@ import {
   ActionsheetDragIndicator,
   ActionsheetDragIndicatorWrapper,
   ActionsheetBackdrop,
-} from "@/components/ui/actionsheet";
+} from '@/components/ui/actionsheet';
 
 // Types pour les rappels
 type ReminderType = 'consultation' | 'medication' | 'followup' | 'appointment';
@@ -52,7 +62,7 @@ const mockReminders: Reminder[] = [
     status: 'pending',
     dateTime: new Date(Date.now() + 2 * 60 * 60 * 1000), // Dans 2h
     description: 'Suivi nutritionnel mensuel',
-    priority: 'high'
+    priority: 'high',
   },
   {
     id: '2',
@@ -62,7 +72,7 @@ const mockReminders: Reminder[] = [
     status: 'pending',
     dateTime: new Date(Date.now() + 4 * 60 * 60 * 1000), // Dans 4h
     description: 'Vitamines D - 2 comprimés',
-    priority: 'medium'
+    priority: 'medium',
   },
   {
     id: '3',
@@ -72,7 +82,7 @@ const mockReminders: Reminder[] = [
     status: 'pending',
     dateTime: new Date(Date.now() + 24 * 60 * 60 * 1000), // Demain
     description: 'Consultation de routine',
-    priority: 'medium'
+    priority: 'medium',
   },
   {
     id: '4',
@@ -82,7 +92,7 @@ const mockReminders: Reminder[] = [
     status: 'overdue',
     dateTime: new Date(Date.now() - 2 * 60 * 60 * 1000), // Il y a 2h
     description: 'Première consultation',
-    priority: 'high'
+    priority: 'high',
   },
   {
     id: '5',
@@ -92,8 +102,8 @@ const mockReminders: Reminder[] = [
     status: 'completed',
     dateTime: new Date(Date.now() - 24 * 60 * 60 * 1000), // Hier
     description: 'Poids et taille vérifiés',
-    priority: 'low'
-  }
+    priority: 'low',
+  },
 ];
 const getReminderIcon = (type: ReminderType) => {
   switch (type) {
@@ -153,18 +163,21 @@ const formatDateTime = (date: Date): { time: string; isFuture: boolean } => {
   }
 };
 export default function Reminders() {
-  const [selectedFilter, setSelectedFilter] = useState<ReminderStatus | 'all'>('all');
+  const [selectedFilter, setSelectedFilter] = useState<ReminderStatus | 'all'>(
+    'all'
+  );
   const [viewMode, setViewMode] = useState<ViewMode>('timeline');
   const [showSettings, setShowSettings] = useState(false);
   const [expandedCards, setExpandedCards] = useState<Set<string>>(new Set());
 
-  const filteredReminders = selectedFilter === 'all'
-    ? mockReminders
-    : mockReminders.filter(reminder => reminder.status === selectedFilter);
+  const filteredReminders =
+    selectedFilter === 'all'
+      ? mockReminders
+      : mockReminders.filter(reminder => reminder.status === selectedFilter);
 
   // Trier par date pour la timeline
-  const sortedReminders = [...filteredReminders].sort((a, b) =>
-    a.dateTime.getTime() - b.dateTime.getTime()
+  const sortedReminders = [...filteredReminders].sort(
+    (a, b) => a.dateTime.getTime() - b.dateTime.getTime()
   );
 
   const toggleCardExpansion = (id: string) => {
@@ -179,19 +192,29 @@ export default function Reminders() {
 
   // Filtres actifs pour les chips
   const activeFilters = [
-    { key: 'pending', label: 'En attente', count: mockReminders.filter(r => r.status === 'pending').length, active: selectedFilter === 'pending' },
-    { key: 'overdue', label: 'En retard', count: mockReminders.filter(r => r.status === 'overdue').length, active: selectedFilter === 'overdue' },
+    {
+      key: 'pending',
+      label: 'En attente',
+      count: mockReminders.filter(r => r.status === 'pending').length,
+      active: selectedFilter === 'pending',
+    },
+    {
+      key: 'overdue',
+      label: 'En retard',
+      count: mockReminders.filter(r => r.status === 'overdue').length,
+      active: selectedFilter === 'overdue',
+    },
   ].filter(f => f.count > 0);
 
   return (
-    <VStack className={"flex-1 bg-background-primary"}>
+    <VStack className={'flex-1 bg-background-primary'}>
       {/* Header compact */}
-      <HStack className="px-4 py-4 bg-background-secondary elevation-sm">
+      <HStack className="elevation-sm bg-background-secondary px-4 py-4">
         <VStack className="flex-1">
           <Text className="font-h3 text-xl font-bold text-typography-primary">
             Mes Rappels
           </Text>
-          <HStack className="items-center gap-2 mt-1">
+          <HStack className="mt-1 items-center gap-2">
             <Badge className="bg-primary-c_light/20 text-primary-c_light">
               <Text className="text-xs">{mockReminders.length} rappels</Text>
             </Badge>
@@ -206,7 +229,7 @@ export default function Reminders() {
         {/* Bouton paramètres */}
         <Pressable
           onPress={() => setShowSettings(true)}
-          className="p-2 rounded-lg bg-background-primary/50"
+          className="rounded-lg bg-background-primary/50 p-2"
         >
           <Icon as={Settings} className="h-5 w-5 text-typography-primary" />
         </Pressable>
@@ -222,32 +245,38 @@ export default function Reminders() {
           <HStack className="gap-2">
             <Pressable
               onPress={() => setSelectedFilter('all')}
-              className={`px-3 py-1 rounded-full border ${
+              className={`rounded-full border px-3 py-1 ${
                 selectedFilter === 'all'
-                  ? 'bg-primary-c_light border-primary-c_light'
-                  : 'bg-background-secondary border-background-secondary'
+                  ? 'border-primary-c_light bg-primary-c_light'
+                  : 'border-background-secondary bg-background-secondary'
               }`}
             >
-              <Text className={`text-xs font-medium ${
-                selectedFilter === 'all' ? 'text-white' : 'text-typography-primary'
-              }`}>
+              <Text
+                className={`text-xs font-medium ${
+                  selectedFilter === 'all'
+                    ? 'text-white'
+                    : 'text-typography-primary'
+                }`}
+              >
                 Tous ({mockReminders.length})
               </Text>
             </Pressable>
 
-            {activeFilters.map((filter) => (
+            {activeFilters.map(filter => (
               <Pressable
                 key={filter.key}
                 onPress={() => setSelectedFilter(filter.key as ReminderStatus)}
-                className={`px-3 py-1 rounded-full border ${
+                className={`rounded-full border px-3 py-1 ${
                   filter.active
-                    ? 'bg-primary-c_light border-primary-c_light'
-                    : 'bg-background-secondary border-background-secondary'
+                    ? 'border-primary-c_light bg-primary-c_light'
+                    : 'border-background-secondary bg-background-secondary'
                 }`}
               >
-                <Text className={`text-xs font-medium ${
-                  filter.active ? 'text-white' : 'text-typography-primary'
-                }`}>
+                <Text
+                  className={`text-xs font-medium ${
+                    filter.active ? 'text-white' : 'text-typography-primary'
+                  }`}
+                >
                   {filter.label} ({filter.count})
                 </Text>
               </Pressable>
@@ -288,33 +317,50 @@ export default function Reminders() {
           </ActionsheetDragIndicatorWrapper>
 
           <VStack className="w-full px-4 pb-4">
-            <Text className="font-h4 text-lg font-semibold text-typography-primary text-center mb-4">
+            <Text className="mb-4 text-center font-h4 text-lg font-semibold text-typography-primary">
               Paramètres d'affichage
             </Text>
 
             {/* Section Vues */}
             <VStack className="mb-6">
-              <Text className="font-medium text-sm text-typography-primary mb-3">
+              <Text className="mb-3 text-sm font-medium text-typography-primary">
                 📊 Vue d'affichage
               </Text>
               <VStack className="gap-2">
                 {[
-                  { key: 'timeline', label: '⏱️ Vue chronologique', desc: 'Par date et heure' },
-                  { key: 'list', label: '📋 Vue liste', desc: 'Format détaillé' },
-                  { key: 'calendar', label: '📅 Vue calendrier', desc: 'Cette semaine' }
-                ].map((mode) => (
+                  {
+                    key: 'timeline',
+                    label: '⏱️ Vue chronologique',
+                    desc: 'Par date et heure',
+                  },
+                  {
+                    key: 'list',
+                    label: '📋 Vue liste',
+                    desc: 'Format détaillé',
+                  },
+                  {
+                    key: 'calendar',
+                    label: '📅 Vue calendrier',
+                    desc: 'Cette semaine',
+                  },
+                ].map(mode => (
                   <ActionsheetItem
                     key={mode.key}
                     onPress={() => {
                       setViewMode(mode.key as ViewMode);
                       setShowSettings(false);
                     }}
-                    className={viewMode === mode.key ? 'bg-primary-c_light/10' : ''}
+                    className={
+                      viewMode === mode.key ? 'bg-primary-c_light/10' : ''
+                    }
                   >
                     <HStack className="items-center gap-3">
                       <Text className="text-base">{mode.label}</Text>
                       {viewMode === mode.key && (
-                        <Icon as={Bell} className="h-4 w-4 text-primary-c_light ml-auto" />
+                        <Icon
+                          as={Bell}
+                          className="ml-auto h-4 w-4 text-primary-c_light"
+                        />
                       )}
                     </HStack>
                     <ActionsheetItemText className="text-sm text-typography-primary_light">
@@ -327,23 +373,46 @@ export default function Reminders() {
 
             {/* Section Filtres */}
             <VStack>
-              <Text className="font-medium text-sm text-typography-primary mb-3">
+              <Text className="mb-3 text-sm font-medium text-typography-primary">
                 🔍 Filtres disponibles
               </Text>
               <VStack className="gap-2">
                 {[
-                  { key: 'all', label: 'Tous les rappels', count: mockReminders.length },
-                  { key: 'pending', label: 'En attente', count: mockReminders.filter(r => r.status === 'pending').length },
-                  { key: 'overdue', label: 'En retard', count: mockReminders.filter(r => r.status === 'overdue').length },
-                  { key: 'completed', label: 'Terminés', count: mockReminders.filter(r => r.status === 'completed').length }
-                ].map((filter) => (
+                  {
+                    key: 'all',
+                    label: 'Tous les rappels',
+                    count: mockReminders.length,
+                  },
+                  {
+                    key: 'pending',
+                    label: 'En attente',
+                    count: mockReminders.filter(r => r.status === 'pending')
+                      .length,
+                  },
+                  {
+                    key: 'overdue',
+                    label: 'En retard',
+                    count: mockReminders.filter(r => r.status === 'overdue')
+                      .length,
+                  },
+                  {
+                    key: 'completed',
+                    label: 'Terminés',
+                    count: mockReminders.filter(r => r.status === 'completed')
+                      .length,
+                  },
+                ].map(filter => (
                   <ActionsheetItem
                     key={filter.key}
                     onPress={() => {
                       setSelectedFilter(filter.key as any);
                       setShowSettings(false);
                     }}
-                    className={selectedFilter === filter.key ? 'bg-primary-c_light/10' : ''}
+                    className={
+                      selectedFilter === filter.key
+                        ? 'bg-primary-c_light/10'
+                        : ''
+                    }
                   >
                     <HStack className="items-center justify-between">
                       <Text className="text-base">{filter.label}</Text>
@@ -352,7 +421,10 @@ export default function Reminders() {
                           <Text className="text-xs">{filter.count}</Text>
                         </Badge>
                         {selectedFilter === filter.key && (
-                          <Icon as={Bell} className="h-4 w-4 text-primary-c_light" />
+                          <Icon
+                            as={Bell}
+                            className="h-4 w-4 text-primary-c_light"
+                          />
                         )}
                       </HStack>
                     </HStack>
@@ -377,18 +449,21 @@ interface TimelineViewProps {
 const TimelineView: React.FC<TimelineViewProps> = ({
   reminders,
   onToggleExpansion,
-  expandedCards
+  expandedCards,
 }) => {
   return (
     <ScrollView showsVerticalScrollIndicator={false}>
       <VStack className="gap-6 py-4">
         {reminders.length === 0 ? (
           <VStack className="items-center py-12">
-            <Icon as={Bell} className="h-16 w-16 text-typography-primary_light/50 mb-4" />
+            <Icon
+              as={Bell}
+              className="mb-4 h-16 w-16 text-typography-primary_light/50"
+            />
             <Text className="text-lg font-medium text-typography-primary_light">
               Aucun rappel trouvé
             </Text>
-            <Text className="text-sm text-typography-primary_light/70 text-center">
+            <Text className="text-center text-sm text-typography-primary_light/70">
               Tous vos rappels seront affichés ici
             </Text>
           </VStack>
@@ -419,7 +494,7 @@ const TimelineItem: React.FC<TimelineItemProps> = ({
   reminder,
   isLast,
   isExpanded,
-  onToggle
+  onToggle,
 }) => {
   const animatedHeight = useSharedValue(isExpanded ? 120 : 80);
 
@@ -464,18 +539,25 @@ const TimelineItem: React.FC<TimelineItemProps> = ({
   return (
     <HStack className="relative">
       {/* Ligne verticale de la timeline */}
-      <VStack className="items-center w-8">
-        <Box className={`w-1 bg-gradient-to-b from-primary-c_light to-primary-c_light/50 rounded-full ${isLast ? 'h-16' : 'h-full'}`} />
-        <Box className={`absolute top-2 w-4 h-4 rounded-full border-2 border-white ${getStatusColor(reminder.status)}`} />
+      <VStack className="w-8 items-center">
+        <Box
+          className={`w-1 rounded-full bg-gradient-to-b from-primary-c_light to-primary-c_light/50 ${isLast ? 'h-16' : 'h-full'}`}
+        />
+        <Box
+          className={`absolute top-2 h-4 w-4 rounded-full border-2 border-white ${getStatusColor(reminder.status)}`}
+        />
       </VStack>
 
       {/* Contenu du rappel */}
-      <VStack className="flex-1 ml-4">
+      <VStack className="ml-4 flex-1">
         <Animated.View style={animatedStyle}>
-          <Pressable onPress={onToggle} className="bg-background-secondary rounded-2xl p-4 elevation-sm active:scale-95 transition-transform">
+          <Pressable
+            onPress={onToggle}
+            className="elevation-sm rounded-2xl bg-background-secondary p-4 transition-transform active:scale-95"
+          >
             <HStack className="items-start justify-between">
-              <HStack className="items-start flex-1 gap-3">
-                <Avatar className="h-12 w-12 rounded-xl bg-primary-c_light/20 mt-1">
+              <HStack className="flex-1 items-start gap-3">
+                <Avatar className="mt-1 h-12 w-12 rounded-xl bg-primary-c_light/20">
                   <Icon
                     as={getReminderIcon(reminder.type)}
                     className="h-6 w-6 text-primary-c_light"
@@ -483,12 +565,14 @@ const TimelineItem: React.FC<TimelineItemProps> = ({
                 </Avatar>
 
                 <VStack className="flex-1">
-                  <HStack className="items-center justify-between mb-1">
-                    <Text className="font-h4 text-base font-semibold text-typography-primary flex-1">
+                  <HStack className="mb-1 items-center justify-between">
+                    <Text className="flex-1 font-h4 text-base font-semibold text-typography-primary">
                       {reminder.title}
                     </Text>
                     <HStack className="items-center gap-2">
-                      <Box className={`w-2 h-2 rounded-full ${getPriorityColor(reminder.priority)}`} />
+                      <Box
+                        className={`h-2 w-2 rounded-full ${getPriorityColor(reminder.priority)}`}
+                      />
                       <Icon
                         as={isExpanded ? ChevronUp : ChevronDown}
                         className="h-4 w-4 text-typography-primary_light"
@@ -496,25 +580,32 @@ const TimelineItem: React.FC<TimelineItemProps> = ({
                     </HStack>
                   </HStack>
 
-                  <Text className="font-body text-sm text-typography-primary_light mb-1">
+                  <Text className="mb-1 font-body text-sm text-typography-primary_light">
                     {reminder.patientName}
                   </Text>
 
                   <HStack className="items-center justify-between">
-                    <Badge className={`${getStatusColor(reminder.status).replace('bg-', 'bg-').replace('500', '100')} ${getStatusColor(reminder.status).replace('bg-', 'text-').replace('500', '800')} border ${getStatusColor(reminder.status).replace('bg-', 'border-').replace('500', '200')}`}>
+                    <Badge
+                      className={`${getStatusColor(reminder.status).replace('bg-', 'bg-').replace('500', '100')} ${getStatusColor(reminder.status).replace('bg-', 'text-').replace('500', '800')} border ${getStatusColor(reminder.status).replace('bg-', 'border-').replace('500', '200')}`}
+                    >
                       <Text className="text-xs capitalize">
-                        {reminder.status === 'pending' ? 'En attente' :
-                         reminder.status === 'completed' ? 'Terminé' : 'En retard'}
+                        {reminder.status === 'pending'
+                          ? 'En attente'
+                          : reminder.status === 'completed'
+                            ? 'Terminé'
+                            : 'En retard'}
                       </Text>
                     </Badge>
 
-                    <Text className={`font-medium text-sm ${isFuture ? 'text-blue-600' : 'text-red-600'}`}>
+                    <Text
+                      className={`text-sm font-medium ${isFuture ? 'text-blue-600' : 'text-red-600'}`}
+                    >
                       {time}
                     </Text>
                   </HStack>
 
                   {isExpanded && reminder.description && (
-                    <Text className="font-light text-sm text-typography-primary_light/80 mt-3 pt-3 border-t border-background-primary">
+                    <Text className="mt-3 border-t border-background-primary pt-3 font-light text-sm text-typography-primary_light/80">
                       {reminder.description}
                     </Text>
                   )}
@@ -532,20 +623,23 @@ const TimelineItem: React.FC<TimelineItemProps> = ({
 const ListView: React.FC<TimelineViewProps> = ({
   reminders,
   onToggleExpansion,
-  expandedCards
+  expandedCards,
 }) => {
   return (
     <ScrollView showsVerticalScrollIndicator={false}>
       <VStack className="gap-3 py-4">
         {reminders.length === 0 ? (
           <VStack className="items-center py-12">
-            <Icon as={Bell} className="h-16 w-16 text-typography-primary_light/50 mb-4" />
+            <Icon
+              as={Bell}
+              className="mb-4 h-16 w-16 text-typography-primary_light/50"
+            />
             <Text className="text-lg font-medium text-typography-primary_light">
               Aucun rappel trouvé
             </Text>
           </VStack>
         ) : (
-          reminders.map((reminder) => (
+          reminders.map(reminder => (
             <ListItem
               key={reminder.id}
               reminder={reminder}
@@ -565,7 +659,11 @@ interface ListItemProps {
   onToggle: () => void;
 }
 
-const ListItem: React.FC<ListItemProps> = ({ reminder, isExpanded, onToggle }) => {
+const ListItem: React.FC<ListItemProps> = ({
+  reminder,
+  isExpanded,
+  onToggle,
+}) => {
   const getReminderIcon = (type: ReminderType) => {
     switch (type) {
       case 'consultation':
@@ -597,7 +695,10 @@ const ListItem: React.FC<ListItemProps> = ({ reminder, isExpanded, onToggle }) =
   const { time, isFuture } = formatDateTime(reminder.dateTime);
 
   return (
-    <Pressable onPress={onToggle} className="bg-background-secondary rounded-xl p-4 elevation-sm border-l-4 border-primary-c_light active:scale-95 transition-transform">
+    <Pressable
+      onPress={onToggle}
+      className="elevation-sm rounded-xl border-l-4 border-primary-c_light bg-background-secondary p-4 transition-transform active:scale-95"
+    >
       <HStack className="items-start gap-3">
         <Avatar className="h-10 w-10 rounded-lg bg-primary-c_light/20">
           <Icon
@@ -607,35 +708,40 @@ const ListItem: React.FC<ListItemProps> = ({ reminder, isExpanded, onToggle }) =
         </Avatar>
 
         <VStack className="flex-1">
-          <HStack className="items-start justify-between mb-2">
-            <Text className="font-h4 text-sm font-semibold text-typography-primary flex-1">
+          <HStack className="mb-2 items-start justify-between">
+            <Text className="flex-1 font-h4 text-sm font-semibold text-typography-primary">
               {reminder.title}
             </Text>
             <Icon
               as={isExpanded ? ChevronUp : ChevronDown}
-              className="h-4 w-4 text-typography-primary_light ml-2"
+              className="ml-2 h-4 w-4 text-typography-primary_light"
             />
           </HStack>
 
-          <Text className="font-body text-xs text-typography-primary_light mb-2">
+          <Text className="mb-2 font-body text-xs text-typography-primary_light">
             {reminder.patientName}
           </Text>
 
           <HStack className="items-center justify-between">
             <Badge className={getStatusColor(reminder.status)}>
               <Text className="text-xs capitalize">
-                {reminder.status === 'pending' ? 'En attente' :
-                 reminder.status === 'completed' ? 'Terminé' : 'En retard'}
+                {reminder.status === 'pending'
+                  ? 'En attente'
+                  : reminder.status === 'completed'
+                    ? 'Terminé'
+                    : 'En retard'}
               </Text>
             </Badge>
 
-            <Text className={`font-medium text-sm ${isFuture ? 'text-blue-600' : 'text-red-600'}`}>
+            <Text
+              className={`text-sm font-medium ${isFuture ? 'text-blue-600' : 'text-red-600'}`}
+            >
               {time}
             </Text>
           </HStack>
 
           {isExpanded && reminder.description && (
-            <Text className="font-light text-sm text-typography-primary_light/80 mt-3 pt-3 border-t border-background-primary">
+            <Text className="mt-3 border-t border-background-primary pt-3 font-light text-sm text-typography-primary_light/80">
               {reminder.description}
             </Text>
           )}
@@ -650,26 +756,29 @@ const CalendarView: React.FC<{ reminders: Reminder[] }> = ({ reminders }) => {
   const today = new Date();
   const nextWeek = new Date(today.getTime() + 7 * 24 * 60 * 60 * 1000);
 
-  const weekReminders = reminders.filter(reminder =>
-    reminder.dateTime >= today && reminder.dateTime <= nextWeek
+  const weekReminders = reminders.filter(
+    reminder => reminder.dateTime >= today && reminder.dateTime <= nextWeek
   );
 
   return (
     <ScrollView showsVerticalScrollIndicator={false}>
       <VStack className="gap-4 py-4">
-        <Text className="font-h3 text-lg font-semibold text-typography-primary text-center">
+        <Text className="text-center font-h3 text-lg font-semibold text-typography-primary">
           Cette semaine
         </Text>
 
         {weekReminders.length === 0 ? (
           <VStack className="items-center py-12">
-            <Icon as={Calendar} className="h-16 w-16 text-typography-primary_light/50 mb-4" />
+            <Icon
+              as={Calendar}
+              className="mb-4 h-16 w-16 text-typography-primary_light/50"
+            />
             <Text className="text-lg font-medium text-typography-primary_light">
               Aucun rappel cette semaine
             </Text>
           </VStack>
         ) : (
-          weekReminders.map((reminder) => (
+          weekReminders.map(reminder => (
             <CalendarItem key={reminder.id} reminder={reminder} />
           ))
         )}
@@ -694,15 +803,17 @@ const CalendarItem: React.FC<{ reminder: Reminder }> = ({ reminder }) => {
     }
   };
 
-  const day = reminder.dateTime.toLocaleDateString('fr-FR', { weekday: 'short' });
+  const day = reminder.dateTime.toLocaleDateString('fr-FR', {
+    weekday: 'short',
+  });
   const date = reminder.dateTime.getDate();
 
   return (
-    <Pressable className="bg-background-secondary rounded-xl p-4 elevation-sm items-center gap-4 active:scale-95 transition-transform">
+    <Pressable className="elevation-sm items-center gap-4 rounded-xl bg-background-secondary p-4 transition-transform active:scale-95">
       <HStack className="items-center gap-4">
-        <VStack className="items-center min-w-12">
-          <Text className="font-bold text-lg text-primary-c_light">{date}</Text>
-          <Text className="font-medium text-xs text-typography-primary_light uppercase">
+        <VStack className="min-w-12 items-center">
+          <Text className="text-lg font-bold text-primary-c_light">{date}</Text>
+          <Text className="text-xs font-medium uppercase text-typography-primary_light">
             {day}
           </Text>
         </VStack>
@@ -728,7 +839,7 @@ const CalendarItem: React.FC<{ reminder: Reminder }> = ({ reminder }) => {
         <Text className="font-mono text-xs text-typography-primary_light">
           {reminder.dateTime.toLocaleTimeString('fr-FR', {
             hour: '2-digit',
-            minute: '2-digit'
+            minute: '2-digit',
           })}
         </Text>
       </HStack>

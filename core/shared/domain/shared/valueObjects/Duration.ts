@@ -1,6 +1,6 @@
-import { Guard, Result } from "./../../../core";
-import { ValueObject } from "../../common";
-import { handleError } from "./../../../exceptions";
+import { Guard, Result } from './../../../core';
+import { ValueObject } from '../../common';
+import { handleError } from './../../../exceptions';
 
 export interface IDuration {
   seconds?: number;
@@ -13,20 +13,20 @@ export class Duration extends ValueObject<IDuration> {
   protected validate(props: Readonly<IDuration>): void {
     if (Guard.isEmpty(props).succeeded) {
       throw new Error(
-        "The duration properties are required and cannot be empty."
+        'The duration properties are required and cannot be empty.'
       );
     }
     if (props.seconds && Guard.isNegative(props.seconds).succeeded) {
-      throw new Error("The seconds value cannot be negative.");
+      throw new Error('The seconds value cannot be negative.');
     }
     if (props.minutes && Guard.isNegative(props.minutes).succeeded) {
-      throw new Error("The minutes value cannot be negative.");
+      throw new Error('The minutes value cannot be negative.');
     }
     if (props.hours && Guard.isNegative(props.hours).succeeded) {
-      throw new Error("The hours value cannot be negative.");
+      throw new Error('The hours value cannot be negative.');
     }
     if (props.days && Guard.isNegative(props.days).succeeded) {
-      throw new Error("The days value cannot be negative.");
+      throw new Error('The days value cannot be negative.');
     }
   }
 

@@ -1,21 +1,21 @@
-import React, { useCallback, useState } from "react";
-import { Alert, ScrollView, Text } from "react-native";
-import { VStack } from "@/components/ui/vstack";
-import { useDispatch, useSelector } from "react-redux";
+import React, { useCallback, useState } from 'react';
+import { Alert, ScrollView, Text } from 'react-native';
+import { VStack } from '@/components/ui/vstack';
+import { useDispatch, useSelector } from 'react-redux';
 import {
   AnthropometricCalculatorResultDataType,
   deleteAnthropometricCalculatorResult,
   RootState,
-} from "@/src/store";
-import { AnthropometricCalculatorHistoryItem } from "./AnthropometricCalculatorHistoryItem";
-import { GrowthIndicatorValueDto } from "@/core/evaluation";
-import { AnthropometricCalculatorResultModal } from "./AnthropometricCalculatorResultModal";
-import { FadeInCardX } from "@/components/custom/motion";
-import { HStack } from "@/components/ui/hstack";
-import { useToast, useUI } from "@/src/context";
-import { Button, ButtonText } from "@/components/ui/button";
-import { useExportAnthropometicResultToXlsx } from "@/src/hooks";
-import { FakeBlur } from "@/components/custom";
+} from '@/src/store';
+import { AnthropometricCalculatorHistoryItem } from './AnthropometricCalculatorHistoryItem';
+import { GrowthIndicatorValueDto } from '@/core/evaluation';
+import { AnthropometricCalculatorResultModal } from './AnthropometricCalculatorResultModal';
+import { FadeInCardX } from '@/components/custom/motion';
+import { HStack } from '@/components/ui/hstack';
+import { useToast, useUI } from '@/src/context';
+import { Button, ButtonText } from '@/components/ui/button';
+import { useExportAnthropometicResultToXlsx } from '@/src/hooks';
+import { FakeBlur } from '@/components/custom';
 
 export const AnthropometricCalculatorHistory = () => {
   const { colorMode } = useUI();
@@ -35,20 +35,20 @@ export const AnthropometricCalculatorHistory = () => {
   const deleteAllHandler = useCallback(
     (results: AnthropometricCalculatorResultDataType[]) => {
       Alert.alert(
-        "Suppression de l’historique",
-        "Cette action effacera définitivement tous les résultats enregistrés. Voulez-vous continuer ?",
+        'Suppression de l’historique',
+        'Cette action effacera définitivement tous les résultats enregistrés. Voulez-vous continuer ?',
         [
           {
-            text: "Oui",
+            text: 'Oui',
             onPress() {
               results.forEach(result => deleteResult(result.id));
             },
             isPreferred: true,
-            style: "default",
+            style: 'default',
           },
           {
-            text: "Non",
-            style: "destructive",
+            text: 'Non',
+            style: 'destructive',
             onPress: () => {
               return void 0;
             },
@@ -129,9 +129,9 @@ export const AnthropometricCalculatorHistory = () => {
               const result = await exportHistoryToXlsx(savedResults);
               if (result === null)
                 toast.show(
-                  "Error",
+                  'Error',
                   "Erreur lors de l'exportation",
-                  "Veillez verifier si vous êtes connecté à internet et reessayer."
+                  'Veillez verifier si vous êtes connecté à internet et reessayer.'
                 );
             }}
           >

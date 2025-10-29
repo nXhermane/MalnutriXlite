@@ -7,14 +7,14 @@ import {
   right,
   SystemCode,
   UseCase,
-} from "@shared";
-import { GetOrientationRefRequest } from "./Request";
-import { GetOrientationRefResponse } from "./Response";
+} from '@shared';
+import { GetOrientationRefRequest } from './Request';
+import { GetOrientationRefResponse } from './Response';
 import {
   OrientationReference,
   OrientationReferenceRepository,
-} from "../../../../domain";
-import { OrientationRefDto } from "../../../dtos";
+} from '../../../../domain';
+import { OrientationRefDto } from '../../../dtos';
 
 export class GetOrientationRefUseCase
   implements UseCase<GetOrientationRefRequest, GetOrientationRefResponse>
@@ -48,7 +48,7 @@ export class GetOrientationRefUseCase
       }
 
       if (Guard.isEmpty(orientationRefs).succeeded) {
-        return left(Result.fail("The Orientation Ref not found."));
+        return left(Result.fail('The Orientation Ref not found.'));
       }
 
       return right(Result.ok(orientationRefs.map(this.mapper.toResponse)));

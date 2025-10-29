@@ -1,11 +1,11 @@
-import { TREATMENT_TRIGGER_ACTION } from "@/core/constants";
+import { TREATMENT_TRIGGER_ACTION } from '@/core/constants';
 import {
   formatError,
   handleError,
   Result,
   SystemCode,
   ValueObject,
-} from "@/core/shared";
+} from '@/core/shared';
 
 export interface ITreatmentTrigger {
   action: TREATMENT_TRIGGER_ACTION;

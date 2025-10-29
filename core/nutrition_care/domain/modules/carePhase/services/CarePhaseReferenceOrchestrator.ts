@@ -1,4 +1,4 @@
-import { CARE_PHASE_CODES } from "@/core/constants";
+import { CARE_PHASE_CODES } from '@/core/constants';
 import {
   SystemCode,
   Result,
@@ -9,7 +9,7 @@ import {
   getResultFormCatchEvaluationResult,
   ConditionResult,
   formatError,
-} from "@/core/shared";
+} from '@/core/shared';
 import {
   CarePhaseDecision,
   CarePhaseEvaluationContext,
@@ -19,7 +19,7 @@ import {
   CarePlanRecommendation,
   ICarePhaseReferenceOrchestrator,
   RecommendedTreatmentRepository,
-} from "../ports";
+} from '../ports';
 
 export class CarePhaseReferenceOrchestrator
   implements ICarePhaseReferenceOrchestrator

@@ -1,5 +1,5 @@
-import { AggregateID } from "@shared";
-import { BiochemicalRangeDto } from "./BiochemicalRangeDto";
+import { AggregateID } from '@shared';
+import { BiochemicalRangeDto } from './BiochemicalRangeDto';
 
 export interface BiochemicalReferenceDto {
   id: AggregateID;

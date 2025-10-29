@@ -7,9 +7,9 @@ import {
   Result,
   right,
   UseCase,
-} from "@shared";
-import { GenerateDiagnosticResultRequest } from "./Request";
-import { GenerateDiagnosticResultResponse } from "./Response";
+} from '@shared';
+import { GenerateDiagnosticResultRequest } from './Request';
+import { GenerateDiagnosticResultResponse } from './Response';
 import {
   AnthropometricData,
   BiologicalTestResult,
@@ -23,8 +23,8 @@ import {
   PatientACL,
   PatientData,
   PatientDiagnosticData,
-} from "../../../../../domain";
-import { NutritionalAssessmentResultDto } from "../../../../dtos";
+} from '../../../../../domain';
+import { NutritionalAssessmentResultDto } from '../../../../dtos';
 
 export class GenerateDiagnosticResultUseCase
   implements
@@ -91,7 +91,7 @@ export class GenerateDiagnosticResultUseCase
         formatError(patientInfoRes, GenerateDiagnosticResultUseCase.name)
       );
     if (patientInfoRes.val === null) {
-      return Result.fail("Patient not found to generate the diagnostic.");
+      return Result.fail('Patient not found to generate the diagnostic.');
     }
 
     nutritionalDiagnostic.changeBirthDay(patientInfoRes.val.birthday);

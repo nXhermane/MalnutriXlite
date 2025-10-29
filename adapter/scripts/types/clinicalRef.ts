@@ -1,5 +1,5 @@
-import { ICondition } from "@shared";
-import { ClinicalSignData } from "./clinicalSignData";
+import { ICondition } from '@shared';
+import { ClinicalSignData } from './clinicalSignData';
 
 export interface ClinicalSignReference {
   name: string;

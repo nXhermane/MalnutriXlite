@@ -4,7 +4,7 @@ import {
   IEventBus,
   InfrastructureMapper,
   UseCase,
-} from "@shared";
+} from '@shared';
 
 import {
   AddDataToMedicalRecordRequest,
@@ -32,30 +32,44 @@ import {
   UpdateMedicalRecordRequest,
   UpdateMedicalRecordResponse,
   UpdateMedicalRecordUseCase,
-} from "@core/medical_record/application/next";
+} from '@core/medical_record/application/next';
 
-import { MedicalRecordMapper, MedicalRecordService } from "@core/medical_record/application/next";
+import {
+  MedicalRecordMapper,
+  MedicalRecordService,
+} from '@core/medical_record/application/next';
 
-import { SQLiteDatabase } from "expo-sqlite";
-import { GenerateUUID, IndexedDBConnection, isWebEnv } from "../../shared";
-import { ActionQueue } from "../../shared/sync/ActionQueue";
-import { QueueStorageSQLite } from "../../shared/sync/QueueStorageSQLite";
+import { SQLiteDatabase } from 'expo-sqlite';
+import { GenerateUUID, IndexedDBConnection, isWebEnv } from '../../shared';
+import { ActionQueue } from '../../shared/sync/ActionQueue';
+import { QueueStorageSQLite } from '../../shared/sync/QueueStorageSQLite';
 import {
   MedicalRecordInfraMapper,
   MedicalRecordPersistenceDto,
   MedicalRecordRepositoryExpoImpl,
-} from "./infra";
-import { next_medical_records } from "./infra/repository.expo/db";
-import { MedicalRecordSyncPortCloud, MedicalRecordSyncPortLocal } from "./infra/sync";
-import { INormalizeAnthropometricDataACL, INormalizeDataFieldResponseAcl, MeasurementValidationACL, MedicalRecord } from "@/core/medical_record/domain/next";
-import { IAppetiteTestAppService } from "@/core/evaluation";
-import { AfterPatientCreatedNextMedicalRecordHandler, AfterPatientDeletedNextMedicalRecordHandler } from "@/core/medical_record";
+} from './infra';
+import { next_medical_records } from './infra/repository.expo/db';
+import {
+  MedicalRecordSyncPortCloud,
+  MedicalRecordSyncPortLocal,
+} from './infra/sync';
+import {
+  INormalizeAnthropometricDataACL,
+  INormalizeDataFieldResponseAcl,
+  MeasurementValidationACL,
+  MedicalRecord,
+} from '@/core/medical_record/domain/next';
+import { IAppetiteTestAppService } from '@/core/evaluation';
+import {
+  AfterPatientCreatedNextMedicalRecordHandler,
+  AfterPatientDeletedNextMedicalRecordHandler,
+} from '@/core/medical_record';
 
 export interface NextMedicalRecordAcls {
   normalizeAnthropometricDataACL: INormalizeAnthropometricDataACL;
   normalizeDataFieldResponseACL: INormalizeDataFieldResponseAcl;
   measurementValidationACL: MeasurementValidationACL;
-  evaluateAppetiteTestService: IAppetiteTestAppService
+  evaluateAppetiteTestService: IAppetiteTestAppService;
 }
 
 export class NextMedicalRecordContext {
@@ -153,7 +167,9 @@ export class NextMedicalRecordContext {
       this.infraMapper,
       next_medical_records,
       this.eventBus,
-      ActionQueue.getInstance(new QueueStorageSQLite(this.expo as SQLiteDatabase))
+      ActionQueue.getInstance(
+        new QueueStorageSQLite(this.expo as SQLiteDatabase)
+      )
     );
     this.idGenerator = new GenerateUUID();
 
@@ -161,23 +177,23 @@ export class NextMedicalRecordContext {
     this.appMapper = new MedicalRecordMapper();
     this.createMedicalRecordUC = new CreateMedicalRecordUseCase(
       this.idGenerator,
-      this.repository, this.appMapper
+      this.repository,
+      this.appMapper
     );
     this.getMedicalRecordUC = new GetMedicalRecordUseCase(
       this.repository,
       this.appMapper
     );
     this.updateMedicalRecordUC = new UpdateMedicalRecordUseCase(
-      this.repository,
+      this.repository
     );
     this.addDataToMedicalRecordUC = new AddDataToMedicalRecordUseCase(
       this.repository,
       this.acls?.measurementValidationACL!,
       this.idGenerator
     );
-    this.deleteDataFromNextMedicalRecordUC = new DeleteDataFromNextMedicalRecordUseCase(
-      this.repository
-    );
+    this.deleteDataFromNextMedicalRecordUC =
+      new DeleteDataFromNextMedicalRecordUseCase(this.repository);
     this.deleteMedicalRecordUC = new DeleteMedicalRecordUseCase(
       this.repository
     );
@@ -193,11 +209,14 @@ export class NextMedicalRecordContext {
       this.acls?.evaluateAppetiteTestService!
     );
     // Subscribers
-    this.afterPatientCreatedHandler = new AfterPatientCreatedNextMedicalRecordHandler(
-      this.createMedicalRecordUC
-    );
+    this.afterPatientCreatedHandler =
+      new AfterPatientCreatedNextMedicalRecordHandler(
+        this.createMedicalRecordUC
+      );
     this.afterPatientDeletedHandler =
-      new AfterPatientDeletedNextMedicalRecordHandler(this.deleteMedicalRecordUC);
+      new AfterPatientDeletedNextMedicalRecordHandler(
+        this.deleteMedicalRecordUC
+      );
     this.eventBus.subscribe(this.afterPatientCreatedHandler);
     this.eventBus.subscribe(this.afterPatientDeletedHandler);
 
@@ -230,18 +249,22 @@ export class NextMedicalRecordContext {
     eventBus: IEventBus
   ) {
     if (!this.instance) {
-      this.instance = new NextMedicalRecordContext(dbConnection, expo, eventBus);
+      this.instance = new NextMedicalRecordContext(
+        dbConnection,
+        expo,
+        eventBus
+      );
     }
     return this.instance as NextMedicalRecordContext;
   }
 
   setAcls(acls: NextMedicalRecordAcls) {
     this.acls = acls;
-    console.log("Set NextMedicalRecord acls after instantiation without acls");
+    console.log('Set NextMedicalRecord acls after instantiation without acls');
     this.addDataToMedicalRecordUC = new AddDataToMedicalRecordUseCase(
       this.repository,
       acls.measurementValidationACL,
-      this.idGenerator,
+      this.idGenerator
     );
     this.getNormalizeAnthropometricDataUC =
       new GetNormalizedAnthropometricDataUseCase(
@@ -271,7 +294,10 @@ export class NextMedicalRecordContext {
     return this.medicalRecordAppService;
   }
 
-  getSyncPorts(): { local: MedicalRecordSyncPortLocal; cloud: MedicalRecordSyncPortCloud } {
+  getSyncPorts(): {
+    local: MedicalRecordSyncPortLocal;
+    cloud: MedicalRecordSyncPortCloud;
+  } {
     return this.medicalRecordSyncPorts;
   }
 

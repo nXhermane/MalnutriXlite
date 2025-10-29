@@ -1,5 +1,5 @@
-import { AggregateID } from "@shared";
-import { IDiagnosticCondition } from "../../../domain";
+import { AggregateID } from '@shared';
+import { IDiagnosticCondition } from '../../../domain';
 
 export interface DiagnosticRuleDto {
   id: AggregateID;

@@ -1,9 +1,9 @@
-import { AggregateID } from "@shared";
-import { BiochemicalReferenceDto } from "../../../../dtos";
+import { AggregateID } from '@shared';
+import { BiochemicalReferenceDto } from '../../../../dtos';
 
 export type UpdateBiochemicalReferenceRequest = {
   id: AggregateID;
   data: Partial<
-    Omit<BiochemicalReferenceDto, "id" | "code" | "createdAt" | "updatedAt">
+    Omit<BiochemicalReferenceDto, 'id' | 'code' | 'createdAt' | 'updatedAt'>
   >;
 };

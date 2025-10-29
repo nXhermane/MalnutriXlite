@@ -1,5 +1,5 @@
-import { NutritionalProductDosageDto } from "@/core/nutrition_care/application/dtos/next";
-import { createSlice, nanoid, PayloadAction } from "@reduxjs/toolkit";
+import { NutritionalProductDosageDto } from '@/core/nutrition_care/application/dtos/next';
+import { createSlice, nanoid, PayloadAction } from '@reduxjs/toolkit';
 
 export type NutritionalProductDosageResultDataType = {
   name: string;
@@ -20,7 +20,7 @@ export type NutritionalProductDosageResultHistory = {
 
 type AddNutritionalProductDosageResultData = {
   name: string;
-  usedData: NutritionalProductDosageResultDataType["usedData"];
+  usedData: NutritionalProductDosageResultDataType['usedData'];
   result: NutritionalProductDosageDto;
 };
 
@@ -29,7 +29,7 @@ const initialState: NutritionalProductDosageResultHistory = {
 };
 
 export const nutritionalProductDosageSlice = createSlice({
-  name: "nutritionalProductDosageResultHistory",
+  name: 'nutritionalProductDosageResultHistory',
   initialState,
   reducers: {
     addNutritionalProductDosageResult(

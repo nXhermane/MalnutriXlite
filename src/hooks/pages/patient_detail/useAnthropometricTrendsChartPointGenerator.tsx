@@ -1,9 +1,9 @@
-import { MedicalRecordDto } from "@/core/medical_record";
-import { useCallback, useEffect, useState } from "react";
-import { AnthroSystemCodes } from "@/core/constants";
-import { usePediatricApp } from "@/adapter";
-import { usePatientDetail } from "@/src/context/pages";
-import { uiBus } from "@/uiBus";
+import { MedicalRecordDto } from '@/core/medical_record';
+import { useCallback, useEffect, useState } from 'react';
+import { AnthroSystemCodes } from '@/core/constants';
+import { usePediatricApp } from '@/adapter';
+import { usePatientDetail } from '@/src/context/pages';
+import { uiBus } from '@/uiBus';
 export type AnthropometricPlottedPointData = {
   xAxis: number;
   yAxis: number;
@@ -15,7 +15,7 @@ export function useAnthropometricTrendsChartPointGenerator(
   const { patient } = usePatientDetail();
   const { medicalRecordService } = usePediatricApp();
   const [weightMeasures, setWeightMeasures] = useState<
-    MedicalRecordDto["anthropometricData"]
+    MedicalRecordDto['anthropometricData']
   >([]);
   const [plottedData, setPlottedData] = useState<
     AnthropometricPlottedPointData[]
@@ -30,7 +30,7 @@ export function useAnthropometricTrendsChartPointGenerator(
     const result = await medicalRecordService.getNormalizeAnthropometricData({
       patientOrMedicalRecordId: patient.id,
     });
-    if ("data" in result) {
+    if ('data' in result) {
       setWeightMeasures(
         result.data.filter(anthrop => anthrop.code == AnthroSystemCodes.WEIGHT)
       );
@@ -42,11 +42,11 @@ export function useAnthropometricTrendsChartPointGenerator(
     setOnLoading(false);
   }, [patient]);
   useEffect(() => {
-    uiBus.on("medical:update", async () => {
+    uiBus.on('medical:update', async () => {
       await getNormalizeAnthropometricMeasure();
     });
     getNormalizeAnthropometricMeasure();
-    return () => uiBus.off("medical:update", getNormalizeAnthropometricMeasure);
+    return () => uiBus.off('medical:update', getNormalizeAnthropometricMeasure);
   }, [getNormalizeAnthropometricMeasure]);
 
   useEffect(() => {

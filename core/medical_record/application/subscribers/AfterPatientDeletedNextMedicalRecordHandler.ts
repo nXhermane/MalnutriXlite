@@ -4,15 +4,15 @@ import {
   EventHandler,
   EventHandlerExecutionFailed,
   UseCase,
-} from "@shared";
-import { PatientDeletedData, PatientDeletedEvent } from "../../../patient";
+} from '@shared';
+import { PatientDeletedData, PatientDeletedEvent } from '../../../patient';
 import {
   DeleteMedicalRecordRequest,
   DeleteMedicalRecordResponse,
-} from "../next/useCases";
+} from '../next/useCases';
 
 @DomainEventMessage(
-  "After Patient Deleted, On NextMedicalRecord Bc, Delete associated NextMedical Record",
+  'After Patient Deleted, On NextMedicalRecord Bc, Delete associated NextMedical Record',
   true
 )
 export class AfterPatientDeletedNextMedicalRecordHandler extends EventHandler<
@@ -32,13 +32,17 @@ export class AfterPatientDeletedNextMedicalRecordHandler extends EventHandler<
     await this.onPatientDeletedEvent(event.data);
   }
   private async onPatientDeletedEvent(eventData: PatientDeletedData) {
-    const deleteNextMedicalRecordRes = await this.deleteNextMedicalRecordUseCase.execute({
-      medicalRecordId: eventData.id.toString(),
-    });
+    const deleteNextMedicalRecordRes =
+      await this.deleteNextMedicalRecordUseCase.execute({
+        medicalRecordId: eventData.id.toString(),
+      });
     if (deleteNextMedicalRecordRes.isLeft())
       throw new EventHandlerExecutionFailed(
         JSON.stringify((deleteNextMedicalRecordRes.value as any)?.err)
       );
   }
 }
-bindEventHandler(AfterPatientDeletedNextMedicalRecordHandler, PatientDeletedEvent);
+bindEventHandler(
+  AfterPatientDeletedNextMedicalRecordHandler,
+  PatientDeletedEvent
+);

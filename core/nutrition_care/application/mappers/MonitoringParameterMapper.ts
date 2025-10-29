@@ -1,6 +1,6 @@
-import { ApplicationMapper } from "@/core/shared";
-import { MonitoringParameterDto } from "../dtos";
-import { MonitoringParameter } from "../../domain/next/core/models/entities";
+import { ApplicationMapper } from '@/core/shared';
+import { MonitoringParameterDto } from '../dtos';
+import { MonitoringParameter } from '../../domain/next/core/models/entities';
 
 export class MonitoringParameterMapper
   implements ApplicationMapper<MonitoringParameter, MonitoringParameterDto>

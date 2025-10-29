@@ -1,6 +1,6 @@
-import { VStack } from "@/components/ui/vstack";
-import React, { PropsWithChildren, useEffect, useState } from "react";
-import { GrowthReferenceTableDto, TableDataDto } from "@/core/evaluation";
+import { VStack } from '@/components/ui/vstack';
+import React, { PropsWithChildren, useEffect, useState } from 'react';
+import { GrowthReferenceTableDto, TableDataDto } from '@/core/evaluation';
 import {
   BottomSheet,
   BottomSheetBackdrop,
@@ -8,13 +8,13 @@ import {
   BottomSheetDragIndicator,
   BottomSheetPortal,
   BottomSheetTrigger,
-} from "@/components/ui/bottomsheet";
-import { HStack } from "@/components/ui/hstack";
-import { Icon } from "@/components/ui/icon";
-import { Text } from "@/components/ui/text";
-import { ChevronUp } from "lucide-react-native";
-import colors from "tailwindcss/colors";
-import { useUI } from "@/src/context";
+} from '@/components/ui/bottomsheet';
+import { HStack } from '@/components/ui/hstack';
+import { Icon } from '@/components/ui/icon';
+import { Text } from '@/components/ui/text';
+import { ChevronUp } from 'lucide-react-native';
+import colors from 'tailwindcss/colors';
+import { useUI } from '@/src/context';
 import {
   Table,
   TableBody,
@@ -22,10 +22,10 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table";
-import { TABLE_UI_DATA } from "@/src/constants/ui";
-import { Box } from "@/components/ui/box";
-import { FlatList, ScrollView } from "react-native";
+} from '@/components/ui/table';
+import { TABLE_UI_DATA } from '@/src/constants/ui';
+import { Box } from '@/components/ui/box';
+import { FlatList, ScrollView } from 'react-native';
 
 export interface GrowthReferenceTableProps {
   growthTableData: GrowthReferenceTableDto;
@@ -38,7 +38,7 @@ export const GrwothReferenceTable: React.FC<GrowthReferenceTableProps> = ({
 
   const [tableStruct, setTableStruct] =
     useState<
-      (typeof TABLE_UI_DATA)[keyof typeof TABLE_UI_DATA]["tableStruct"]
+      (typeof TABLE_UI_DATA)[keyof typeof TABLE_UI_DATA]['tableStruct']
     >();
 
   useEffect(() => {
@@ -70,12 +70,12 @@ export const GrwothReferenceTable: React.FC<GrowthReferenceTableProps> = ({
         </BottomSheetTrigger>
       </VStack>
       <BottomSheetPortal
-        snapPoints={["75%", "90%"]}
+        snapPoints={['75%', '90%']}
         enableContentPanningGesture={false}
         backdropComponent={BottomSheetBackdrop}
         handleIndicatorStyle={{
           backgroundColor:
-            colorMode === "light" ? colors.gray["300"] : colors.gray["500"],
+            colorMode === 'light' ? colors.gray['300'] : colors.gray['500'],
         }}
         handleComponent={props => <BottomSheetDragIndicator {...props} />}
         backgroundComponent={props => {
@@ -90,7 +90,7 @@ export const GrwothReferenceTable: React.FC<GrowthReferenceTableProps> = ({
         <BottomSheetContent className="bg-background-secondary">
           <ScrollView
             // className={"h-[90vh]"}
-            contentContainerClassName={""}
+            contentContainerClassName={''}
             showsVerticalScrollIndicator={false}
             horizontal
           >
@@ -102,7 +102,7 @@ export const GrwothReferenceTable: React.FC<GrowthReferenceTableProps> = ({
                       Taille
                     </Text>
                     <Text className="text-center font-body text-2xs font-normal text-typography-primary_light">
-                      {"\n(cm)"}
+                      {'\n(cm)'}
                     </Text>
                   </TableHead>
                   {tableStruct?.colUiData?.map((colData, index) => (
@@ -124,7 +124,7 @@ export const GrwothReferenceTable: React.FC<GrowthReferenceTableProps> = ({
                   maxToRenderPerBatch={10}
                   windowSize={5}
                   // removeClippedSubviews
-                  className={"h-[80vh]"}
+                  className={'h-[80vh]'}
                   data={growthTableData?.data}
                   keyExtractor={item => item.value.toString()}
                   renderItem={({ item: data, index }) => {
@@ -150,7 +150,7 @@ export const GrwothReferenceTable: React.FC<GrowthReferenceTableProps> = ({
 
 export interface AnimatedTableRowProps extends PropsWithChildren {
   data: TableDataDto;
-  tableStruct: (typeof TABLE_UI_DATA)[keyof typeof TABLE_UI_DATA]["tableStruct"];
+  tableStruct: (typeof TABLE_UI_DATA)[keyof typeof TABLE_UI_DATA]['tableStruct'];
   isHightLight?: boolean;
 }
 export const AminatedTableRow: React.FC<AnimatedTableRowProps> = ({
@@ -165,7 +165,7 @@ export const AminatedTableRow: React.FC<AnimatedTableRowProps> = ({
       <TableData useRNView={true} className="px-0">
         <Box className="">
           <Text className="text-center">
-            {data.value.toString().split(".").join(",")}
+            {data.value.toString().split('.').join(',')}
           </Text>
         </Box>
       </TableData>
@@ -173,9 +173,9 @@ export const AminatedTableRow: React.FC<AnimatedTableRowProps> = ({
         return (
           <TableData
             key={key}
-            className={`${key === "median" ? "bg-green-600/30" : key === "normalNeg" ? "bg-green-500/30" : key === "outComeTargetValueNeg" ? "bg-green-300/30" : key === "moderateNeg" ? "bg-yellow-300/30" : key === "severeNeg" ? "bg-red-400/30" : "bg-red-500/30"}`}
+            className={`${key === 'median' ? 'bg-green-600/30' : key === 'normalNeg' ? 'bg-green-500/30' : key === 'outComeTargetValueNeg' ? 'bg-green-300/30' : key === 'moderateNeg' ? 'bg-yellow-300/30' : key === 'severeNeg' ? 'bg-red-400/30' : 'bg-red-500/30'}`}
           >
-            {data[key].toString().split(".").join(",")}
+            {data[key].toString().split('.').join(',')}
           </TableData>
         );
       })}

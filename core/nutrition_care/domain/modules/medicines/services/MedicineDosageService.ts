@@ -1,13 +1,13 @@
-import { Result, handleError } from "@shared";
+import { Result, handleError } from '@shared';
 import {
   Amount,
   DosageUnit,
   IDosageRange,
   Medicine,
   MedicineDosageResult,
-} from "../models";
-import { IMedicineDosageService } from "../ports";
-import { AnthroSystemCodes } from "../../../../../constants";
+} from '../models';
+import { IMedicineDosageService } from '../ports';
+import { AnthroSystemCodes } from '../../../../../constants';
 
 export class MedicineDosageService implements IMedicineDosageService {
   generateDosage(
@@ -18,7 +18,7 @@ export class MedicineDosageService implements IMedicineDosageService {
       const dailyDosage = this.getMedicineDailyDosage(medicine, context);
       const dosageRange = this.getDosageRange(medicine, context);
       if (!dosageRange) {
-        return Result.fail("The dosage weight range is not supported.");
+        return Result.fail('The dosage weight range is not supported.');
       }
       return MedicineDosageResult.create({
         name: medicine.getName(),

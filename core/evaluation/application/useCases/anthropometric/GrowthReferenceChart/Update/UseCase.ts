@@ -6,15 +6,15 @@ import {
   right,
   Sex,
   UseCase,
-} from "@shared";
-import { UpdateGrowthReferenceChartRequest } from "./Request";
-import { UpdateGrowthReferenceChartResponse } from "./Response";
+} from '@shared';
+import { UpdateGrowthReferenceChartRequest } from './Request';
+import { UpdateGrowthReferenceChartResponse } from './Response';
 import {
   ChartData,
   GrowthReferenceChart,
   GrowthReferenceChartRepository,
-} from "../../../../../domain";
-import { GrowthReferenceChartDto } from "../../../../dtos";
+} from '../../../../../domain';
+import { GrowthReferenceChartDto } from '../../../../dtos';
 
 export class UpdateGrowthReferenceChartUseCase
   implements
@@ -45,7 +45,7 @@ export class UpdateGrowthReferenceChartUseCase
   }
   private updateGrowthRef(
     growthRef: GrowthReferenceChart,
-    data: UpdateGrowthReferenceChartRequest["data"]
+    data: UpdateGrowthReferenceChartRequest['data']
   ): Result<unknown> {
     try {
       if (data.sex) {

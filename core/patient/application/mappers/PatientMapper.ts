@@ -1,6 +1,6 @@
-import { ApplicationMapper } from "@shared";
-import { Patient } from "../../domain";
-import { PatientDto } from "../dtos";
+import { ApplicationMapper } from '@shared';
+import { Patient } from '../../domain';
+import { PatientDto } from '../dtos';
 
 export class PatientMapper implements ApplicationMapper<Patient, PatientDto> {
   toResponse(entity: Patient): PatientDto {

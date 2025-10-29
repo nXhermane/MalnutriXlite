@@ -1,5 +1,5 @@
-import { NutrientImpactDto, RecommendedTestDto } from "@/core/evaluation";
-import { AggregateID, ICondition } from "@/core/shared";
+import { NutrientImpactDto, RecommendedTestDto } from '@/core/evaluation';
+import { AggregateID, ICondition } from '@/core/shared';
 
 export interface NutritionalRiskFactorPersistenceDto {
   id: AggregateID;

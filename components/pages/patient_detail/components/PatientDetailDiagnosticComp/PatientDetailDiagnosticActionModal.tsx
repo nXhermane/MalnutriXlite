@@ -1,10 +1,10 @@
-import { BottomSheetDragIndicator } from "@/components/ui/bottomsheet";
-import { VStack } from "@/components/ui/vstack";
-import { useUI } from "@/src/context";
-import { BottomSheetBackdrop, BottomSheetModal } from "@gorhom/bottom-sheet";
-import React, { useRef } from "react";
-import colors from "tailwindcss/colors";
-import { PatientDetailDiagnosticAction } from "./PatientDetailDiagnosticAction";
+import { BottomSheetDragIndicator } from '@/components/ui/bottomsheet';
+import { VStack } from '@/components/ui/vstack';
+import { useUI } from '@/src/context';
+import { BottomSheetBackdrop, BottomSheetModal } from '@gorhom/bottom-sheet';
+import React, { useRef } from 'react';
+import colors from 'tailwindcss/colors';
+import { PatientDetailDiagnosticAction } from './PatientDetailDiagnosticAction';
 
 export interface PatientDetailDiagnosticActionModalProps {
   isVisible?: boolean;
@@ -29,19 +29,19 @@ export const PatientDetailDiagnosticActionModal: React.FC<
       onDismiss={() => {
         onClose();
       }}
-      snapPoints={["27%"]}
+      snapPoints={['27%']}
       ref={bottomSheetModalRef}
       handleIndicatorStyle={{
         backgroundColor:
-          colorMode === "light" ? colors.gray["300"] : colors.gray["500"],
+          colorMode === 'light' ? colors.gray['300'] : colors.gray['500'],
       }}
       handleComponent={props => <BottomSheetDragIndicator {...props} />}
       backdropComponent={props => (
         <BottomSheetBackdrop
           {...props}
           style={{
-            width: "100%",
-            height: "100%",
+            width: '100%',
+            height: '100%',
           }}
         />
       )}

@@ -1,18 +1,18 @@
-import { ApplicationMapper } from "@shared";
+import { ApplicationMapper } from '@shared';
 import {
   BiologicalAnalysisInterpretation,
   GlobalDiagnostic,
   GrowthIndicatorValue,
   NextNutritionalAssessmentResult,
-} from "../../domain";
+} from '../../domain';
 import {
   BiologicalAnalysisInterpretationDto,
   ClinicalNutritionalAnalysisResultDto,
   GlobalDiagnosticDto,
   GrowthIndicatorValueDto,
   NutritionalAssessmentResultDto,
-} from "../dtos";
-import { ClinicalNutritionalAnalysisResult } from "../../domain/next/clinical/models/valueObjects/ClinicalNutritionalAnalysisResult";
+} from '../dtos';
+import { ClinicalNutritionalAnalysisResult } from '../../domain/next/clinical/models/valueObjects/ClinicalNutritionalAnalysisResult';
 
 export class NextNutritionalAssessmentResultMapper
   implements

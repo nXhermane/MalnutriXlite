@@ -9,8 +9,8 @@ import {
   handleError,
   Result,
   SystemCode,
-} from "@shared";
-import { DiagnosticCondition, IDiagnosticCondition } from "../valueObjects";
+} from '@shared';
+import { DiagnosticCondition, IDiagnosticCondition } from '../valueObjects';
 
 export interface IDiagnosticRule extends EntityPropsBaseType {
   name: string;
@@ -49,7 +49,7 @@ export class DiagnosticRule extends Entity<IDiagnosticRule> {
       throw new EmptyStringError("The name of Diagnostic Rule can't be empty.");
     if (this.props.conditions.length < DiagnosticRule.MIN_CONDITION)
       throw new ArgumentOutOfRangeException(
-        "The diagnostic Rule must contains DiagnosticCondition."
+        'The diagnostic Rule must contains DiagnosticCondition.'
       );
     this._isValid = true;
   }

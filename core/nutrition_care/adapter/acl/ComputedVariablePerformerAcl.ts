@@ -7,12 +7,12 @@ import {
   catchEvaluationError,
   evaluateFormula,
   getResultFormCatchEvaluationResult,
-} from "@/core/shared";
-import { IComputedVariablePerformerACL } from "../../domain/next/core";
+} from '@/core/shared';
+import { IComputedVariablePerformerACL } from '../../domain/next/core';
 import {
   FormulaFieldReferenceDto,
   IFormulaFieldReferenceService,
-} from "@/core/evaluation";
+} from '@/core/evaluation';
 
 export class ComputedVariablePerformerAcl
   implements IComputedVariablePerformerACL
@@ -86,7 +86,7 @@ export class ComputedVariablePerformerAcl
         variablesExplanation
       );
       if (formulaEvaluationResult === undefined) {
-        return Result.fail("The formula evaluation failed without reason.");
+        return Result.fail('The formula evaluation failed without reason.');
       }
       return Result.ok(formulaEvaluationResult as number);
     } catch (e) {
@@ -100,7 +100,7 @@ export class ComputedVariablePerformerAcl
       const fieldResponse = await this.formulaFieldService.get({
         code: code.unpack(),
       });
-      if ("content" in fieldResponse) {
+      if ('content' in fieldResponse) {
         return Result.fail(JSON.parse(fieldResponse.content));
       }
       return Result.ok(fieldResponse.data[0]);

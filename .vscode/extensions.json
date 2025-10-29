@@ -1,6 +1,3 @@
 {
-    "recommendations": [
-        "expo.vscode-expo-tools",
-        "saoudrizwan.claude-dev"
-    ]
+  "recommendations": ["expo.vscode-expo-tools", "saoudrizwan.claude-dev"]
 }

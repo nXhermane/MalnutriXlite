@@ -9,17 +9,17 @@ import {
   handleError,
   InvalidReference,
   Result,
-} from "@/core/shared";
+} from '@/core/shared';
 import {
   CreateMonitoringTask,
   IMonitoringTask,
   MonitoringTask,
-} from "../valueObjects";
+} from '../valueObjects';
 
 export enum DailyMonitoringTaskStatus {
-  COMPLETED = "completed",
-  NOT_COMPLETED = "not_completed",
-  IN_WAITING = "in_waiting",
+  COMPLETED = 'completed',
+  NOT_COMPLETED = 'not_completed',
+  IN_WAITING = 'in_waiting',
 }
 export interface IDailyMonitoringTask extends EntityPropsBaseType {
   monitoringId: AggregateID;

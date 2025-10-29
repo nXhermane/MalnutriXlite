@@ -1,9 +1,9 @@
-import { EntityBaseRepositoryWeb } from "@/adapter/shared/repository.web";
-import { NutritionalProduct } from "@/core/nutrition_care/domain/modules/next/nutritional_product/models";
-import { NutritionalProductRepository } from "@/core/nutrition_care/domain/modules/next/nutritional_product/ports/secondary/repositories";
-import { NutritionalProductPersistenceDto } from "../../../dtos/next/nutritional_product";
-import { SystemCode } from "@/core/shared";
-import { NUTRITIONAL_PRODUCT_CODE } from "@/core/constants";
+import { EntityBaseRepositoryWeb } from '@/adapter/shared/repository.web';
+import { NutritionalProduct } from '@/core/nutrition_care/domain/modules/next/nutritional_product/models';
+import { NutritionalProductRepository } from '@/core/nutrition_care/domain/modules/next/nutritional_product/ports/secondary/repositories';
+import { NutritionalProductPersistenceDto } from '../../../dtos/next/nutritional_product';
+import { SystemCode } from '@/core/shared';
+import { NUTRITIONAL_PRODUCT_CODE } from '@/core/constants';
 
 export class NutritionalProductRepositoryWeb
   extends EntityBaseRepositoryWeb<
@@ -12,7 +12,7 @@ export class NutritionalProductRepositoryWeb
   >
   implements NutritionalProductRepository
 {
-  protected storeName = "next_nutritional_products";
+  protected storeName = 'next_nutritional_products';
 
   async getByCode(
     code: SystemCode<NUTRITIONAL_PRODUCT_CODE>
@@ -20,12 +20,12 @@ export class NutritionalProductRepositoryWeb
     try {
       const store = await this.getObjectStore();
       return new Promise((resolve, reject) => {
-        const request = store.index("code").get(code.unpack());
+        const request = store.index('code').get(code.unpack());
 
         request.onsuccess = event => {
           const result = (event.target as IDBRequest).result;
           if (!result) {
-            reject(new Error("NutritionalProduct not found"));
+            reject(new Error('NutritionalProduct not found'));
             return;
           }
           resolve(
@@ -34,8 +34,8 @@ export class NutritionalProductRepositoryWeb
         };
 
         request.onerror = event => {
-          console.error("Error fetching by code:", event);
-          reject(new Error("Failed to fetch NutritionalProduct"));
+          console.error('Error fetching by code:', event);
+          reject(new Error('Failed to fetch NutritionalProduct'));
         };
       });
     } catch (error) {
@@ -48,7 +48,7 @@ export class NutritionalProductRepositoryWeb
     try {
       const store = await this.getObjectStore();
       return new Promise((resolve, reject) => {
-        const request = store.index("code").get(code.unpack());
+        const request = store.index('code').get(code.unpack());
 
         request.onsuccess = event => {
           const result = (event.target as IDBRequest).result;
@@ -56,8 +56,8 @@ export class NutritionalProductRepositoryWeb
         };
 
         request.onerror = event => {
-          console.error("Error checking existence:", event);
-          reject(new Error("Failed to check NutritionalProduct existence"));
+          console.error('Error checking existence:', event);
+          reject(new Error('Failed to check NutritionalProduct existence'));
         };
       });
     } catch (error) {

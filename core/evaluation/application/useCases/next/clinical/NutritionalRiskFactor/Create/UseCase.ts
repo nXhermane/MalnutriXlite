@@ -5,11 +5,11 @@ import {
   Result,
   right,
   UseCase,
-} from "@/core/shared";
-import { CreateNutritionalRiskFactorRequest } from "./Request";
-import { CreateNutritionalRiskFactorResponse } from "./Response";
-import { CreateNutritionalRiskFactorProps } from "@/core/evaluation/domain/next/clinical";
-import { NextClinicalDomain } from "@/core/evaluation/domain";
+} from '@/core/shared';
+import { CreateNutritionalRiskFactorRequest } from './Request';
+import { CreateNutritionalRiskFactorResponse } from './Response';
+import { CreateNutritionalRiskFactorProps } from '@/core/evaluation/domain/next/clinical';
+import { NextClinicalDomain } from '@/core/evaluation/domain';
 
 export class CreateNutritionalRiskFactorUseCase
   implements

@@ -1,1 +1,1 @@
-export * from "./AdmissionType";
+export * from './AdmissionType';

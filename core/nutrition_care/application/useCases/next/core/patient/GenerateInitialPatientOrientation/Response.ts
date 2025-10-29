@@ -1,7 +1,6 @@
-import { CARE_PHASE_CODES } from "@/core/constants";
-import { MedicalRecordVariables } from "@/core/nutrition_care/domain/next";
-import { Either, ExceptionBase, Result } from "@shared";
-
+import { CARE_PHASE_CODES } from '@/core/constants';
+import { MedicalRecordVariables } from '@/core/nutrition_care/domain/next';
+import { Either, ExceptionBase, Result } from '@shared';
 
 export interface GenerateInitialPatientOrientationResultDto {
   code: string;

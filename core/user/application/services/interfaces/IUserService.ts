@@ -1,4 +1,4 @@
-import { AggregateID, AppServiceResponse, Message } from "@shared";
+import { AggregateID, AppServiceResponse, Message } from '@shared';
 import {
   CreateUserRequest,
   AuthenticateUserRequest,
@@ -10,8 +10,8 @@ import {
   ExistsRequest,
   GetUserProfileRequest,
   GetUserPreferencesRequest,
-} from "../../useCases";
-import { UserDto, UserProfileDto, UserPreferencesDto } from "../../dtos";
+} from '../../useCases';
+import { UserDto, UserProfileDto, UserPreferencesDto } from '../../dtos';
 
 export interface IUserService {
   // Authentification & création
@@ -24,9 +24,7 @@ export interface IUserService {
   ): Promise<AppServiceResponse<UserDto> | Message>;
 
   // Gestion utilisateur
-  getUser(
-    req: GetUserRequest
-  ): Promise<AppServiceResponse<UserDto> | Message>;
+  getUser(req: GetUserRequest): Promise<AppServiceResponse<UserDto> | Message>;
 
   updateUser(
     req: UpdateUserRequest

@@ -14,11 +14,11 @@ export class Guard {
   /**
    * Checks if value is empty. Accepts strings, numbers, booleans, objects and arrays.
    */
-  static isEmpty(value: unknown, argumentName: string = ""): IGuardResult {
-    if (typeof value === "number" || typeof value === "boolean") {
+  static isEmpty(value: unknown, argumentName: string = ''): IGuardResult {
+    if (typeof value === 'number' || typeof value === 'boolean') {
       return { succeeded: false };
     }
-    if (typeof value === "undefined" || value === null) {
+    if (typeof value === 'undefined' || value === null) {
       return {
         succeeded: true,
         message: `The value ${argumentName} is null or undefined`,
@@ -47,7 +47,7 @@ export class Guard {
         };
       }
     }
-    if (typeof value === "string" && value.trim() === "") {
+    if (typeof value === 'string' && value.trim() === '') {
       return {
         succeeded: true,
         message: `The string ${argumentName} is empty.`,
@@ -58,7 +58,7 @@ export class Guard {
   }
   static isNegative(num: number): IGuardResult {
     if (num < 0) return { succeeded: true, message: `this value is negative` };
-    return { succeeded: false, message: "this value is not negative" };
+    return { succeeded: false, message: 'this value is not negative' };
   }
   public static combine(guardResults: IGuardResult[]): IGuardResult {
     for (const result of guardResults) {
@@ -159,15 +159,15 @@ export class Guard {
     }
   }
   public static isString(value: unknown): IGuardResult {
-    const isString = typeof value === "string";
+    const isString = typeof value === 'string';
     return isString ? { succeeded: true } : { succeeded: false };
   }
   public static isNumber(value: unknown): IGuardResult {
-    const isNumber = typeof value === "number";
+    const isNumber = typeof value === 'number';
     return isNumber ? { succeeded: true } : { succeeded: false };
   }
   public static isObject(value: unknown): IGuardResult {
-    const isObject = typeof value === "object";
+    const isObject = typeof value === 'object';
     return isObject ? { succeeded: true } : { succeeded: false };
   }
 }

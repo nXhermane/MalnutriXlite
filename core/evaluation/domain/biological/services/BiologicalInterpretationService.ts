@@ -4,21 +4,21 @@ import {
   formatError,
   handleError,
   Result,
-} from "@shared";
-import { EvaluationContext } from "../../common";
+} from '@shared';
+import { EvaluationContext } from '../../common';
 import {
   BiologicalTestResult,
   BiologicalAnalysisInterpretation,
   BiochemicalReference,
   BiochemicalRange,
   BiochemicalRangeStatus,
-} from "../models";
+} from '../models';
 import {
   BiochemicalReferenceRepository,
   IBiologicalInterpretationService,
-} from "../ports";
-import { BIOLOGICAL_SERVICE_ERRORS, handleBiologicalError } from "../errors";
-import { UnitAcl } from "../../anthropometry";
+} from '../ports';
+import { BIOLOGICAL_SERVICE_ERRORS, handleBiologicalError } from '../errors';
+import { UnitAcl } from '../../anthropometry';
 
 export class BiologicalInterpretationService
   implements IBiologicalInterpretationService

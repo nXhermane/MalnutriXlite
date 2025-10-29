@@ -1,1 +1,1 @@
-export * from "./PediatricSofWareDataZipFileArch";
+export * from './PediatricSofWareDataZipFileArch';

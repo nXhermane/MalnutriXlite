@@ -1,3 +1,3 @@
-export { GetMedicalRecordUseCase } from "./UseCase";
-export type { GetMedicalRecordRequest } from "./Request";
-export type { GetMedicalRecordResponse } from "./Response";
+export { GetMedicalRecordUseCase } from './UseCase';
+export type { GetMedicalRecordRequest } from './Request';
+export type { GetMedicalRecordResponse } from './Response';

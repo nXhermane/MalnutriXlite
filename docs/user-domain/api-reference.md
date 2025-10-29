@@ -5,6 +5,7 @@
 ### User (Aggregate Root)
 
 #### Constructeur
+
 ```typescript
 constructor(props: {
   id: string;
@@ -13,10 +14,12 @@ constructor(props: {
 ```
 
 #### Propriétés publiques
+
 - `id: string` - Identifiant unique de l'utilisateur
 - `props: IUser` - Propriétés métier (privées)
 
 #### Getters
+
 ```typescript
 getGoogleId(): string
 getEmail(): string
@@ -29,6 +32,7 @@ getLastLoginAt(): Date
 ```
 
 #### Méthodes métier
+
 ```typescript
 updateEmail(email: Email): void
 updateName(name: FullName): void
@@ -42,6 +46,7 @@ validate(): void
 ### UserProfile (Entity)
 
 #### Constructeur
+
 ```typescript
 constructor(props: {
   id: string;
@@ -50,6 +55,7 @@ constructor(props: {
 ```
 
 #### Getters
+
 ```typescript
 getSpecialty(): string
 getInstitution(): string | undefined
@@ -60,6 +66,7 @@ getYearsOfExperience(): number | undefined
 ```
 
 #### Méthodes métier
+
 ```typescript
 updateSpecialty(specialty: Specialty): void
 updateInstitution(institution: string): void
@@ -73,6 +80,7 @@ updateYearsOfExperience(years: number): void
 ### UserPreferences (Entity)
 
 #### Constructeur
+
 ```typescript
 constructor(props: {
   id: string;
@@ -81,6 +89,7 @@ constructor(props: {
 ```
 
 #### Getters
+
 ```typescript
 getLanguage(): string
 getTheme(): string
@@ -91,6 +100,7 @@ getUnits(): UnitPreferences
 ```
 
 #### Méthodes métier
+
 ```typescript
 updateLanguage(language: Language): void
 updateTheme(theme: ThemePreference): void
@@ -103,44 +113,48 @@ updateUnits(units: Partial<UnitPreferences>): void
 ### Value Objects
 
 #### Email
+
 ```typescript
 class Email extends ValueObject<string> {
-  static create(value: string): Result<Email>
-  toString(): string
-  equals(other: Email): boolean
+  static create(value: string): Result<Email>;
+  toString(): string;
+  equals(other: Email): boolean;
 }
 ```
 
 #### FullName
+
 ```typescript
 class FullName extends ValueObject<string> {
-  static create(name: string): Result<FullName>
-  get firstName(): string
-  get lastName(): string
-  get fullName(): string
-  toString(): string
-  equals(other: FullName): boolean
+  static create(name: string): Result<FullName>;
+  get firstName(): string;
+  get lastName(): string;
+  get fullName(): string;
+  toString(): string;
+  equals(other: FullName): boolean;
 }
 ```
 
 #### Specialty
+
 ```typescript
 enum SpecialtyType {
   PEDIATRIE = 'Pédiatrie',
   NUTRITION = 'Nutrition',
   ENDOCRINOLOGIE = 'Endocrinologie',
   GASTROENTEROLOGIE = 'Gastroentérologie',
-  AUTRE = 'Autre'
+  AUTRE = 'Autre',
 }
 
 class Specialty extends ValueObject<SpecialtyType> {
-  static create(value: SpecialtyType): Result<Specialty>
-  toString(): string
-  equals(other: Specialty): boolean
+  static create(value: SpecialtyType): Result<Specialty>;
+  toString(): string;
+  equals(other: Specialty): boolean;
 }
 ```
 
 #### Language
+
 ```typescript
 enum LanguageType {
   EN = 'en',
@@ -148,41 +162,44 @@ enum LanguageType {
   ES = 'es',
   DE = 'de',
   IT = 'it',
-  PT = 'pt'
+  PT = 'pt',
 }
 
 class Language extends ValueObject<LanguageType> {
-  static create(value: LanguageType): Result<Language>
-  toString(): string
-  equals(other: Language): boolean
+  static create(value: LanguageType): Result<Language>;
+  toString(): string;
+  equals(other: Language): boolean;
 }
 ```
 
 #### ThemePreference
+
 ```typescript
 enum ThemeType {
   LIGHT = 'light',
   DARK = 'dark',
-  SYSTEM = 'system'
+  SYSTEM = 'system',
 }
 
 class ThemePreference extends ValueObject<ThemeType> {
-  static create(value: ThemeType): Result<ThemePreference>
-  isDark(): boolean
-  isLight(): boolean
-  toString(): string
-  equals(other: ThemePreference): boolean
+  static create(value: ThemeType): Result<ThemePreference>;
+  isDark(): boolean;
+  isLight(): boolean;
+  toString(): string;
+  equals(other: ThemePreference): boolean;
 }
 ```
 
 ## 🏭 UserFactory
 
 ### Constructeur
+
 ```typescript
 constructor(idGenerator: GenerateUniqueId)
 ```
 
 ### Méthodes
+
 ```typescript
 createFromGoogleAuth(googleUser: GoogleUserInfo): Result<User>
 createEmptyUser(googleUser: GoogleUserInfo): Result<User>
@@ -195,6 +212,7 @@ createUserWithProfile(
 ## 🔌 Ports (Interfaces)
 
 ### IUserRepository
+
 ```typescript
 interface IUserRepository extends Repository<User> {
   // CRUD de base
@@ -211,6 +229,7 @@ interface IUserRepository extends Repository<User> {
 ```
 
 ### IGoogleAuthAdapter
+
 ```typescript
 interface IGoogleAuthAdapter {
   verifyToken(token: string): Promise<Result<GoogleUserInfo>>;
@@ -220,9 +239,14 @@ interface IGoogleAuthAdapter {
 ```
 
 ### IStorageService
+
 ```typescript
 interface IStorageService {
-  setUserItem(userId: string, key: string, value: string): Promise<Result<void>>;
+  setUserItem(
+    userId: string,
+    key: string,
+    value: string
+  ): Promise<Result<void>>;
   getUserItem(userId: string, key: string): Promise<Result<string | null>>;
   removeUserItem(userId: string, key: string): Promise<Result<void>>;
   clearUserData(userId: string): Promise<Result<void>>;
@@ -232,6 +256,7 @@ interface IStorageService {
 ## 📋 Types et Interfaces
 
 ### Interfaces de base
+
 ```typescript
 interface IUser extends EntityPropsBaseType {
   googleId: string;
@@ -282,8 +307,14 @@ interface TokenPair {
 ```
 
 ### Types utilitaires
+
 ```typescript
-type SpecialtyType = 'Pédiatrie' | 'Nutrition' | 'Endocrinologie' | 'Gastroentérologie' | 'Autre';
+type SpecialtyType =
+  | 'Pédiatrie'
+  | 'Nutrition'
+  | 'Endocrinologie'
+  | 'Gastroentérologie'
+  | 'Autre';
 type LanguageType = 'en' | 'fr' | 'es' | 'de' | 'it' | 'pt';
 type ThemeType = 'light' | 'dark' | 'system';
 ```
@@ -291,6 +322,7 @@ type ThemeType = 'light' | 'dark' | 'system';
 ## 🎯 Domain Events
 
 ### UserCreatedEvent
+
 ```typescript
 class UserCreatedEvent implements IDomainEvent {
   readonly eventName = 'UserCreated';
@@ -309,6 +341,7 @@ class UserCreatedEvent implements IDomainEvent {
 ```
 
 ### UserAuthenticatedEvent
+
 ```typescript
 class UserAuthenticatedEvent implements IDomainEvent {
   readonly eventName = 'UserAuthenticated';
@@ -325,6 +358,7 @@ class UserAuthenticatedEvent implements IDomainEvent {
 ```
 
 ### UserProfileUpdatedEvent
+
 ```typescript
 class UserProfileUpdatedEvent implements IDomainEvent {
   readonly eventName = 'UserProfileUpdated';
@@ -343,6 +377,7 @@ class UserProfileUpdatedEvent implements IDomainEvent {
 ```
 
 ### UserPreferencesUpdatedEvent
+
 ```typescript
 class UserPreferencesUpdatedEvent implements IDomainEvent {
   readonly eventName = 'UserPreferencesUpdated';
@@ -363,36 +398,39 @@ class UserPreferencesUpdatedEvent implements IDomainEvent {
 ## 📊 Result Types
 
 ### Success Results
+
 ```typescript
 // Création réussie
-Result.ok<User> // { isSuccess: true, val: User }
+Result.ok<User>; // { isSuccess: true, val: User }
 
 // Récupération réussie
-Result.ok<string | null> // { isSuccess: true, val: "data" }
+Result.ok<string | null>; // { isSuccess: true, val: "data" }
 
 // Opération réussie
-Result.ok<void> // { isSuccess: true, val: undefined }
+Result.ok<void>; // { isSuccess: true, val: undefined }
 ```
 
 ### Failure Results
+
 ```typescript
 // Erreur de validation
-Result.fail<string> // { isFailure: true, error: "Email format invalid" }
+Result.fail<string>; // { isFailure: true, error: "Email format invalid" }
 
 // Erreur combinée
-Result.fail<string> // { isFailure: true, error: "Multiple validation errors..." }
+Result.fail<string>; // { isFailure: true, error: "Multiple validation errors..." }
 ```
 
 ## 🔄 Workflows d'utilisation
 
 ### Création d'utilisateur complet
+
 ```typescript
 // 1. Authentification Google
 const googleUser: GoogleUserInfo = {
   sub: 'google_123',
   email: 'doctor@example.com',
   name: 'Dr. John Doe',
-  picture: 'https://...'
+  picture: 'https://...',
 };
 
 // 2. Création via Factory
@@ -415,6 +453,7 @@ await repository.save(user);
 ```
 
 ### Mise à jour du profil
+
 ```typescript
 // 1. Création des Value Objects
 const specialtyResult = Specialty.create('Pédiatrie');
@@ -433,8 +472,8 @@ const profile = new UserProfile({
     institution,
     certifications: ['Pédiatrie générale'],
     bio: 'Médecin pédiatre expérimenté',
-    yearsOfExperience: 15
-  }
+    yearsOfExperience: 15,
+  },
 });
 
 // 3. Mise à jour de l'utilisateur
@@ -448,6 +487,7 @@ await repository.save(user);
 ```
 
 ### Gestion des préférences
+
 ```typescript
 // 1. Création des VO
 const languageResult = Language.create('fr');
@@ -465,7 +505,7 @@ user.updatePreferences({
   notificationsEnabled: true,
   autoSyncEnabled: true,
   offlineModeEnabled: false,
-  units: { weight: 'kg', height: 'cm', temperature: 'celsius' }
+  units: { weight: 'kg', height: 'cm', temperature: 'celsius' },
 });
 
 // 3. Sauvegarde
@@ -473,6 +513,7 @@ await repository.save(user);
 ```
 
 ### Stockage local utilisateur-spécifique
+
 ```typescript
 // 1. Sauvegarde des préférences
 await storage.setUserItem(
@@ -495,22 +536,24 @@ await storage.clearUserData(user.id);
 ## 🚨 Gestion d'erreurs
 
 ### Types d'erreurs
+
 ```typescript
 // Erreurs de validation
-"Email format invalid"
-"Name must not be empty"
-"Invalid specialty value"
+'Email format invalid';
+'Name must not be empty';
+'Invalid specialty value';
 
 // Erreurs métier
-"User with this email already exists"
-"Google ID is required"
+'User with this email already exists';
+'Google ID is required';
 
 // Erreurs techniques
-"Database connection failed"
-"Storage quota exceeded"
+'Database connection failed';
+'Storage quota exceeded';
 ```
 
 ### Patterns de gestion
+
 ```typescript
 // Dans Application Layer
 const result = await userService.createUser(googleUser);
@@ -538,37 +581,39 @@ return { status: 201, user: result.val };
 ## 📈 Métriques et monitoring
 
 ### Métriques à surveiller
+
 ```typescript
 // Performance
-USER_CREATION_DURATION: Histogram
-EMAIL_VALIDATION_DURATION: Histogram
-STORAGE_OPERATION_DURATION: Histogram
+USER_CREATION_DURATION: Histogram;
+EMAIL_VALIDATION_DURATION: Histogram;
+STORAGE_OPERATION_DURATION: Histogram;
 
 // Erreurs
-USER_CREATION_ERRORS: Counter
-EMAIL_VALIDATION_ERRORS: Counter
-STORAGE_ERRORS: Counter
+USER_CREATION_ERRORS: Counter;
+EMAIL_VALIDATION_ERRORS: Counter;
+STORAGE_ERRORS: Counter;
 
 // Business
-ACTIVE_USERS: Gauge
-NEW_USERS_DAILY: Counter
-PROFILE_COMPLETION_RATE: Histogram
+ACTIVE_USERS: Gauge;
+NEW_USERS_DAILY: Counter;
+PROFILE_COMPLETION_RATE: Histogram;
 ```
 
 ### Logs structurés
+
 ```typescript
 // Création utilisateur
 logger.info('User created', {
   userId: user.id,
   email: user.getEmail(),
-  timestamp: new Date()
+  timestamp: new Date(),
 });
 
 // Erreur de validation
 logger.warn('User creation failed', {
   error: result.error,
   googleUser: sanitizedGoogleUser,
-  timestamp: new Date()
+  timestamp: new Date(),
 });
 ```
 

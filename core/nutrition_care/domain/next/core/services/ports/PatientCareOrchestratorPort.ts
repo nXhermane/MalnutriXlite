@@ -4,8 +4,8 @@ import {
   GenerateUniqueId,
   handleError,
   Result,
-} from "@/core/shared";
-import { CARE_PHASE_CODES } from "@/core/constants";
+} from '@/core/shared';
+import { CARE_PHASE_CODES } from '@/core/constants';
 import {
   DailyMonitoringTask,
   DailyCareAction,
@@ -15,16 +15,16 @@ import {
   DailyCareRecordStatus,
   Message,
   UserDecisionData,
-} from "../../models";
-import { IPatientCareOrchestratorPort } from "../../ports/primary/IPatientCareOrchestratorPort";
+} from '../../models';
+import { IPatientCareOrchestratorPort } from '../../ports/primary/IPatientCareOrchestratorPort';
 import {
   ContinuousEvaluationContext,
   IPatientCareOrchestratorService,
   OrchestratorContext,
   OrchestratorOperation,
   OrchestratorResult,
-} from "../interfaces";
-import { PatientCareSessionRepository } from "../../ports";
+} from '../interfaces';
+import { PatientCareSessionRepository } from '../../ports';
 
 /**
  * IMPLÉMENTATION DU PORT ORCHESTRATEUR DE SOINS PATIENT
@@ -111,7 +111,7 @@ export class PatientCareOrchestratorPort
   ): Promise<Result<PatientCareSession>> {
     try {
       if (!this.sessionRepository) {
-        throw new Error("Repository de sessions non configuré");
+        throw new Error('Repository de sessions non configuré');
       }
 
       const session = await this.sessionRepository.getById(sessionId);
@@ -339,7 +339,7 @@ export class PatientCareOrchestratorPort
       const currentRecord = session.getCurrentDailyRecord();
 
       let pendingItems: (DailyCareAction | DailyMonitoringTask)[] = [];
-      let completionStatus = "UNKNOWN" as any;
+      let completionStatus = 'UNKNOWN' as any;
 
       if (currentRecord) {
         const items = currentRecord.getPendingItems();

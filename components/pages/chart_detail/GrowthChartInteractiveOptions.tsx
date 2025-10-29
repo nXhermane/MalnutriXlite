@@ -1,23 +1,23 @@
-import { VStack } from "@/components/ui/vstack";
-import { Text } from "@/components/ui/text";
+import { VStack } from '@/components/ui/vstack';
+import { Text } from '@/components/ui/text';
 import {
   ChartUiDataType,
   DisplayMode,
   DisplayModeUiLabel,
-} from "@/src/constants/ui";
-import React from "react";
-import { FilterChips } from "../shared";
-import { Switch } from "@/components/ui/switch";
-import { HStack } from "@/components/ui/hstack";
-import colors from "tailwindcss/colors";
+} from '@/src/constants/ui';
+import React from 'react';
+import { FilterChips } from '../shared';
+import { Switch } from '@/components/ui/switch';
+import { HStack } from '@/components/ui/hstack';
+import colors from 'tailwindcss/colors';
 
 export interface GrowthChartInteractiveOptionsProps {
   chartUiData: ChartUiDataType;
   displayRange:
-    | ChartUiDataType["availableDisplayRange"][number]["range"]
-    | "all";
+    | ChartUiDataType['availableDisplayRange'][number]['range']
+    | 'all';
   setDisplayRange: (
-    range: ChartUiDataType["availableDisplayRange"][number]["range"] | "all"
+    range: ChartUiDataType['availableDisplayRange'][number]['range'] | 'all'
   ) => void;
   displayMode: DisplayMode;
   setDisplayMode: (mode: DisplayMode) => void;
@@ -65,7 +65,7 @@ export const GrowthChartInteractiveOptions: React.FC<
         </Text>
         <Switch
           size="md"
-          trackColor={{ false: colors.neutral["400"], true: colors.green[600] }}
+          trackColor={{ false: colors.neutral['400'], true: colors.green[600] }}
           thumbColor={colors.neutral[50]}
           value={zoomActivate}
           onToggle={() => setZoomActivate(!zoomActivate)}
@@ -76,21 +76,21 @@ export const GrowthChartInteractiveOptions: React.FC<
 };
 
 interface ChartDisplayRangeProps {
-  range: ChartUiDataType["availableDisplayRange"];
+  range: ChartUiDataType['availableDisplayRange'];
   onChange: (
-    value: ChartUiDataType["availableDisplayRange"][number]["range"] | "all"
+    value: ChartUiDataType['availableDisplayRange'][number]['range'] | 'all'
   ) => void;
-  value: ChartUiDataType["availableDisplayRange"][number]["range"] | "all";
+  value: ChartUiDataType['availableDisplayRange'][number]['range'] | 'all';
 }
 
 const ChartDisplayRange: React.FC<ChartDisplayRangeProps> = React.memo(
   ({ onChange, range, value }) => {
     return (
       <FilterChips<
-        ChartUiDataType["availableDisplayRange"][number]["range"] | "all"
+        ChartUiDataType['availableDisplayRange'][number]['range'] | 'all'
       >
         data={[
-          { label: "Tous", value: "all" },
+          { label: 'Tous', value: 'all' },
           ...range.map(r => ({ label: r.label, value: r.range })),
         ]}
         value={value}

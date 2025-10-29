@@ -5,13 +5,13 @@ import {
   Result,
   right,
   UseCase,
-} from "@shared";
-import { CreateBiochemicalReferenceRequest } from "./Request";
-import { CreateBiochemicalReferenceResponse } from "./Response";
+} from '@shared';
+import { CreateBiochemicalReferenceRequest } from './Request';
+import { CreateBiochemicalReferenceResponse } from './Response';
 import {
   BiochemicalReference,
   BiochemicalReferenceRepository,
-} from "../../../../../domain";
+} from '../../../../../domain';
 
 export class CreateBiochemicalReferenceUseCase
   implements

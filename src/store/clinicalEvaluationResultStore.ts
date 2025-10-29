@@ -1,15 +1,15 @@
-import { ClinicalEvaluationResultDto } from "@/core/evaluation/application/dtos/next/clinical";
-import { NextClinicalDtos } from "@/core/evaluation/application/dtos/next";
-import { createSlice, nanoid, PayloadAction } from "@reduxjs/toolkit";
-import { Sex } from "@/core/shared";
+import { ClinicalEvaluationResultDto } from '@/core/evaluation/application/dtos/next/clinical';
+import { NextClinicalDtos } from '@/core/evaluation/application/dtos/next';
+import { createSlice, nanoid, PayloadAction } from '@reduxjs/toolkit';
+import { Sex } from '@/core/shared';
 
 export type ClinicalEvaluationResultDataType = {
   name: string;
   id: string;
   patientContext: {
-    age_in_day: number,
-    age_in_month: number,
-    sex: Sex,
+    age_in_day: number;
+    age_in_month: number;
+    sex: Sex;
   };
   selectedFields: string[];
   evaluationResults: ClinicalEvaluationResultDto[];
@@ -23,7 +23,7 @@ export type ClinicalEvaluationResultHistory = {
 
 type AddClinicalEvaluationResultData = {
   name: string;
-  patientContext: ClinicalEvaluationResultDataType["patientContext"];
+  patientContext: ClinicalEvaluationResultDataType['patientContext'];
   selectedFields: string[];
   evaluationResults: ClinicalEvaluationResultDto[];
   interpretationResults: NextClinicalDtos.ClinicalNutritionalAnalysisDto[];
@@ -34,7 +34,7 @@ const initialState: ClinicalEvaluationResultHistory = {
 };
 
 export const clinicalEvaluationSlice = createSlice({
-  name: "clinicalEvaluationResultHistory",
+  name: 'clinicalEvaluationResultHistory',
   initialState,
   reducers: {
     addClinicalEvaluationResult(
@@ -63,9 +63,6 @@ export const clinicalEvaluationSlice = createSlice({
   },
 });
 
-export const {
-  addClinicalEvaluationResult,
-  deleteClinicalEvaluationResult,
-} = clinicalEvaluationSlice.actions;
-export const clinicalEvaluationResultReducer =
-  clinicalEvaluationSlice.reducer;
+export const { addClinicalEvaluationResult, deleteClinicalEvaluationResult } =
+  clinicalEvaluationSlice.actions;
+export const clinicalEvaluationResultReducer = clinicalEvaluationSlice.reducer;

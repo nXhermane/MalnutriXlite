@@ -1,3 +1,3 @@
-export * from "./CarePhaseReferencePersistenceDto";
-export * from "./RecommendedTreatmentPersistenceDto";
-export * from "./MonitoringElementPersistenceDto";
+export * from './CarePhaseReferencePersistenceDto';
+export * from './RecommendedTreatmentPersistenceDto';
+export * from './MonitoringElementPersistenceDto';

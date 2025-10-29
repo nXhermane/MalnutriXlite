@@ -1,20 +1,20 @@
-import React, { ComponentProps, useMemo, useRef, useState } from "react";
-import { useUI } from "@/src/context";
+import React, { ComponentProps, useMemo, useRef, useState } from 'react';
+import { useUI } from '@/src/context';
 import {
   NavigationContainer,
   NavigationIndependentTree,
-} from "@react-navigation/native";
+} from '@react-navigation/native';
 import {
   createStackNavigator,
   StackNavigationOptions,
-} from "@react-navigation/stack";
-import { BottomSheetBackdrop, BottomSheetModal } from "@gorhom/bottom-sheet";
-import colors from "tailwindcss/colors";
-import { BottomSheetDragIndicator } from "@/components/ui/bottomsheet";
-import { VStack } from "@/components/ui/vstack";
-import { AddDataToMedicalRecordChooseDataTypeScreen } from "./AddDataToMedicalRecordChooseDataTypeScreen";
-import { AddDataToMedicalRecordDataTypeForm } from "./AddDataToMedicalRecordDataTypeForm";
-import { AddDataToMedicalRecordModalContext } from "@/src/context/pages";
+} from '@react-navigation/stack';
+import { BottomSheetBackdrop, BottomSheetModal } from '@gorhom/bottom-sheet';
+import colors from 'tailwindcss/colors';
+import { BottomSheetDragIndicator } from '@/components/ui/bottomsheet';
+import { VStack } from '@/components/ui/vstack';
+import { AddDataToMedicalRecordChooseDataTypeScreen } from './AddDataToMedicalRecordChooseDataTypeScreen';
+import { AddDataToMedicalRecordDataTypeForm } from './AddDataToMedicalRecordDataTypeForm';
+import { AddDataToMedicalRecordModalContext } from '@/src/context/pages';
 
 const Stack = createStackNavigator();
 
@@ -41,15 +41,15 @@ export const AddDataToMedicalRecordModal: React.FC<
       onDismiss={() => {
         onClose();
       }}
-      snapPoints={["60%"]}
+      snapPoints={['60%']}
       ref={bottomSheetModalRef}
       handleIndicatorStyle={{
         backgroundColor:
-          colorMode === "light" ? colors.gray["300"] : colors.gray["500"],
+          colorMode === 'light' ? colors.gray['300'] : colors.gray['500'],
       }}
-      handleComponent={(props) => <BottomSheetDragIndicator {...props} />}
+      handleComponent={props => <BottomSheetDragIndicator {...props} />}
       enableDynamicSizing={false}
-      backdropComponent={(props) => (
+      backdropComponent={props => (
         <BottomSheetBackdrop
           {...props}
           opacity={0.5} // Changez cette valeur (0 à 1)
@@ -57,7 +57,7 @@ export const AddDataToMedicalRecordModal: React.FC<
           disappearsOnIndex={-1}
         />
       )}
-      backgroundComponent={(props) => {
+      backgroundComponent={props => {
         return (
           <VStack {...props} className="rounded-2xl bg-background-primary" />
         );
@@ -78,19 +78,19 @@ export const AddDataToMedicalRecordModal: React.FC<
 export const Navigator = () => {
   const screenOptiosn = useMemo<StackNavigationOptions>(
     () => ({
-      headerMode: "float",
+      headerMode: 'float',
       headerShown: false,
       safeAreaInsets: { top: 0 },
       headerShadowVisible: false,
       cardStyle: {
-        backgroundColor: "white",
-        overflow: "visible",
+        backgroundColor: 'white',
+        overflow: 'visible',
       },
     }),
     []
   );
-  const otpions = useMemo<ComponentProps<typeof Stack.Screen>["options"]>(
-    () => ({ headerBackTitle: "Back" }),
+  const otpions = useMemo<ComponentProps<typeof Stack.Screen>['options']>(
+    () => ({ headerBackTitle: 'Back' }),
     []
   );
   return (

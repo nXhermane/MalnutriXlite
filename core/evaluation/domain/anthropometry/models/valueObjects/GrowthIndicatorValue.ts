@@ -6,13 +6,13 @@ import {
   SystemCode,
   UnitCode,
   ValueObject,
-} from "@shared";
+} from '@shared';
 import {
   GrowthIndicatorRange,
   GrowthRefChartAndTableCodes,
   GrowthStandard,
   StandardShape,
-} from "../constants";
+} from '../constants';
 
 export interface IGrowthIndicatorValue {
   code: SystemCode;

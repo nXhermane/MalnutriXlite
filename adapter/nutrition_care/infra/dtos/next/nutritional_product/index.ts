@@ -1,2 +1,2 @@
-export * from "./NutritionalProductPersistenceDto";
-export * from "./MilkPersistenceDto";
+export * from './NutritionalProductPersistenceDto';
+export * from './MilkPersistenceDto';

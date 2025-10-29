@@ -5,10 +5,10 @@ import {
   Result,
   right,
   UseCase,
-} from "@shared";
-import { CreatePatientRequest } from "./Request";
-import { CreatePatientResponse } from "./Response";
-import { Patient, PatientRepository } from "../../../../domain";
+} from '@shared';
+import { CreatePatientRequest } from './Request';
+import { CreatePatientResponse } from './Response';
+import { Patient, PatientRepository } from '../../../../domain';
 
 export class CreatePatientUseCase
   implements UseCase<CreatePatientRequest, CreatePatientResponse>

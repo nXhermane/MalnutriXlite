@@ -1,6 +1,6 @@
-import { PatientCurrentState } from "@core/nutrition_care";
-import { DomainDate, InfrastructureMapper } from "@shared";
-import { PatientCurrentStatePersistenceDto } from "../dtos";
+import { PatientCurrentState } from '@core/nutrition_care';
+import { DomainDate, InfrastructureMapper } from '@shared';
+import { PatientCurrentStatePersistenceDto } from '../dtos';
 
 export class PatientCurrentStateInfraMapper
   implements

@@ -1,5 +1,5 @@
-import { AppetiteTestResultDto } from "@/core/nutrition_care";
-import { createSlice, nanoid, PayloadAction } from "@reduxjs/toolkit";
+import { AppetiteTestResultDto } from '@/core/nutrition_care';
+import { createSlice, nanoid, PayloadAction } from '@reduxjs/toolkit';
 
 export type AppetiteTestResultDataType = {
   name: string;
@@ -22,7 +22,7 @@ export type AppetiteTestResultHistory = {
 
 type AddAppetiteTestResultData = {
   name: string;
-  usedData: AppetiteTestResultDataType["usedData"];
+  usedData: AppetiteTestResultDataType['usedData'];
   result: AppetiteTestResultDto;
 };
 
@@ -31,7 +31,7 @@ const initialState: AppetiteTestResultHistory = {
 };
 
 export const appetiteTestSlice = createSlice({
-  name: "appetiteTestResultHistory",
+  name: 'appetiteTestResultHistory',
   initialState,
   reducers: {
     addAppetiteTestResult(
@@ -46,10 +46,7 @@ export const appetiteTestSlice = createSlice({
         usedData: action.payload.usedData,
       });
     },
-    deleteAppetiteTestResult(
-      state,
-      action: PayloadAction<{ id: string }>
-    ) {
+    deleteAppetiteTestResult(state, action: PayloadAction<{ id: string }>) {
       const resultIndex = state.histories.findIndex(
         result => result.id === action.payload.id
       );
@@ -58,9 +55,6 @@ export const appetiteTestSlice = createSlice({
   },
 });
 
-export const {
-  addAppetiteTestResult,
-  deleteAppetiteTestResult,
-} = appetiteTestSlice.actions;
-export const appetiteTestResultReducer =
-  appetiteTestSlice.reducer;
+export const { addAppetiteTestResult, deleteAppetiteTestResult } =
+  appetiteTestSlice.actions;
+export const appetiteTestResultReducer = appetiteTestSlice.reducer;

@@ -2,24 +2,24 @@ import {
   DynamicFormGenerator,
   FormHandler,
   Loading,
-} from "@/components/custom";
+} from '@/components/custom';
 import {
   Button,
   ButtonIcon,
   ButtonSpinner,
   ButtonText,
-} from "@/components/ui/button";
-import { HStack } from "@/components/ui/hstack";
-import { ClinicalSignReferenceDto } from "@/core/evaluation";
-import { useAddDataToMedicalRecordModal } from "@/src/context/pages";
+} from '@/components/ui/button';
+import { HStack } from '@/components/ui/hstack';
+import { ClinicalSignReferenceDto } from '@/core/evaluation';
+import { useAddDataToMedicalRecordModal } from '@/src/context/pages';
 import {
   useAddClinicalDataToMedicalRecord,
   useClinicalSignReferenceFormGenerator,
-} from "@/src/hooks";
-import { BottomSheetScrollView } from "@gorhom/bottom-sheet";
-import { Check, X } from "lucide-react-native";
-import { useEffect, useRef } from "react";
-import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
+} from '@/src/hooks';
+import { BottomSheetScrollView } from '@gorhom/bottom-sheet';
+import { Check, X } from 'lucide-react-native';
+import { useEffect, useRef } from 'react';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 
 export interface AddClinicalDataToMedicalRecordFormProps {
   data: ClinicalSignReferenceDto[];
@@ -62,12 +62,12 @@ export const AddClinicalDataToMedicalRecordForm: React.FC<
       )}
       <HStack className="mb-4 h-fit w-full bg-background-primary px-4 py-4">
         <Button
-          className={`h-v-10 w-full rounded-xl ${error ? "bg-red-500" : "bg-primary-c_light"}`}
+          className={`h-v-10 w-full rounded-xl ${error ? 'bg-red-500' : 'bg-primary-c_light'}`}
           onPress={handleSubmitForm}
         >
           {isSubmitting && (
             <ButtonSpinner
-              size={"small"}
+              size={'small'}
               className="data-[active=true]:text-primary-c_light"
             />
           )}

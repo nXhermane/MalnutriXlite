@@ -6,14 +6,14 @@ import {
   right,
   SystemCode,
   UseCase,
-} from "@shared";
-import { GetClinicalSignReferenceRequest } from "./Request";
-import { GetClinicalSignReferenceResponse } from "./Response";
+} from '@shared';
+import { GetClinicalSignReferenceRequest } from './Request';
+import { GetClinicalSignReferenceResponse } from './Response';
 import {
   ClinicalSignReference,
   ClinicalSignReferenceRepository,
-} from "../../../../../domain";
-import { ClinicalSignReferenceDto } from "../../../../dtos";
+} from '../../../../../domain';
+import { ClinicalSignReferenceDto } from '../../../../dtos';
 
 export class GetClinicalSignReferenceUseCase
   implements

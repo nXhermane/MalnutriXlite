@@ -1,5 +1,5 @@
-import { ErrorPath, getNestedError, Result } from "@shared";
-import { APPETITE_TEST_ERRORS } from "./messages";
+import { ErrorPath, getNestedError, Result } from '@shared';
+import { APPETITE_TEST_ERRORS } from './messages';
 
 export function handleAppetiteTestError(
   errorPath: ErrorPath,
@@ -11,7 +11,7 @@ export function handleAppetiteTestError(
     return Result.fail(`Unknown error code: ${errorPath}`);
   }
 
-  const errorMessage = `[${error.code}] ${error.message}${details ? ` - ${details}` : ""}`;
+  const errorMessage = `[${error.code}] ${error.message}${details ? ` - ${details}` : ''}`;
 
   return Result.fail(errorMessage);
 }

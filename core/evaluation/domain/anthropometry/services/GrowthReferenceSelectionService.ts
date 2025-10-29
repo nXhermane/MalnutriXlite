@@ -3,8 +3,8 @@ import {
   evaluateCondition,
   handleError,
   Result,
-} from "@shared";
-import { AnthropometricVariableObject } from "../common";
+} from '@shared';
+import { AnthropometricVariableObject } from '../common';
 import {
   Indicator,
   GrowthStandard,
@@ -12,14 +12,14 @@ import {
   AvailableChart,
   GrowthReferenceTable,
   AvailableTable,
-} from "../models";
-import { IReferenceSelectionService } from "./interfaces/GrowthReferenceSelectionService";
+} from '../models';
+import { IReferenceSelectionService } from './interfaces/GrowthReferenceSelectionService';
 import {
   GrowthReferenceChartRepository,
   GrowthReferenceTableRepository,
-} from "../ports";
-import { handleGrowthIndicatorError } from "../errors/handle";
-import { GROWTH_INDICATOR_ERRORS } from "../errors";
+} from '../ports';
+import { handleGrowthIndicatorError } from '../errors/handle';
+import { GROWTH_INDICATOR_ERRORS } from '../errors';
 
 export class GrowthReferenceSelectionService
   implements IReferenceSelectionService

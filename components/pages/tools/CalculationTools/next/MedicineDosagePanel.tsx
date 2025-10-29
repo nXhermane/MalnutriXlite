@@ -1,20 +1,20 @@
-import { usePediatricApp } from "@/adapter";
-import { FakeBlur, FormButton, Loading } from "@/components/custom";
-import { ToolForm } from "@/components/pages/shared";
-import { HStack } from "@/components/ui/hstack";
-import { VStack } from "@/components/ui/vstack";
-import { AnthroSystemCodes } from "@/core/constants";
-import { NextMedicinesDto } from "@/core/nutrition_care";
+import { usePediatricApp } from '@/adapter';
+import { FakeBlur, FormButton, Loading } from '@/components/custom';
+import { ToolForm } from '@/components/pages/shared';
+import { HStack } from '@/components/ui/hstack';
+import { VStack } from '@/components/ui/vstack';
+import { AnthroSystemCodes } from '@/core/constants';
+import { NextMedicinesDto } from '@/core/nutrition_care';
 
-import { useForm } from "@/src/hooks";
-import { useMedicineDosageForm } from "@/src/hooks/app/next";
-import React, { memo, useState, useEffect } from "react";
-import { MedicineDosageResultModal } from "./MedicineDosageResultModal";
-import { MedicineDosageSavingLabelModal } from "./MedicineDosageSavedLabelModal";
-import { useDispatch } from "react-redux";
-import { addMedicineDosageResult } from "@/src/store/medicineDosageResultStore";
-import { CalculationIntroModal } from "./CalculationIntroModal";
-import AsyncStorage from "@react-native-async-storage/async-storage";
+import { useForm } from '@/src/hooks';
+import { useMedicineDosageForm } from '@/src/hooks/app/next';
+import React, { memo, useState, useEffect } from 'react';
+import { MedicineDosageResultModal } from './MedicineDosageResultModal';
+import { MedicineDosageSavingLabelModal } from './MedicineDosageSavedLabelModal';
+import { useDispatch } from 'react-redux';
+import { addMedicineDosageResult } from '@/src/store/medicineDosageResultStore';
+import { CalculationIntroModal } from './CalculationIntroModal';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export const MedicineDosagePanel: React.NamedExoticComponent = memo(() => {
   const {
@@ -35,13 +35,13 @@ export const MedicineDosagePanel: React.NamedExoticComponent = memo(() => {
     const checkIntroModal = async () => {
       try {
         const dontShow = await AsyncStorage.getItem(
-          "medicine_dosage_intro_shown"
+          'medicine_dosage_intro_shown'
         );
         if (!dontShow) {
           setShowIntroModal(true);
         }
       } catch (error) {
-        console.error("Error checking intro modal preference:", error);
+        console.error('Error checking intro modal preference:', error);
       }
     };
     checkIntroModal();
@@ -51,15 +51,15 @@ export const MedicineDosagePanel: React.NamedExoticComponent = memo(() => {
     setShowIntroModal(false);
     if (dontShowAgain) {
       try {
-        await AsyncStorage.setItem("medicine_dosage_intro_shown", "true");
+        await AsyncStorage.setItem('medicine_dosage_intro_shown', 'true');
       } catch (error) {
-        console.error("Error saving intro modal preference:", error);
+        console.error('Error saving intro modal preference:', error);
       }
     }
   };
 
   const { formRef, handleSubmit, onError, onSubmit, onSucess } = useForm({
-    submitFn: async (data) => {
+    submitFn: async data => {
       const result = await nextMedicine.getDosage({
         code: data.medicine,
         context: {
@@ -67,7 +67,7 @@ export const MedicineDosagePanel: React.NamedExoticComponent = memo(() => {
           weight: data[AnthroSystemCodes.WEIGHT],
         },
       });
-      if ("data" in result) {
+      if ('data' in result) {
         setCurrentFormData(data);
         setShowResultModal(true);
         setMedicineDosageResult({ ...result.data, code: data.medicine });
@@ -113,7 +113,7 @@ export const MedicineDosagePanel: React.NamedExoticComponent = memo(() => {
 
   return (
     <React.Fragment>
-      <VStack className="flex-1 h-full w-full bg-background-primary">
+      <VStack className="h-full w-full flex-1 bg-background-primary">
         <ToolForm
           formRef={formRef}
           schema={data.schema}
@@ -141,7 +141,7 @@ export const MedicineDosagePanel: React.NamedExoticComponent = memo(() => {
       />
       <MedicineDosageSavingLabelModal
         isOpen={showSaveModal}
-        onClose={(value) => {
+        onClose={value => {
           if (value) {
             handleSaveConfirm(value);
           } else {

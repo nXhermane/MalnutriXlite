@@ -1,4 +1,4 @@
-import { AggregateID } from "@shared";
+import { AggregateID } from '@shared';
 import {
   CreateAnthropometricRecord,
   CreateAppetiteTestRecord,
@@ -6,8 +6,8 @@ import {
   CreateClinicalSignDataRecord,
   CreateComplicationDataRecord,
   CreateOrientationRecord,
-} from "../../domain/models/entities";
-import { CreateDataFieldResponse } from "../../domain";
+} from '../../domain/models/entities';
+import { CreateDataFieldResponse } from '../../domain';
 
 export interface MedicalRecordDto {
   id: AggregateID;
@@ -16,7 +16,6 @@ export interface MedicalRecordDto {
     recordedAt: string;
     id: AggregateID;
     updatedAt: string;
-
   })[];
   biologicalData: (CreateBiologicalValueRecord & {
     recordedAt: string;
@@ -28,12 +27,12 @@ export interface MedicalRecordDto {
     id: AggregateID;
     updatedAt: string;
   })[];
-  dataFieldResponse: (Omit<CreateDataFieldResponse, "recordAt"> & {
+  dataFieldResponse: (Omit<CreateDataFieldResponse, 'recordAt'> & {
     recordedAt: string;
     id: AggregateID;
     updatedAt: string;
   })[];
-  appetiteTests: (Omit<CreateAppetiteTestRecord, "recordAt"> & {
+  appetiteTests: (Omit<CreateAppetiteTestRecord, 'recordAt'> & {
     recordedAt: string;
     id: AggregateID;
     updatedAt: string;

@@ -1,10 +1,10 @@
-import { Sex } from "@shared";
+import { Sex } from '@shared';
 import {
   GrowthReferenceChart,
   GrowthReferenceTable,
   GrowthStandard,
   ZScoreComputingStrategyType,
-} from "../../models";
+} from '../../models';
 
 /**
  * Représente les données nécessaires pour le calcul du Z-score.
@@ -54,6 +54,6 @@ export abstract class AbstractZScoreComputingStrategy
   isGrowthReferenceTable(
     ref: GrowthReferenceChart | GrowthReferenceTable
   ): boolean {
-    return "getTableData" in ref;
+    return 'getTableData' in ref;
   }
 }

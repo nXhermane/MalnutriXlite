@@ -2,14 +2,14 @@ import {
   MEDICINE_CODES,
   RECOMMENDED_TREATMENT_TYPE,
   TREATMENT_PLAN_IDS,
-} from "@/core/constants";
+} from '@/core/constants';
 import {
   Duration,
   Frequency,
   IDuration,
   IFrequency,
   MilkType,
-} from "@/core/nutrition_care/domain/modules";
+} from '@/core/nutrition_care/domain/modules';
 import {
   AggregateID,
   formatError,
@@ -19,8 +19,8 @@ import {
   Result,
   SystemCode,
   ValueObject,
-} from "@/core/shared";
-import { ValueOf } from "@/utils";
+} from '@/core/shared';
+import { ValueOf } from '@/utils';
 
 export interface IOnGoingTreatmentRecommendation {
   id: AggregateID;

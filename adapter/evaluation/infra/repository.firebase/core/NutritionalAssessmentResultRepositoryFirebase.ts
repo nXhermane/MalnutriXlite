@@ -1,10 +1,10 @@
 import {
   NutritionalAssessmentResult,
   NutritionalAssessmentResultRepository,
-} from "@core/evaluation";
-import { AggregateID, IEventBus, InfrastructureMapper } from "@shared";
-import { FirebaseEntityBaseRepository } from "../../../../shared/repository.firebase";
-import { NutritionalAssessmentResultPersistenceDto } from "../../dtos";
+} from '@core/evaluation';
+import { AggregateID, IEventBus, InfrastructureMapper } from '@shared';
+import { FirebaseEntityBaseRepository } from '../../../../shared/repository.firebase';
+import { NutritionalAssessmentResultPersistenceDto } from '../../dtos';
 
 export class NutritionalAssessmentResultRepositoryFirebase
   extends FirebaseEntityBaseRepository<
@@ -14,10 +14,13 @@ export class NutritionalAssessmentResultRepositoryFirebase
   implements NutritionalAssessmentResultRepository
 {
   constructor(
-    mapper: InfrastructureMapper<NutritionalAssessmentResult, NutritionalAssessmentResultPersistenceDto>,
+    mapper: InfrastructureMapper<
+      NutritionalAssessmentResult,
+      NutritionalAssessmentResultPersistenceDto
+    >,
     eventBus: IEventBus | null = null
   ) {
-    super("nutritionalAssessmentResults", mapper, eventBus);
+    super('nutritionalAssessmentResults', mapper, eventBus);
   }
 
   // Expose protected methods as public to satisfy interface

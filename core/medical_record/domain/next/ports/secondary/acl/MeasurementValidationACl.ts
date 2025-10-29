@@ -1,9 +1,9 @@
-import { AggregateID, Result } from "@shared";
+import { AggregateID, Result } from '@shared';
 import {
   AnthropometricRecord,
   BiologicalValueRecord,
-  DataFieldResponse
-} from "../../../models";
+  DataFieldResponse,
+} from '../../../models';
 
 export interface MeasurementData {
   anthropometricData: AnthropometricRecord[];

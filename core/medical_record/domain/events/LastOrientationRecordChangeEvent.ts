@@ -1,5 +1,5 @@
-import { CARE_PHASE_CODES } from "@/core/constants";
-import { AggregateID, DomainEvent, DomainEventMessage } from "@/core/shared";
+import { CARE_PHASE_CODES } from '@/core/constants';
+import { AggregateID, DomainEvent, DomainEventMessage } from '@/core/shared';
 
 export interface LastOrientationRecordChangedEventData {
   patientId: AggregateID;
@@ -10,7 +10,7 @@ export interface LastOrientationRecordChangedEventData {
 }
 
 @DomainEventMessage(
-  "The orientation record vlaue changed on medical record.",
+  'The orientation record vlaue changed on medical record.',
   true
 )
 export class LastOrientationRecordChangedEvent extends DomainEvent<LastOrientationRecordChangedEventData> {}

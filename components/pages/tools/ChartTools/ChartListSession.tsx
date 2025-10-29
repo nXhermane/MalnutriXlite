@@ -1,19 +1,19 @@
-import { Guard, Sex } from "@/core/shared";
+import { Guard, Sex } from '@/core/shared';
 import {
   GrowthChartListOrderedByIndicatorType,
   useFuseSearch,
   useGrowthChartsOrderedByIndicator,
-} from "@/src/hooks";
-import React, { useEffect, useMemo } from "react";
-import { ChartToolsSession } from "./ChartToolsSession";
-import { SectionList } from "react-native";
-import { ChartCard } from "./ChartCard";
-import { ChartListSessionHeader } from "./ChartListSessionHeader";
-import { Box } from "@/components/ui/box";
-import { router } from "expo-router";
-import { useToast } from "@/src/context";
-import { FadeInCardY } from "@/components/custom/motion";
-import { Loading } from "@/components/custom";
+} from '@/src/hooks';
+import React, { useEffect, useMemo } from 'react';
+import { ChartToolsSession } from './ChartToolsSession';
+import { SectionList } from 'react-native';
+import { ChartCard } from './ChartCard';
+import { ChartListSessionHeader } from './ChartListSessionHeader';
+import { Box } from '@/components/ui/box';
+import { router } from 'expo-router';
+import { useToast } from '@/src/context';
+import { FadeInCardY } from '@/components/custom/motion';
+import { Loading } from '@/components/custom';
 
 export interface ChartListSessionProps {
   searchOptions: { searchText: string; filterTag: string };
@@ -26,7 +26,7 @@ export const ChartListSession: React.FC<ChartListSessionProps> = ({
   const filterResultCallback = useMemo(() => {
     return (list: GrowthChartListOrderedByIndicatorType) => {
       if (
-        searchOptions.filterTag.trim() === "all" ||
+        searchOptions.filterTag.trim() === 'all' ||
         Guard.isEmpty(searchOptions.filterTag).succeeded
       )
         return list;
@@ -40,7 +40,7 @@ export const ChartListSession: React.FC<ChartListSessionProps> = ({
   const result = useFuseSearch({
     list: data || [],
     options: {
-      keys: ["indicator.tag", "data.chart.name"],
+      keys: ['indicator.tag', 'data.chart.name'],
       threshold: 0.3, // ajustable : plus bas = plus strict
       ignoreLocation: true, // ne tient pas compte de la position du texte
       includeScore: true,
@@ -52,7 +52,7 @@ export const ChartListSession: React.FC<ChartListSessionProps> = ({
           pattern: {
             $and: [
               {
-                $path: ["data", "chart.name"],
+                $path: ['data', 'chart.name'],
                 $val: searchOptions.searchText,
               },
             ],
@@ -64,9 +64,9 @@ export const ChartListSession: React.FC<ChartListSessionProps> = ({
   useEffect(() => {
     if (error)
       toast.show(
-        "Error",
-        "Erreur de chargement",
-        "Erreur lors du chargement des courbes de croissance. Veillez reessayer"
+        'Error',
+        'Erreur de chargement',
+        'Erreur lors du chargement des courbes de croissance. Veillez reessayer'
       );
   }, [error]);
 
@@ -95,7 +95,7 @@ export const ChartListSession: React.FC<ChartListSessionProps> = ({
                   uiData={item.uiData}
                   onPress={() => {
                     router.navigate({
-                      pathname: "/(screens)/chart_detail/[code]",
+                      pathname: '/(screens)/chart_detail/[code]',
                       params: {
                         code: item.chart.code,
                         indicatorCode: indicator.tag,
@@ -114,7 +114,7 @@ export const ChartListSession: React.FC<ChartListSessionProps> = ({
               />
             );
           }}
-          ItemSeparatorComponent={() => <Box className={"h-v-4"} />}
+          ItemSeparatorComponent={() => <Box className={'h-v-4'} />}
         />
       </ChartToolsSession>
     </React.Fragment>

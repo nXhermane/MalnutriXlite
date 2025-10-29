@@ -5,7 +5,7 @@ import SmartCal, {
   FormulaVariableNotFoundError,
   InvalidFormulaError,
   IncorrectSyntaxError,
-} from "smartcal";
+} from 'smartcal';
 
 export const isValidCondition = isValidExpression;
 export const evaluateCondition = <T extends DataType>(
@@ -16,7 +16,7 @@ export const evaluateCondition = <T extends DataType>(
     const mappedObj = Object.fromEntries(
       Object.entries(obj).map(([key, val]) => [
         key,
-        typeof val === "boolean"
+        typeof val === 'boolean'
           ? val
             ? ConditionResult.True
             : ConditionResult.False
@@ -61,9 +61,9 @@ export function getResultFormCatchEvaluationResult(
   evaluationResult: ReturnType<typeof catchEvaluationError>,
   variablesExplanation: Record<string, string>
 ) {
-  if ("result" in evaluationResult) {
+  if ('result' in evaluationResult) {
     return evaluationResult.result;
-  } else if ("variables" in evaluationResult) {
+  } else if ('variables' in evaluationResult) {
     throw new Error(
       `The variable missing error. La variable ${evaluationResult.variables?.variableName} (${variablesExplanation[evaluationResult.variables?.variableName as string]}) n'est pas disponible. [Error]:${evaluationResult.message}.`
     );

@@ -1,9 +1,9 @@
-import { InfrastructureMapper } from "@/core/shared";
+import { InfrastructureMapper } from '@/core/shared';
 import {
   OnGoingTreatment,
   CreateOnGoindTreatment,
-} from "@/core/nutrition_care/domain/next/core/models/entities";
-import { OnGoingTreatmentPersistenceDto } from "../../../dtos/next/core";
+} from '@/core/nutrition_care/domain/next/core/models/entities';
+import { OnGoingTreatmentPersistenceDto } from '../../../dtos/next/core';
 
 export class OnGoingTreatmentInfraMapper
   implements

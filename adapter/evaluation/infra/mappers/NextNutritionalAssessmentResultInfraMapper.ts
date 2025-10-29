@@ -1,12 +1,10 @@
-import {
-  NextNutritionalAssessmentResult,
-} from "@/core/evaluation";
+import { NextNutritionalAssessmentResult } from '@/core/evaluation';
 import {
   formatError,
   InfraMapToDomainError,
   InfrastructureMapper,
-} from "@shared";
-import { NextNutritionalAssessmentResultPersistenceDto } from "../dtos";
+} from '@shared';
+import { NextNutritionalAssessmentResultPersistenceDto } from '../dtos';
 
 export class NextNutritionalAssessmentResultInfraMapper
   implements
@@ -66,10 +64,8 @@ export class NextNutritionalAssessmentResultInfraMapper
   toDomain(
     record: NextNutritionalAssessmentResultPersistenceDto
   ): NextNutritionalAssessmentResult {
-    const nextNutritionAssessmentResultRes = NextNutritionalAssessmentResult.create(
-      record as any,
-      record.id
-    );
+    const nextNutritionAssessmentResultRes =
+      NextNutritionalAssessmentResult.create(record as any, record.id);
     if (nextNutritionAssessmentResultRes.isFailure)
       throw new InfraMapToDomainError(
         formatError(

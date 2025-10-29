@@ -30,12 +30,12 @@ import { ChevronRight } from 'lucide-react-native';
 
 export const LastPatientActivitySession: React.NamedExoticComponent = memo(
   () => {
-    const patientLastActivity = useSelector((state: RootState) =>
-      state.patientUiInteractionsReducer
+    const patientLastActivity = useSelector(
+      (state: RootState) => state.patientUiInteractionsReducer
     );
     const lastPatientActivity = useMemo(() => {
-return patientLastActivity.slice(0,3)
-    },[patientLastActivity])
+      return patientLastActivity.slice(0, 3);
+    }, [patientLastActivity]);
 
     return (
       <React.Fragment>
@@ -62,7 +62,7 @@ return patientLastActivity.slice(0,3)
           </HStack>
           <VStack className="px-2 py-2">
             {lastPatientActivity.length === 0 ? (
-              <VStack className="min-h-[72px]  flex-1 items-center justify-center bg-background-primary  px-8 py-4">
+              <VStack className="min-h-[72px] flex-1 items-center justify-center bg-background-primary px-8 py-4">
                 <Text className="text-center font-body text-xs text-typography-primary_light">
                   Aucune activité pour le moment.
                 </Text>
@@ -71,23 +71,25 @@ return patientLastActivity.slice(0,3)
                 </Text>
               </VStack>
             ) : (
-              lastPatientActivity.slice(0,3).map((value, index) => (
-                <LastPatientActivityItem
-                  key={value.id}
-                  patientId={value.id}
-                  date={new Date(value.date)}
-                  lastActivityType={value.lastInteraction}
-                  position={
-                    lastPatientActivity.length === 1
-                      ? 'single'
-                      : index === 0
-                        ? 'start'
-                        : index === lastPatientActivity.length - 1
-                          ? 'end'
-                          : 'mid'
-                  }
-                />
-              ))
+              lastPatientActivity
+                .slice(0, 3)
+                .map((value, index) => (
+                  <LastPatientActivityItem
+                    key={value.id}
+                    patientId={value.id}
+                    date={new Date(value.date)}
+                    lastActivityType={value.lastInteraction}
+                    position={
+                      lastPatientActivity.length === 1
+                        ? 'single'
+                        : index === 0
+                          ? 'start'
+                          : index === lastPatientActivity.length - 1
+                            ? 'end'
+                            : 'mid'
+                    }
+                  />
+                ))
             )}
           </VStack>
         </VStack>

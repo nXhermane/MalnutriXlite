@@ -6,14 +6,14 @@ import {
   right,
   SystemCode,
   UseCase,
-} from "@shared";
-import { GetGrowthReferenceTableRequest } from "./Request";
-import { GetGrowthReferenceTableResponse } from "./Response";
+} from '@shared';
+import { GetGrowthReferenceTableRequest } from './Request';
+import { GetGrowthReferenceTableResponse } from './Response';
 import {
   GrowthReferenceTable,
   GrowthReferenceTableRepository,
-} from "../../../../../domain";
-import { GrowthReferenceTableDto } from "../../../../dtos";
+} from '../../../../../domain';
+import { GrowthReferenceTableDto } from '../../../../dtos';
 
 export class GetGrowthReferenceTableUseCase
   implements

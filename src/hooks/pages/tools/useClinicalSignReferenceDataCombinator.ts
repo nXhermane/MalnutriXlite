@@ -1,10 +1,10 @@
-import { DynamicFormZodSchemaType, FormSchema } from "@/components/custom";
-import { IField } from "@/components/custom/FormField";
+import { DynamicFormZodSchemaType, FormSchema } from '@/components/custom';
+import { IField } from '@/components/custom/FormField';
 import {
   ClinicalSignDataDto,
   ClinicalSignReferenceDto,
-} from "@/core/evaluation";
-import { ClinicalDataType } from "@/core/constants";
+} from '@/core/evaluation';
+import { ClinicalDataType } from '@/core/constants';
 import {
   BirthDateField,
   BirthDateToTodayZodSchema,
@@ -13,11 +13,11 @@ import {
   SexField,
   SexZodSchema,
   validateWithSchemaPipeline,
-} from "@/src/constants/ui";
-import { ValueOf } from "@/utils";
-import { useEffect, useMemo, useState } from "react";
-import { ConditionResult } from "smartcal";
-import { z } from "zod";
+} from '@/src/constants/ui';
+import { ValueOf } from '@/utils';
+import { useEffect, useMemo, useState } from 'react';
+import { ConditionResult } from 'smartcal';
+import { z } from 'zod';
 
 export function useClinicalSignReferenceFormGenerator(
   clinicalSignRefs?: ClinicalSignReferenceDto[],
@@ -262,7 +262,7 @@ class ClinicalDataProcessor {
     switch (variable.dataType) {
       case ClinicalDataType.INT: {
         const field: IField = {
-          type: "number",
+          type: 'number',
           default: 0,
           label: variable.name,
           name: variable.code,
@@ -280,8 +280,8 @@ class ClinicalDataProcessor {
       }
       case ClinicalDataType.STR: {
         const field: IField = {
-          type: "text",
-          default: "",
+          type: 'text',
+          default: '',
           label: variable.name,
           name: variable.code,
           helperText: variable.question,
@@ -301,13 +301,13 @@ class ClinicalDataProcessor {
       }
       case ClinicalDataType.BOOL: {
         const field: IField = {
-          type: "radio",
+          type: 'radio',
           label: variable.name,
           name: variable.code,
           default: ConditionResult.False.toString(),
           radioOptions: [
-            { label: "Oui", value: ConditionResult.True.toString() },
-            { label: "Non", value: ConditionResult.False.toString() },
+            { label: 'Oui', value: ConditionResult.True.toString() },
+            { label: 'Non', value: ConditionResult.False.toString() },
           ],
           helperText: variable.question,
           isRequire: variable.required,
@@ -329,7 +329,7 @@ class ClinicalDataProcessor {
       }
       case ClinicalDataType.RANGE: {
         const field: IField = {
-          type: "number",
+          type: 'number',
           name: variable.code,
           label: variable.name,
           helperText: variable.question,
@@ -352,12 +352,12 @@ class ClinicalDataProcessor {
       }
       case ClinicalDataType.ENUM: {
         const field: IField = {
-          type: "select",
+          type: 'select',
           name: variable.code,
           label: variable.name,
           helperText: variable.question,
           isRequire: variable.required,
-          default: variable.enumValue ? variable.enumValue[0].value : "",
+          default: variable.enumValue ? variable.enumValue[0].value : '',
           selectOptions: variable.enumValue ? variable.enumValue : [],
         };
         const zodSchema = z.object({
@@ -372,7 +372,7 @@ class ClinicalDataProcessor {
       }
       case ClinicalDataType.QUANTITY: {
         const field: IField = {
-          type: "quantity",
+          type: 'quantity',
           name: variable.code,
           label: variable.name,
           helperText: variable.question,
@@ -396,7 +396,7 @@ class ClinicalDataProcessor {
             .positive("La valeur d'une quantité doit être positive."),
           unit: z.enum(variable.units?.available as any, {
             errorMap: (issue, ctx) => ({
-              message: `Unité invalide. Seules les valeurs ${variable.units?.available.join(",")} sont acceptées.`,
+              message: `Unité invalide. Seules les valeurs ${variable.units?.available.join(',')} sont acceptées.`,
             }),
           }),
         });
@@ -408,7 +408,7 @@ class ClinicalDataProcessor {
 
       default: {
         console.warn(
-          "Unsupported Clinical Data Type Detected!",
+          'Unsupported Clinical Data Type Detected!',
           variable.dataType
         );
         return null;

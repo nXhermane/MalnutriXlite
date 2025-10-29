@@ -1,1 +1,1 @@
-export * from "./OrientationReferenceDto";
+export * from './OrientationReferenceDto';

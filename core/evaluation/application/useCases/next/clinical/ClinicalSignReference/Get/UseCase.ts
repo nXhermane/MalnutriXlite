@@ -7,11 +7,11 @@ import {
   right,
   SystemCode,
   UseCase,
-} from "@/core/shared";
-import { GetClinicalSignReferenceRequest } from "./Request";
-import { GetClinicalSignReferenceResponse } from "./Response";
-import { NextClinicalDomain } from "@/core/evaluation/domain";
-import { NextClinicalDtos } from "@/core/evaluation/application/dtos";
+} from '@/core/shared';
+import { GetClinicalSignReferenceRequest } from './Request';
+import { GetClinicalSignReferenceResponse } from './Response';
+import { NextClinicalDomain } from '@/core/evaluation/domain';
+import { NextClinicalDtos } from '@/core/evaluation/application/dtos';
 
 export class GetClinicalSignReferenceUseCase
   implements
@@ -44,7 +44,7 @@ export class GetClinicalSignReferenceUseCase
         clinicalRefs.push(...refs);
       }
       if (Guard.isEmpty(clinicalRefs).succeeded) {
-        return left(Result.fail("Clinical sign reference not found on repo."));
+        return left(Result.fail('Clinical sign reference not found on repo.'));
       }
       const clinicalDtos = clinicalRefs.map(ref => this.mapper.toResponse(ref));
       return right(Result.ok(clinicalDtos));

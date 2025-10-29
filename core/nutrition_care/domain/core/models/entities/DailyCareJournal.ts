@@ -6,7 +6,7 @@ import {
   formatError,
   handleError,
   Result,
-} from "@shared";
+} from '@shared';
 import {
   CareDecision,
   ClinicalEvent,
@@ -16,8 +16,8 @@ import {
   INutritionalTreatmentAction,
   MonitoringEntry,
   NutritionalTreatmentAction,
-} from "../valueObjects";
-import { AppetiteTestResult } from "../../../modules";
+} from '../valueObjects';
+import { AppetiteTestResult } from '../../../modules';
 
 export interface IDailyCareJournal extends EntityPropsBaseType {
   date: DomainDate;

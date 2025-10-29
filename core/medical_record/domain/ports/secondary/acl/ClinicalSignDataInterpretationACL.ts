@@ -1,4 +1,4 @@
-import { AggregateID, Result } from "@/core/shared";
+import { AggregateID, Result } from '@/core/shared';
 
 export interface IClinicalSignDataInterpretationACL {
   analyze(

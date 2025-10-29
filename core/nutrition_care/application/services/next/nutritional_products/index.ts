@@ -1,2 +1,2 @@
-export { NutritionalProductService } from "./NutritionalProductService";
-export type { NutritionalProductServiceUseCases } from "./NutritionalProductService";
+export { NutritionalProductService } from './NutritionalProductService';
+export type { NutritionalProductServiceUseCases } from './NutritionalProductService';

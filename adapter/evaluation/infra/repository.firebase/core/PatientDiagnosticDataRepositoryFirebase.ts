@@ -1,10 +1,10 @@
 import {
   PatientDiagnosticData,
   PatientDiagnosticDataRepository,
-} from "@core/evaluation";
-import { AggregateID, IEventBus, InfrastructureMapper } from "@shared";
-import { FirebaseEntityBaseRepository } from "../../../../shared/repository.firebase";
-import { PatientDiagnosticDataPersistenceDto } from "../../dtos";
+} from '@core/evaluation';
+import { AggregateID, IEventBus, InfrastructureMapper } from '@shared';
+import { FirebaseEntityBaseRepository } from '../../../../shared/repository.firebase';
+import { PatientDiagnosticDataPersistenceDto } from '../../dtos';
 
 export class PatientDiagnosticDataRepositoryFirebase
   extends FirebaseEntityBaseRepository<
@@ -14,10 +14,13 @@ export class PatientDiagnosticDataRepositoryFirebase
   implements PatientDiagnosticDataRepository
 {
   constructor(
-    mapper: InfrastructureMapper<PatientDiagnosticData, PatientDiagnosticDataPersistenceDto>,
+    mapper: InfrastructureMapper<
+      PatientDiagnosticData,
+      PatientDiagnosticDataPersistenceDto
+    >,
     eventBus: IEventBus | null = null
   ) {
-    super("patientDiagnosticData", mapper, eventBus);
+    super('patientDiagnosticData', mapper, eventBus);
   }
 
   // Expose protected methods as public to satisfy interface

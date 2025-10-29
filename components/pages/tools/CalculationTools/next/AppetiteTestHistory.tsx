@@ -1,29 +1,26 @@
-import React, { useCallback, useState } from "react";
-import { Alert, ScrollView, Text } from "react-native";
-import { VStack } from "@/components/ui/vstack";
-import { useDispatch, useSelector } from "react-redux";
+import React, { useCallback, useState } from 'react';
+import { Alert, ScrollView, Text } from 'react-native';
+import { VStack } from '@/components/ui/vstack';
+import { useDispatch, useSelector } from 'react-redux';
 import {
   AppetiteTestResultDataType,
   deleteAppetiteTestResult,
-} from "@/src/store/appetiteTestResultStore";
-import { RootState } from "@/src/store";
-import { AppetiteTestHistoryItem } from "./AppetiteTestHistoryItem";
-import { AppetiteTestResultDto } from "@/core/nutrition_care";
-import { AppetiteTestResultModal } from "./AppetiteTestResultModal";
-import { FadeInCardX } from "@/components/custom/motion";
-import { HStack } from "@/components/ui/hstack";
-import { useToast, useUI } from "@/src/context";
-import { Button, ButtonText } from "@/components/ui/button";
-import { useExportAppetiteTestResultToXlsx } from "@/src/hooks";
-import { FakeBlur } from "@/components/custom";
+} from '@/src/store/appetiteTestResultStore';
+import { RootState } from '@/src/store';
+import { AppetiteTestHistoryItem } from './AppetiteTestHistoryItem';
+import { AppetiteTestResultDto } from '@/core/nutrition_care';
+import { AppetiteTestResultModal } from './AppetiteTestResultModal';
+import { FadeInCardX } from '@/components/custom/motion';
+import { HStack } from '@/components/ui/hstack';
+import { useToast, useUI } from '@/src/context';
+import { Button, ButtonText } from '@/components/ui/button';
+import { useExportAppetiteTestResultToXlsx } from '@/src/hooks';
+import { FakeBlur } from '@/components/custom';
 
 export const AppetiteTestHistory = () => {
   const { colorMode } = useUI();
   const toast = useToast();
-  const savedResults = useSelector<
-    RootState,
-    AppetiteTestResultDataType[]
-  >(
+  const savedResults = useSelector<RootState, AppetiteTestResultDataType[]>(
     (state: RootState) => state.appetiteTestResultReducer.histories
   );
   const dispatch = useDispatch();
@@ -37,19 +34,19 @@ export const AppetiteTestHistory = () => {
     (results: AppetiteTestResultDataType[]) => {
       Alert.alert(
         "Suppression de l'historique",
-        "Cette action effacera définitivement tous les résultats enregistrés. Voulez-vous continuer ?",
+        'Cette action effacera définitivement tous les résultats enregistrés. Voulez-vous continuer ?',
         [
           {
-            text: "Oui",
+            text: 'Oui',
             onPress() {
               results.forEach(result => deleteResult(result.id));
             },
             isPreferred: true,
-            style: "default",
+            style: 'default',
           },
           {
-            text: "Non",
-            style: "destructive",
+            text: 'Non',
+            style: 'destructive',
             onPress: () => {
               return void 0;
             },
@@ -60,9 +57,8 @@ export const AppetiteTestHistory = () => {
     []
   );
 
-  const [appetiteTestResult, setAppetiteTestResult] = useState<
-    AppetiteTestResultDto | null
-  >(null);
+  const [appetiteTestResult, setAppetiteTestResult] =
+    useState<AppetiteTestResultDto | null>(null);
   const [currentTitle, setCurrentTitle] = useState<string | null>(null);
   const [showResultModal, setShowResultModal] = useState<boolean>(false);
 
@@ -109,9 +105,7 @@ export const AppetiteTestHistory = () => {
       </ScrollView>
 
       <HStack className="absolute bottom-0 w-full overflow-hidden rounded-xl">
-        <FakeBlur
-          className="w-full flex-row gap-3 px-4 py-4"
-        >
+        <FakeBlur className="w-full flex-row gap-3 px-4 py-4">
           <Button
             className={`flex-grow rounded-xl border-red-500`}
             variant="outline"
@@ -129,9 +123,9 @@ export const AppetiteTestHistory = () => {
               const result = await exportHistoryToXlsx(savedResults);
               if (result === null)
                 toast.show(
-                  "Error",
+                  'Error',
                   "Erreur lors de l'exportation",
-                  "Veuillez vérifier si vous êtes connecté à internet et réessayez."
+                  'Veuillez vérifier si vous êtes connecté à internet et réessayez.'
                 );
             }}
           >

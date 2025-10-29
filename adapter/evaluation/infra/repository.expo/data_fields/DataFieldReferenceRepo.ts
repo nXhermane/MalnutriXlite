@@ -1,10 +1,10 @@
-import { EntityBaseRepositoryExpoWithCodeColumn } from "@/adapter/shared";
+import { EntityBaseRepositoryExpoWithCodeColumn } from '@/adapter/shared';
 import {
   DataFieldReference,
   DataFieldReferenceRepository,
-} from "@/core/evaluation";
-import { DataFieldReferencePersistenceDto } from "../../dtos";
-import { data_field_references } from "../db";
+} from '@/core/evaluation';
+import { DataFieldReferencePersistenceDto } from '../../dtos';
+import { data_field_references } from '../db';
 
 export class DataFieldRepositoryExpoImpl
   extends EntityBaseRepositoryExpoWithCodeColumn<

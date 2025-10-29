@@ -9,25 +9,25 @@ import {
   Guard,
   IllegalStateException,
   InvalidReference,
-} from "@shared";
-import { AppetiteTestResult, OrientationResult } from "../../../modules";
-import { CarePhase, DailyCareJournal, PatientCurrentState } from "../entities";
+} from '@shared';
+import { AppetiteTestResult, OrientationResult } from '../../../modules';
+import { CarePhase, DailyCareJournal, PatientCurrentState } from '../entities';
 import {
   ClinicalEvent,
   ClinicalEventType,
   MonitoringEntry,
   MonitoringEntryType,
   NutritionalTreatmentAction,
-} from "../valueObjects";
-import { PatientCareSessionCreatedEvent } from "../../events";
+} from '../valueObjects';
+import { PatientCareSessionCreatedEvent } from '../../events';
 import {
   ORIENTATION_REF_CODES,
   TREATMENT_HISTORY_VARIABLES_CODES,
-} from "@/core/constants";
+} from '@/core/constants';
 export enum PatientCareSessionStatus {
-  NOT_READY = "not_ready",
-  IN_PROGRESS = "in_progress",
-  COMPLETED = "completed",
+  NOT_READY = 'not_ready',
+  IN_PROGRESS = 'in_progress',
+  COMPLETED = 'completed',
 }
 export interface IPatientCareSession extends EntityPropsBaseType {
   patientId: AggregateID;
@@ -159,7 +159,7 @@ export class PatientCareSession extends AggregateRoot<IPatientCareSession> {
   private checkIfDailyJournalIsAdded() {
     if (!this.haveCurrentDailyJournal()) {
       throw new IllegalStateException(
-        "Please add the daily journal of the day. Before add anything to patient treatment context."
+        'Please add the daily journal of the day. Before add anything to patient treatment context.'
       );
     }
   }

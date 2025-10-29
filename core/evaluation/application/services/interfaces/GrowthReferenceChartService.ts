@@ -1,11 +1,11 @@
-import { AggregateID, AppServiceResponse, Message } from "@shared";
+import { AggregateID, AppServiceResponse, Message } from '@shared';
 import {
   CreateGrowthReferenceChartRequest,
   DeleteGrowthReferenceChartRequest,
   GetGrowthReferenceChartRequest,
   UpdateGrowthReferenceChartRequest,
-} from "../../useCases";
-import { GrowthReferenceChartDto } from "../../dtos";
+} from '../../useCases';
+import { GrowthReferenceChartDto } from '../../dtos';
 
 export interface IGrowthReferenceChartService {
   create(

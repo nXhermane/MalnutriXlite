@@ -6,11 +6,11 @@ import {
   right,
   SystemCode,
   UseCase,
-} from "@shared";
-import { GetAppetiteTestRequest } from "./Request";
-import { GetAppetiteTestResponse } from "./Response";
-import { AppetiteTestRef, AppetiteTestRefRepository } from "../../../../domain";
-import { AppetiteTestRefDto } from "../../../dtos";
+} from '@shared';
+import { GetAppetiteTestRequest } from './Request';
+import { GetAppetiteTestResponse } from './Response';
+import { AppetiteTestRef, AppetiteTestRefRepository } from '../../../../domain';
+import { AppetiteTestRefDto } from '../../../dtos';
 
 export class GetAppetiteTestUseCase
   implements UseCase<GetAppetiteTestRequest, GetAppetiteTestResponse>
@@ -32,7 +32,7 @@ export class GetAppetiteTestUseCase
       if (Boolean(appetiteTestId) === Boolean(appetiteTestCode)) {
         return left(
           Result.fail(
-            "You must provide exactly one of appetiteTestId or appetiteTestCode"
+            'You must provide exactly one of appetiteTestId or appetiteTestCode'
           )
         );
       }

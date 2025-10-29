@@ -1,5 +1,13 @@
-import { GenerateUniqueId, Email, FullName, DomainDateTime, Result, formatError, handleError } from "@shared";
-import { User, UserPreferences, FirebaseUserInfo } from "../models";
+import {
+  GenerateUniqueId,
+  Email,
+  FullName,
+  DomainDateTime,
+  Result,
+  formatError,
+  handleError,
+} from '@shared';
+import { User, UserPreferences, FirebaseUserInfo } from '../models';
 
 export class UserFactory {
   constructor(private idGenerator: GenerateUniqueId) {}
@@ -42,8 +50,6 @@ export class UserFactory {
       return handleError(e);
     }
   }
-
-
 
   createUserWithProfile(
     firebaseUser: FirebaseUserInfo,

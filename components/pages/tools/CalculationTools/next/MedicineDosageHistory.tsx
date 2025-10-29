@@ -1,29 +1,26 @@
-import React, { useCallback, useState } from "react";
-import { Alert, ScrollView, Text } from "react-native";
-import { VStack } from "@/components/ui/vstack";
-import { useDispatch, useSelector } from "react-redux";
+import React, { useCallback, useState } from 'react';
+import { Alert, ScrollView, Text } from 'react-native';
+import { VStack } from '@/components/ui/vstack';
+import { useDispatch, useSelector } from 'react-redux';
 import {
   MedicineDosageResultDataType,
   deleteMedicineDosageResult,
-} from "@/src/store/medicineDosageResultStore";
-import { RootState } from "@/src/store";
-import { MedicineDosageHistoryItem } from "./MedicineDosageHistoryItem";
-import { NextMedicinesDto } from "@/core/nutrition_care";
-import { MedicineDosageResultModal } from "./MedicineDosageResultModal";
-import { FadeInCardX } from "@/components/custom/motion";
-import { HStack } from "@/components/ui/hstack";
-import { useToast, useUI } from "@/src/context";
-import { Button, ButtonText } from "@/components/ui/button";
-import { useExportMedicineDosageResultToXlsx } from "@/src/hooks";
-import { FakeBlur } from "@/components/custom";
+} from '@/src/store/medicineDosageResultStore';
+import { RootState } from '@/src/store';
+import { MedicineDosageHistoryItem } from './MedicineDosageHistoryItem';
+import { NextMedicinesDto } from '@/core/nutrition_care';
+import { MedicineDosageResultModal } from './MedicineDosageResultModal';
+import { FadeInCardX } from '@/components/custom/motion';
+import { HStack } from '@/components/ui/hstack';
+import { useToast, useUI } from '@/src/context';
+import { Button, ButtonText } from '@/components/ui/button';
+import { useExportMedicineDosageResultToXlsx } from '@/src/hooks';
+import { FakeBlur } from '@/components/custom';
 
 export const MedicineDosageHistory = () => {
   const { colorMode } = useUI();
   const toast = useToast();
-  const savedResults = useSelector<
-    RootState,
-    MedicineDosageResultDataType[]
-  >(
+  const savedResults = useSelector<RootState, MedicineDosageResultDataType[]>(
     (state: RootState) => state.medicineDosageResultReducer.histories
   );
   const dispatch = useDispatch();
@@ -37,19 +34,19 @@ export const MedicineDosageHistory = () => {
     (results: MedicineDosageResultDataType[]) => {
       Alert.alert(
         "Suppression de l'historique",
-        "Cette action effacera définitivement tous les résultats enregistrés. Voulez-vous continuer ?",
+        'Cette action effacera définitivement tous les résultats enregistrés. Voulez-vous continuer ?',
         [
           {
-            text: "Oui",
+            text: 'Oui',
             onPress() {
               results.forEach(result => deleteResult(result.id));
             },
             isPreferred: true,
-            style: "default",
+            style: 'default',
           },
           {
-            text: "Non",
-            style: "destructive",
+            text: 'Non',
+            style: 'destructive',
             onPress: () => {
               return void 0;
             },
@@ -109,9 +106,7 @@ export const MedicineDosageHistory = () => {
       </ScrollView>
 
       <HStack className="absolute bottom-0 w-full overflow-hidden rounded-xl">
-        <FakeBlur
-          className="w-full flex-row gap-3 px-4 py-4"
-        >
+        <FakeBlur className="w-full flex-row gap-3 px-4 py-4">
           <Button
             className={`flex-grow rounded-xl border-red-500`}
             variant="outline"
@@ -129,9 +124,9 @@ export const MedicineDosageHistory = () => {
               const result = await exportHistoryToXlsx(savedResults);
               if (result === null)
                 toast.show(
-                  "Error",
+                  'Error',
                   "Erreur lors de l'exportation",
-                  "Veuillez vérifier si vous êtes connecté à internet et réessayez."
+                  'Veuillez vérifier si vous êtes connecté à internet et réessayez.'
                 );
             }}
           >

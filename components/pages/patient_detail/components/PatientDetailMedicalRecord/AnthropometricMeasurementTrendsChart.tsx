@@ -1,26 +1,26 @@
-import { Loading } from "@/components/custom";
-import { VStack } from "@/components/ui/vstack";
+import { Loading } from '@/components/custom';
+import { VStack } from '@/components/ui/vstack';
 import {
   AnthropometricPlottedPointData,
   PlottedPointData,
   useAnthropometricTrendsChartPointGenerator,
   useMedicalRecord,
-} from "@/src/hooks";
+} from '@/src/hooks';
 import {
   TemporalChartPoint,
   useTemporalChartDataGenerator,
-} from "@/src/hooks/utils";
-import { Poppins_500Medium } from "@expo-google-fonts/poppins";
-import { useFont } from "@shopify/react-native-skia";
+} from '@/src/hooks/utils';
+import { Poppins_500Medium } from '@expo-google-fonts/poppins';
+import { useFont } from '@shopify/react-native-skia';
 import {
   CartesianChart,
   Line,
   Scatter,
   useChartTransformState,
-} from "victory-native";
-import React, { useMemo } from "react";
-import { useUI } from "@/src/context";
-import colors from "tailwindcss/colors";
+} from 'victory-native';
+import React, { useMemo } from 'react';
+import { useUI } from '@/src/context';
+import colors from 'tailwindcss/colors';
 
 export interface AnthropometricMeasurementTrendsChartProps {
   range: { start: Date; end?: Date };
@@ -62,9 +62,9 @@ export const AnthropometricMeasurementTrendsChart: React.FC<
           data={data}
           plottedSeriesData={[
             {
-              label: "Weight",
+              label: 'Weight',
               color:
-                colorMode === "light" ? colors.blue["700"] : colors.blue["300"],
+                colorMode === 'light' ? colors.blue['700'] : colors.blue['300'],
               data: plottedData,
             },
           ]}
@@ -106,20 +106,20 @@ export const TemporalTrendsInterativeChart: React.FC<
     () => ({
       font,
       lineColor:
-        colorMode === "light"
-          ? `${colors.gray["300"]}BF`
-          : `${colors.gray["700"]}99`,
+        colorMode === 'light'
+          ? `${colors.gray['300']}BF`
+          : `${colors.gray['700']}99`,
       labelColor:
-        colorMode === "light"
-          ? `${colors.gray["600"]}`
-          : `${colors.gray["300"]}`,
+        colorMode === 'light'
+          ? `${colors.gray['600']}`
+          : `${colors.gray['300']}`,
       enableRescaling: true,
       formatXLabel(label: number) {
         const date = xToDate(label);
 
-        return date.toLocaleDateString("fr-FR", {
-          day: "2-digit",
-          month: "short",
+        return date.toLocaleDateString('fr-FR', {
+          day: '2-digit',
+          month: 'short',
           // dateStyle: 'short'
         });
       },
@@ -131,28 +131,28 @@ export const TemporalTrendsInterativeChart: React.FC<
     () => ({
       font,
       lineColor:
-        colorMode === "light"
-          ? `${colors.gray["300"]}BF`
-          : `${colors.gray["700"]}99`,
+        colorMode === 'light'
+          ? `${colors.gray['300']}BF`
+          : `${colors.gray['700']}99`,
       labelColor:
-        colorMode === "light"
-          ? `${colors.gray["600"]}`
-          : `${colors.gray["300"]}`,
+        colorMode === 'light'
+          ? `${colors.gray['600']}`
+          : `${colors.gray['300']}`,
       enableRescaling: true,
       labelRotate: 45,
       domain: [domain[0], domain[1] + 1] as [number, number],
       tickCount: domain[1] - domain[0],
-      formatYLabel: (label: number) => label.toString() + "kg",
+      formatYLabel: (label: number) => label.toString() + 'kg',
     }),
     [colorMode, font, domain]
   );
   return (
     <CartesianChart
       data={data}
-      xKey={"x"}
+      xKey={'x'}
       xAxis={xAxisConfig}
       yAxis={[yAxisConfig]}
-      yKeys={["y"]}
+      yKeys={['y']}
       domainPadding={{ right: 10 }}
       padding={{
         left: 10,

@@ -1,10 +1,10 @@
-import { Unit } from "@core/units";
+import { Unit } from '@core/units';
 import {
   formatError,
   InfraMapToDomainError,
   InfrastructureMapper,
-} from "@shared";
-import { UnitPersistenceDto } from "../dtos";
+} from '@shared';
+import { UnitPersistenceDto } from '../dtos';
 
 export class UnitInfraMapper
   implements InfrastructureMapper<Unit, UnitPersistenceDto>

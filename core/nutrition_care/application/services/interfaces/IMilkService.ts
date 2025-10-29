@@ -1,10 +1,10 @@
-import { AggregateID, AppServiceResponse, Message } from "@shared";
+import { AggregateID, AppServiceResponse, Message } from '@shared';
 import {
   CreateMilkRequest,
   GetMilkRequest,
   SuggestMilkRequest,
-} from "../../useCases";
-import { MilkDto, MilkSuggestionResultDto } from "../../dtos";
+} from '../../useCases';
+import { MilkDto, MilkSuggestionResultDto } from '../../dtos';
 
 export interface IMilkAppService {
   create(

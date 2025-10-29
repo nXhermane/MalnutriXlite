@@ -1,7 +1,7 @@
-import { Text } from "@/components/ui/text";
-import { VStack } from "@/components/ui/vstack";
-import React from "react";
-import { InitPatientRootSecure } from "./InitPatient";
+import { Text } from '@/components/ui/text';
+import { VStack } from '@/components/ui/vstack';
+import React from 'react';
+import { InitPatientRootSecure } from './InitPatient';
 
 export interface PatientDetailTreatmentProps {}
 

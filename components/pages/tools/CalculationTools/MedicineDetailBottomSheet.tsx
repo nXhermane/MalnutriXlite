@@ -1,10 +1,10 @@
-import { usePediatricApp } from "@/adapter";
+import { usePediatricApp } from '@/adapter';
 import {
   DynamicFormGenerator,
   FormHandler,
   Loading,
-} from "@/components/custom";
-import { FadeInCardY } from "@/components/custom/motion";
+} from '@/components/custom';
+import { FadeInCardY } from '@/components/custom/motion';
 import {
   Actionsheet,
   ActionsheetBackdrop,
@@ -12,22 +12,22 @@ import {
   ActionsheetDragIndicator,
   ActionsheetDragIndicatorWrapper,
   ActionsheetScrollView,
-} from "@/components/ui/actionsheet";
-import { Button, ButtonIcon, ButtonText } from "@/components/ui/button";
-import { Heading } from "@/components/ui/heading";
-import { HStack } from "@/components/ui/hstack";
-import { VStack } from "@/components/ui/vstack";
-import { AnthroSystemCodes } from "@/core/constants";
-import { MedicineDosageResultDto, MedicineDto } from "@/core/nutrition_care";
+} from '@/components/ui/actionsheet';
+import { Button, ButtonIcon, ButtonText } from '@/components/ui/button';
+import { Heading } from '@/components/ui/heading';
+import { HStack } from '@/components/ui/hstack';
+import { VStack } from '@/components/ui/vstack';
+import { AnthroSystemCodes } from '@/core/constants';
+import { MedicineDosageResultDto, MedicineDto } from '@/core/nutrition_care';
 import {
   MedicineDosageFormSchema,
   MedicineDosageFormZodSchema,
-} from "@/src/constants/ui";
-import { useToast, useUI } from "@/src/context";
-import { Calculator } from "lucide-react-native";
-import React, { useRef, useState } from "react";
-import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
-import { MedicineDosageResult } from "./MedicineDosageResult";
+} from '@/src/constants/ui';
+import { useToast, useUI } from '@/src/context';
+import { Calculator } from 'lucide-react-native';
+import React, { useRef, useState } from 'react';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
+import { MedicineDosageResult } from './MedicineDosageResult';
 
 export interface MedicineDetailBottomSheetProps {
   isOpen?: boolean;
@@ -56,12 +56,12 @@ export const MedicineDetailBottomSheet: React.FC<
         medicineId: medicineDto.id,
         patientWeightInKg: data[AnthroSystemCodes.WEIGHT],
       });
-      if ("data" in result) {
+      if ('data' in result) {
         setMedicineDosageResult(result.data);
       } else {
         const error = JSON.parse(result.content);
         console.error(error);
-        toast.show("Error", "Erreur technique", "Veillez reessayer");
+        toast.show('Error', 'Erreur technique', 'Veillez reessayer');
       }
     }
     setOnComputing(false);
@@ -70,15 +70,15 @@ export const MedicineDetailBottomSheet: React.FC<
     <React.Fragment>
       <Actionsheet isOpen={isOpen} onClose={onClose && onClose}>
         <ActionsheetBackdrop />
-        <ActionsheetContent className={"border-0 bg-background-primary px-0"}>
+        <ActionsheetContent className={'border-0 bg-background-primary px-0'}>
           <ActionsheetDragIndicatorWrapper>
-            <ActionsheetDragIndicator className={"h-v-1 w-5 rounded-sm"} />
+            <ActionsheetDragIndicator className={'h-v-1 w-5 rounded-sm'} />
           </ActionsheetDragIndicatorWrapper>
           <ActionsheetScrollView
             className="max-h-[85vh]"
             showsVerticalScrollIndicator={false}
           >
-            <VStack className={"w-full"}>
+            <VStack className={'w-full'}>
               <HStack className="items-center px-2 py-4">
                 <Heading className="w-full text-center font-h4 text-lg font-medium text-typography-primary">
                   {medicineDto.name}
@@ -99,7 +99,7 @@ export const MedicineDetailBottomSheet: React.FC<
                 >
                   <ButtonIcon as={Calculator} className="text-white" />
                   <ButtonText className="font-h4 font-medium text-white">
-                    {"Calculer le dosage"}
+                    {'Calculer le dosage'}
                   </ButtonText>
                 </Button>
               </VStack>

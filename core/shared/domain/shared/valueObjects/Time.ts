@@ -1,5 +1,5 @@
-import { Guard, Result } from "../../../core";
-import { ValueObject } from "../../common";
+import { Guard, Result } from '../../../core';
+import { ValueObject } from '../../common';
 import {
   ArgumentInvalidException,
   ArgumentNotProvidedException,
@@ -7,14 +7,14 @@ import {
   ExceptionBase,
   handleError,
   InvalidArgumentFormatError,
-} from "./../../../exceptions";
+} from './../../../exceptions';
 export class Time extends ValueObject<string> {
   constructor(time?: string) {
     if (Guard.isEmpty(time).succeeded) {
       // Pas de paramètre ou vide → heure actuelle format HH:mm
       const now = new Date();
-      const hh = String(now.getHours()).padStart(2, "0");
-      const mm = String(now.getMinutes()).padStart(2, "0");
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
       super({ _value: `${hh}:${mm}` });
     } else {
       super({ _value: time as string });
@@ -35,23 +35,23 @@ export class Time extends ValueObject<string> {
       );
     }
 
-    const [hours, minutes] = props._value.split(":").map(Number);
+    const [hours, minutes] = props._value.split(':').map(Number);
 
     if (isNaN(hours) || isNaN(minutes)) {
       throw new ArgumentInvalidException(
-        "Heure invalide. Assurez-vous que les heures et les minutes sont des nombres valides."
+        'Heure invalide. Assurez-vous que les heures et les minutes sont des nombres valides.'
       );
     }
 
     if (hours < 0 || hours > 23) {
       throw new ArgumentOutOfRangeException(
-        "Heures invalides. Utilisez des valeurs entre 0 et 23."
+        'Heures invalides. Utilisez des valeurs entre 0 et 23.'
       );
     }
 
     if (minutes < 0 || minutes > 59) {
       throw new ArgumentOutOfRangeException(
-        "Minutes invalides. Utilisez des valeurs entre 0 et 59."
+        'Minutes invalides. Utilisez des valeurs entre 0 et 59.'
       );
     }
   }
@@ -85,8 +85,8 @@ export class Time extends ValueObject<string> {
   }
 
   private formatTime(date: Date): string {
-    const hours = String(date.getHours()).padStart(2, "0");
-    const minutes = String(date.getMinutes()).padStart(2, "0");
+    const hours = String(date.getHours()).padStart(2, '0');
+    const minutes = String(date.getMinutes()).padStart(2, '0');
     return `${hours}:${minutes}`;
   }
 

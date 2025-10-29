@@ -1,3 +1,3 @@
-export * from "./usePatientNutritionalDiagnostic";
-export * from "./useDeletePatients";
-export * from "./usePatientStatus"
+export * from './usePatientNutritionalDiagnostic';
+export * from './useDeletePatients';
+export * from './usePatientStatus';

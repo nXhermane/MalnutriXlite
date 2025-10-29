@@ -1,4 +1,4 @@
-import { GluestackUIProvider } from "@/components/ui/gluestack-ui-provider";
+import { GluestackUIProvider } from '@/components/ui/gluestack-ui-provider';
 import React, {
   createContext,
   ReactNode,
@@ -6,18 +6,18 @@ import React, {
   useMemo,
   useState,
   useEffect,
-} from "react";
-import { StatusBar } from "expo-status-bar";
-import { Appearance, View } from "react-native";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import variables from "@/scaling";
-import { vars } from "nativewind";
-import { GestureHandlerRootView } from "react-native-gesture-handler";
-import { BottomSheetModalProvider } from "@gorhom/bottom-sheet";
+} from 'react';
+import { StatusBar } from 'expo-status-bar';
+import { Appearance, View } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import variables from '@/scaling';
+import { vars } from 'nativewind';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
 
 export interface UIContextType {
-  colorMode: "dark" | "light";
-  handleColorMode: (value?: "dark" | "light") => void;
+  colorMode: 'dark' | 'light';
+  handleColorMode: (value?: 'dark' | 'light') => void;
   isSystemTheme: boolean; // Pour savoir si on utilise encore le thème système
   resetToSystemTheme: () => void; // Pour revenir au thème système
 }
@@ -28,7 +28,7 @@ export interface UIContextProviderProps {
   children: ReactNode;
 }
 
-const THEME_STORAGE_KEY = "@theme_preference";
+const THEME_STORAGE_KEY = '@theme_preference';
 
 export const UIProvider: React.FC<UIContextProviderProps> = ({ children }) => {
   // État pour savoir si l'utilisateur a déjà changé manuellement le thème
@@ -36,12 +36,12 @@ export const UIProvider: React.FC<UIContextProviderProps> = ({ children }) => {
   const [isInitialized, setIsInitialized] = useState(false);
 
   // Fonction pour obtenir le thème système actuel
-  const getSystemTheme = (): "dark" | "light" => {
-    return Appearance.getColorScheme() === "dark" ? "dark" : "light";
+  const getSystemTheme = (): 'dark' | 'light' => {
+    return Appearance.getColorScheme() === 'dark' ? 'dark' : 'light';
   };
 
   // État initial basé sur le thème système
-  const [colorMode, setColorMode] = useState<"dark" | "light">(getSystemTheme);
+  const [colorMode, setColorMode] = useState<'dark' | 'light'>(getSystemTheme);
 
   // Initialiser le thème au démarrage
   useEffect(() => {
@@ -53,17 +53,17 @@ export const UIProvider: React.FC<UIContextProviderProps> = ({ children }) => {
           // Aucune préférence sauvegardée, on utilise le thème système
           setColorMode(getSystemTheme());
           setIsSystemTheme(true);
-        } else if (savedTheme === "system") {
+        } else if (savedTheme === 'system') {
           // L'utilisateur a choisi de suivre le système
           setColorMode(getSystemTheme());
           setIsSystemTheme(true);
         } else {
           // L'utilisateur a une préférence manuelle
-          setColorMode(savedTheme as "dark" | "light");
+          setColorMode(savedTheme as 'dark' | 'light');
           setIsSystemTheme(false);
         }
       } catch (error) {
-        console.error("Error loading theme preference:", error);
+        console.error('Error loading theme preference:', error);
         setColorMode(getSystemTheme());
         setIsSystemTheme(true);
       }
@@ -78,7 +78,7 @@ export const UIProvider: React.FC<UIContextProviderProps> = ({ children }) => {
     const subscription = Appearance.addChangeListener(({ colorScheme }) => {
       // Ne changer que si on suit encore le système
       if (isSystemTheme) {
-        const systemTheme = colorScheme === "dark" ? "dark" : "light";
+        const systemTheme = colorScheme === 'dark' ? 'dark' : 'light';
         setColorMode(systemTheme);
       }
     });
@@ -88,18 +88,18 @@ export const UIProvider: React.FC<UIContextProviderProps> = ({ children }) => {
 
   const generatedVars = useMemo(() => vars(variables), [variables]);
 
-  const handleColorMode = async (value?: "dark" | "light") => {
+  const handleColorMode = async (value?: 'dark' | 'light') => {
     // Dès que l'utilisateur change manuellement le thème, on arrête de suivre le système
     setIsSystemTheme(false);
 
-    const newTheme = value || (colorMode === "light" ? "dark" : "light");
+    const newTheme = value || (colorMode === 'light' ? 'dark' : 'light');
     setColorMode(newTheme);
 
     // Sauvegarder la préférence
     try {
       await AsyncStorage.setItem(THEME_STORAGE_KEY, newTheme);
     } catch (error) {
-      console.error("Error saving theme preference:", error);
+      console.error('Error saving theme preference:', error);
     }
   };
 
@@ -109,9 +109,9 @@ export const UIProvider: React.FC<UIContextProviderProps> = ({ children }) => {
 
     // Sauvegarder que l'utilisateur veut suivre le système
     try {
-      await AsyncStorage.setItem(THEME_STORAGE_KEY, "system");
+      await AsyncStorage.setItem(THEME_STORAGE_KEY, 'system');
     } catch (error) {
-      console.error("Error saving theme preference:", error);
+      console.error('Error saving theme preference:', error);
     }
   };
 
@@ -138,8 +138,8 @@ export const UIProvider: React.FC<UIContextProviderProps> = ({ children }) => {
           style={[
             {
               flex: 1,
-              height: "100%",
-              width: "100%",
+              height: '100%',
+              width: '100%',
             },
             generatedVars,
           ]}
@@ -158,7 +158,7 @@ export const UIProvider: React.FC<UIContextProviderProps> = ({ children }) => {
 export function useUI() {
   const context = useContext(UIContext);
   if (!context) {
-    throw new Error("useUI must be used within UIProvider");
+    throw new Error('useUI must be used within UIProvider');
   }
   return context;
 }

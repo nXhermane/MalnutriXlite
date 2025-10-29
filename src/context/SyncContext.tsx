@@ -1,5 +1,17 @@
-import React, { createContext, useContext, useEffect, useState, ReactNode } from 'react';
-import { SyncOrchestrator, SyncService, ActionQueue, QueueStorageSQLite, ConflictResolver } from '../../adapter/shared/sync';
+import React, {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  ReactNode,
+} from 'react';
+import {
+  SyncOrchestrator,
+  SyncService,
+  ActionQueue,
+  QueueStorageSQLite,
+  ConflictResolver,
+} from '../../adapter/shared/sync';
 import { useDatabase } from './DatabaseContext';
 import { useSyncPorts } from '../../adapter/react/context';
 import {
@@ -48,29 +60,74 @@ import {
   ReminderSyncPortLocal,
   ReminderSyncPortCloud,
 } from '../../adapter/reminders/infra/sync';
-import * as MedicalNextSync from "@/adapter/medical_record/next/infra/sync";
+import * as MedicalNextSync from '@/adapter/medical_record/next/infra/sync';
 
 // Type pour les ports de synchronisation
 export interface SyncPortsType {
   patient: { local: PatientSyncPortLocal; cloud: PatientSyncPortCloud };
-    medical_record: { local: MedicalRecordSyncPortLocal; cloud: MedicalRecordSyncPortCloud };
-    next_medical_record: { local: MedicalNextSync.MedicalRecordSyncPortLocal; cloud: MedicalNextSync.MedicalRecordSyncPortCloud };
-    nutritional_diagnostic: { local: NutritionalDiagnosticSyncPortLocal; cloud: NutritionalDiagnosticSyncPortCloud };
-    next_nutritional_diagnostic: {local: NextNutritionalDiagnosticSyncPortLocal,cloud: NextNutritionalDiagnosticSyncPortCloud};
-    patient_diagnostic_data: { local: PatientDiagnosticDataSyncPortLocal; cloud: PatientDiagnosticDataSyncPortCloud };
-    nutritional_assessment_result: { local: NutritionalAssessmentResultSyncPortLocal; cloud: NutritionalAssessmentResultSyncPortCloud };
-    patient_care_session: { local: PatientCareSessionCoreSyncPortLocal; cloud: PatientCareSessionCoreSyncPortCloud };
-    patient_current_state: { local: PatientCurrentStateSyncPortLocal; cloud: PatientCurrentStateSyncPortCloud };
-    daily_care_journal: { local: DailyCareJournalSyncPortLocal; cloud: DailyCareJournalSyncPortCloud };
-    daily_monitoring_task: { local: DailyMonitoringTaskSyncPortLocal; cloud: DailyMonitoringTaskSyncPortCloud };
-    patient_care_session_next: { local: PatientCareSessionNextSyncPortLocal; cloud: PatientCareSessionNextSyncPortCloud };
-    daily_care_record: { local: DailyCareRecordSyncPortLocal; cloud: DailyCareRecordSyncPortCloud };
-    daily_care_action: { local: DailyCareActionSyncPortLocal; cloud: DailyCareActionSyncPortCloud };
-    on_going_treatment: { local: OnGoingTreatmentSyncPortLocal; cloud: OnGoingTreatmentSyncPortCloud };
-    care_phase: { local: CarePhaseSyncPortLocal; cloud: CarePhaseSyncPortCloud };
-    message: { local: MessageSyncPortLocal; cloud: MessageSyncPortCloud };
-    monitoring_parameter: { local: MonitoringParameterSyncPortLocal; cloud: MonitoringParameterSyncPortCloud };
-    reminder: { local: ReminderSyncPortLocal; cloud: ReminderSyncPortCloud };
+  medical_record: {
+    local: MedicalRecordSyncPortLocal;
+    cloud: MedicalRecordSyncPortCloud;
+  };
+  next_medical_record: {
+    local: MedicalNextSync.MedicalRecordSyncPortLocal;
+    cloud: MedicalNextSync.MedicalRecordSyncPortCloud;
+  };
+  nutritional_diagnostic: {
+    local: NutritionalDiagnosticSyncPortLocal;
+    cloud: NutritionalDiagnosticSyncPortCloud;
+  };
+  next_nutritional_diagnostic: {
+    local: NextNutritionalDiagnosticSyncPortLocal;
+    cloud: NextNutritionalDiagnosticSyncPortCloud;
+  };
+  patient_diagnostic_data: {
+    local: PatientDiagnosticDataSyncPortLocal;
+    cloud: PatientDiagnosticDataSyncPortCloud;
+  };
+  nutritional_assessment_result: {
+    local: NutritionalAssessmentResultSyncPortLocal;
+    cloud: NutritionalAssessmentResultSyncPortCloud;
+  };
+  patient_care_session: {
+    local: PatientCareSessionCoreSyncPortLocal;
+    cloud: PatientCareSessionCoreSyncPortCloud;
+  };
+  patient_current_state: {
+    local: PatientCurrentStateSyncPortLocal;
+    cloud: PatientCurrentStateSyncPortCloud;
+  };
+  daily_care_journal: {
+    local: DailyCareJournalSyncPortLocal;
+    cloud: DailyCareJournalSyncPortCloud;
+  };
+  daily_monitoring_task: {
+    local: DailyMonitoringTaskSyncPortLocal;
+    cloud: DailyMonitoringTaskSyncPortCloud;
+  };
+  patient_care_session_next: {
+    local: PatientCareSessionNextSyncPortLocal;
+    cloud: PatientCareSessionNextSyncPortCloud;
+  };
+  daily_care_record: {
+    local: DailyCareRecordSyncPortLocal;
+    cloud: DailyCareRecordSyncPortCloud;
+  };
+  daily_care_action: {
+    local: DailyCareActionSyncPortLocal;
+    cloud: DailyCareActionSyncPortCloud;
+  };
+  on_going_treatment: {
+    local: OnGoingTreatmentSyncPortLocal;
+    cloud: OnGoingTreatmentSyncPortCloud;
+  };
+  care_phase: { local: CarePhaseSyncPortLocal; cloud: CarePhaseSyncPortCloud };
+  message: { local: MessageSyncPortLocal; cloud: MessageSyncPortCloud };
+  monitoring_parameter: {
+    local: MonitoringParameterSyncPortLocal;
+    cloud: MonitoringParameterSyncPortCloud;
+  };
+  reminder: { local: ReminderSyncPortLocal; cloud: ReminderSyncPortCloud };
 }
 
 export interface SyncContextType {
@@ -90,7 +147,9 @@ export interface SyncProviderProps {
 export const SyncProvider: React.FC<SyncProviderProps> = ({ children }) => {
   const { db, dbOpened } = useDatabase();
   const syncPorts = useSyncPorts();
-  const [orchestrator, setOrchestrator] = useState<SyncOrchestrator | null>(null);
+  const [orchestrator, setOrchestrator] = useState<SyncOrchestrator | null>(
+    null
+  );
   const [isInitialized, setIsInitialized] = useState(false);
 
   useEffect(() => {
@@ -135,31 +194,99 @@ function registerAllSyncPorts(
   syncPorts: SyncPortsType
 ) {
   // Patient
-  syncService.registerSyncPorts('patient', syncPorts.patient.local, syncPorts.patient.cloud);
+  syncService.registerSyncPorts(
+    'patient',
+    syncPorts.patient.local,
+    syncPorts.patient.cloud
+  );
 
   // Medical Record
-  syncService.registerSyncPorts('medical_record', syncPorts.medical_record.local, syncPorts.medical_record.cloud);
+  syncService.registerSyncPorts(
+    'medical_record',
+    syncPorts.medical_record.local,
+    syncPorts.medical_record.cloud
+  );
 
   // Evaluation entities
-  syncService.registerSyncPorts('nutritional_diagnostic', syncPorts.nutritional_diagnostic.local, syncPorts.nutritional_diagnostic.cloud);
-  syncService.registerSyncPorts('patient_diagnostic_data', syncPorts.patient_diagnostic_data.local, syncPorts.patient_diagnostic_data.cloud);
-  syncService.registerSyncPorts('nutritional_assessment_result', syncPorts.nutritional_assessment_result.local, syncPorts.nutritional_assessment_result.cloud);
+  syncService.registerSyncPorts(
+    'nutritional_diagnostic',
+    syncPorts.nutritional_diagnostic.local,
+    syncPorts.nutritional_diagnostic.cloud
+  );
+  syncService.registerSyncPorts(
+    'patient_diagnostic_data',
+    syncPorts.patient_diagnostic_data.local,
+    syncPorts.patient_diagnostic_data.cloud
+  );
+  syncService.registerSyncPorts(
+    'nutritional_assessment_result',
+    syncPorts.nutritional_assessment_result.local,
+    syncPorts.nutritional_assessment_result.cloud
+  );
 
   // Nutrition Care entities
-  syncService.registerSyncPorts('patient_care_session', syncPorts.patient_care_session.local, syncPorts.patient_care_session.cloud);
-  syncService.registerSyncPorts('patient_current_state', syncPorts.patient_current_state.local, syncPorts.patient_current_state.cloud);
-  syncService.registerSyncPorts('daily_care_journal', syncPorts.daily_care_journal.local, syncPorts.daily_care_journal.cloud);
-  syncService.registerSyncPorts('daily_monitoring_task', syncPorts.daily_monitoring_task.local, syncPorts.daily_monitoring_task.cloud);
-  syncService.registerSyncPorts('patient_care_session_next', syncPorts.patient_care_session_next.local, syncPorts.patient_care_session_next.cloud);
-  syncService.registerSyncPorts('daily_care_record', syncPorts.daily_care_record.local, syncPorts.daily_care_record.cloud);
-  syncService.registerSyncPorts('daily_care_action', syncPorts.daily_care_action.local, syncPorts.daily_care_action.cloud);
-  syncService.registerSyncPorts('on_going_treatment', syncPorts.on_going_treatment.local, syncPorts.on_going_treatment.cloud);
-  syncService.registerSyncPorts('care_phase', syncPorts.care_phase.local, syncPorts.care_phase.cloud);
-  syncService.registerSyncPorts('message', syncPorts.message.local, syncPorts.message.cloud);
-  syncService.registerSyncPorts('monitoring_parameter', syncPorts.monitoring_parameter.local, syncPorts.monitoring_parameter.cloud);
+  syncService.registerSyncPorts(
+    'patient_care_session',
+    syncPorts.patient_care_session.local,
+    syncPorts.patient_care_session.cloud
+  );
+  syncService.registerSyncPorts(
+    'patient_current_state',
+    syncPorts.patient_current_state.local,
+    syncPorts.patient_current_state.cloud
+  );
+  syncService.registerSyncPorts(
+    'daily_care_journal',
+    syncPorts.daily_care_journal.local,
+    syncPorts.daily_care_journal.cloud
+  );
+  syncService.registerSyncPorts(
+    'daily_monitoring_task',
+    syncPorts.daily_monitoring_task.local,
+    syncPorts.daily_monitoring_task.cloud
+  );
+  syncService.registerSyncPorts(
+    'patient_care_session_next',
+    syncPorts.patient_care_session_next.local,
+    syncPorts.patient_care_session_next.cloud
+  );
+  syncService.registerSyncPorts(
+    'daily_care_record',
+    syncPorts.daily_care_record.local,
+    syncPorts.daily_care_record.cloud
+  );
+  syncService.registerSyncPorts(
+    'daily_care_action',
+    syncPorts.daily_care_action.local,
+    syncPorts.daily_care_action.cloud
+  );
+  syncService.registerSyncPorts(
+    'on_going_treatment',
+    syncPorts.on_going_treatment.local,
+    syncPorts.on_going_treatment.cloud
+  );
+  syncService.registerSyncPorts(
+    'care_phase',
+    syncPorts.care_phase.local,
+    syncPorts.care_phase.cloud
+  );
+  syncService.registerSyncPorts(
+    'message',
+    syncPorts.message.local,
+    syncPorts.message.cloud
+  );
+  syncService.registerSyncPorts(
+    'monitoring_parameter',
+    syncPorts.monitoring_parameter.local,
+    syncPorts.monitoring_parameter.cloud
+  );
 
   // Reminders
-  syncService.registerSyncPorts('reminder', syncPorts.reminder.local, syncPorts.reminder.cloud);
+  syncService.registerSyncPorts(
+    'reminder',
+    syncPorts.reminder.local,
+    syncPorts.reminder.cloud
+  );
 }
 
 export const useSyncContext = () => {

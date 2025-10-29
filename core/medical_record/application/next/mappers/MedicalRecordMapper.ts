@@ -1,8 +1,10 @@
-import { ApplicationMapper } from "@shared";
-import { MedicalRecord } from "../../../domain/next/models/aggregates";
-import { MedicalRecordDto } from "../dtos/MedicalRecordDto";
+import { ApplicationMapper } from '@shared';
+import { MedicalRecord } from '../../../domain/next/models/aggregates';
+import { MedicalRecordDto } from '../dtos/MedicalRecordDto';
 
-export class MedicalRecordMapper implements ApplicationMapper<MedicalRecord, MedicalRecordDto> {
+export class MedicalRecordMapper
+  implements ApplicationMapper<MedicalRecord, MedicalRecordDto>
+{
   toResponse(entity: MedicalRecord): MedicalRecordDto {
     return {
       id: entity.id,

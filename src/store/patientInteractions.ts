@@ -1,6 +1,6 @@
-import { AggregateID } from "@/core/shared";
-import { createSlice, PayloadAction } from "@reduxjs/toolkit";
-import { PATIENT_STATE } from "../constants/ui";
+import { AggregateID } from '@/core/shared';
+import { createSlice, PayloadAction } from '@reduxjs/toolkit';
+import { PATIENT_STATE } from '../constants/ui';
 export type Interaction = {
   patientId: AggregateID;
   date: string;
@@ -14,7 +14,7 @@ const initialState: PatientInteractionsState = {
   interactions: [],
 };
 export const patientInteractionsSlice = createSlice({
-  name: "patientInteractions",
+  name: 'patientInteractions',
   initialState,
   reducers: {
     recordInteraction(state, action: PayloadAction<Interaction>) {

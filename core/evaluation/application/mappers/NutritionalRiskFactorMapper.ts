@@ -1,6 +1,6 @@
-import { NutritionalRiskFactor } from "../../domain";
-import { ApplicationMapper } from "@shared";
-import { NutritionalRiskFactorDto } from "../dtos";
+import { NutritionalRiskFactor } from '../../domain';
+import { ApplicationMapper } from '@shared';
+import { NutritionalRiskFactorDto } from '../dtos';
 
 export class NutritionalRiskFactorMapper
   implements ApplicationMapper<NutritionalRiskFactor, NutritionalRiskFactorDto>

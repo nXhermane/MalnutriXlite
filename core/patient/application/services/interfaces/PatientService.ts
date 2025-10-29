@@ -1,11 +1,11 @@
-import { AggregateID, AppServiceResponse, Message } from "@shared";
+import { AggregateID, AppServiceResponse, Message } from '@shared';
 import {
   CreatePatientRequest,
   DeletePatientRequest,
   GetPatientRequest,
   UpdatePatientRequest,
-} from "../../useCases";
-import { PatientDto } from "../../dtos";
+} from '../../useCases';
+import { PatientDto } from '../../dtos';
 
 export interface IPatientService {
   create(

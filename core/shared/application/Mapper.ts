@@ -1,4 +1,4 @@
-import { Entity, EntityPropsBaseType, ValueObject } from "../domain";
+import { Entity, EntityPropsBaseType, ValueObject } from '../domain';
 
 export interface ApplicationMapper<
   DomainEntity extends Entity<EntityPropsBaseType> | ValueObject<any>,

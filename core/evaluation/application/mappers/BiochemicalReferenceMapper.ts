@@ -1,6 +1,6 @@
-import { ApplicationMapper } from "@shared";
-import { BiochemicalReference } from "../../domain";
-import { BiochemicalReferenceDto } from "../dtos";
+import { ApplicationMapper } from '@shared';
+import { BiochemicalReference } from '../../domain';
+import { BiochemicalReferenceDto } from '../dtos';
 
 export class BiochemicalReferenceMapper
   implements ApplicationMapper<BiochemicalReference, BiochemicalReferenceDto>

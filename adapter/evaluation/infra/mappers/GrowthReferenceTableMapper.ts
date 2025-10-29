@@ -1,13 +1,13 @@
 import {
   CreateGrowthReferenceTableProps,
   GrowthReferenceTable,
-} from "@/core/evaluation";
+} from '@/core/evaluation';
 import {
   formatError,
   InfraMapToDomainError,
   InfrastructureMapper,
-} from "@shared";
-import { GrowthReferenceTablePersistenceDto } from "../dtos";
+} from '@shared';
+import { GrowthReferenceTablePersistenceDto } from '../dtos';
 
 export class GrowthReferenceTableInfraMapper
   implements

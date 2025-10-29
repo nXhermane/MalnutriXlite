@@ -1,5 +1,5 @@
-import { Result } from "../core";
-import { ExceptionBase } from "./exception.base";
+import { Result } from '../core';
+import { ExceptionBase } from './exception.base';
 
 export function handleError(error: unknown): Result<ExceptionBase | any> {
   if (error instanceof ExceptionBase) {
@@ -11,7 +11,7 @@ export function handleError(error: unknown): Result<ExceptionBase | any> {
 }
 export function formatError(
   res: Result<any>,
-  parentConstructor: string = "Unknown"
+  parentConstructor: string = 'Unknown'
 ): string {
   return `[Error on ${parentConstructor}]: ${res.err}`;
 }

@@ -1,20 +1,15 @@
-import {
-  handleError,
-  left,
-  Result,
-  right,
-  UseCase,
-  FullName,
-} from "@shared";
-import { Specialty, Language, ThemePreference } from "../../../../domain";
-import { UpdateUserRequest } from "./Request";
-import { UpdateUserResponse } from "./Response";
-import { UpdateUserDto } from "../../../dtos";
-import { User, UserProfile, UserPreferences } from "../../../../domain";
-import { IUserRepository } from "../../../../domain";
-import { UserMapper } from "../../../mappers";
+import { handleError, left, Result, right, UseCase, FullName } from '@shared';
+import { Specialty, Language, ThemePreference } from '../../../../domain';
+import { UpdateUserRequest } from './Request';
+import { UpdateUserResponse } from './Response';
+import { UpdateUserDto } from '../../../dtos';
+import { User, UserProfile, UserPreferences } from '../../../../domain';
+import { IUserRepository } from '../../../../domain';
+import { UserMapper } from '../../../mappers';
 
-export class UpdateUserUseCase implements UseCase<UpdateUserRequest, UpdateUserResponse> {
+export class UpdateUserUseCase
+  implements UseCase<UpdateUserRequest, UpdateUserResponse>
+{
   constructor(
     private readonly userRepository: IUserRepository,
     private readonly userMapper: UserMapper
@@ -32,7 +27,7 @@ export class UpdateUserUseCase implements UseCase<UpdateUserRequest, UpdateUserR
       if (data.name) {
         const nameResult = FullName.create(data.name);
         if (nameResult.isFailure) {
-          return left(new Error("Invalid name format"));
+          return left(new Error('Invalid name format'));
         }
         user.updateName(nameResult.val);
       }
@@ -63,7 +58,10 @@ export class UpdateUserUseCase implements UseCase<UpdateUserRequest, UpdateUserR
     }
   }
 
-  private async updateUserProfile(user: User, profileData: NonNullable<UpdateUserDto['profile']>) {
+  private async updateUserProfile(
+    user: User,
+    profileData: NonNullable<UpdateUserDto['profile']>
+  ) {
     let profile = user.getProfile();
 
     if (!profile) {
@@ -77,7 +75,7 @@ export class UpdateUserUseCase implements UseCase<UpdateUserRequest, UpdateUserR
           certifications: [],
           bio: undefined,
           yearsOfExperience: undefined,
-        }
+        },
       });
     }
 
@@ -122,7 +120,10 @@ export class UpdateUserUseCase implements UseCase<UpdateUserRequest, UpdateUserR
     user.updateProfile(profile);
   }
 
-  private async updateUserPreferences(user: User, prefsData: NonNullable<UpdateUserDto['preferences']>) {
+  private async updateUserPreferences(
+    user: User,
+    prefsData: NonNullable<UpdateUserDto['preferences']>
+  ) {
     const preferences = user.getPreferences();
 
     // Mettre à jour la langue

@@ -1,3 +1,3 @@
-export * from "./PatientACL";
-export * from "./MedicalRecordACL";
-export * from "./NextMedicalRecordACL";
+export * from './PatientACL';
+export * from './MedicalRecordACL';
+export * from './NextMedicalRecordACL';

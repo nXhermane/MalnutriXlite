@@ -1,3 +1,3 @@
-import { CreateFormulaFieldReference } from "@/core/evaluation/domain";
+import { CreateFormulaFieldReference } from '@/core/evaluation/domain';
 
 export type CreateFormulaFieldReferenceRequest = CreateFormulaFieldReference;

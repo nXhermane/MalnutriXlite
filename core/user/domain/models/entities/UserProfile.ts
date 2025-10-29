@@ -1,5 +1,15 @@
-import { AggregateID, AggregateRoot, Entity, EntityPropsBaseType, Result, formatError, handleError, ArgumentOutOfRangeException, DuplicateValueError } from "@shared";
-import { Specialty } from "../value-objects";
+import {
+  AggregateID,
+  AggregateRoot,
+  Entity,
+  EntityPropsBaseType,
+  Result,
+  formatError,
+  handleError,
+  ArgumentOutOfRangeException,
+  DuplicateValueError,
+} from '@shared';
+import { Specialty } from '../value-objects';
 
 export interface IUserProfile extends EntityPropsBaseType {
   specialty: Specialty;
@@ -83,7 +93,9 @@ export class UserProfile extends Entity<IUserProfile> {
 
   updateYearsOfExperience(years: number): void {
     if (years < 0 || years > 100) {
-      throw new ArgumentOutOfRangeException("Les années d'expérience doivent être entre 0 et 100");
+      throw new ArgumentOutOfRangeException(
+        "Les années d'expérience doivent être entre 0 et 100"
+      );
     }
     this.props.yearsOfExperience = years;
     this.validate();
@@ -94,41 +106,58 @@ export class UserProfile extends Entity<IUserProfile> {
 
     // Validation du nombre maximum de certifications
     if (this.props.certifications.length > 10) {
-      throw new ArgumentOutOfRangeException("Maximum 10 certifications autorisées");
+      throw new ArgumentOutOfRangeException(
+        'Maximum 10 certifications autorisées'
+      );
     }
 
     // Validation des doublons dans les certifications
-    if (new Set(this.props.certifications).size !== this.props.certifications.length) {
-      throw new DuplicateValueError("Certifications cannot contain duplicates");
+    if (
+      new Set(this.props.certifications).size !==
+      this.props.certifications.length
+    ) {
+      throw new DuplicateValueError('Certifications cannot contain duplicates');
     }
 
     // Validation des certifications
     if (this.props.certifications.some(cert => cert.length > 100)) {
-      throw new ArgumentOutOfRangeException("Chaque certification ne peut pas dépasser 100 caractères");
+      throw new ArgumentOutOfRangeException(
+        'Chaque certification ne peut pas dépasser 100 caractères'
+      );
     }
 
     // Validation du bio
     if (this.props.bio && this.props.bio.length > 500) {
-      throw new ArgumentOutOfRangeException("La bio ne peut pas dépasser 500 caractères");
+      throw new ArgumentOutOfRangeException(
+        'La bio ne peut pas dépasser 500 caractères'
+      );
     }
 
     // Validation de l'institution
     if (this.props.institution && this.props.institution.length > 100) {
-      throw new ArgumentOutOfRangeException("Le nom de l'institution ne peut pas dépasser 100 caractères");
+      throw new ArgumentOutOfRangeException(
+        "Le nom de l'institution ne peut pas dépasser 100 caractères"
+      );
     }
 
     // Validation du numéro de license
     if (this.props.licenseNumber && this.props.licenseNumber.length > 50) {
-      throw new ArgumentOutOfRangeException("Le numéro de license ne peut pas dépasser 50 caractères");
+      throw new ArgumentOutOfRangeException(
+        'Le numéro de license ne peut pas dépasser 50 caractères'
+      );
     }
 
     this._isValid = true;
   }
 
-  static create(createProps: CreateUserProfileProps, id: string): Result<UserProfile> {
+  static create(
+    createProps: CreateUserProfileProps,
+    id: string
+  ): Result<UserProfile> {
     try {
       const specialtyRes = Specialty.create(createProps.specialty);
-      if (specialtyRes.isFailure) return Result.fail(formatError(specialtyRes,UserProfile.name));
+      if (specialtyRes.isFailure)
+        return Result.fail(formatError(specialtyRes, UserProfile.name));
 
       const profile = new UserProfile({
         id,
@@ -149,9 +178,12 @@ export class UserProfile extends Entity<IUserProfile> {
   }
 
   static createEmpty(id: AggregateID): UserProfile {
-    return new UserProfile({id,props:{
-      specialty: Specialty.createFromType("Autre"),
-      certifications: [],
-    }});
+    return new UserProfile({
+      id,
+      props: {
+        specialty: Specialty.createFromType('Autre'),
+        certifications: [],
+      },
+    });
   }
 }

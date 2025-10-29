@@ -1,6 +1,5 @@
-import { AggregateID, DomainEvent, DomainEventMessage } from "@shared";
-import { AnthropometricDataContext } from "../models";
-
+import { AggregateID, DomainEvent, DomainEventMessage } from '@shared';
+import { AnthropometricDataContext } from '../models';
 
 export interface LastAnthropometricDataChangedEventData {
   patientId: AggregateID;
@@ -12,5 +11,5 @@ export interface LastAnthropometricDataChangedEventData {
   };
 }
 
-@DomainEventMessage("Anthropometric measure added.", true)
+@DomainEventMessage('Anthropometric measure added.', true)
 export class LastAnthropometricDataChangedEvent extends DomainEvent<LastAnthropometricDataChangedEventData> {}

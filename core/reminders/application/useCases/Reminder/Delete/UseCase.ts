@@ -1,7 +1,7 @@
-import { handleError, left, Result, right, UseCase } from "@shared";
-import { DeleteReminderRequest } from "./Request";
-import { DeleteReminderResponse } from "./Response";
-import { ReminderRepository } from "./../../../../domain";
+import { handleError, left, Result, right, UseCase } from '@shared';
+import { DeleteReminderRequest } from './Request';
+import { DeleteReminderResponse } from './Response';
+import { ReminderRepository } from './../../../../domain';
 
 export class DeleteReminderUseCase
   implements UseCase<DeleteReminderRequest, DeleteReminderResponse>

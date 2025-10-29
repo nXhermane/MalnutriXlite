@@ -1,12 +1,12 @@
-import { FormHandler } from "@/components/custom/DynamicFormGenerator";
-import { useWizardStep } from "@/components/custom/Wizard";
-import { VStack } from "@/components/ui/vstack";
-import React, { useEffect, useRef } from "react";
-import { AnthropometricCalcualtorForm } from "./AnthropometicCalculatorForm";
+import { FormHandler } from '@/components/custom/DynamicFormGenerator';
+import { useWizardStep } from '@/components/custom/Wizard';
+import { VStack } from '@/components/ui/vstack';
+import React, { useEffect, useRef } from 'react';
+import { AnthropometricCalcualtorForm } from './AnthropometicCalculatorForm';
 import {
   AnthropometricCalculatorFormSchema,
   AnthropometricCalculatorFormZodSchema,
-} from "@/src/constants/ui";
+} from '@/src/constants/ui';
 
 export interface GlobalDiagnosticAnthropometricStepProps {}
 
@@ -37,7 +37,7 @@ export const GlobalDiagnosticAnthropometricStep: React.FC<
         });
       } else {
         e.preventDefault();
-        setError("Erreur de validation de donnée");
+        setError('Erreur de validation de donnée');
       }
     });
   }, [formRef]);

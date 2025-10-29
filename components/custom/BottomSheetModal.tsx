@@ -5,9 +5,7 @@ import {
 } from '@gorhom/bottom-sheet';
 import React, { memo, useRef } from 'react';
 import colors from 'tailwindcss/colors';
-import {
-  BottomSheetDragIndicator,
-} from '../ui/bottomsheet';
+import { BottomSheetDragIndicator } from '../ui/bottomsheet';
 import { VStack } from '../ui/vstack';
 import { SharedValue } from 'react-native-reanimated';
 
@@ -16,12 +14,18 @@ export interface BottomSheetModalProps {
   onClose?: () => void;
   children?: React.ReactNode | React.ReactNode[];
   snapPoints?: (string | number)[] | SharedValue<(string | number)[]>;
-  customComponentOnHandler?: React.JSX.Element
+  customComponentOnHandler?: React.JSX.Element;
 }
 
 export const BottomSheetModal: React.NamedExoticComponent<BottomSheetModalProps> =
   memo<BottomSheetModalProps>(
-    ({ onClose, isVisible, children, snapPoints ,customComponentOnHandler}) => {
+    ({
+      onClose,
+      isVisible,
+      children,
+      snapPoints,
+      customComponentOnHandler,
+    }) => {
       const { colorMode } = useUI();
       const bottomSheetModalRef = useRef<GHBottomSheetModal>(null);
 
@@ -44,7 +48,11 @@ export const BottomSheetModal: React.NamedExoticComponent<BottomSheetModalProps>
                 colorMode === 'light' ? colors.gray['300'] : colors.gray['500'],
             }}
             handleComponent={props => (
-              <BottomSheetDragIndicator {...props} className="py-2" children={customComponentOnHandler} />
+              <BottomSheetDragIndicator
+                {...props}
+                className="py-2"
+                children={customComponentOnHandler}
+              />
             )}
             backgroundComponent={props => {
               return (

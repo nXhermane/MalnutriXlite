@@ -1,3 +1,3 @@
-import { OrientationContext } from "../../../../../domain/modules/next/orientation";
+import { OrientationContext } from '../../../../../domain/modules/next/orientation';
 
 export type OrientRequest = OrientationContext;

@@ -1,9 +1,9 @@
-import { formatError, handleError, Result, UnitCode } from "@/core/shared";
+import { formatError, handleError, Result, UnitCode } from '@/core/shared';
 import {
   AnthropometricRecord,
   INormalizeAnthropometricDataACL,
-} from "../../domain";
-import { INormalizeDataAppService } from "@/core/evaluation";
+} from '../../domain';
+import { INormalizeDataAppService } from '@/core/evaluation';
 
 export class NormalizeAnthropomericDataACL
   implements INormalizeAnthropometricDataACL
@@ -26,7 +26,7 @@ export class NormalizeAnthropomericDataACL
             ],
           }
         );
-      if ("data" in result) {
+      if ('data' in result) {
         const normalizeRecord = result.data[0];
         const newUnitRes = UnitCode.create(normalizeRecord.unit);
         if (newUnitRes.isFailure)

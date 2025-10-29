@@ -1,1 +1,1 @@
-export * from "./GetCareMessage";
+export * from './GetCareMessage';

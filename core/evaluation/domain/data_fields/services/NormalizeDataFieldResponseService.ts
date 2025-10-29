@@ -1,17 +1,17 @@
-import { DATA_FIELD_CODE_TYPE, FieldDataType } from "@/core/constants";
+import { DATA_FIELD_CODE_TYPE, FieldDataType } from '@/core/constants';
 import {
   ConditionResult,
   formatError,
   handleError,
   Result,
   UnitCode,
-} from "@/core/shared";
-import { DataFieldResponse } from "../models";
+} from '@/core/shared';
+import { DataFieldResponse } from '../models';
 import {
   DataFieldReferenceRepository,
   INormalizeDataFieldResponseService,
-} from "../ports";
-import { UnitAcl } from "../../common";
+} from '../ports';
+import { UnitAcl } from '../../common';
 
 export class NormalizeDataFieldResponseService
   implements INormalizeDataFieldResponseService
@@ -158,7 +158,7 @@ export class NormalizeDataFieldResponseService
         break;
       default:
         throw new Error(
-          "Data field type is not supported on normliaze data field response service."
+          'Data field type is not supported on normliaze data field response service.'
         );
     }
     return Result.ok({

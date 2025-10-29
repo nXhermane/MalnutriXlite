@@ -1,8 +1,8 @@
-import { handleError, left, Result, right, UseCase } from "@shared";
-import { GenerateDailyCarePlanRequest } from "./Request";
-import { GenerateDailyCarePlanResponse } from "./Response";
-import { DomainDateTime } from "@shared";
-import { NextCore } from "@/core/nutrition_care/domain";
+import { handleError, left, Result, right, UseCase } from '@shared';
+import { GenerateDailyCarePlanRequest } from './Request';
+import { GenerateDailyCarePlanResponse } from './Response';
+import { DomainDateTime } from '@shared';
+import { NextCore } from '@/core/nutrition_care/domain';
 
 export class GenerateDailyCarePlanUseCase
   implements
@@ -40,7 +40,7 @@ export class GenerateDailyCarePlanUseCase
         Result.ok({
           sessionId: request.sessionId,
           success: result.success,
-          message: result.message || "Daily care plan generated",
+          message: result.message || 'Daily care plan generated',
           planGenerated: result.success,
         })
       );

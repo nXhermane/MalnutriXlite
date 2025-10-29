@@ -1,1 +1,1 @@
-export * from "./BiologicalUnitAcl";
+export * from './BiologicalUnitAcl';

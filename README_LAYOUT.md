@@ -1,4 +1,4 @@
-# Configuration du Layout Racine (_layout.tsx)
+# Configuration du Layout Racine (\_layout.tsx)
 
 ## 📱 Vue d'ensemble
 
@@ -35,12 +35,14 @@ Le fichier `app/_layout.tsx` configure la structure racine de l'application MalN
 ## 🔧 Fonctionnalités
 
 ### Splash Screen
+
 - **Prévention auto-hide** : `SplashScreen.preventAutoHideAsync()`
 - **Animation configurée** : Fade de 800ms avec `SplashScreen.setOptions()`
 - **Gestion automatique** : Hook `useSplashScreen()` dans `AppContent`
 - **Masquage différé** : Attente de 1.5 seconde pour le chargement initial
 
 ### Navigation Stack
+
 - **Animations** : `slide_from_right`
 - **Gestes** : Navigation horizontale activée
 - **Headers** : Masqués par défaut
@@ -49,14 +51,17 @@ Le fichier `app/_layout.tsx` configure la structure racine de l'application MalN
 ## 🎯 Composants
 
 ### `RootLayout`
+
 - **Fonction** : Layout racine avec tous les providers
 - **Retour** : Structure complète de l'application
 
 ### `AppContent`
+
 - **Hook** : `useSplashScreen()` pour gérer le splash screen
 - **Retour** : `RootStack` après chargement
 
 ### `RootStack`
+
 - **Configuration** : Options globales de navigation
 - **Écrans** : Route index configurée
 - **Extensible** : Possibilité d'ajouter d'autres écrans
@@ -64,6 +69,7 @@ Le fichier `app/_layout.tsx` configure la structure racine de l'application MalN
 ## 🚀 Utilisation
 
 ### Ajouter un nouvel écran
+
 ```typescript
 <Stack.Screen
   name="nouvel-ecran"
@@ -75,6 +81,7 @@ Le fichier `app/_layout.tsx` configure la structure racine de l'application MalN
 ```
 
 ### Gestion manuelle du splash screen
+
 ```typescript
 import { hideSplashScreen, showSplashScreen } from '@/src/hooks';
 
@@ -86,19 +93,20 @@ await showSplashScreen();
 ```
 
 ### Personnaliser l'animation du splash screen
+
 ```typescript
 import * as SplashScreen from 'expo-splash-screen';
 
 // Dans useSplashScreen() ou ailleurs
 SplashScreen.setOptions({
-  duration: 1000,  // Durée en ms (défaut: 400)
-  fade: true,      // Animation de fondu (défaut: false)
+  duration: 1000, // Durée en ms (défaut: 400)
+  fade: true, // Animation de fondu (défaut: false)
 });
 ```
 
 ## 📋 Providers Inclus
 
-1. **KeyboardProvider** - Gestion avancée du clavier (react-native-keyboard-controller) *[Temporairement désactivé - nécessite rebuild]*
+1. **KeyboardProvider** - Gestion avancée du clavier (react-native-keyboard-controller) _[Temporairement désactivé - nécessite rebuild]_
 2. **UIProvider** - Thème et composants d'interface
 3. **ToastProvider** - Notifications toast
 4. **AppStateProvider** - État global de l'application
@@ -127,11 +135,13 @@ SplashScreen.setOptions({
 ## 🛠️ Maintenance
 
 Pour ajouter un nouveau provider :
+
 1. L'importer en haut du fichier
 2. L'ajouter dans la hiérarchie des providers
 3. S'assurer de l'ordre logique (dépendances)
 
 Pour modifier la navigation :
+
 1. Ajouter/modifier les `Stack.Screen` dans `RootStack`
 2. Configurer les options selon les besoins
 3. Tester les animations et gestes

@@ -3,20 +3,23 @@ import {
   DailyCareRecord,
   DailyCareRecordRepository,
   DailyMonitoringTask,
-} from "@core/nutrition_care/domain/next/core";
+} from '@core/nutrition_care/domain/next/core';
 import {
   AggregateID,
   IEventBus,
   InfraMapToDomainError,
   InfrastructureMapper,
   Repository,
-} from "@shared";
-import { RepositoryException, RepositoryNotFoundError } from "../../../../../shared/repository.expo/expo.repository.errors";
-import { FirebaseEntityBaseRepository } from "../../../../../shared/repository.firebase";
+} from '@shared';
+import {
+  RepositoryException,
+  RepositoryNotFoundError,
+} from '../../../../../shared/repository.expo/expo.repository.errors';
+import { FirebaseEntityBaseRepository } from '../../../../../shared/repository.firebase';
 import {
   DailyCareRecordPersistenceDto,
   DailyCareRecordPersistenceRecordDto,
-} from "../../../dtos/next/core";
+} from '../../../dtos/next/core';
 
 export class DailyCareRecordRepositoryFirebase
   extends FirebaseEntityBaseRepository<
@@ -36,7 +39,7 @@ export class DailyCareRecordRepositoryFirebase
     private dailyCareActionRepository: Repository<DailyCareAction>,
     private dailyMonitoringTaskRepository: Repository<DailyMonitoringTask>
   ) {
-    super("dailyCareRecords", mapper, eventBus);
+    super('dailyCareRecords', mapper, eventBus);
   }
 
   async exist(id: AggregateID): Promise<boolean> {
@@ -50,7 +53,9 @@ export class DailyCareRecordRepositoryFirebase
       const docSnapshot = await docRef.get();
 
       if (!docSnapshot.exists) {
-        throw new RepositoryNotFoundError(`DailyCareRecord with id [${id}] not found.`);
+        throw new RepositoryNotFoundError(
+          `DailyCareRecord with id [${id}] not found.`
+        );
       }
 
       const record = docSnapshot.data() as DailyCareRecordPersistenceDto;
@@ -60,7 +65,10 @@ export class DailyCareRecordRepositoryFirebase
 
       return this.mapper.toDomain(recordDto);
     } catch (e: unknown) {
-      if (e instanceof InfraMapToDomainError || e instanceof RepositoryNotFoundError) {
+      if (
+        e instanceof InfraMapToDomainError ||
+        e instanceof RepositoryNotFoundError
+      ) {
         throw e;
       } else {
         throw new RepositoryException(

@@ -1,1 +1,1 @@
-export * from "./nutrition_care.schema";
+export * from './nutrition_care.schema';

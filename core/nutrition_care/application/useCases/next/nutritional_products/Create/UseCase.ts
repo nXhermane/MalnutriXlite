@@ -6,10 +6,10 @@ import {
   right,
   UseCase,
   SystemCode,
-} from "@shared";
-import { CreateNutritionalProductRequest } from "./Request";
-import { CreateNutritionalProductResponse } from "./Response";
-import { NextNutritionCare } from "@/core/nutrition_care/domain";
+} from '@shared';
+import { CreateNutritionalProductRequest } from './Request';
+import { CreateNutritionalProductResponse } from './Response';
+import { NextNutritionCare } from '@/core/nutrition_care/domain';
 
 export class CreateNutritionalProductUseCase
   implements

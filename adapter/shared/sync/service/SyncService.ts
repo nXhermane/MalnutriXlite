@@ -10,7 +10,10 @@ import { objectsEqual } from '../../utils/objectComparison';
 export class SyncService {
   private actionQueue: ActionQueue;
   private conflictResolver: ConflictResolver;
-  private syncPorts: Map<string, { local: ISyncPort<any>, cloud: ISyncPort<any> }> = new Map();
+  private syncPorts: Map<
+    string,
+    { local: ISyncPort<any>; cloud: ISyncPort<any> }
+  > = new Map();
   // Suivi des entités récemment poussées pour éviter le double traitement en PULL
   private recentlyPushedEntities = new Set<string>();
 
@@ -45,13 +48,14 @@ export class SyncService {
           results.push({
             entity: entityType,
             status: 'error',
-            message: 'Sync ports not registered'
+            message: 'Sync ports not registered',
           });
           continue;
         }
 
         // Récupérer les actions en attente pour cette entité
-        const pendingActions = await this.actionQueue.getPendingActions(entityType);
+        const pendingActions =
+          await this.actionQueue.getPendingActions(entityType);
         for (const action of pendingActions) {
           try {
             switch (action.action) {
@@ -64,12 +68,14 @@ export class SyncService {
                   await this.actionQueue.markActionProcessed(action.id);
 
                   // 📝 ENREGISTRER L'ENTITÉ POUSSÉE pour éviter le retraitement en PULL
-                  this.recentlyPushedEntities.add(`${entityType}#${action.entityId}`);
+                  this.recentlyPushedEntities.add(
+                    `${entityType}#${action.entityId}`
+                  );
 
                   results.push({
                     entity: entityType,
                     status: 'success',
-                    message: `${action.action} ${action.entityId}`
+                    message: `${action.action} ${action.entityId}`,
                   });
                 }
                 break;
@@ -81,7 +87,7 @@ export class SyncService {
                 results.push({
                   entity: entityType,
                   status: 'success',
-                  message: `delete ${action.entityId}`
+                  message: `delete ${action.entityId}`,
                 });
                 break;
             }
@@ -90,7 +96,7 @@ export class SyncService {
               entity: entityType,
               status: 'error',
               message: `Failed to ${action.action} ${action.entityId}`,
-              error: error instanceof Error ? error.message : 'Unknown error'
+              error: error instanceof Error ? error.message : 'Unknown error',
             });
           }
         }
@@ -99,14 +105,14 @@ export class SyncService {
           entity: entityType,
           status: 'error',
           message: 'Push operation failed',
-          error: error instanceof Error ? error.message : 'Unknown error'
+          error: error instanceof Error ? error.message : 'Unknown error',
         });
       }
     }
 
     return {
       success: results.every(r => r.status === 'success'),
-      details: results
+      details: results,
     };
   }
 
@@ -125,7 +131,7 @@ export class SyncService {
           results.push({
             entity: entityType,
             status: 'error',
-            message: 'Sync ports not registered'
+            message: 'Sync ports not registered',
           });
           continue;
         }
@@ -141,7 +147,7 @@ export class SyncService {
               results.push({
                 entity: entityType,
                 status: 'success',
-                message: `skipped (recently pushed) ${cloudItem.id}`
+                message: `skipped (recently pushed) ${cloudItem.id}`,
               });
               continue; // Passer à l'entité suivante
             }
@@ -162,27 +168,37 @@ export class SyncService {
                     entityId: cloudItem.id,
                     localData: localItem,
                     cloudData: cloudItem,
-                    localTimestamp: localItem.updatedAt ? new Date(localItem.updatedAt) : undefined,
-                    cloudTimestamp: cloudItem.updatedAt ? new Date(cloudItem.updatedAt) : undefined,
+                    localTimestamp: localItem.updatedAt
+                      ? new Date(localItem.updatedAt)
+                      : undefined,
+                    cloudTimestamp: cloudItem.updatedAt
+                      ? new Date(cloudItem.updatedAt)
+                      : undefined,
                   };
-                
-                  const resolution = this.conflictResolver.resolve(conflictData, 'last_modified');
+
+                  const resolution = this.conflictResolver.resolve(
+                    conflictData,
+                    'last_modified'
+                  );
 
                   // ⚖️ AGIR SELON QUI A GAGNÉ
                   if (resolution.winner === 'cloud') {
                     // ✅ CLOUD GAGNE - faire l'update local
-                    await ports.local.updateRaw(cloudItem.id, resolution.resolvedData);
+                    await ports.local.updateRaw(
+                      cloudItem.id,
+                      resolution.resolvedData
+                    );
                     results.push({
                       entity: entityType,
                       status: 'success',
-                      message: `conflict resolved: cloud wins - ${cloudItem.id}`
+                      message: `conflict resolved: cloud wins - ${cloudItem.id}`,
                     });
                   } else {
                     // ✅ LOCAL GAGNE - NE PAS faire l'update
                     results.push({
                       entity: entityType,
                       status: 'success',
-                      message: `conflict resolved: local wins - ${cloudItem.id}`
+                      message: `conflict resolved: local wins - ${cloudItem.id}`,
                     });
                   }
                 } else {
@@ -190,7 +206,7 @@ export class SyncService {
                   results.push({
                     entity: entityType,
                     status: 'success',
-                    message: `no change ${cloudItem.id}`
+                    message: `no change ${cloudItem.id}`,
                   });
                 }
               } else {
@@ -198,7 +214,7 @@ export class SyncService {
                 results.push({
                   entity: entityType,
                   status: 'error',
-                  message: `Local item exists but not retrievable: ${cloudItem.id}`
+                  message: `Local item exists but not retrievable: ${cloudItem.id}`,
                 });
               }
             } else {
@@ -207,7 +223,7 @@ export class SyncService {
               results.push({
                 entity: entityType,
                 status: 'success',
-                message: `create ${cloudItem.id}`
+                message: `create ${cloudItem.id}`,
               });
             }
           } catch (error) {
@@ -215,7 +231,7 @@ export class SyncService {
               entity: entityType,
               status: 'error',
               message: `Failed to sync ${cloudItem.id}`,
-              error: error instanceof Error ? error.message : 'Unknown error'
+              error: error instanceof Error ? error.message : 'Unknown error',
             });
           }
         }
@@ -224,14 +240,14 @@ export class SyncService {
           entity: entityType,
           status: 'error',
           message: 'Pull operation failed',
-          error: error instanceof Error ? error.message : 'Unknown error'
+          error: error instanceof Error ? error.message : 'Unknown error',
         });
       }
     }
 
     return {
       success: results.every(r => r.status === 'success'),
-      details: results
+      details: results,
     };
   }
 
@@ -252,7 +268,7 @@ export class SyncService {
     // Combiner les résultats
     return {
       success: pushResult.success && pullResult.success,
-      details: [...pushResult.details, ...pullResult.details]
+      details: [...pushResult.details, ...pullResult.details],
     };
   }
 

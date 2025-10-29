@@ -6,9 +6,9 @@ import {
   right,
   SystemCode,
   UseCase,
-} from "@shared";
-import { CalculateGrowthIndicatorValueRequest } from "./Request";
-import { CalculateGrowthIndicatorValueResponse } from "./Response";
+} from '@shared';
+import { CalculateGrowthIndicatorValueRequest } from './Request';
+import { CalculateGrowthIndicatorValueResponse } from './Response';
 import {
   AnthropometricData,
   AnthropometricVariableObject,
@@ -20,7 +20,7 @@ import {
   IAnthropometricVariableGeneratorService,
   IGrowthIndicatorService,
   ValidateResult,
-} from "../../../../../domain";
+} from '../../../../../domain';
 
 export class CalculateGrowthIndicatorValueUseCase
   implements

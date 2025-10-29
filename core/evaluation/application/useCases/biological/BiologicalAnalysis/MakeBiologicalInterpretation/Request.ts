@@ -1,6 +1,6 @@
-import { Sex } from "@/core/shared";
-import { AnthroSystemCodes } from "../../../../../domain";
-import { BiologicalTestResultDto } from "../../../../dtos";
+import { Sex } from '@/core/shared';
+import { AnthroSystemCodes } from '../../../../../domain';
+import { BiologicalTestResultDto } from '../../../../dtos';
 
 export type MakeBiologicalInterpretationRequest = {
   biologicalTestResults: BiologicalTestResultDto[];

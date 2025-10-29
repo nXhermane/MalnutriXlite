@@ -1,13 +1,13 @@
-import { FormField } from "@/components/custom/FormField";
-import { Button, ButtonText } from "@/components/ui/button";
+import { FormField } from '@/components/custom/FormField';
+import { Button, ButtonText } from '@/components/ui/button';
 import {
   ModalBackdrop,
   ModalContent,
   ModalBody,
   ModalFooter,
   Modal,
-} from "@/components/ui/modal";
-import React, { useState } from "react";
+} from '@/components/ui/modal';
+import React, { useState } from 'react';
 
 export interface SeriesLabelInputModalProps {
   isOpen?: boolean;
@@ -15,7 +15,7 @@ export interface SeriesLabelInputModalProps {
 }
 export const SeriesLabelInputModal: React.FC<SeriesLabelInputModalProps> =
   React.memo(({ isOpen, onClose }) => {
-    const [serieLabel, setSerieLabel] = useState<string>("");
+    const [serieLabel, setSerieLabel] = useState<string>('');
     const [error, setError] = useState<string | undefined>(undefined);
     return (
       <Modal
@@ -28,10 +28,10 @@ export const SeriesLabelInputModal: React.FC<SeriesLabelInputModalProps> =
           <ModalBody>
             <FormField
               field={{
-                type: "text",
-                default: "",
-                label: "Entrer le nom de la serie de mesures",
-                name: "serieLabel",
+                type: 'text',
+                default: '',
+                label: 'Entrer le nom de la serie de mesures',
+                name: 'serieLabel',
                 helperText:
                   "!! Le nom de la serie de mesures n'est pas modifiable après sa definition.",
               }}
@@ -55,14 +55,14 @@ export const SeriesLabelInputModal: React.FC<SeriesLabelInputModalProps> =
             </Button>
             <Button
               onPress={() => {
-                if (serieLabel.trim() === "") {
-                  setError("Le nom de la serie ne peut être vide.");
+                if (serieLabel.trim() === '') {
+                  setError('Le nom de la serie ne peut être vide.');
                   return;
                 }
                 onClose && onClose({ serieLabel });
-                setSerieLabel("");
+                setSerieLabel('');
               }}
-              className={`rounded-xl border-[1px] border-primary-border/5 ${error ? "bg-red-500" : "bg-primary-c_light"}`}
+              className={`rounded-xl border-[1px] border-primary-border/5 ${error ? 'bg-red-500' : 'bg-primary-c_light'}`}
             >
               <ButtonText className="font-h4 text-sm font-medium text-white">
                 Enregistrer

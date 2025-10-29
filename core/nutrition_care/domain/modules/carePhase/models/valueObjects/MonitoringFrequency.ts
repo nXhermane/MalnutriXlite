@@ -1,11 +1,11 @@
-import { FREQUENCY_TYPE } from "@/core/constants";
+import { FREQUENCY_TYPE } from '@/core/constants';
 import {
   Guard,
   handleError,
   NegativeValueError,
   Result,
   ValueObject,
-} from "@/core/shared";
+} from '@/core/shared';
 
 export interface IFrequency {
   intervalUnit: FREQUENCY_TYPE;

@@ -1,10 +1,10 @@
 import {
   NutritionalDiagnostic,
   NutritionalDiagnosticRepository,
-} from "@/core/evaluation";
-import { AggregateID, AggregateRoot } from "@shared";
-import { EntityBaseRepositoryWeb } from "../../../../shared";
-import { NutritionalDiagnosticPersistenceDto } from "../../dtos";
+} from '@/core/evaluation';
+import { AggregateID, AggregateRoot } from '@shared';
+import { EntityBaseRepositoryWeb } from '../../../../shared';
+import { NutritionalDiagnosticPersistenceDto } from '../../dtos';
 
 export class NutritionalDiagnosticRepositoryWebImpl
   extends EntityBaseRepositoryWeb<
@@ -13,7 +13,7 @@ export class NutritionalDiagnosticRepositoryWebImpl
   >
   implements NutritionalDiagnosticRepository
 {
-  protected storeName = "nutritional_diagnostics";
+  protected storeName = 'nutritional_diagnostics';
 
   async getByIdOrPatientId(
     patientId: AggregateID
@@ -21,7 +21,7 @@ export class NutritionalDiagnosticRepositoryWebImpl
     try {
       const store = await this.getObjectStore();
       return new Promise((resolve, reject) => {
-        const request = store.index("patientId").get(patientId.toString());
+        const request = store.index('patientId').get(patientId.toString());
 
         request.onsuccess = event => {
           const result = (event.target as IDBRequest).result;
@@ -39,8 +39,8 @@ export class NutritionalDiagnosticRepositoryWebImpl
         };
 
         request.onerror = event => {
-          console.error("Error fetching nutritional diagnostic:", event);
-          reject(new Error("Failed to fetch nutritional diagnostic"));
+          console.error('Error fetching nutritional diagnostic:', event);
+          reject(new Error('Failed to fetch nutritional diagnostic'));
         };
       });
     } catch (error) {
@@ -51,7 +51,7 @@ export class NutritionalDiagnosticRepositoryWebImpl
   async remove(diagnostic: NutritionalDiagnostic): Promise<void> {
     try {
       if (!diagnostic.id) {
-        throw new Error("Cannot remove nutritional diagnostic  without id");
+        throw new Error('Cannot remove nutritional diagnostic  without id');
       }
 
       await this.delete(diagnostic.id as AggregateID);

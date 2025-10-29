@@ -2,7 +2,7 @@ import {
   GrowthIndicatorRange,
   StandardShape,
   ZScoreComputingStrategyType,
-} from "@core/constants";
+} from '@core/constants';
 
 export interface CreateIndicatorProps {
   code: string;

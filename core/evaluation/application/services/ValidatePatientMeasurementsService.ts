@@ -1,9 +1,9 @@
-import { AppServiceResponse, Message, UseCase } from "@shared";
+import { AppServiceResponse, Message, UseCase } from '@shared';
 import {
   ValidateMeasurementsRequest,
   ValidateMeasurementsResponse,
-} from "../useCases";
-import { IValidatePatientMeasurementsService } from "./interfaces";
+} from '../useCases';
+import { IValidatePatientMeasurementsService } from './interfaces';
 export interface ValidatePatientMeasurementsServiceUseCases {
   validateUC: UseCase<
     ValidateMeasurementsRequest,
@@ -22,6 +22,6 @@ export class ValidatePatientMeasurementsService
     const res = await this.ucs.validateUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
 }

@@ -4,9 +4,9 @@
  * @module IZScoreInterpretationService
  */
 
-import { Result } from "@shared";
-import { AnthropometricVariableObject } from "../../common";
-import { Indicator, IndicatorInterpreter } from "../../models";
+import { Result } from '@shared';
+import { AnthropometricVariableObject } from '../../common';
+import { Indicator, IndicatorInterpreter } from '../../models';
 
 /**
  * @interface IZScoreInterpretationService

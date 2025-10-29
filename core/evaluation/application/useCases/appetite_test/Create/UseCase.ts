@@ -5,10 +5,10 @@ import {
   Result,
   right,
   UseCase,
-} from "@shared";
-import { CreateAppetiteTestRequest } from "./Request";
-import { CreateAppetiteTestResponse } from "./Response";
-import { AppetiteTestRef, AppetiteTestRefRepository } from "../../../../domain";
+} from '@shared';
+import { CreateAppetiteTestRequest } from './Request';
+import { CreateAppetiteTestResponse } from './Response';
+import { AppetiteTestRef, AppetiteTestRefRepository } from '../../../../domain';
 
 export class CreateAppetiteTestUseCase
   implements UseCase<CreateAppetiteTestRequest, CreateAppetiteTestResponse>

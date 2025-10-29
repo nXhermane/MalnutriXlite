@@ -1,4 +1,4 @@
-import { TREATMENT_PLAN_IDS } from "@/core/constants";
+import { TREATMENT_PLAN_IDS } from '@/core/constants';
 import {
   ArgumentNotProvidedException,
   CreateCriterion,
@@ -10,8 +10,8 @@ import {
   Result,
   SystemCode,
   ValueObject,
-} from "@/core/shared";
-import { ValueOf } from "@/utils";
+} from '@/core/shared';
+import { ValueOf } from '@/utils';
 
 export interface IFollowUpAction {
   applicabilities: Criterion[];
@@ -35,12 +35,12 @@ export class FollowUpAction extends ValueObject<IFollowUpAction> {
   protected validate(props: Readonly<IFollowUpAction>): void {
     if (Guard.isEmpty(props.applicabilities).succeeded) {
       throw new ArgumentNotProvidedException(
-        "The applicabilities criterions must be provided for followUpAction"
+        'The applicabilities criterions must be provided for followUpAction'
       );
     }
     if (Guard.isEmpty(props.treatmentToApply).succeeded) {
       throw new ArgumentNotProvidedException(
-        "The treatment to apply must be provided for followUpAction"
+        'The treatment to apply must be provided for followUpAction'
       );
     }
   }

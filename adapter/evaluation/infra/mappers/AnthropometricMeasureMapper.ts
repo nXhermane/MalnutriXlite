@@ -1,6 +1,6 @@
-import { InfrastructureMapper } from "@shared";
-import { AnthropometricMeasurePersistenceDto } from "../dtos";
-import { AnthropometricMeasure } from "@/core/evaluation";
+import { InfrastructureMapper } from '@shared';
+import { AnthropometricMeasurePersistenceDto } from '../dtos';
+import { AnthropometricMeasure } from '@/core/evaluation';
 
 export class AnthropometricMeasureInfraMapper
   implements

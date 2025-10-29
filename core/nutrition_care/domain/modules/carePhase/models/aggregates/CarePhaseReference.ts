@@ -1,4 +1,4 @@
-import { CARE_PHASE_CODES } from "@/core/constants";
+import { CARE_PHASE_CODES } from '@/core/constants';
 import {
   AggregateRoot,
   BaseEntityProps,
@@ -7,15 +7,15 @@ import {
   EntityPropsBaseType,
   Guard,
   SystemCode,
-} from "@/core/shared";
+} from '@/core/shared';
 
-import { FollowUpAction, IFollowUpAction } from "../valueObjects";
+import { FollowUpAction, IFollowUpAction } from '../valueObjects';
 import {
   RecommendedTreatment,
   MonitoringElement,
   IRecommendedTreatment,
   IMonitoringElement,
-} from "../entities";
+} from '../entities';
 
 export interface ICarePhaseReference extends EntityPropsBaseType {
   code: SystemCode<CARE_PHASE_CODES>;

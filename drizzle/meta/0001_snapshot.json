@@ -3089,18 +3089,12 @@
       "indexes": {
         "action_queues_entity_idx": {
           "name": "action_queues_entity_idx",
-          "columns": [
-            "entity_type",
-            "entity_id"
-          ],
+          "columns": ["entity_type", "entity_id"],
           "isUnique": false
         },
         "action_queues_unique": {
           "name": "action_queues_unique",
-          "columns": [
-            "entity_id",
-            "action"
-          ],
+          "columns": ["entity_id", "action"],
           "isUnique": true
         }
       },

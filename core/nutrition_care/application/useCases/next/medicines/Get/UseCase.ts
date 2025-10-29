@@ -7,11 +7,11 @@ import {
   UseCase,
   SystemCode,
   Guard,
-} from "@shared";
-import { GetMedicineRequest } from "./Request";
-import { GetMedicineResponse } from "./Response";
-import { NextNutritionCare } from "@/core/nutrition_care/domain";
-import { NextMedicinesDto } from "@/core/nutrition_care/application/dtos";
+} from '@shared';
+import { GetMedicineRequest } from './Request';
+import { GetMedicineResponse } from './Response';
+import { NextNutritionCare } from '@/core/nutrition_care/domain';
+import { NextMedicinesDto } from '@/core/nutrition_care/application/dtos';
 
 export class GetMedicineUseCase
   implements UseCase<GetMedicineRequest, GetMedicineResponse>
@@ -40,7 +40,7 @@ export class GetMedicineUseCase
         medicines.push(...(await this.repo.getAll()));
       }
       if (Guard.isEmpty(medicines).succeeded) {
-        return left(Result.fail("The medicines not found."));
+        return left(Result.fail('The medicines not found.'));
       }
       return right(
         Result.ok(medicines.map(medicine => this.mapper.toResponse(medicine)))

@@ -1,2 +1,5 @@
 export { FirebaseEntityBaseRepository } from './EntityBaseRepository';
-export { FirebaseRepositoryException, FirebaseNotFoundError } from './firebase.repository.errors';
+export {
+  FirebaseRepositoryException,
+  FirebaseNotFoundError,
+} from './firebase.repository.errors';

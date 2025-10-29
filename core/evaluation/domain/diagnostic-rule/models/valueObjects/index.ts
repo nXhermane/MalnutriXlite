@@ -1,2 +1,2 @@
-export * from "./RuleCriterion";
-export * from "./DiagnosticResult";
+export * from './RuleCriterion';
+export * from './DiagnosticResult';

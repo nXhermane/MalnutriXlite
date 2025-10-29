@@ -1,14 +1,14 @@
-import { useFuseSearch, useLastPatientList } from "@/src/hooks";
-import { FlatList } from "react-native";
-import { PatientCard } from "../commun";
-import { router } from "expo-router";
-import { SessionEmpty } from "../home/shared/SessionEmpty";
-import { VStack } from "@/components/ui/vstack";
-import { Heading } from "@/components/ui/heading";
-import React from "react";
-import { Box } from "@/components/ui/box";
-import { Guard } from "@/core/shared";
-import { Loading } from "@/components/custom";
+import { useFuseSearch, useLastPatientList } from '@/src/hooks';
+import { FlatList } from 'react-native';
+import { PatientCard } from '../commun';
+import { router } from 'expo-router';
+import { SessionEmpty } from '../home/shared/SessionEmpty';
+import { VStack } from '@/components/ui/vstack';
+import { Heading } from '@/components/ui/heading';
+import React from 'react';
+import { Box } from '@/components/ui/box';
+import { Guard } from '@/core/shared';
+import { Loading } from '@/components/custom';
 export interface LastPatientListProps {
   searchText?: string;
 }
@@ -20,7 +20,7 @@ export const LastPatientList: React.FC<LastPatientListProps> = ({
   const searchResults = useFuseSearch({
     list: patientList,
     options: {
-      keys: ["name"],
+      keys: ['name'],
       threshold: 0.3, // ajustable : plus bas = plus strict
       ignoreLocation: true, // ne tient pas compte de la position du texte
       includeScore: true,
@@ -55,7 +55,7 @@ export const LastPatientList: React.FC<LastPatientListProps> = ({
             onPress={() => {
               if (!item.id) return;
               router.navigate({
-                pathname:  "/(screens)/[patientId]",
+                pathname: '/(screens)/[patientId]',
                 params: { patientId: item.id as string },
               });
             }}
@@ -63,11 +63,11 @@ export const LastPatientList: React.FC<LastPatientListProps> = ({
         )}
         ListEmptyComponent={() => (
           <SessionEmpty
-            message={"Aucun patient pour le moment."}
-            iconName={"SearchSlash"}
+            message={'Aucun patient pour le moment.'}
+            iconName={'SearchSlash'}
           />
         )}
-        ItemSeparatorComponent={() => <Box className={"h-v-3"} />}
+        ItemSeparatorComponent={() => <Box className={'h-v-3'} />}
         showsVerticalScrollIndicator={false}
       />
     </VStack>

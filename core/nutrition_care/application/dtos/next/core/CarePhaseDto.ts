@@ -1,5 +1,5 @@
-import { CarePhaseStatus } from "@/core/nutrition_care/domain/next";
-import { AggregateID } from "@shared";
+import { CarePhaseStatus } from '@/core/nutrition_care/domain/next';
+import { AggregateID } from '@shared';
 
 export interface CarePhaseDto {
   id: AggregateID;

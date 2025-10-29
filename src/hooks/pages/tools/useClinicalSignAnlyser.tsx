@@ -1,7 +1,7 @@
-import { usePediatricApp } from "@/adapter";
-import { AnthroSystemCodes } from "@/core/constants";
-import { useMemo } from "react";
-import { VariableUsageMap } from "./useClinicalSignReferenceDataCombinator";
+import { usePediatricApp } from '@/adapter';
+import { AnthroSystemCodes } from '@/core/constants';
+import { useMemo } from 'react';
+import { VariableUsageMap } from './useClinicalSignReferenceDataCombinator';
 
 export function useClinicalSignAnalyser() {
   const {

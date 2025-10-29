@@ -5,10 +5,10 @@ import {
   Result,
   right,
   UseCase,
-} from "@shared";
-import { CompleteTaskRequest } from "./Request";
-import { CompleteTaskResponse } from "./Response";
-import { NextCore } from "@/core/nutrition_care/domain";
+} from '@shared';
+import { CompleteTaskRequest } from './Request';
+import { CompleteTaskResponse } from './Response';
+import { NextCore } from '@/core/nutrition_care/domain';
 
 export class CompleteTaskUseCase
   implements UseCase<CompleteTaskRequest, CompleteTaskResponse>
@@ -32,7 +32,7 @@ export class CompleteTaskUseCase
           sessionId: request.sessionId,
           taskId: request.taskId,
           success: result.success,
-          message: result.message || "Task completed successfully",
+          message: result.message || 'Task completed successfully',
         })
       );
     } catch (e: unknown) {

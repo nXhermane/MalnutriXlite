@@ -1,10 +1,10 @@
 import {
   GrowthReferenceTable,
   GrowthReferenceTableRepository,
-} from "@/core/evaluation";
-import { SystemCode } from "@shared";
-import { EntityBaseRepositoryWeb } from "../../../../shared";
-import { GrowthReferenceTablePersistenceDto } from "../../dtos";
+} from '@/core/evaluation';
+import { SystemCode } from '@shared';
+import { EntityBaseRepositoryWeb } from '../../../../shared';
+import { GrowthReferenceTablePersistenceDto } from '../../dtos';
 
 export class GrowthReferenceTableRepositoryWebImpl
   extends EntityBaseRepositoryWeb<
@@ -13,13 +13,13 @@ export class GrowthReferenceTableRepositoryWebImpl
   >
   implements GrowthReferenceTableRepository
 {
-  protected storeName = "growth_reference_tables";
+  protected storeName = 'growth_reference_tables';
 
   async getByCode(code: SystemCode): Promise<GrowthReferenceTable> {
     try {
       const store = await this.getObjectStore();
       return new Promise((resolve, reject) => {
-        const request = store.index("code").get(code.unpack());
+        const request = store.index('code').get(code.unpack());
 
         request.onsuccess = event => {
           const result = (event.target as IDBRequest).result;
@@ -38,10 +38,10 @@ export class GrowthReferenceTableRepositoryWebImpl
 
         request.onerror = event => {
           console.error(
-            "Error fetching growth reference table by code:",
+            'Error fetching growth reference table by code:',
             event
           );
-          reject(new Error("Failed to fetch growth reference table"));
+          reject(new Error('Failed to fetch growth reference table'));
         };
       });
     } catch (error) {
@@ -54,7 +54,7 @@ export class GrowthReferenceTableRepositoryWebImpl
     try {
       const store = await this.getObjectStore();
       return new Promise((resolve, reject) => {
-        const request = store.index("code").getAllKeys();
+        const request = store.index('code').getAllKeys();
 
         request.onsuccess = event => {
           const results = (event.target as IDBRequest).result;
@@ -69,8 +69,8 @@ export class GrowthReferenceTableRepositoryWebImpl
         };
 
         request.onerror = event => {
-          console.error("Error fetching codes:", event);
-          reject(new Error("Failed to fetch codes"));
+          console.error('Error fetching codes:', event);
+          reject(new Error('Failed to fetch codes'));
         };
       });
     } catch (error) {
@@ -82,7 +82,7 @@ export class GrowthReferenceTableRepositoryWebImpl
     try {
       const store = await this.getObjectStore();
       return new Promise((resolve, reject) => {
-        const request = store.index("code").count(code.unpack());
+        const request = store.index('code').count(code.unpack());
 
         request.onsuccess = event => {
           const count = (event.target as IDBRequest).result;
@@ -90,8 +90,8 @@ export class GrowthReferenceTableRepositoryWebImpl
         };
 
         request.onerror = event => {
-          console.error("Error checking existence:", event);
-          reject(new Error("Failed to check table existence"));
+          console.error('Error checking existence:', event);
+          reject(new Error('Failed to check table existence'));
         };
       });
     } catch (error) {

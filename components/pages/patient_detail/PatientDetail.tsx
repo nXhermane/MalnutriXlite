@@ -1,14 +1,14 @@
-import { Loading } from "./../../custom";
-import { VStack } from "./../../ui/vstack";
-import { usePatients } from "@/src/hooks";
-import { useEffect, useMemo } from "react";
-import { Interaction } from "@/src/store";
-import { PatientDetailHeader } from "./components/PatientDetailHeader";
-import { PatientDetailBody } from "./components/PatientDetailBody";
-import { PatientDetailContext } from "./context";
-import { useToast } from "@/src/context";
-import { router } from "expo-router";
-import { BottomSheetModalProvider } from "@gorhom/bottom-sheet";
+import { Loading } from './../../custom';
+import { VStack } from './../../ui/vstack';
+import { usePatients } from '@/src/hooks';
+import { useEffect, useMemo } from 'react';
+import { Interaction } from '@/src/store';
+import { PatientDetailHeader } from './components/PatientDetailHeader';
+import { PatientDetailBody } from './components/PatientDetailBody';
+import { PatientDetailContext } from './context';
+import { useToast } from '@/src/context';
+import { router } from 'expo-router';
+import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
 
 export interface PatientDetailProps {
   id: string;
@@ -22,7 +22,7 @@ export function PatientDetail({ id, patientInteraction }: PatientDetailProps) {
   useEffect(() => {
     if (error) {
       toast.show(
-        "Error",
+        'Error',
         "Une Erreur technique s'est produite viellez reessayer."
       );
       setTimeout(() => router.back(), 300);

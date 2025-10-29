@@ -2,7 +2,7 @@ import {
   APPETITE_TEST_PRODUCT_TYPE,
   APPETITE_TEST_SACHET_FRACTION_PARTITION,
   DATA_FIELD_CODE_TYPE,
-} from "@core/constants";
+} from '@core/constants';
 
 export interface AppetiteTestRef {
   name: string;

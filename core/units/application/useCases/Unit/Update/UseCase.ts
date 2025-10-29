@@ -6,10 +6,10 @@ import {
   right,
   SystemCode,
   UseCase,
-} from "@shared";
-import { UpdateUnitRequest } from "./Request";
-import { UpdateUnitResponse } from "./Response";
-import { Unit, UnitRepository } from "../../../../domain";
+} from '@shared';
+import { UpdateUnitRequest } from './Request';
+import { UpdateUnitResponse } from './Response';
+import { Unit, UnitRepository } from '../../../../domain';
 
 export class UpdateUnitUseCase
   implements UseCase<UpdateUnitRequest, UpdateUnitResponse>
@@ -28,7 +28,7 @@ export class UpdateUnitUseCase
   }
   private updateUnit(
     unit: Unit,
-    data: UpdateUnitRequest["data"]
+    data: UpdateUnitRequest['data']
   ): Result<void> {
     try {
       if (data.name) {

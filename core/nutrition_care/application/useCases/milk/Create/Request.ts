@@ -1,4 +1,4 @@
-import { CreatePropsDto } from "@shared";
-import { MilkDto } from "../../../dtos";
+import { CreatePropsDto } from '@shared';
+import { MilkDto } from '../../../dtos';
 
 export type CreateMilkRequest = CreatePropsDto<MilkDto>;

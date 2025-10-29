@@ -1,5 +1,5 @@
-import { Platform } from "react-native";
+import { Platform } from 'react-native';
 
 export function isWebEnv(): boolean {
-  return Platform.OS === "web";
+  return Platform.OS === 'web';
 }

@@ -1,6 +1,6 @@
-import { FormSchema } from "@/components/custom";
-import { AnthroSystemCodes, CLINICAL_SIGNS } from "@/core/constants";
-import z from "zod";
+import { FormSchema } from '@/components/custom';
+import { AnthroSystemCodes, CLINICAL_SIGNS } from '@/core/constants';
+import z from 'zod';
 import {
   EdemaField,
   EdemaZodSchema,
@@ -18,12 +18,12 @@ import {
   TSFZodSchema,
   WeightField,
   WeightZodSchema,
-} from "./sharedAnthropometricDataForm";
-import { makeOptionalSchema } from "./utils";
+} from './sharedAnthropometricDataForm';
+import { makeOptionalSchema } from './utils';
 
 export const DiagnosticDataFormSchema: FormSchema = [
   {
-    section: "Anthropometrie",
+    section: 'Anthropometrie',
     fields: [
       WeightField,
       HeightField,
@@ -35,7 +35,7 @@ export const DiagnosticDataFormSchema: FormSchema = [
     ],
   },
   {
-    section: "Clinique",
+    section: 'Clinique',
     fields: [Object.assign(EdemaField)],
   },
 ];
@@ -64,7 +64,7 @@ export const DiagnosticDataFormZodSchema = z
     },
     {
       message:
-        "Juste une taille des deux doit être fournir, soit la taille couchée soit la taille debout.",
+        'Juste une taille des deux doit être fournir, soit la taille couchée soit la taille debout.',
       path: [AnthroSystemCodes.HEIGHT, AnthroSystemCodes.LENGTH],
     }
   );

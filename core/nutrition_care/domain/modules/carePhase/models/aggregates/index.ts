@@ -1,1 +1,1 @@
-export * from "./CarePhaseReference";
+export * from './CarePhaseReference';

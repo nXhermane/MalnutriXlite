@@ -1,18 +1,18 @@
-import { FadeInCardY } from "@/components/custom/motion";
-import { Box } from "@/components/ui/box";
-import { Button, ButtonSpinner, ButtonText } from "@/components/ui/button";
-import { Divider } from "@/components/ui/divider";
-import { Heading } from "@/components/ui/heading";
-import { HStack } from "@/components/ui/hstack";
-import { Icon } from "@/components/ui/icon";
-import { Input, InputField } from "@/components/ui/input";
+import { FadeInCardY } from '@/components/custom/motion';
+import { Box } from '@/components/ui/box';
+import { Button, ButtonSpinner, ButtonText } from '@/components/ui/button';
+import { Divider } from '@/components/ui/divider';
+import { Heading } from '@/components/ui/heading';
+import { HStack } from '@/components/ui/hstack';
+import { Icon } from '@/components/ui/icon';
+import { Input, InputField } from '@/components/ui/input';
 import {
   Radio,
   RadioGroup,
   RadioIcon,
   RadioIndicator,
   RadioLabel,
-} from "@/components/ui/radio";
+} from '@/components/ui/radio';
 import {
   Select,
   SelectBackdrop,
@@ -25,29 +25,29 @@ import {
   SelectPortal,
   SelectScrollView,
   SelectTrigger,
-} from "@/components/ui/select";
-import { Text } from "@/components/ui/text";
-import { VStack } from "@/components/ui/vstack";
-import { APPETITE_TEST_PRODUCT_TYPE } from "@/core/constants";
+} from '@/components/ui/select';
+import { Text } from '@/components/ui/text';
+import { VStack } from '@/components/ui/vstack';
+import { APPETITE_TEST_PRODUCT_TYPE } from '@/core/constants';
 import {
   APPETITE_TEST_RESULT_CODES,
   APPETITE_TEST_SACHET_FRACTION_PARTITION,
   AppetiteTestResultDto,
   EvaluateAppetiteRequest,
-} from "@/core/nutrition_care";
+} from '@/core/nutrition_care';
 import {
   TakenAmountOfPot,
   TakenAmountInSachet,
-} from "@/core/nutrition_care/domain/modules/appetiteTest/models/valueObjects/AppetiteTestData";
+} from '@/core/nutrition_care/domain/modules/appetiteTest/models/valueObjects/AppetiteTestData';
 import {
   APPETITE_TEST_PRODUCT,
   APPETITE_TEST_PRODUCT_TAKEN_FRACTION,
-} from "@/src/constants/ui";
-import { useToast } from "@/src/context";
-import { useAppetiteTest } from "@/src/hooks";
-import { ChevronDownIcon, Circle, X } from "lucide-react-native";
-import React, { ReactNode, useEffect, useState } from "react";
-import { ScrollView } from "react-native";
+} from '@/src/constants/ui';
+import { useToast } from '@/src/context';
+import { useAppetiteTest } from '@/src/hooks';
+import { ChevronDownIcon, Circle, X } from 'lucide-react-native';
+import React, { ReactNode, useEffect, useState } from 'react';
+import { ScrollView } from 'react-native';
 
 export interface AppetiteTestToolProps {}
 
@@ -65,9 +65,9 @@ export const AppetiteTestTool: React.FC<AppetiteTestToolProps> = () => {
   useEffect(() => {
     if (error)
       toast.show(
-        "Error",
-        "Erreur lors du test",
-        "Veillez verifier les données entrées et reessayer"
+        'Error',
+        'Erreur lors du test',
+        'Veillez verifier les données entrées et reessayer'
       );
   }, [error]);
   return (
@@ -101,12 +101,12 @@ export const AppetiteTestTool: React.FC<AppetiteTestToolProps> = () => {
               }
             />
             <Button
-              className={`h-v-10 rounded-xl bg-primary-c_light ${error && "bg-red-500"}`}
+              className={`h-v-10 rounded-xl bg-primary-c_light ${error && 'bg-red-500'}`}
               onPress={async () => submit(appetiteTestData)}
             >
               {onSubmit && <ButtonSpinner />}
               {error && <Icon as={X} />}
-              <ButtonText className={"font-h4 font-medium text-white"}>
+              <ButtonText className={'font-h4 font-medium text-white'}>
                 Caluler le résultat du test
               </ButtonText>
             </Button>
@@ -128,7 +128,7 @@ const AppetiteTestToolHeader = () => {
   return (
     <HStack className="px-4 py-2">
       <Heading
-        className={"font-h2 text-xl font-semibold text-typography-primary"}
+        className={'font-h2 text-xl font-semibold text-typography-primary'}
       >
         Test D'appetis
       </Heading>
@@ -149,13 +149,13 @@ const AppetiteTestSession: React.FC<AppetiteTestSessionProps> = ({
   return (
     <VStack
       className={
-        "h-fit w-[100%] rounded-2xl border-primary-border/10 bg-background-primary px-3 py-4"
+        'h-fit w-[100%] rounded-2xl border-primary-border/10 bg-background-primary px-3 py-4'
       }
     >
       <HStack>
         {title && (
           <Text
-            className={"font-h4 text-base font-medium text-typography-primary"}
+            className={'font-h4 text-base font-medium text-typography-primary'}
           >
             {title}
           </Text>
@@ -200,14 +200,14 @@ export const AppetiteTestProductSession: React.FC<AppetiteTestProductProps> = ({
           <Radio
             key={item.type}
             value={item.type}
-            className={`mt-2 rounded-2xl p-3 ${value === item.type ? "border-primary-c_light/50 bg-primary-c_light/20" : "border-primary-border/20 bg-background-secondary"}`}
+            className={`mt-2 rounded-2xl p-3 ${value === item.type ? 'border-primary-c_light/50 bg-primary-c_light/20' : 'border-primary-border/20 bg-background-secondary'}`}
           >
             <RadioIndicator
-              className={`h-4 w-4 ${value === item.type && "border-primary-border/50"}`}
+              className={`h-4 w-4 ${value === item.type && 'border-primary-border/50'}`}
             >
               <RadioIcon
                 as={Circle}
-                className={"bg-primary-c_light text-primary-c_light"}
+                className={'bg-primary-c_light text-primary-c_light'}
               />
             </RadioIndicator>
             <RadioLabel className="font-body text-sm font-normal text-typography-primary_light">
@@ -219,11 +219,11 @@ export const AppetiteTestProductSession: React.FC<AppetiteTestProductProps> = ({
       {currentProduct && (
         <VStack
           className={
-            "mt-4 rounded-2xl border-l-4 border-primary-c_light bg-background-secondary px-3 py-3"
+            'mt-4 rounded-2xl border-l-4 border-primary-c_light bg-background-secondary px-3 py-3'
           }
         >
           <Text
-            className={"mb-3 font-body text-base text-typography-primary_light"}
+            className={'mb-3 font-body text-base text-typography-primary_light'}
           >
             {currentProduct.amountUiText}
           </Text>
@@ -255,23 +255,23 @@ export const AppetiteTestProductSession: React.FC<AppetiteTestProductProps> = ({
                 <SelectInput
                   className="font-body text-base font-normal text-typography-primary/80"
                   placeholderClassName={
-                    "text-base font-body text-typography-primary_light"
+                    'text-base font-body text-typography-primary_light'
                   }
-                  placeholder={"Sélectionner une fraction"}
+                  placeholder={'Sélectionner une fraction'}
                 />
                 <SelectIcon
                   as={ChevronDownIcon}
-                  className={"mr-2 h-5 w-5 text-typography-primary_light"}
+                  className={'mr-2 h-5 w-5 text-typography-primary_light'}
                 />
               </SelectTrigger>
               <SelectPortal>
                 <SelectBackdrop />
                 <SelectContent
-                  className={"max-h-[85vh] bg-background-secondary"}
+                  className={'max-h-[85vh] bg-background-secondary'}
                 >
                   <SelectDragIndicatorWrapper>
                     <SelectDragIndicator
-                      className={"h-v-1 w-5 rounded-sm border-0"}
+                      className={'h-v-1 w-5 rounded-sm border-0'}
                     />
                   </SelectDragIndicatorWrapper>
                   <SelectScrollView>
@@ -336,17 +336,17 @@ const AppetiteTestResultComponent: React.FC<
 
   return (
     <VStack
-      className={`mt-4 rounded-2xl border-[1px] border-blue-500/20 bg-blue-500/10 ${result.result === APPETITE_TEST_RESULT_CODES.BAD && "border-red-500/20 bg-red-500/10"} ${result.result === APPETITE_TEST_RESULT_CODES.GOOD && "border-green-500/20 bg-green-500/10"} px-4 py-v-4`}
+      className={`mt-4 rounded-2xl border-[1px] border-blue-500/20 bg-blue-500/10 ${result.result === APPETITE_TEST_RESULT_CODES.BAD && 'border-red-500/20 bg-red-500/10'} ${result.result === APPETITE_TEST_RESULT_CODES.GOOD && 'border-green-500/20 bg-green-500/10'} px-4 py-v-4`}
     >
       <Heading
-        className={`font-h2 font-semibold text-blue-500 ${result.result === APPETITE_TEST_RESULT_CODES.BAD && "text-red-500"} ${result.result === APPETITE_TEST_RESULT_CODES.GOOD && "text-green-500"} `}
+        className={`font-h2 font-semibold text-blue-500 ${result.result === APPETITE_TEST_RESULT_CODES.BAD && 'text-red-500'} ${result.result === APPETITE_TEST_RESULT_CODES.GOOD && 'text-green-500'} `}
       >
         Résultat du test
       </Heading>
       {code && (
-        <HStack className={"h-v-10 items-center justify-between"}>
+        <HStack className={'h-v-10 items-center justify-between'}>
           <Text
-            className={"font-body text-lg font-normal text-typography-primary"}
+            className={'font-body text-lg font-normal text-typography-primary'}
           >
             Code du text:
           </Text>
@@ -356,18 +356,18 @@ const AppetiteTestResultComponent: React.FC<
         </HStack>
       )}
       <Divider className="h-[1px]" />
-      <HStack className={"h-v-10 items-center justify-between"}>
+      <HStack className={'h-v-10 items-center justify-between'}>
         <Text
-          className={"font-body text-lg font-normal text-typography-primary"}
+          className={'font-body text-lg font-normal text-typography-primary'}
         >
           Résultat:
         </Text>
         <Text className="font-body text-lg font-normal uppercase text-typography-primary">
           {result.result === APPETITE_TEST_RESULT_CODES.BAD
-            ? "Faible"
+            ? 'Faible'
             : result.result === APPETITE_TEST_RESULT_CODES.GOOD
-              ? "Bon"
-              : "Non Valid"}
+              ? 'Bon'
+              : 'Non Valid'}
         </Text>
       </HStack>
     </VStack>

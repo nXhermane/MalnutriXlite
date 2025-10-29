@@ -1,9 +1,9 @@
-import { CARE_PHASE_CODES } from "@/core/constants";
+import { CARE_PHASE_CODES } from '@/core/constants';
 import {
   CreateAppetiteTestRecord,
   CreateDataFieldResponse,
-} from "./../../../../domain";
-import { AggregateID } from "@shared";
+} from './../../../../domain';
+import { AggregateID } from '@shared';
 
 export type UpdateMedicalRecordRequest = {
   medicalRecordId: AggregateID;
@@ -22,8 +22,8 @@ export type UpdateMedicalRecordRequest = {
     appetiteTests: {
       id: AggregateID;
       data: {
-        amount: CreateAppetiteTestRecord["amount"];
-        productType: CreateAppetiteTestRecord["productType"];
+        amount: CreateAppetiteTestRecord['amount'];
+        productType: CreateAppetiteTestRecord['productType'];
       };
     }[];
     orientationRecords: {

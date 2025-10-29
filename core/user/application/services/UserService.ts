@@ -1,4 +1,4 @@
-import { AggregateID, AppServiceResponse, Message, UseCase } from "@shared";
+import { AggregateID, AppServiceResponse, Message, UseCase } from '@shared';
 import {
   CreateUserRequest,
   AuthenticateUserRequest,
@@ -10,10 +10,10 @@ import {
   ExistsRequest,
   GetUserProfileRequest,
   GetUserPreferencesRequest,
-} from "../useCases";
-import { UserDto, UserProfileDto, UserPreferencesDto } from "../dtos";
-import { IUserService } from "./interfaces";
-import { UserServiceUseCases } from "./UserServiceUseCases";
+} from '../useCases';
+import { UserDto, UserProfileDto, UserPreferencesDto } from '../dtos';
+import { IUserService } from './interfaces';
+import { UserServiceUseCases } from './UserServiceUseCases';
 
 export class UserService implements IUserService {
   constructor(private readonly ucs: UserServiceUseCases) {}
@@ -23,7 +23,7 @@ export class UserService implements IUserService {
   ): Promise<AppServiceResponse<{ id: AggregateID }> | Message> {
     const res = await this.ucs.createUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
 
   async authenticateUser(
@@ -31,7 +31,7 @@ export class UserService implements IUserService {
   ): Promise<AppServiceResponse<UserDto> | Message> {
     const res = await this.ucs.authenticateUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
 
   async getUser(
@@ -39,7 +39,7 @@ export class UserService implements IUserService {
   ): Promise<AppServiceResponse<UserDto> | Message> {
     const res = await this.ucs.getUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
 
   async updateUser(
@@ -47,7 +47,7 @@ export class UserService implements IUserService {
   ): Promise<AppServiceResponse<UserDto> | Message> {
     const res = await this.ucs.updateUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
 
   async deleteUser(
@@ -55,7 +55,7 @@ export class UserService implements IUserService {
   ): Promise<AppServiceResponse<boolean> | Message> {
     const res = await this.ucs.deleteUC.execute(req);
     if (res.isRight()) return { data: true };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
 
   async findByEmail(
@@ -63,7 +63,7 @@ export class UserService implements IUserService {
   ): Promise<AppServiceResponse<UserDto | null> | Message> {
     const res = await this.ucs.findByEmailUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
 
   async findByFirebaseId(
@@ -71,7 +71,7 @@ export class UserService implements IUserService {
   ): Promise<AppServiceResponse<UserDto | null> | Message> {
     const res = await this.ucs.findByFirebaseIdUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
 
   async exists(
@@ -79,7 +79,7 @@ export class UserService implements IUserService {
   ): Promise<AppServiceResponse<{ exists: boolean }> | Message> {
     const res = await this.ucs.existsUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
 
   async getUserProfile(
@@ -87,7 +87,7 @@ export class UserService implements IUserService {
   ): Promise<AppServiceResponse<UserProfileDto | null> | Message> {
     const res = await this.ucs.getProfileUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
 
   async getUserPreferences(
@@ -95,6 +95,6 @@ export class UserService implements IUserService {
   ): Promise<AppServiceResponse<UserPreferencesDto> | Message> {
     const res = await this.ucs.getPreferencesUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
 }

@@ -5,14 +5,14 @@ import {
   Result,
   right,
   UseCase,
-} from "@/core/shared";
-import { CreateDataFieldRefRequest } from "./Request";
-import { CreateDataFieldRefResponse } from "./Response";
+} from '@/core/shared';
+import { CreateDataFieldRefRequest } from './Request';
+import { CreateDataFieldRefResponse } from './Response';
 import {
   CreateDataFieldReference,
   DataFieldReference,
   DataFieldReferenceRepository,
-} from "../../../../domain";
+} from '../../../../domain';
 
 export class CreateDataFieldRefUseCase
   implements UseCase<CreateDataFieldRefRequest, CreateDataFieldRefResponse>

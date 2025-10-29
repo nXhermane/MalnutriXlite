@@ -1,1 +1,1 @@
-export * from "./FastDataCollectionTools";
+export * from './FastDataCollectionTools';

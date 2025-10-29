@@ -2,9 +2,9 @@ import {
   GrowthIndicatorRange,
   ZScoreComputingStrategyType,
   StandardShape,
-} from "@core/constants";
-import { IFormula, ICondition } from "@shared";
-import { EntityPersistenceDto } from "../../../../shared";
+} from '@core/constants';
+import { IFormula, ICondition } from '@shared';
+import { EntityPersistenceDto } from '../../../../shared';
 
 export interface IndicatorPersistenceDto extends EntityPersistenceDto {
   name: string;

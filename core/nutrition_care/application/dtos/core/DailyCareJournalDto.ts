@@ -1,10 +1,10 @@
-import { AggregateID } from "@shared";
+import { AggregateID } from '@shared';
 import {
   APPETITE_TEST_RESULT_CODES,
   CreateClinicalEvent,
   CreateMonitoringEntry,
   CreateNutritionalTreatmentAction,
-} from "../../../domain";
+} from '../../../domain';
 
 export interface DailyCareJournalDto {
   id: AggregateID;

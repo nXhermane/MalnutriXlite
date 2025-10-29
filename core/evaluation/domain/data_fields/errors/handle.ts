@@ -1,5 +1,5 @@
-import { ErrorPath, getNestedError, Result } from "@/core/shared";
-import { DATA_FIELD_ERROS } from "./messages";
+import { ErrorPath, getNestedError, Result } from '@/core/shared';
+import { DATA_FIELD_ERROS } from './messages';
 
 export function handleDataFieldError<T = never>(
   path: ErrorPath,
@@ -9,6 +9,6 @@ export function handleDataFieldError<T = never>(
   if (!error) {
     return Result.fail(`Unknown error code : ${path}`);
   }
-  const errorMessage = `[${error.code}] ${error.message} \n ${details ? `[Detail]: ${details}` : ""}`;
+  const errorMessage = `[${error.code}] ${error.message} \n ${details ? `[Detail]: ${details}` : ''}`;
   return Result.fail(errorMessage);
 }

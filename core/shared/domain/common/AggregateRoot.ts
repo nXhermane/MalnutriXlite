@@ -1,5 +1,5 @@
-import { Entity, AggregateID, EntityPropsBaseType } from "./Entity";
-import { DomainEvent } from "./../events";
+import { Entity, AggregateID, EntityPropsBaseType } from './Entity';
+import { DomainEvent } from './../events';
 
 export abstract class AggregateRoot<
   EntityProps extends EntityPropsBaseType,
@@ -27,7 +27,7 @@ export abstract class AggregateRoot<
     console.info(
       `[Domain Event Created]:`,
       thisClass?.constructor.name,
-      "==>",
+      '==>',
       domainEvent.getName()
     );
   }

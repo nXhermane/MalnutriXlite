@@ -1,4 +1,4 @@
-import { ExceptionBase, INTERNAL_REPO_ERROR, NOT_FOUND } from "../exceptions";
+import { ExceptionBase, INTERNAL_REPO_ERROR, NOT_FOUND } from '../exceptions';
 
 export class RepositoryNotFoundException extends ExceptionBase {
   code: string = NOT_FOUND;

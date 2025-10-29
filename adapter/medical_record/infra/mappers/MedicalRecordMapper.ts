@@ -7,14 +7,14 @@ import {
   DataFieldResponse,
   MedicalRecord,
   OrientationRecord,
-} from "@core/medical_record";
+} from '@core/medical_record';
 import {
   InfrastructureMapper,
   Result,
   InfraMapToDomainError,
   formatError,
-} from "@shared";
-import { MedicalRecordPersistenceDto } from "../dtos";
+} from '@shared';
+import { MedicalRecordPersistenceDto } from '../dtos';
 
 export class MedicalRecordInfraMapper
   implements InfrastructureMapper<MedicalRecord, MedicalRecordPersistenceDto>

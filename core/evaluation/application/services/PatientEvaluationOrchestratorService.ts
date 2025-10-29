@@ -3,15 +3,15 @@ import {
   AppServiceResponse,
   Message,
   UseCase,
-} from "@/core/shared";
+} from '@/core/shared';
 import {
   AppetiteTestResultDto,
   GetAllPatientAppetiteTestResultRequest,
   GetAllPatientAppetiteTestResultResponse,
   GetLastPatientAppetiteTestResultRequest,
   GetLastPatientAppetiteTestResultResponse,
-} from "../useCases";
-import { IPatientEvaluationOrchestratorService } from "./interfaces";
+} from '../useCases';
+import { IPatientEvaluationOrchestratorService } from './interfaces';
 
 export interface PatientEvaluationOrchestratorServiceUseCases {
   getAllAppetiteTest: UseCase<
@@ -38,13 +38,13 @@ export class PatientEvaluationOrchestratorService
   > {
     const res = await this.ucs.getAllAppetiteTest.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    return new Message("error", JSON.stringify((res.value as any)?.err));
+    return new Message('error', JSON.stringify((res.value as any)?.err));
   }
   async getLastPatientAppetiteTest(
     req: GetLastPatientAppetiteTestResultRequest
   ): Promise<AppServiceResponse<AppetiteTestResultDto> | Message> {
     const res = await this.ucs.getLastAppetiteTest.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    return new Message("error", JSON.stringify((res.value as any)?.err));
+    return new Message('error', JSON.stringify((res.value as any)?.err));
   }
 }

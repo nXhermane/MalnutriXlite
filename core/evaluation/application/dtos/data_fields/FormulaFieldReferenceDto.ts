@@ -1,4 +1,4 @@
-import { AggregateID, IFormula } from "@/core/shared";
+import { AggregateID, IFormula } from '@/core/shared';
 
 export interface FormulaFieldReferenceDto {
   id: AggregateID;

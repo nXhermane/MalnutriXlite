@@ -1,4 +1,4 @@
-import { AuthenticateUserDto } from "../../../dtos";
+import { AuthenticateUserDto } from '../../../dtos';
 
 export type AuthenticateUserRequest = {
   data: AuthenticateUserDto;

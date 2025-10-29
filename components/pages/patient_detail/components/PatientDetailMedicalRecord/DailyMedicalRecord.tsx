@@ -1,48 +1,48 @@
-import { usePediatricApp } from "@/adapter";
-import { Loading } from "@/components/custom";
+import { usePediatricApp } from '@/adapter';
+import { Loading } from '@/components/custom';
 import {
-    Accordion,
-    AccordionContent,
-    AccordionHeader,
-    AccordionIcon,
-    AccordionItem,
-    AccordionTrigger,
-} from "@/components/ui/accordion";
-import { Box } from "@/components/ui/box";
-import { Center } from "@/components/ui/center";
-import { HStack } from "@/components/ui/hstack";
-import { Icon } from "@/components/ui/icon";
-import { Pressable } from "@/components/ui/pressable";
-import { Text } from "@/components/ui/text";
-import { VStack } from "@/components/ui/vstack";
+  Accordion,
+  AccordionContent,
+  AccordionHeader,
+  AccordionIcon,
+  AccordionItem,
+  AccordionTrigger,
+} from '@/components/ui/accordion';
+import { Box } from '@/components/ui/box';
+import { Center } from '@/components/ui/center';
+import { HStack } from '@/components/ui/hstack';
+import { Icon } from '@/components/ui/icon';
+import { Pressable } from '@/components/ui/pressable';
+import { Text } from '@/components/ui/text';
+import { VStack } from '@/components/ui/vstack';
 import {
-    GetAnthropometricMeasureRequest,
-    GetBiochemicalReferenceRequest,
-    GetClinicalSignReferenceRequest,
-} from "@/core/evaluation";
-import { MedicalRecordDto } from "@/core/medical_record";
-import { DateManager } from "@/core/shared";
+  GetAnthropometricMeasureRequest,
+  GetBiochemicalReferenceRequest,
+  GetClinicalSignReferenceRequest,
+} from '@/core/evaluation';
+import { MedicalRecordDto } from '@/core/medical_record';
+import { DateManager } from '@/core/shared';
 import {
-    MedicalRecordDataOrdoredByDay,
-    useAnthropometricMeasure,
-    useBiochemicalReference,
-    useClinicalReference,
-    useComplicationRefs,
-} from "@/src/hooks";
-import { HumanDateFormatter } from "@/utils";
+  MedicalRecordDataOrdoredByDay,
+  useAnthropometricMeasure,
+  useBiochemicalReference,
+  useClinicalReference,
+  useComplicationRefs,
+} from '@/src/hooks';
+import { HumanDateFormatter } from '@/utils';
 import {
-    ChevronDownIcon,
-    ChevronUpIcon,
-    FlaskConical,
-    PillBottle,
-    Ruler,
-    Stethoscope,
-} from "lucide-react-native";
-import React, { useMemo, useState } from "react";
+  ChevronDownIcon,
+  ChevronUpIcon,
+  FlaskConical,
+  PillBottle,
+  Ruler,
+  Stethoscope,
+} from 'lucide-react-native';
+import React, { useMemo, useState } from 'react';
 import {
-    DailyMedicalRecordDataActionModal,
-    MedicalRecordDataType,
-} from "./DailyMedicalRecordDataActionBottomSheet";
+  DailyMedicalRecordDataActionModal,
+  MedicalRecordDataType,
+} from './DailyMedicalRecordDataActionBottomSheet';
 
 interface DailyMedicalRecordDataProps {
   data: MedicalRecordDataOrdoredByDay[number];
@@ -59,9 +59,9 @@ export const DailyMedicalRecordDataComponent: React.FC<
     useState<MedicalRecordDataType | null>(null);
   const dateFormatOptions: Intl.DateTimeFormatOptions = useMemo(
     () => ({
-      year: "numeric",
-      month: "short",
-      day: "numeric",
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric',
     }),
     []
   );
@@ -76,8 +76,8 @@ export const DailyMedicalRecordDataComponent: React.FC<
                 DateManager.formatDate(data.recordDate),
                 false
               )}
-              {" - "}
-              {data.recordDate.toLocaleDateString("fr-FR", dateFormatOptions)}
+              {' - '}
+              {data.recordDate.toLocaleDateString('fr-FR', dateFormatOptions)}
             </Text>
           </HStack>
           <HStack></HStack>
@@ -138,7 +138,7 @@ export const DailyMedicalRecordDataComponent: React.FC<
                       onPress={() => {
                         setShowMedicalRecordDataActionModal(true);
                         setCurrentMedicalRecordData({
-                          tag: "anthropometric",
+                          tag: 'anthropometric',
                           data: item,
                         });
                       }}
@@ -204,7 +204,7 @@ export const DailyMedicalRecordDataComponent: React.FC<
                       onPress={() => {
                         setShowMedicalRecordDataActionModal(true);
                         setCurrentMedicalRecordData({
-                          tag: "biological",
+                          tag: 'biological',
                           data: item,
                         });
                       }}
@@ -271,7 +271,7 @@ export const DailyMedicalRecordDataComponent: React.FC<
                       onPress={() => {
                         setShowMedicalRecordDataActionModal(true);
                         setCurrentMedicalRecordData({
-                          tag: "clinical",
+                          tag: 'clinical',
                           data: item,
                         });
                       }}
@@ -337,7 +337,7 @@ export const DailyMedicalRecordDataComponent: React.FC<
                       onPress={() => {
                         setShowMedicalRecordDataActionModal(true);
                         setCurrentMedicalRecordData({
-                          tag: "complication",
+                          tag: 'complication',
                           data: item,
                         });
                       }}
@@ -364,8 +364,8 @@ export const DailyMedicalRecordDataComponent: React.FC<
 };
 export interface AnthropometricItemComponentProps {
   data: Omit<
-    MedicalRecordDto["anthropometricData"][number],
-    "id" | "recordedAt" | "context"
+    MedicalRecordDto['anthropometricData'][number],
+    'id' | 'recordedAt' | 'context'
   >;
   onPress?: () => void;
 }
@@ -404,7 +404,7 @@ export function AnthropometricItemComponent({
 }
 
 export interface BiologicalItemComponentProps {
-  data: Omit<MedicalRecordDto["biologicalData"][number], "id" | "recordedAt">;
+  data: Omit<MedicalRecordDto['biologicalData'][number], 'id' | 'recordedAt'>;
   onPress?: () => void;
 }
 export function BiologicalItemComponent({
@@ -442,8 +442,8 @@ export function BiologicalItemComponent({
 
 export interface ClinicalItemComponentProps {
   data: Omit<
-    MedicalRecordDto["clinicalData"][number],
-    "id" | "recordedAt" | "isPresent"
+    MedicalRecordDto['clinicalData'][number],
+    'id' | 'recordedAt' | 'isPresent'
   > & {
     isPresent: boolean | undefined;
   };
@@ -485,9 +485,9 @@ export function ClinicalItemComponent({
             </Text>
           ) : (
             <Text
-              className={`font-h4 text-sm font-medium ${data.isPresent ? "text-orange-700" : "text-green-700"}`}
+              className={`font-h4 text-sm font-medium ${data.isPresent ? 'text-orange-700' : 'text-green-700'}`}
             >
-              {data.isPresent ? "Présent" : "Absent"}
+              {data.isPresent ? 'Présent' : 'Absent'}
             </Text>
           )}
         </HStack>
@@ -497,7 +497,7 @@ export function ClinicalItemComponent({
 }
 
 export interface ComplicationItemComponentProps {
-  data: MedicalRecordDto["complicationData"][number];
+  data: MedicalRecordDto['complicationData'][number];
   onPress?: () => void;
 }
 
@@ -516,9 +516,9 @@ export const ComplicationItemComponent: React.FC<
         </Text>
         <HStack>
           <Text
-            className={`font-h4 text-sm font-medium ${data.isPresent ? "text-orange-700" : "text-green-700"}`}
+            className={`font-h4 text-sm font-medium ${data.isPresent ? 'text-orange-700' : 'text-green-700'}`}
           >
-            {data.isPresent ? "Présente" : "Absente"}
+            {data.isPresent ? 'Présente' : 'Absente'}
           </Text>
         </HStack>
       </HStack>

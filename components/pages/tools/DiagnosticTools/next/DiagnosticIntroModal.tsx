@@ -1,12 +1,17 @@
-import React, { memo } from "react";
-import { Modal, ScrollView } from "react-native";
-import { VStack } from "@/components/ui/vstack";
-import { HStack } from "@/components/ui/hstack";
-import { Text } from "@/components/ui/text";
-import { Button, ButtonText } from "@/components/ui/button";
-import { Checkbox, CheckboxIndicator, CheckboxIcon, CheckboxLabel } from "@/components/ui/checkbox";
-import { CheckIcon } from "lucide-react-native";
-import { useUI } from "@/src/context";
+import React, { memo } from 'react';
+import { Modal, ScrollView } from 'react-native';
+import { VStack } from '@/components/ui/vstack';
+import { HStack } from '@/components/ui/hstack';
+import { Text } from '@/components/ui/text';
+import { Button, ButtonText } from '@/components/ui/button';
+import {
+  Checkbox,
+  CheckboxIndicator,
+  CheckboxIcon,
+  CheckboxLabel,
+} from '@/components/ui/checkbox';
+import { CheckIcon } from 'lucide-react-native';
+import { useUI } from '@/src/context';
 
 interface DiagnosticIntroModalProps {
   isVisible: boolean;
@@ -16,8 +21,8 @@ interface DiagnosticIntroModalProps {
   onDontShowAgain: (dontShow: boolean) => void;
 }
 
-export const DiagnosticIntroModal: React.NamedExoticComponent<DiagnosticIntroModalProps> = memo(
-  ({ isVisible, onClose, title, description, onDontShowAgain }) => {
+export const DiagnosticIntroModal: React.NamedExoticComponent<DiagnosticIntroModalProps> =
+  memo(({ isVisible, onClose, title, description, onDontShowAgain }) => {
     const { colorMode } = useUI();
     const [dontShowAgain, setDontShowAgain] = React.useState(false);
 
@@ -33,26 +38,29 @@ export const DiagnosticIntroModal: React.NamedExoticComponent<DiagnosticIntroMod
         animationType="fade"
         onRequestClose={handleClose}
       >
-        <VStack className="flex-1 justify-center items-center bg-black/50 p-4">
-          <VStack className="bg-background-primary rounded-xl p-6 w-full max-w-md max-h-[80%]">
+        <VStack className="flex-1 items-center justify-center bg-black/50 p-4">
+          <VStack className="max-h-[80%] w-full max-w-md rounded-xl bg-background-primary p-6">
             <ScrollView showsVerticalScrollIndicator={false}>
               <VStack className="gap-4">
-                <Text className="font-h3 text-lg font-semibold text-typography-primary text-center">
+                <Text className="text-center font-h3 text-lg font-semibold text-typography-primary">
                   {title}
                 </Text>
 
-                <Text className="font-body text-sm text-typography-primary_light leading-5">
+                <Text className="font-body text-sm leading-5 text-typography-primary_light">
                   {description}
                 </Text>
 
-                <VStack className="gap-3 mt-4">
+                <VStack className="mt-4 gap-3">
                   <Checkbox
-                    value={dontShowAgain ? "checked" : "unchecked"}
+                    value={dontShowAgain ? 'checked' : 'unchecked'}
                     onChange={setDontShowAgain}
                     className="flex-row items-center"
                   >
-                    <CheckboxIndicator className="border border-primary-c_light rounded mr-2">
-                      <CheckboxIcon as={CheckIcon} className="text-primary-c_light" />
+                    <CheckboxIndicator className="mr-2 rounded border border-primary-c_light">
+                      <CheckboxIcon
+                        as={CheckIcon}
+                        className="text-primary-c_light"
+                      />
                     </CheckboxIndicator>
                     <CheckboxLabel className="font-body text-xs text-typography-primary_light">
                       Ne plus afficher ce message
@@ -62,9 +70,9 @@ export const DiagnosticIntroModal: React.NamedExoticComponent<DiagnosticIntroMod
               </VStack>
             </ScrollView>
 
-            <HStack className="gap-3 mt-6">
+            <HStack className="mt-6 gap-3">
               <Button
-                className="flex-1 bg-primary-c_light rounded-xl"
+                className="flex-1 rounded-xl bg-primary-c_light"
                 onPress={handleClose}
               >
                 <ButtonText className="font-h4 text-sm font-medium text-white">
@@ -76,5 +84,4 @@ export const DiagnosticIntroModal: React.NamedExoticComponent<DiagnosticIntroMod
         </VStack>
       </Modal>
     );
-  }
-);
+  });

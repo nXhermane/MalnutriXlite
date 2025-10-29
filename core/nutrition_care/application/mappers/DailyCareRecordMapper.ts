@@ -1,14 +1,14 @@
-import { ApplicationMapper } from "@/core/shared";
+import { ApplicationMapper } from '@/core/shared';
 import {
   DailyCareActionDto,
   DailyCareRecordDto,
   DailyMonitoringTaskDto,
-} from "../dtos";
+} from '../dtos';
 import {
   DailyCareAction,
   DailyCareRecord,
   DailyMonitoringTask,
-} from "../../domain/next/core/models/entities";
+} from '../../domain/next/core/models/entities';
 
 export class DailyCareRecordMapper
   implements ApplicationMapper<DailyCareRecord, DailyCareRecordDto>

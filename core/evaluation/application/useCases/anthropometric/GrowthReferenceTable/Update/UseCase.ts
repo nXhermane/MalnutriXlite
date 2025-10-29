@@ -5,15 +5,15 @@ import {
   Result,
   right,
   UseCase,
-} from "@shared";
-import { UpdateGrowthReferenceTableRequest } from "./Request";
-import { UpdateGrowthReferenceTableResponse } from "./Response";
+} from '@shared';
+import { UpdateGrowthReferenceTableRequest } from './Request';
+import { UpdateGrowthReferenceTableResponse } from './Response';
 import {
   GrowthReferenceTable,
   GrowthReferenceTableRepository,
   TableData,
-} from "../../../../../domain";
-import { GrowthReferenceTableDto } from "../../../../dtos";
+} from '../../../../../domain';
+import { GrowthReferenceTableDto } from '../../../../dtos';
 
 export class UpdateGrowthReferenceTableUseCase
   implements
@@ -45,7 +45,7 @@ export class UpdateGrowthReferenceTableUseCase
 
   private updateGrowthRef(
     growthRef: GrowthReferenceTable,
-    data: UpdateGrowthReferenceTableRequest["data"]
+    data: UpdateGrowthReferenceTableRequest['data']
   ): Result<unknown> {
     try {
       if (data.name) {

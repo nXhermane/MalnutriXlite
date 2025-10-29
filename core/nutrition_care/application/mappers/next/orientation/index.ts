@@ -1,1 +1,1 @@
-export * as NextOrientationAppMapper from "./OrientationReferenceMapper";
+export * as NextOrientationAppMapper from './OrientationReferenceMapper';

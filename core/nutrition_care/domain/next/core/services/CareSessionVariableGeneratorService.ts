@@ -5,14 +5,14 @@ import {
   handleError,
   Result,
   SystemCode,
-} from "@/core/shared";
-import { CarePhase } from "../models";
-import { ICareSessionVariableGeneratorService } from "./interfaces";
+} from '@/core/shared';
+import { CarePhase } from '../models';
+import { ICareSessionVariableGeneratorService } from './interfaces';
 import {
   ConsecutiveVariableType,
   IComputedVariablePerformerACL,
   MedicalRecordVariableTransformerAcl,
-} from "../ports";
+} from '../ports';
 import {
   admissionVariable,
   AdmissionVariable,
@@ -21,7 +21,7 @@ import {
   ConsecutiveVariable,
   dailyVariable,
   MONITORING_VALUE_SOURCE,
-} from "@/core/constants";
+} from '@/core/constants';
 
 export class CareSessionVariableGeneratorService
   implements ICareSessionVariableGeneratorService

@@ -5,12 +5,12 @@ import {
   Result,
   right,
   UseCase,
-} from "@/core/shared";
-import { GetDailyCareActionRequest } from "./Request";
-import { GetDailyCareActionResponse } from "./Response";
-import { DailyCareAction } from "@/core/nutrition_care/domain/next";
-import { NextCoreDtos } from "@/core/nutrition_care/application/dtos";
-import { NextCore } from "@/core/nutrition_care/domain";
+} from '@/core/shared';
+import { GetDailyCareActionRequest } from './Request';
+import { GetDailyCareActionResponse } from './Response';
+import { DailyCareAction } from '@/core/nutrition_care/domain/next';
+import { NextCoreDtos } from '@/core/nutrition_care/application/dtos';
+import { NextCore } from '@/core/nutrition_care/domain';
 
 export class GetDailyCareActionUseCase
   implements UseCase<GetDailyCareActionRequest, GetDailyCareActionResponse>

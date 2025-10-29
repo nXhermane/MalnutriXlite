@@ -1,7 +1,5 @@
 import { VStack } from '@/components/ui/vstack';
-import {
-  NutritionalAssessmentResultDto,
-} from '@/core/evaluation';
+import { NutritionalAssessmentResultDto } from '@/core/evaluation';
 import React, { memo } from 'react';
 import { GlobalDiagnosticSession } from './NutritionalAssementResult';
 
@@ -10,12 +8,11 @@ export interface NutritionalAssessmentResultProps {
 }
 
 export const NutritionalAssessmentResult: React.NamedExoticComponent<NutritionalAssessmentResultProps> =
-  memo(({data}) => {
+  memo(({ data }) => {
     return (
       <React.Fragment>
         <VStack>
-
-            <GlobalDiagnosticSession data={data.globalDiagnostics} />
+          <GlobalDiagnosticSession data={data.globalDiagnostics} />
         </VStack>
       </React.Fragment>
     );

@@ -1,2 +1,2 @@
-export * from "./isWeb";
-export * from "./sleep";
+export * from './isWeb';
+export * from './sleep';

@@ -1,2 +1,2 @@
-export * from "./NutritionalProductInfraMapper";
-export * from "./MilkInfraMapper";
+export * from './NutritionalProductInfraMapper';
+export * from './MilkInfraMapper';

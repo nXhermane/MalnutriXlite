@@ -1,9 +1,9 @@
-import { usePediatricApp } from "@/adapter";
+import { usePediatricApp } from '@/adapter';
 import {
-    AnthropometricMeasureDto,
-    GetAnthropometricMeasureRequest,
-} from "@/core/evaluation";
-import { useEffect, useState } from "react";
+  AnthropometricMeasureDto,
+  GetAnthropometricMeasureRequest,
+} from '@/core/evaluation';
+import { useEffect, useState } from 'react';
 
 export function useAnthropometricMeasure(
   req?: GetAnthropometricMeasureRequest
@@ -22,7 +22,7 @@ export function useAnthropometricMeasure(
       setError(null);
       setOnLoading(true);
       const result = await anthropometricMeasure.get(req ? req : {});
-      if ("data" in result) {
+      if ('data' in result) {
         setAnthropometricMeasure(result.data);
       } else {
         console.log(JSON.parse(result.content));

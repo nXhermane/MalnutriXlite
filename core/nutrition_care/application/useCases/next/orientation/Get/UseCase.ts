@@ -7,14 +7,14 @@ import {
   right,
   SystemCode,
   UseCase,
-} from "@shared";
-import { GetOrientationReferenceRequest } from "./Request";
-import { GetOrientationReferenceResponse } from "./Response";
+} from '@shared';
+import { GetOrientationReferenceRequest } from './Request';
+import { GetOrientationReferenceResponse } from './Response';
 import {
   OrientationReference,
   OrientationReferenceRepository,
-} from "../../../../../domain/modules/next/orientation";
-import { OrientationReferenceDto } from "../../../../dtos/next/orientation";
+} from '../../../../../domain/modules/next/orientation';
+import { OrientationReferenceDto } from '../../../../dtos/next/orientation';
 
 export class GetOrientationReferenceUseCase
   implements
@@ -51,7 +51,7 @@ export class GetOrientationReferenceUseCase
       }
 
       if (Guard.isEmpty(orientationRefs).succeeded) {
-        return left(Result.fail("The Orientation Ref not found."));
+        return left(Result.fail('The Orientation Ref not found.'));
       }
 
       return right(

@@ -1,5 +1,5 @@
-import { MotiView } from "moti";
-import { PropsWithChildren, useEffect, useState } from "react";
+import { MotiView } from 'moti';
+import { PropsWithChildren, useEffect, useState } from 'react';
 
 export interface FadeInCardProps extends PropsWithChildren {
   delayNumber?: number;
@@ -25,7 +25,7 @@ export function FadeInCardY({
       from={{ ...(!opacityDisabled && { opacity: 0 }), translateY: 20 }}
       animate={{ ...(!opacityDisabled && { opacity: 1 }), translateY: 0 }}
       transition={{
-        type: "timing",
+        type: 'timing',
         duration: 600,
         delay: delayNumber * 100,
       }}

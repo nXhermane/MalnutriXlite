@@ -3,16 +3,16 @@ import {
   ReminderNotificationInput,
   ReminderUpdatedEvent,
   ReminderUpdatedEventData,
-} from "@/core/reminders";
+} from '@/core/reminders';
 import {
   bindEventHandler,
   DomainEventMessage,
   EventHandler,
   EventHandlerExecutionFailed,
-} from "@shared";
+} from '@shared';
 
 @DomainEventMessage(
-  "On Reminder Updated , Cancel the scheduled notification and make a reschedule.",
+  'On Reminder Updated , Cancel the scheduled notification and make a reschedule.',
   true
 )
 export class OnReminderUpdatedScheduleNotificationHandler extends EventHandler<

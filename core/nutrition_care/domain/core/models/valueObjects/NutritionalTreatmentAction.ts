@@ -5,8 +5,8 @@ import {
   Result,
   UnitCode,
   ValueObject,
-} from "@shared";
-import { MilkType } from "../../../modules";
+} from '@shared';
+import { MilkType } from '../../../modules';
 
 export interface INutritionalTreatmentAction {
   milkType: MilkType;

@@ -1,14 +1,14 @@
-import { handleError, Result } from "@shared";
+import { handleError, Result } from '@shared';
 import {
   BiochemicalRangeStatus,
   BiologicalAnalysisInterpretation,
-} from "../models";
+} from '../models';
 import {
   BiochemicalReferenceRepository,
   BiologicalVariableObject,
   IBiologicalVariableGeneratorService,
   RangeStatusLiteral,
-} from "../ports";
+} from '../ports';
 
 export class BiologicalVariableGeneratorService
   implements IBiologicalVariableGeneratorService

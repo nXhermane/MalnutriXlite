@@ -7,14 +7,14 @@ import {
   UseCase,
   SystemCode,
   Guard,
-} from "@shared";
-import { GetCarePhaseReferenceRequest } from "./Request";
-import { GetCarePhaseReferenceResponse } from "./Response";
-import { CarePhaseDto } from "@/core/nutrition_care/application/dtos";
+} from '@shared';
+import { GetCarePhaseReferenceRequest } from './Request';
+import { GetCarePhaseReferenceResponse } from './Response';
+import { CarePhaseDto } from '@/core/nutrition_care/application/dtos';
 import {
   CarePhaseReferenceRepository,
   CarePhaseReference,
-} from "@/core/nutrition_care/domain/modules/carePhase";
+} from '@/core/nutrition_care/domain/modules/carePhase';
 
 export class GetCarePhaseReferenceUseCase
   implements
@@ -47,7 +47,7 @@ export class GetCarePhaseReferenceUseCase
         carePhases.push(...phases);
       }
       if (Guard.isEmpty(carePhases).succeeded) {
-        return left(Result.fail("The care phase not found."));
+        return left(Result.fail('The care phase not found.'));
       }
 
       return right(

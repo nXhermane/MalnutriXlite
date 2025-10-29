@@ -1,6 +1,6 @@
-import { usePediatricApp } from "@/adapter";
-import { GetIndicatorRequest, IndicatorDto } from "@/core/evaluation";
-import { useEffect, useState } from "react";
+import { usePediatricApp } from '@/adapter';
+import { GetIndicatorRequest, IndicatorDto } from '@/core/evaluation';
+import { useEffect, useState } from 'react';
 
 export function useGrowthIndicators(request?: GetIndicatorRequest) {
   const {
@@ -15,7 +15,7 @@ export function useGrowthIndicators(request?: GetIndicatorRequest) {
       setError(null);
       setOnLoading(true);
       const result = await indicator.get(request || {});
-      if ("data" in result) setIndicatorList(result.data);
+      if ('data' in result) setIndicatorList(result.data);
       else {
         console.error(result.content);
         setError(result.content);

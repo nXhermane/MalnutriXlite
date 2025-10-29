@@ -1,17 +1,17 @@
-import { handleError, left, Result, right, UseCase } from "@shared";
-import { EvaluatePatientAppetiteRequest } from "./Request";
-import { EvaluatePatientAppetiteResponse } from "./Response";
+import { handleError, left, Result, right, UseCase } from '@shared';
+import { EvaluatePatientAppetiteRequest } from './Request';
+import { EvaluatePatientAppetiteResponse } from './Response';
 import {
   EvaluateAppetiteRequest,
   EvaluateAppetiteResponse,
-} from "../../../appetiteTest";
+} from '../../../appetiteTest';
 import {
   APPETITE_TEST_RESULT_CODES,
   AppetiteTestResult,
   IPatientDailyJournalGenerator,
   PatientCareSessionRepository,
-} from "../../../../../domain";
-import { AnthroSystemCodes } from "../../../../../../constants";
+} from '../../../../../domain';
+import { AnthroSystemCodes } from '../../../../../../constants';
 
 export class EvaluatePatientAppetiteUseCase
   implements
@@ -41,7 +41,7 @@ export class EvaluatePatientAppetiteUseCase
       if (patientCareSession.isNotReady())
         return left(
           Result.fail(
-            "The Patient Care Session is not ready to make appetite test."
+            'The Patient Care Session is not ready to make appetite test.'
           )
         );
 

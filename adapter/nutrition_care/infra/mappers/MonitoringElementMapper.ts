@@ -1,6 +1,6 @@
-import { MonitoringElement } from "@/core/nutrition_care";
-import { MonitoringElementPersistenceDto } from "../dtos/carePhase/MonitoringElementPersistenceDto";
-import { formatError, InfraMapToDomainError } from "@/core/shared";
+import { MonitoringElement } from '@/core/nutrition_care';
+import { MonitoringElementPersistenceDto } from '../dtos/carePhase/MonitoringElementPersistenceDto';
+import { formatError, InfraMapToDomainError } from '@/core/shared';
 
 export class MonitoringElementInfraMapper {
   toPersistence(entity: MonitoringElement): MonitoringElementPersistenceDto {

@@ -3,17 +3,17 @@ import {
   evaluateCondition,
   handleError,
   Result,
-} from "@shared";
-import { EvaluationContext, UnitAcl, ValidateResult } from "../../common";
-import { AnthropometricData } from "../models";
+} from '@shared';
+import { EvaluationContext, UnitAcl, ValidateResult } from '../../common';
+import { AnthropometricData } from '../models';
 import {
   AnthropometricMeasureRepository,
   IAnthropometricValidationService,
-} from "../ports";
+} from '../ports';
 import {
   ANTHROPOMETRIC_MEASURE_ERROR,
   handleAnthropometricError,
-} from "../errors";
+} from '../errors';
 
 export class AnthropometricValidationService
   implements IAnthropometricValidationService
@@ -41,7 +41,7 @@ export class AnthropometricValidationService
         ) {
           return handleAnthropometricError(
             ANTHROPOMETRIC_MEASURE_ERROR.VALIDATION.INVALID_UNIT.path,
-            `AnthroUnit: ${anthropEntry.unit.unpack()} , AvailableUnit : ${anthropMeasureAvailableUnits.join(";")}.`
+            `AnthroUnit: ${anthropEntry.unit.unpack()} , AvailableUnit : ${anthropMeasureAvailableUnits.join(';')}.`
           );
         }
         // Check Validation Rules
@@ -84,7 +84,7 @@ export class AnthropometricValidationService
           if (ruleResult === ConditionResult.False)
             return handleAnthropometricError(
               ANTHROPOMETRIC_MEASURE_ERROR.VALIDATION.INVALID_VALUE.path,
-              `filedName: ${anthropEntry.code.unpack()}, Rules:  ${rule}, variables: ${Object.keys(validationDataObject).join(";")}.`
+              `filedName: ${anthropEntry.code.unpack()}, Rules:  ${rule}, variables: ${Object.keys(validationDataObject).join(';')}.`
             );
         }
       }

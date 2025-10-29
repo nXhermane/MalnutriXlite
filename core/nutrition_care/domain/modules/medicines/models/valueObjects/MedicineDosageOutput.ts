@@ -7,9 +7,9 @@ import {
   Result,
   SystemCode,
   ValueObject,
-} from "@shared";
-import { AdministrationRoute } from "../constants";
-import { Amount, DosageRange, IDosageRange } from "./DosageRange";
+} from '@shared';
+import { AdministrationRoute } from '../constants';
+import { Amount, DosageRange, IDosageRange } from './DosageRange';
 
 export interface IMedicineDosageResult {
   name: string;
@@ -40,7 +40,7 @@ export class MedicineDosageResult extends ValueObject<IMedicineDosageResult> {
     }
     if (props.dailyDosageFrequency < 1) {
       throw new ArgumentOutOfRangeException(
-        "The medicine taken frequency must be greater than zero."
+        'The medicine taken frequency must be greater than zero.'
       );
     }
   }

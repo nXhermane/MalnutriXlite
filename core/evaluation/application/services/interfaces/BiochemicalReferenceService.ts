@@ -1,11 +1,11 @@
-import { AggregateID, AppServiceResponse, Message } from "@shared";
+import { AggregateID, AppServiceResponse, Message } from '@shared';
 import {
   CreateBiochemicalReferenceRequest,
   DeleteBiochemicalReferenceRequest,
   GetBiochemicalReferenceRequest,
   UpdateBiochemicalReferenceRequest,
-} from "../../useCases";
-import { BiochemicalReferenceDto } from "../../dtos";
+} from '../../useCases';
+import { BiochemicalReferenceDto } from '../../dtos';
 
 export interface IBiochemicalReferenceService {
   create(

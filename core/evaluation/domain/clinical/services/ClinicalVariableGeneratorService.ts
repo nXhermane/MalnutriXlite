@@ -1,10 +1,10 @@
-import { ConditionResult, handleError, Result } from "@shared";
-import { ClinicalNutritionalAnalysisResult } from "../models";
+import { ConditionResult, handleError, Result } from '@shared';
+import { ClinicalNutritionalAnalysisResult } from '../models';
 import {
   ClinicalSignReferenceRepository,
   ClinicalVariableObject,
   IClinicalVariableGeneratorService,
-} from "../ports";
+} from '../ports';
 
 export class ClinicalVariableGeneratorService
   implements IClinicalVariableGeneratorService

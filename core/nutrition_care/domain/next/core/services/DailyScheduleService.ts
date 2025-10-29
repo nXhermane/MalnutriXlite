@@ -4,14 +4,14 @@ import {
   formatError,
   handleError,
   Result,
-} from "@/core/shared";
-import { OnGoingTreatment, MonitoringParameter } from "../models";
+} from '@/core/shared';
+import { OnGoingTreatment, MonitoringParameter } from '../models';
 import {
   IDailyScheduleService,
   ITreatmentDateManagementService,
   TreatmentDueForDate,
   MonitoringParameterDueForDate,
-} from "./interfaces";
+} from './interfaces';
 
 export class DailyScheduleService implements IDailyScheduleService {
   constructor(
@@ -36,7 +36,7 @@ export class DailyScheduleService implements IDailyScheduleService {
         const shouldContinusTreatments = [];
         for (const dueTreatment of dueForDateTreatments) {
           const nextActionDate = DomainDateTime.create(
-            dueTreatment.getNextActionDate() ?? ""
+            dueTreatment.getNextActionDate() ?? ''
           );
           if (nextActionDate.isFailure) {
             throw new Error("The next date can't be null here.");
@@ -92,7 +92,7 @@ export class DailyScheduleService implements IDailyScheduleService {
         const shouldContinusParameters = [];
         for (const dueParameter of dueForDateParameters) {
           const nextTaskDate = DomainDateTime.create(
-            dueParameter.getNextTaskDate() ?? ""
+            dueParameter.getNextTaskDate() ?? ''
           );
           if (nextTaskDate.isFailure) {
             throw new Error("The next date can't be null here.");

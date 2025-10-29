@@ -1,5 +1,5 @@
-import { Result } from "@shared";
-import { FirebaseUserInfo, UpdateProfileData } from "../../models";
+import { Result } from '@shared';
+import { FirebaseUserInfo, UpdateProfileData } from '../../models';
 
 export interface IFirebaseAuthAdapter {
   /**
@@ -25,5 +25,7 @@ export interface IFirebaseAuthAdapter {
   /**
    * Met à jour le profil utilisateur Firebase
    */
-  updateProfil(profileData: UpdateProfileData): Promise<Result<FirebaseUserInfo>>;
+  updateProfil(
+    profileData: UpdateProfileData
+  ): Promise<Result<FirebaseUserInfo>>;
 }

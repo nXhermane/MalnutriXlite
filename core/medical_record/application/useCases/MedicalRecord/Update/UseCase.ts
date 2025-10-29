@@ -8,16 +8,16 @@ import {
   SystemCode,
   UnitCode,
   UseCase,
-} from "@shared";
-import { UpdateMedicalRecordRequest } from "./Request";
-import { UpdateMedicalRecordResponse } from "./Response";
+} from '@shared';
+import { UpdateMedicalRecordRequest } from './Request';
+import { UpdateMedicalRecordResponse } from './Response';
 import {
   DataFieldResponse,
   IClinicalSignDataInterpretationACL,
   MeasurementValidationACL,
   MedicalRecord,
   MedicalRecordRepository,
-} from "./../../../../domain";
+} from './../../../../domain';
 
 export class UpdateMedicalRecordUseCase
   implements UseCase<UpdateMedicalRecordRequest, UpdateMedicalRecordResponse>
@@ -63,7 +63,7 @@ export class UpdateMedicalRecordUseCase
   }
   private async updateMedicalRecord(
     medicalRecord: MedicalRecord,
-    data: UpdateMedicalRecordRequest["data"]
+    data: UpdateMedicalRecordRequest['data']
   ): Promise<Result<boolean>> {
     try {
       if (data.anthropometricData) {

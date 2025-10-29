@@ -6,9 +6,9 @@ import {
   Result,
   SystemCode,
   ValueObject,
-} from "@shared";
-import { Condition, ICondition } from "../../../common";
-import { GrowthIndicatorRange } from "../constants";
+} from '@shared';
+import { Condition, ICondition } from '../../../common';
+import { GrowthIndicatorRange } from '../constants';
 
 /**
  * @interface IIndicatorInterpreter : C'est l'interpretation associé a une condition

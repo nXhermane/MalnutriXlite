@@ -6,14 +6,14 @@ import {
   UseCase,
   SystemCode,
   Factory,
-} from "@shared";
-import { CreateCarePhaseReferenceRequest } from "./Request";
-import { CreateCarePhaseReferenceResponse } from "./Response";
+} from '@shared';
+import { CreateCarePhaseReferenceRequest } from './Request';
+import { CreateCarePhaseReferenceResponse } from './Response';
 import {
   CarePhaseReferenceRepository,
   CarePhaseReference,
   CreateCarePhaseReference,
-} from "@/core/nutrition_care/domain/modules/carePhase";
+} from '@/core/nutrition_care/domain/modules/carePhase';
 
 export class CreateCarePhaseReferenceUseCase
   implements

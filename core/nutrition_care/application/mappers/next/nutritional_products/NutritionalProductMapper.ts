@@ -1,6 +1,6 @@
-import { ApplicationMapper } from "@/core/shared";
-import { NutritionalProductDto } from "../../../dtos/next/nutritional_products";
-import { NextNutritionCare } from "@/core/nutrition_care/domain";
+import { ApplicationMapper } from '@/core/shared';
+import { NutritionalProductDto } from '../../../dtos/next/nutritional_products';
+import { NextNutritionCare } from '@/core/nutrition_care/domain';
 
 export class NutritionalProductMapper
   implements

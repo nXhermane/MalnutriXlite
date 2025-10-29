@@ -1,5 +1,5 @@
-import { AnthroSystemCodes } from "../../../../../domain";
-import { Sex } from "@/core/shared";
+import { AnthroSystemCodes } from '../../../../../domain';
+import { Sex } from '@/core/shared';
 
 export type MakeClinicalAnalysisRequest = {
   clinicalSigns: { code: string; data: object }[];

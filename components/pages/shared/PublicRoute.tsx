@@ -1,6 +1,6 @@
-import { useFirebaseAuth, useGoogleAuth } from "@/src/context";
-import { Redirect } from "expo-router";
-import { PropsWithChildren } from "react";
+import { useFirebaseAuth, useGoogleAuth } from '@/src/context';
+import { Redirect } from 'expo-router';
+import { PropsWithChildren } from 'react';
 
 export function PublicRoute({ children }: PropsWithChildren) {
   const { user } = useFirebaseAuth();

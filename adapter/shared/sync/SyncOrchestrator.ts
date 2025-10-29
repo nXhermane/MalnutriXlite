@@ -1,5 +1,9 @@
-import { SyncService } from "./service/SyncService";
-import { SyncResult, SyncProgressCallback, SyncProgressEvent } from "./syncTypes";
+import { SyncService } from './service/SyncService';
+import {
+  SyncResult,
+  SyncProgressCallback,
+  SyncProgressEvent,
+} from './syncTypes';
 
 /**
  * SyncOrchestrator - Coordonnateur de synchronisation globale
@@ -31,11 +35,11 @@ export class SyncOrchestrator {
     'nutritional_assessment_result',
 
     // Care entities (can be parallel but ordered for consistency)
-    'patient_care_session',        // core
+    'patient_care_session', // core
     'patient_current_state',
     'daily_care_journal',
     'daily_monitoring_task',
-    'patient_care_session_next',   // next
+    'patient_care_session_next', // next
     'daily_care_record',
     'daily_care_action',
     'on_going_treatment',
@@ -63,7 +67,7 @@ export class SyncOrchestrator {
    */
   async syncAll(): Promise<SyncResult> {
     if (this.isRunning) {
-      throw new Error("Sync already in progress");
+      throw new Error('Sync already in progress');
     }
 
     this.isRunning = true;
@@ -87,8 +91,8 @@ export class SyncOrchestrator {
           completedEntities: 0,
           progress: 0,
           message: 'Starting synchronization...',
-          estimatedTimeRemaining: undefined
-        }
+          estimatedTimeRemaining: undefined,
+        },
       });
 
       let completedCount = 0;
@@ -104,13 +108,13 @@ export class SyncOrchestrator {
               totalEntities: this.syncOrder.length,
               completedEntities: completedCount,
               progress: (completedCount / this.syncOrder.length) * 100,
-              message: 'Synchronization aborted'
-            }
+              message: 'Synchronization aborted',
+            },
           });
           details.push({
             entity: entityType,
             status: 'skipped',
-            message: 'Sync aborted'
+            message: 'Sync aborted',
           });
           break;
         }
@@ -124,8 +128,8 @@ export class SyncOrchestrator {
             completedEntities: completedCount,
             currentEntity: entityType,
             progress: (i / this.syncOrder.length) * 100,
-            message: `Syncing ${entityType}...`
-          }
+            message: `Syncing ${entityType}...`,
+          },
         });
 
         try {
@@ -136,10 +140,14 @@ export class SyncOrchestrator {
           for (const detail of result.details) {
             details.push({
               entity: detail.entity,
-              status: detail.status === 'success' ? 'success' :
-                     detail.status === 'error' ? 'error' : 'skipped',
+              status:
+                detail.status === 'success'
+                  ? 'success'
+                  : detail.status === 'error'
+                    ? 'error'
+                    : 'skipped',
               message: detail.message,
-              error: detail.error
+              error: detail.error,
             });
           }
 
@@ -155,16 +163,15 @@ export class SyncOrchestrator {
               completedEntities: completedCount,
               currentEntity: entityType,
               progress,
-              message: `${entityType} synchronized successfully`
-            }
+              message: `${entityType} synchronized successfully`,
+            },
           });
-
         } catch (error) {
           const errorMsg = `Sync failed: ${error}`;
           details.push({
             entity: entityType,
             status: 'error',
-            error: errorMsg
+            error: errorMsg,
           });
 
           // Événement d'échec d'entité
@@ -177,8 +184,8 @@ export class SyncOrchestrator {
               currentEntity: entityType,
               progress: (i / this.syncOrder.length) * 100,
               message: `${entityType} synchronization failed`,
-              error: errorMsg
-            }
+              error: errorMsg,
+            },
           });
 
           console.error(`Failed to sync ${entityType}:`, error);
@@ -187,7 +194,8 @@ export class SyncOrchestrator {
 
       const hasErrors = details.some(d => d.status === 'error');
       const endTime = new Date();
-      const duration = endTime.getTime() - (this.startTime?.getTime() || endTime.getTime());
+      const duration =
+        endTime.getTime() - (this.startTime?.getTime() || endTime.getTime());
 
       // Événement de fin
       this.emitProgress({
@@ -199,15 +207,14 @@ export class SyncOrchestrator {
           progress: 100,
           message: hasErrors
             ? `Synchronization completed with errors (${completedCount}/${this.syncOrder.length} entities)`
-            : `Synchronization completed successfully (${completedCount}/${this.syncOrder.length} entities)`
-        }
+            : `Synchronization completed successfully (${completedCount}/${this.syncOrder.length} entities)`,
+        },
       });
 
       return {
         success: !hasErrors,
-        details
+        details,
       };
-
     } finally {
       this.isRunning = false;
       this.startTime = undefined;
@@ -225,24 +232,30 @@ export class SyncOrchestrator {
       // Convertir le résultat
       const details = result.details.map(detail => ({
         entity: detail.entity,
-        status: detail.status === 'success' ? 'success' as const :
-               detail.status === 'error' ? 'error' as const : 'skipped' as const,
+        status:
+          detail.status === 'success'
+            ? ('success' as const)
+            : detail.status === 'error'
+              ? ('error' as const)
+              : ('skipped' as const),
         message: detail.message,
-        error: detail.error
+        error: detail.error,
       }));
 
       return {
         success: result.success,
-        details
+        details,
       };
     } catch (error) {
       return {
         success: false,
-        details: [{
-          entity: entityType,
-          status: 'error',
-          error: `Sync failed: ${error}`
-        }]
+        details: [
+          {
+            entity: entityType,
+            status: 'error',
+            error: `Sync failed: ${error}`,
+          },
+        ],
       };
     }
   }

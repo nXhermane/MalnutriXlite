@@ -1,6 +1,9 @@
-import { DATA_FIELD_CODE_TYPE } from "@/core/constants";
-import { AnthropometricDataContext, DataFieldContext } from "@/core/medical_record/domain/next";
-import { AggregateID } from "@shared";
+import { DATA_FIELD_CODE_TYPE } from '@/core/constants';
+import {
+  AnthropometricDataContext,
+  DataFieldContext,
+} from '@/core/medical_record/domain/next';
+import { AggregateID } from '@shared';
 
 export type AddDataToMedicalRecordRequest = {
   medicalRecordId: AggregateID;

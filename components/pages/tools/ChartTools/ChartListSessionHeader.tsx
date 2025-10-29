@@ -1,10 +1,10 @@
-import { Heading } from "@/components/ui/heading";
-import { HStack } from "@/components/ui/hstack";
-import { Icon } from "@/components/ui/icon";
+import { Heading } from '@/components/ui/heading';
+import { HStack } from '@/components/ui/hstack';
+import { Icon } from '@/components/ui/icon';
 
-import { icons } from "lucide-react-native";
-import { Text } from "@/components/ui/text";
-import { IndicatorUIType } from "@/src/constants/ui";
+import { icons } from 'lucide-react-native';
+import { Text } from '@/components/ui/text';
+import { IndicatorUIType } from '@/src/constants/ui';
 
 export interface ChartListSessionHeaderProps {
   indicator: IndicatorUIType;
@@ -21,7 +21,7 @@ export const ChartListSessionHeader: React.FC<ChartListSessionHeaderProps> = ({
           className={`h-5 w-5 ${indicator.color} bg-transparent`}
         />
         <Heading
-          className={"font-h3 text-lg font-semibold text-typography-primary"}
+          className={'font-h3 text-lg font-semibold text-typography-primary'}
         >
           {indicator.label}
         </Heading>

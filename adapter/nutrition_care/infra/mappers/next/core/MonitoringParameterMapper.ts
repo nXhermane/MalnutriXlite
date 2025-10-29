@@ -1,9 +1,9 @@
-import { InfrastructureMapper } from "@/core/shared";
+import { InfrastructureMapper } from '@/core/shared';
 import {
   MonitoringParameter,
   CreateMonitoringParameter,
-} from "@/core/nutrition_care/domain/next/core/models/entities";
-import { MonitoringParameterPersistenceDto } from "../../../dtos/next/core";
+} from '@/core/nutrition_care/domain/next/core/models/entities';
+import { MonitoringParameterPersistenceDto } from '../../../dtos/next/core';
 
 export class MonitoringParameterInfraMapper
   implements

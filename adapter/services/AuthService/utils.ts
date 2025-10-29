@@ -1,5 +1,5 @@
-import { AUTH_CONFIG } from "@/adapter/config/auth";
-import CryptoJS from "crypto-js";
+import { AUTH_CONFIG } from '@/adapter/config/auth';
+import CryptoJS from 'crypto-js';
 
 // Chiffrement
 export const encryptData = (data: any) => {

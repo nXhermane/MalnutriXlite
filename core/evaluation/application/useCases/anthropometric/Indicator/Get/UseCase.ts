@@ -6,11 +6,11 @@ import {
   right,
   SystemCode,
   UseCase,
-} from "@shared";
-import { GetIndicatorRequest } from "./Request";
-import { GetIndicatorResponse } from "./Response";
-import { Indicator, IndicatorRepository } from "../../../../../domain";
-import { IndicatorDto } from "../../../../dtos";
+} from '@shared';
+import { GetIndicatorRequest } from './Request';
+import { GetIndicatorResponse } from './Response';
+import { Indicator, IndicatorRepository } from '../../../../../domain';
+import { IndicatorDto } from '../../../../dtos';
 
 export class GetIndicatorUseCase
   implements UseCase<GetIndicatorRequest, GetIndicatorResponse>

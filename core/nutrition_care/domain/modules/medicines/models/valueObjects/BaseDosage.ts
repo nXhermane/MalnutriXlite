@@ -5,8 +5,8 @@ import {
   handleError,
   Result,
   ValueObject,
-} from "@shared";
-import { DosageUnit } from "../constants";
+} from '@shared';
+import { DosageUnit } from '../constants';
 
 export interface IBaseDosage {
   label: string;

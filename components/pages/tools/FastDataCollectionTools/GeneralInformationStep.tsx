@@ -5,15 +5,15 @@ import {
   FormSchema,
   Loading,
   useWizardStep,
-} from "@/components/custom";
-import { Text } from "@/components/ui/text";
-import { VStack } from "@/components/ui/vstack";
+} from '@/components/custom';
+import { Text } from '@/components/ui/text';
+import { VStack } from '@/components/ui/vstack';
 import {
   AddPatientFormSchema,
   AddPatientFormZodSchema,
-} from "@/src/constants/ui";
-import React, { Ref, useEffect, useRef } from "react";
-import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
+} from '@/src/constants/ui';
+import React, { Ref, useEffect, useRef } from 'react';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 
 export function GeneralInformationStep() {
   const {
@@ -37,7 +37,7 @@ export function GeneralInformationStep() {
         console.log(data);
       } else {
         e.preventDefault();
-        setError("Erreur lors de la validation du formulaire.");
+        setError('Erreur lors de la validation du formulaire.');
       }
     });
   }, [onNext]);

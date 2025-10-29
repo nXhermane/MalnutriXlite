@@ -6,9 +6,9 @@ import {
   Result,
   formatError,
   handleError,
-} from "@shared";
-import { Language, ThemePreference } from "../value-objects";
-import { USER_DEFAULT_LANGUAGE, USER_DEFAULT_THEME } from "../constants";
+} from '@shared';
+import { Language, ThemePreference } from '../value-objects';
+import { USER_DEFAULT_LANGUAGE, USER_DEFAULT_THEME } from '../constants';
 
 export interface IUserPreferences extends EntityPropsBaseType {
   language: Language;
@@ -17,9 +17,9 @@ export interface IUserPreferences extends EntityPropsBaseType {
   autoSyncEnabled: boolean;
   offlineModeEnabled: boolean;
   units: {
-    weight: "kg" | "lbs";
-    height: "cm" | "in";
-    temperature: "celsius" | "fahrenheit";
+    weight: 'kg' | 'lbs';
+    height: 'cm' | 'in';
+    temperature: 'celsius' | 'fahrenheit';
   };
 }
 
@@ -30,9 +30,9 @@ export interface CreateUserPreferencesProps {
   autoSyncEnabled?: boolean;
   offlineModeEnabled?: boolean;
   units?: {
-    weight?: "kg" | "lbs";
-    height?: "cm" | "in";
-    temperature?: "celsius" | "fahrenheit";
+    weight?: 'kg' | 'lbs';
+    height?: 'cm' | 'in';
+    temperature?: 'celsius' | 'fahrenheit';
   };
 }
 
@@ -57,7 +57,7 @@ export class UserPreferences extends Entity<IUserPreferences> {
     return this.props.offlineModeEnabled;
   }
 
-  getUnits(): IUserPreferences["units"] {
+  getUnits(): IUserPreferences['units'] {
     return { ...this.props.units };
   }
 
@@ -86,7 +86,7 @@ export class UserPreferences extends Entity<IUserPreferences> {
     this.validate();
   }
 
-  updateUnits(units: Partial<IUserPreferences["units"]>): void {
+  updateUnits(units: Partial<IUserPreferences['units']>): void {
     this.props.units = { ...this.props.units, ...units };
     this.validate();
   }
@@ -121,9 +121,9 @@ export class UserPreferences extends Entity<IUserPreferences> {
           autoSyncEnabled: createProps.autoSyncEnabled ?? true,
           offlineModeEnabled: createProps.offlineModeEnabled ?? false,
           units: {
-            weight: createProps.units?.weight ?? "kg",
-            height: createProps.units?.height ?? "cm",
-            temperature: createProps.units?.temperature ?? "celsius",
+            weight: createProps.units?.weight ?? 'kg',
+            height: createProps.units?.height ?? 'cm',
+            temperature: createProps.units?.temperature ?? 'celsius',
           },
         },
       });
@@ -151,9 +151,9 @@ export class UserPreferences extends Entity<IUserPreferences> {
           autoSyncEnabled: true,
           offlineModeEnabled: false,
           units: {
-            weight: "kg",
-            height: "cm",
-            temperature: "celsius",
+            weight: 'kg',
+            height: 'cm',
+            temperature: 'celsius',
           },
         },
       });

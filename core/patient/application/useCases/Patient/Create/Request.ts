@@ -1,6 +1,6 @@
-import { CreatePropsDto } from "@shared";
-import { PatientDto } from "../../../dtos";
+import { CreatePropsDto } from '@shared';
+import { PatientDto } from '../../../dtos';
 
 export type CreatePatientRequest = CreatePropsDto<
-  Omit<PatientDto, "registrationDate">
+  Omit<PatientDto, 'registrationDate'>
 >;

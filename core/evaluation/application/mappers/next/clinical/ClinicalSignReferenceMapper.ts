@@ -1,6 +1,6 @@
-import { ApplicationMapper } from "@shared";
-import { NextClinicalDomain } from "@/core/evaluation/domain";
-import { NextClinicalDtos } from "../../../dtos";
+import { ApplicationMapper } from '@shared';
+import { NextClinicalDomain } from '@/core/evaluation/domain';
+import { NextClinicalDtos } from '../../../dtos';
 
 export class ClinicalSignReferenceMapper
   implements

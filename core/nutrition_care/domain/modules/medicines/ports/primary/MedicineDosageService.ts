@@ -1,6 +1,6 @@
-import { Result } from "@shared";
-import { Medicine, MedicineDosageResult } from "../../models";
-import { AnthroSystemCodes } from "../../../../../../constants";
+import { Result } from '@shared';
+import { Medicine, MedicineDosageResult } from '../../models';
+import { AnthroSystemCodes } from '../../../../../../constants';
 
 export interface IMedicineDosageService {
   generateDosage(

@@ -1,10 +1,10 @@
-import { ApplicationMapper, DateTime, IDateTime } from "@/core/shared";
+import { ApplicationMapper, DateTime, IDateTime } from '@/core/shared';
 import {
   Reminder,
   ReminderTriggerInputData,
   ReminderTriggerType,
-} from "../../domain";
-import { ReminderDto } from "../dtos";
+} from '../../domain';
+import { ReminderDto } from '../dtos';
 
 export class ReminderAppMapper
   implements ApplicationMapper<Reminder, ReminderDto>
@@ -35,7 +35,7 @@ export class ReminderAppMapper
         break;
 
       default:
-        throw new Error("Unsupported ReminderTrigger type in toDto()");
+        throw new Error('Unsupported ReminderTrigger type in toDto()');
     }
 
     return {

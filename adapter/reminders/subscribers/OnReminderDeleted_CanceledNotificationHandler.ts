@@ -2,16 +2,16 @@ import {
   IReminderNotificationService,
   ReminderDeletedEvent,
   ReminderDeletedEventData,
-} from "@/core/reminders";
+} from '@/core/reminders';
 import {
   bindEventHandler,
   DomainEventMessage,
   EventHandler,
   EventHandlerExecutionFailed,
-} from "@shared";
+} from '@shared';
 
 @DomainEventMessage(
-  "On Reminder Deleted , Cancel the reminder notification",
+  'On Reminder Deleted , Cancel the reminder notification',
   true
 )
 export class OnReminderDeletedCanceledNotificationHandler extends EventHandler<

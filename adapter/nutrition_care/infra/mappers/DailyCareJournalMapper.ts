@@ -4,15 +4,15 @@ import {
   DailyCareJournal,
   MonitoringEntry,
   NutritionalTreatmentAction,
-} from "@core/nutrition_care";
+} from '@core/nutrition_care';
 import {
   DomainDate,
   formatError,
   InfraMapToDomainError,
   InfrastructureMapper,
   Result,
-} from "@shared";
-import { DailyJournalPersistenceDto } from "../dtos";
+} from '@shared';
+import { DailyJournalPersistenceDto } from '../dtos';
 
 export class DailyCareJournalInfraMapper
   implements InfrastructureMapper<DailyCareJournal, DailyJournalPersistenceDto>

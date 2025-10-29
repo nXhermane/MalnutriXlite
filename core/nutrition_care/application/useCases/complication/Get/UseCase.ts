@@ -5,11 +5,11 @@ import {
   handleError,
   ApplicationMapper,
   right,
-} from "@shared";
-import { Complication, ComplicationRepository } from "../../../../domain";
-import { GetComplicationRequest } from "./Request";
-import { GetComplicationResponse } from "./Response";
-import { ComplicationDto } from "../../../dtos";
+} from '@shared';
+import { Complication, ComplicationRepository } from '../../../../domain';
+import { GetComplicationRequest } from './Request';
+import { GetComplicationResponse } from './Response';
+import { ComplicationDto } from '../../../dtos';
 
 export class GetComplicationUseCase
   implements UseCase<GetComplicationRequest, GetComplicationResponse>
@@ -38,7 +38,7 @@ export class GetComplicationUseCase
         complications.push(...allComplications);
       }
       if (complications.length === 0) {
-        return left(Result.fail("Complication not found"));
+        return left(Result.fail('Complication not found'));
       }
       return right(
         Result.ok(complications.map(this.complicationMapper.toResponse))

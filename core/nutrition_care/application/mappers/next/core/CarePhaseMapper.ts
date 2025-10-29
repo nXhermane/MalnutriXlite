@@ -1,6 +1,6 @@
-import { ApplicationMapper } from "@shared";
-import { CarePhase } from "../../../../domain/next/core/models/entities/CarePhase";
-import { CarePhaseDto } from "../../../dtos/core/PatientCareSessionDto";
+import { ApplicationMapper } from '@shared';
+import { CarePhase } from '../../../../domain/next/core/models/entities/CarePhase';
+import { CarePhaseDto } from '../../../dtos/core/PatientCareSessionDto';
 
 /**
  * Mapper pour les phases de soin
@@ -30,10 +30,10 @@ export class CarePhaseMapper
   private getPhaseName(code: string): string {
     const phaseNames: Record<string, string> = {
       INIT: "Phase d'initialisation",
-      STABILIZATION: "Phase de stabilisation",
-      MAINTENANCE: "Phase de maintenance",
-      RECOVERY: "Phase de récupération",
-      TRANSITION: "Phase de transition",
+      STABILIZATION: 'Phase de stabilisation',
+      MAINTENANCE: 'Phase de maintenance',
+      RECOVERY: 'Phase de récupération',
+      TRANSITION: 'Phase de transition',
     };
     return phaseNames[code] || `Phase ${code}`;
   }

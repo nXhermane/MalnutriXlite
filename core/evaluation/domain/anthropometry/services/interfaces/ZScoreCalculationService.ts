@@ -4,14 +4,14 @@
  * @module IZScoreCalculationService
  */
 
-import { Result } from "@shared";
-import { AnthropometricVariableObject } from "../../common";
+import { Result } from '@shared';
+import { AnthropometricVariableObject } from '../../common';
 import {
   GrowthReferenceChart,
   GrowthReferenceTable,
   GrowthStandard,
   Indicator,
-} from "../../models";
+} from '../../models';
 
 /**
  * @interface IZScoreCalculationService

@@ -1,5 +1,5 @@
-import { DomainDateTime, Result } from "@/core/shared";
-import { MonitoringParameter, OnGoingTreatment } from "../../models";
+import { DomainDateTime, Result } from '@/core/shared';
+import { MonitoringParameter, OnGoingTreatment } from '../../models';
 export interface DateUpdateResult {
   shouldContinue: boolean;
   completed: boolean;

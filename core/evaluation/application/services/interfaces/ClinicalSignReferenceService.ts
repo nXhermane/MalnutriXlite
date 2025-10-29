@@ -1,11 +1,11 @@
-import { AggregateID, AppServiceResponse, Message } from "@shared";
+import { AggregateID, AppServiceResponse, Message } from '@shared';
 import {
   CreateClinicalSignReferenceRequest,
   DeleteClinicalSignReferenceRequest,
   GetClinicalSignReferenceRequest,
   UpdateClinicalSignReferenceRequest,
-} from "../../useCases";
-import { ClinicalSignReferenceDto } from "../../dtos";
+} from '../../useCases';
+import { ClinicalSignReferenceDto } from '../../dtos';
 
 export interface IClinicalSignReferenceService {
   create(

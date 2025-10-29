@@ -1,4 +1,4 @@
-import { evaluateFormula, handleError, Result, SystemCode } from "@shared";
+import { evaluateFormula, handleError, Result, SystemCode } from '@shared';
 import {
   APPETITE_TEST_CODES,
   APPETITE_TEST_RESULT_CODES,
@@ -7,9 +7,9 @@ import {
   AppetiteTestResult,
   TakenAmountInSachet,
   TakenAmountOfPot,
-} from "../models";
-import { AppetiteTestRefRepository, IAppetiteTestService } from "../ports";
-import { APPETITE_TEST_ERRORS, handleAppetiteTestError } from "../errors";
+} from '../models';
+import { AppetiteTestRefRepository, IAppetiteTestService } from '../ports';
+import { APPETITE_TEST_ERRORS, handleAppetiteTestError } from '../errors';
 
 export class AppetiteTestService implements IAppetiteTestService {
   constructor(private readonly repo: AppetiteTestRefRepository) {}

@@ -6,13 +6,12 @@ import m0001 from './0001_fixed_edwin_jarvis.sql';
 import m0002 from './0002_deep_korg.sql';
 import m0003 from './0003_chief_la_nuit.sql';
 
-  export default {
-    journal,
-    migrations: {
-      m0000,
-m0001,
-m0002,
-m0003
-    }
-  }
-  
+export default {
+  journal,
+  migrations: {
+    m0000,
+    m0001,
+    m0002,
+    m0003,
+  },
+};

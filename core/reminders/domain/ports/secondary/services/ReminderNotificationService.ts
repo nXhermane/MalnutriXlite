@@ -1,5 +1,5 @@
-import { AggregateID } from "@/core/shared";
-import { SerializedReminderTrigger } from "../../../models";
+import { AggregateID } from '@/core/shared';
+import { SerializedReminderTrigger } from '../../../models';
 
 export interface IReminderNotificationService {
   scheduleNotification(notification: ReminderNotificationInput): Promise<void>;

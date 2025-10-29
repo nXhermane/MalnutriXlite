@@ -14,9 +14,9 @@ import {
   ReminderNotificationInput,
   ReminderTriggerType,
   SerializedReminderTrigger,
-} from "@/core/reminders";
-import { AggregateID } from "@shared";
-import { NOTIFICATION_CONFIG } from "@/adapter/config/notification/config";
+} from '@/core/reminders';
+import { AggregateID } from '@shared';
+import { NOTIFICATION_CONFIG } from '@/adapter/config/notification/config';
 
 export default class NativeReminderNotificationService
   implements IReminderNotificationService
@@ -31,7 +31,9 @@ export default class NativeReminderNotificationService
   private async ensureChannelCreated() {
     if (!this.channelCreated) {
       try {
-        await notifee.createChannel(NOTIFICATION_CONFIG.CHANNEL.REMINDER_CHANNEL);
+        await notifee.createChannel(
+          NOTIFICATION_CONFIG.CHANNEL.REMINDER_CHANNEL
+        );
         this.channelCreated = true;
       } catch (error) {
         // Channel might already exist, ignore error
@@ -47,7 +49,7 @@ export default class NativeReminderNotificationService
       reminderId: notification.reminderId,
       title: notification.title,
       trigger: notification.trigger,
-      hasAction: notification.hasAction
+      hasAction: notification.hasAction,
     });
 
     await this.ensureChannelCreated();
@@ -81,7 +83,10 @@ export default class NativeReminderNotificationService
       },
     };
 
-    console.log('📬 Creating trigger notification with payload:', notificationPayload);
+    console.log(
+      '📬 Creating trigger notification with payload:',
+      notificationPayload
+    );
 
     await notifee.createTriggerNotification(notificationPayload, trigger);
 
@@ -114,7 +119,9 @@ export default class NativeReminderNotificationService
     ];
   }
 
-  private mapTrigger(trigger: SerializedReminderTrigger): TimestampTrigger | IntervalTrigger {
+  private mapTrigger(
+    trigger: SerializedReminderTrigger
+  ): TimestampTrigger | IntervalTrigger {
     switch (trigger.type) {
       case ReminderTriggerType.INTERVAL:
         return {
@@ -149,7 +156,10 @@ export default class NativeReminderNotificationService
           };
         }
 
-        if (trigger.frequency === RECURRING_FREQUENCY.WEEKLY && trigger.daysOfWeek) {
+        if (
+          trigger.frequency === RECURRING_FREQUENCY.WEEKLY &&
+          trigger.daysOfWeek
+        ) {
           const [hour, minute] = trigger.time.split(':').map(Number);
           const now = new Date();
           const nextOccurrence = new Date(now);
@@ -182,10 +192,10 @@ export default class NativeReminderNotificationService
           };
         }
 
-        throw new Error("Invalid RECURRING trigger format");
+        throw new Error('Invalid RECURRING trigger format');
 
       default:
-        throw new Error("Unsupported ReminderTrigger type");
+        throw new Error('Unsupported ReminderTrigger type');
     }
   }
 }

@@ -1,14 +1,14 @@
-import { evaluateFormula, handleError, Result, Sex } from "@shared";
-import { AnthropometricVariableObject } from "../common";
+import { evaluateFormula, handleError, Result, Sex } from '@shared';
+import { AnthropometricVariableObject } from '../common';
 import {
   Indicator,
   GrowthReferenceChart,
   GrowthStandard,
   GrowthReferenceTable,
-} from "../models";
-import { IZScoreCalculationService } from "./interfaces/ZScoreCalculationService";
-import { ZScoreComputingStrategy } from "../policies/interfaces/ZScoreComputingStrategy";
-import { GROWTH_INDICATOR_ERRORS, handleGrowthIndicatorError } from "../errors";
+} from '../models';
+import { IZScoreCalculationService } from './interfaces/ZScoreCalculationService';
+import { ZScoreComputingStrategy } from '../policies/interfaces/ZScoreComputingStrategy';
+import { GROWTH_INDICATOR_ERRORS, handleGrowthIndicatorError } from '../errors';
 
 export class ZScoreCalculationService implements IZScoreCalculationService {
   constructor(private readonly strategies: ZScoreComputingStrategy[]) {}
@@ -41,13 +41,20 @@ export class ZScoreCalculationService implements IZScoreCalculationService {
       }
       const axeX = evaluateFormula(indicator.getAxeX().value, data) as number;
       const axeY = evaluateFormula(indicator.getAxeY().value, data) as number;
-    
+
       const zscore = strategy.computeZScore<T>({
         measurements: { x: axeX, y: axeY },
         growthReference: growthRef,
         sex: data.sex as Sex,
       });
-        console.log(data,indicator.getCode(),axeX,axeY,zscore,indicator.getZScoreComputingStrategyType())
+      console.log(
+        data,
+        indicator.getCode(),
+        axeX,
+        axeY,
+        zscore,
+        indicator.getZScoreComputingStrategyType()
+      );
       if (isNaN(zscore)) {
         return handleGrowthIndicatorError(
           GROWTH_INDICATOR_ERRORS.CALCULATION.INVALID_RESULT.path,

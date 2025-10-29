@@ -2,8 +2,8 @@ import {
   IReminderAction,
   ReminderTriggerInputData,
   ReminderTriggerType,
-} from "@/core/reminders";
-import { IDateTime } from "@shared";
+} from '@/core/reminders';
+import { IDateTime } from '@shared';
 
 export interface ReminderPersistenceDto {
   id: string;

@@ -1,1 +1,1 @@
-export * from "./BiochemicalReferenceRepository";
+export * from './BiochemicalReferenceRepository';

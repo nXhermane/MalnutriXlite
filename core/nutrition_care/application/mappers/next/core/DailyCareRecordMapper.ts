@@ -1,6 +1,6 @@
-import { ApplicationMapper } from "@shared";
-import { DailyCareRecord } from "../../../../domain/next/core/models/entities/DailyCareRecord";
-import { DailyCareRecordDto } from "../../../dtos/core/PatientCareSessionDto";
+import { ApplicationMapper } from '@shared';
+import { DailyCareRecord } from '../../../../domain/next/core/models/entities/DailyCareRecord';
+import { DailyCareRecordDto } from '../../../dtos/core/PatientCareSessionDto';
 
 /**
  * Mapper pour les records de soin quotidien
@@ -18,10 +18,10 @@ export class DailyCareRecordMapper
     const tasks = entity.getTasks ? entity.getTasks() : [];
 
     const completedActions = actions.filter(
-      (action: any) => action.getStatus() === "completed"
+      (action: any) => action.getStatus() === 'completed'
     ).length;
     const completedTasks = tasks.filter(
-      (task: any) => task.getStatus() === "completed"
+      (task: any) => task.getStatus() === 'completed'
     ).length;
 
     return {

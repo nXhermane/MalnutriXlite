@@ -1,2 +1,2 @@
-export * from "./CalculateGrowthIndicatorValue";
-export * from "./CalculateAllAvailableGrowthIndicatorValue";
+export * from './CalculateGrowthIndicatorValue';
+export * from './CalculateAllAvailableGrowthIndicatorValue';

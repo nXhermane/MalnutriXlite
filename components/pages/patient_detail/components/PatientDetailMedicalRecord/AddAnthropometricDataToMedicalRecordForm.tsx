@@ -1,14 +1,14 @@
-import { DynamicFormGenerator, FormHandler } from "@/components/custom";
-import { Heading } from "@/components/ui/heading";
-import { VStack } from "@/components/ui/vstack";
-import { Text } from "@/components/ui/text";
+import { DynamicFormGenerator, FormHandler } from '@/components/custom';
+import { Heading } from '@/components/ui/heading';
+import { VStack } from '@/components/ui/vstack';
+import { Text } from '@/components/ui/text';
 import {
   AddAnthropometricMeasureToMedicalRecordFormSchema,
   AddAnthropometricMeasureToMedicalRecordFormZodSchema,
-} from "@/src/constants/ui";
-import { BottomSheetScrollView } from "@gorhom/bottom-sheet";
-import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
-import React from "react";
+} from '@/src/constants/ui';
+import { BottomSheetScrollView } from '@gorhom/bottom-sheet';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
+import React from 'react';
 
 export interface AddAnthropometricDataToMedicalRecordFormProps {
   formRef: React.Ref<FormHandler<any>>;

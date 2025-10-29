@@ -1,25 +1,25 @@
-import { Divider } from "@/components/ui/divider";
-import { HStack } from "@/components/ui/hstack";
-import { Icon } from "@/components/ui/icon";
-import { Pressable } from "@/components/ui/pressable";
-import { Text } from "@/components/ui/text";
-import { AnthroSystemCodes } from "@/core/constants";
-import { ChartMeasurement } from "@/src/store";
-import { Trash } from "lucide-react-native";
+import { Divider } from '@/components/ui/divider';
+import { HStack } from '@/components/ui/hstack';
+import { Icon } from '@/components/ui/icon';
+import { Pressable } from '@/components/ui/pressable';
+import { Text } from '@/components/ui/text';
+import { AnthroSystemCodes } from '@/core/constants';
+import { ChartMeasurement } from '@/src/store';
+import { Trash } from 'lucide-react-native';
 import Reanimated, {
   SharedValue,
   useAnimatedStyle,
-} from "react-native-reanimated";
-import Swipeable from "react-native-gesture-handler/ReanimatedSwipeable";
-import { VStack } from "@/components/ui/vstack";
-import React, { useEffect, useState } from "react";
-import { Badge, BadgeText } from "@/components/ui/badge";
-import { IndicatorInterpretionBadgeUiData } from "@/src/constants/ui";
-import { Box } from "@/components/ui/box";
+} from 'react-native-reanimated';
+import Swipeable from 'react-native-gesture-handler/ReanimatedSwipeable';
+import { VStack } from '@/components/ui/vstack';
+import React, { useEffect, useState } from 'react';
+import { Badge, BadgeText } from '@/components/ui/badge';
+import { IndicatorInterpretionBadgeUiData } from '@/src/constants/ui';
+import { Box } from '@/components/ui/box';
 
 export interface MeasurementItemProps {
-  data: ChartMeasurement["data"];
-  result: ChartMeasurement["results"];
+  data: ChartMeasurement['data'];
+  result: ChartMeasurement['results'];
   id: string;
   neededMeasureCodes: AnthroSystemCodes[];
   onDeleteMeasureAction?: () => void;
@@ -46,7 +46,7 @@ export const MeasurementItem: React.FunctionComponent<MeasurementItemProps> = ({
   ) {
     const styleAnimation = useAnimatedStyle(() => {
       return {
-        justifyContent: "center",
+        justifyContent: 'center',
         width: 45,
         transform: [{ translateX: drag.value + 50 }],
       };

@@ -1,10 +1,10 @@
 import {
   MonitoringParameter,
   MonitoringParameterRepository,
-} from "@core/nutrition_care/domain/next/core";
-import { AggregateID, IEventBus, InfrastructureMapper } from "@shared";
-import { FirebaseEntityBaseRepository } from "../../../../../shared/repository.firebase";
-import { MonitoringParameterPersistenceDto } from "../../../dtos/next/core";
+} from '@core/nutrition_care/domain/next/core';
+import { AggregateID, IEventBus, InfrastructureMapper } from '@shared';
+import { FirebaseEntityBaseRepository } from '../../../../../shared/repository.firebase';
+import { MonitoringParameterPersistenceDto } from '../../../dtos/next/core';
 
 export class MonitoringParameterRepositoryFirebase
   extends FirebaseEntityBaseRepository<
@@ -14,10 +14,13 @@ export class MonitoringParameterRepositoryFirebase
   implements MonitoringParameterRepository
 {
   constructor(
-    mapper: InfrastructureMapper<MonitoringParameter, MonitoringParameterPersistenceDto>,
+    mapper: InfrastructureMapper<
+      MonitoringParameter,
+      MonitoringParameterPersistenceDto
+    >,
     eventBus: IEventBus | null = null
   ) {
-    super("monitoringParameters", mapper, eventBus);
+    super('monitoringParameters', mapper, eventBus);
   }
 
   async exist(id: AggregateID): Promise<boolean> {

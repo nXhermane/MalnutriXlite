@@ -1,2 +1,2 @@
-export * from "./DataFieldReferenceDto";
-export * from "./FormulaFieldReferencePersistenceDto";
+export * from './DataFieldReferenceDto';
+export * from './FormulaFieldReferencePersistenceDto';

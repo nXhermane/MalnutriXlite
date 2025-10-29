@@ -8,10 +8,10 @@ import {
   formatError,
   Sex,
   Factory,
-} from "@/core/shared";
-import { NextGenerateDiagnosticResultRequest } from "./Request";
-import { NextGenerateDiagnosticResultResponse } from "./Response";
-import { NextNutritionalAssessmentResultDto } from "../../../dtos";
+} from '@/core/shared';
+import { NextGenerateDiagnosticResultRequest } from './Request';
+import { NextGenerateDiagnosticResultResponse } from './Response';
+import { NextNutritionalAssessmentResultDto } from '../../../dtos';
 import {
   AnthropometricData,
   BiologicalTestResult,
@@ -22,19 +22,25 @@ import {
   NextNutritionalAssessmentResult,
   NextNutritionalDiagnostic,
   NextNutritionalDiagnosticRepository,
-} from "@/core/evaluation/domain";
-import { NextMedicalRecordACL, NextPatientData } from "@/core/evaluation/domain/core/ports/secondary/acl";
+} from '@/core/evaluation/domain';
+import {
+  NextMedicalRecordACL,
+  NextPatientData,
+} from '@/core/evaluation/domain/core/ports/secondary/acl';
 import {
   DataFieldResponse,
   DataFieldResponseValue,
   IDataFieldValidatationService,
   NextClinicalDomain,
-} from "@/core/evaluation/domain";
-import { DATA_FIELD_CODE_TYPE, AnthroSystemCodes } from "@/core/constants";
+} from '@/core/evaluation/domain';
+import { DATA_FIELD_CODE_TYPE, AnthroSystemCodes } from '@/core/constants';
 
 export class NextGenerateDiagnosticResultUseCase
   implements
-    UseCase<NextGenerateDiagnosticResultRequest, NextGenerateDiagnosticResultResponse>
+    UseCase<
+      NextGenerateDiagnosticResultRequest,
+      NextGenerateDiagnosticResultResponse
+    >
 {
   constructor(
     private readonly nextMedicalRecordACL: NextMedicalRecordACL,
@@ -42,7 +48,10 @@ export class NextGenerateDiagnosticResultUseCase
     private readonly dataFieldValidationService: IDataFieldValidatationService,
     private readonly clinicalRefRepo: NextClinicalDomain.ClinicalSignReferenceRepository,
     private readonly nextNutritionalDiagnosticRepository: NextNutritionalDiagnosticRepository,
-    private readonly factory: Factory<CreateNextNutritionalDiagnosticProps,NextNutritionalDiagnostic>,
+    private readonly factory: Factory<
+      CreateNextNutritionalDiagnosticProps,
+      NextNutritionalDiagnostic
+    >,
     private mapper: ApplicationMapper<
       NextNutritionalAssessmentResult,
       NextNutritionalAssessmentResultDto
@@ -56,12 +65,15 @@ export class NextGenerateDiagnosticResultUseCase
       // Get NextNutritionalDiagnostic
       let diagnostic: NextNutritionalDiagnostic;
       try {
-        diagnostic = await this.nextNutritionalDiagnosticRepository.getByIdOrPatientId(
-          request.patientId
-        );
+        diagnostic =
+          await this.nextNutritionalDiagnosticRepository.getByIdOrPatientId(
+            request.patientId
+          );
       } catch (e) {
         // If diagnostic not found, create a new one
-        const createResult = await this.factory.create({ patientId: request.patientId });
+        const createResult = await this.factory.create({
+          patientId: request.patientId,
+        });
         if (createResult.isFailure) {
           return left(createResult);
         }
@@ -76,7 +88,9 @@ export class NextGenerateDiagnosticResultUseCase
       }
 
       const context = this.getEvaluationContext(patientDataRes.val);
-      const anthropometricRes = this.createAnthropometricData(patientDataRes.val);
+      const anthropometricRes = this.createAnthropometricData(
+        patientDataRes.val
+      );
       const clinicalDataRes = await this.createClinicalData(patientDataRes.val);
       const biologicalRes = this.createBiologicalResults(patientDataRes.val);
 
@@ -114,48 +128,64 @@ export class NextGenerateDiagnosticResultUseCase
   private createBiologicalResults(
     patientData: NextPatientData
   ): Result<BiologicalTestResult[]> {
-    const biologicalTestResultRes = patientData.biologicalData.map((testResult) =>
+    const biologicalTestResultRes = patientData.biologicalData.map(testResult =>
       BiologicalTestResult.create(testResult)
     );
     const combinedResult = Result.combine(biologicalTestResultRes);
     if (combinedResult.isFailure)
       return Result.fail(combinedResult.err as string);
-    return Result.ok(biologicalTestResultRes.map((res) => res.val));
+    return Result.ok(biologicalTestResultRes.map(res => res.val));
   }
 
   private async createClinicalData(
     patientData: NextPatientData
   ): Promise<Result<NextClinicalDomain.ClinicalData[]>> {
-    const dataFieldResponseRes = this.createDataFieldResponses(patientData.dataFields);
+    const dataFieldResponseRes = this.createDataFieldResponses(
+      patientData.dataFields
+    );
     if (dataFieldResponseRes.isFailure) {
-      return Result.fail(formatError(dataFieldResponseRes, NextGenerateDiagnosticResultUseCase.name));
+      return Result.fail(
+        formatError(
+          dataFieldResponseRes,
+          NextGenerateDiagnosticResultUseCase.name
+        )
+      );
     }
     const dataFieldValidationResult = await this.validateDataFieldResponses(
       dataFieldResponseRes.val
     );
     if (dataFieldValidationResult.isFailure) {
-      return Result.fail(formatError(dataFieldValidationResult, NextGenerateDiagnosticResultUseCase.name));
+      return Result.fail(
+        formatError(
+          dataFieldValidationResult,
+          NextGenerateDiagnosticResultUseCase.name
+        )
+      );
     }
-    const fieldObj = dataFieldResponseRes.val.reduce((acc: Record<string, DataFieldResponseValue>, current) => {
-      acc[current.getCode()] = current.getValue();
-      return acc;
-    }, {});
+    const fieldObj = dataFieldResponseRes.val.reduce(
+      (acc: Record<string, DataFieldResponseValue>, current) => {
+        acc[current.getCode()] = current.getValue();
+        return acc;
+      },
+      {}
+    );
     const clinicalRefs = await this.clinicalRefRepo.getAll();
     const clinicalDataRes = [];
     for (const ref of clinicalRefs) {
       const neededDataFields = ref.getNeededDataFields();
-      if (
-        neededDataFields.every((field) => fieldObj[field.code] != undefined)
-      ) {
+      if (neededDataFields.every(field => fieldObj[field.code] != undefined)) {
         clinicalDataRes.push(
           NextClinicalDomain.ClinicalData.create({
             code: ref.getCode(),
             data: neededDataFields.reduce<
               Record<DATA_FIELD_CODE_TYPE, DataFieldResponseValue>
-            >((acc, current) => {
-              acc[current.code] = fieldObj[current.code];
-              return acc;
-            }, {} as Record<DATA_FIELD_CODE_TYPE, DataFieldResponseValue>),
+            >(
+              (acc, current) => {
+                acc[current.code] = fieldObj[current.code];
+                return acc;
+              },
+              {} as Record<DATA_FIELD_CODE_TYPE, DataFieldResponseValue>
+            ),
           })
         );
       }
@@ -171,10 +201,12 @@ export class NextGenerateDiagnosticResultUseCase
     data: NextPatientData['dataFields']
   ): Result<DataFieldResponse[]> {
     try {
-      const fieldsRes = data.map(field => DataFieldResponse.create({
-        code: field.code,
-        value: field.data,
-      }));
+      const fieldsRes = data.map(field =>
+        DataFieldResponse.create({
+          code: field.code,
+          value: field.data,
+        })
+      );
       const combinedRes = Result.combine(fieldsRes);
       if (combinedRes.isFailure) {
         return Result.fail(combinedRes.err as string);
@@ -195,7 +227,7 @@ export class NextGenerateDiagnosticResultUseCase
     patientData: NextPatientData
   ): Result<AnthropometricData> {
     return AnthropometricData.create({
-      anthropometricMeasures: patientData.anthroData
+      anthropometricMeasures: patientData.anthroData,
     });
   }
 
@@ -203,14 +235,16 @@ export class NextGenerateDiagnosticResultUseCase
     patientData: NextPatientData
   ): EvaluationContext {
     // Assuming we need to extract age and sex from anthropometric data
-    const ageInDay = patientData.anthroData.find(
-      (data) => data.code === AnthroSystemCodes.AGE_IN_DAY
-    )?.value ?? 0;
-    const ageInMonth = patientData.anthroData.find(
-      (data) => data.code === AnthroSystemCodes.AGE_IN_MONTH
-    )?.value ?? 0;
+    const ageInDay =
+      patientData.anthroData.find(
+        data => data.code === AnthroSystemCodes.AGE_IN_DAY
+      )?.value ?? 0;
+    const ageInMonth =
+      patientData.anthroData.find(
+        data => data.code === AnthroSystemCodes.AGE_IN_MONTH
+      )?.value ?? 0;
     const sexValue = patientData.anthroData.find(
-      (data) => data.code === AnthroSystemCodes.SEX
+      data => data.code === AnthroSystemCodes.SEX
     )?.value;
 
     // Convert number to Sex enum

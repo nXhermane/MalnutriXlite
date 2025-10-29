@@ -1,26 +1,24 @@
-import {
-  BottomSheetDragIndicator,
-} from "@/components/ui/bottomsheet";
-import { HStack } from "@/components/ui/hstack";
-import { Icon } from "@/components/ui/icon";
-import { Text } from "@/components/ui/text";
-import { VStack } from "@/components/ui/vstack";
-import { useUI } from "@/src/context";
-import { ChevronUp } from "lucide-react-native";
-import React from "react";
-import colors from "tailwindcss/colors";
+import { BottomSheetDragIndicator } from '@/components/ui/bottomsheet';
+import { HStack } from '@/components/ui/hstack';
+import { Icon } from '@/components/ui/icon';
+import { Text } from '@/components/ui/text';
+import { VStack } from '@/components/ui/vstack';
+import { useUI } from '@/src/context';
+import { ChevronUp } from 'lucide-react-native';
+import React from 'react';
+import colors from 'tailwindcss/colors';
 import {
   GrowthReferenceChart,
   GrowthReferenceChartProps,
-} from "./GrowthReferenceChart";
-import { FakeBlur } from "@/components/custom";
-import { Pressable } from "@/components/ui/pressable";
+} from './GrowthReferenceChart';
+import { FakeBlur } from '@/components/custom';
+import { Pressable } from '@/components/ui/pressable';
 import {
   BottomSheetModal,
   BottomSheetScrollView as GorhomBottomSheetScrollView,
-} from "@gorhom/bottom-sheet";
-import { BackHandler } from "react-native";
-import { router } from "expo-router";
+} from '@gorhom/bottom-sheet';
+import { BackHandler } from 'react-native';
+import { router } from 'expo-router';
 
 export interface GrowthReferenceChartBottomSheetProps
   extends GrowthReferenceChartProps {}
@@ -47,7 +45,7 @@ const GrowthReferenceChartModal: React.FC<GrowthReferenceChartBottomSheetProps> 
       };
 
       const backHandler = BackHandler.addEventListener(
-        "hardwareBackPress",
+        'hardwareBackPress',
         backAction
       );
 
@@ -61,11 +59,11 @@ const GrowthReferenceChartModal: React.FC<GrowthReferenceChartBottomSheetProps> 
           onDismiss={() => {
             setModalIsVisible(false);
           }}
-          snapPoints={["95%"]}
+          snapPoints={['95%']}
           ref={bottomSheetModalRef}
           handleIndicatorStyle={{
             backgroundColor:
-              colorMode === "light" ? colors.gray["300"] : colors.gray["500"],
+              colorMode === 'light' ? colors.gray['300'] : colors.gray['500'],
           }}
           handleComponent={props => <BottomSheetDragIndicator {...props} />}
           backgroundComponent={props => {

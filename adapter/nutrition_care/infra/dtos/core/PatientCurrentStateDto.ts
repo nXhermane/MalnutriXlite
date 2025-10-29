@@ -1,9 +1,9 @@
-import { ValueTypeDto, APPETITE_TEST_RESULT_CODES } from "@core/nutrition_care";
-import { EntityPersistenceDto } from "../../../../shared";
+import { ValueTypeDto, APPETITE_TEST_RESULT_CODES } from '@core/nutrition_care';
+import { EntityPersistenceDto } from '../../../../shared';
 import {
   ConditionResult,
   TREATMENT_HISTORY_VARIABLES_CODES,
-} from "@core/constants";
+} from '@core/constants';
 
 export interface PatientCurrentStatePersistenceDto
   extends EntityPersistenceDto {
@@ -24,9 +24,9 @@ export interface PatientCurrentStatePersistenceDto
   };
   otherData: {
     [TREATMENT_HISTORY_VARIABLES_CODES.PREVIOUS_TREATMENT]:
-      | "ORIENTATION_HOME"
-      | "ORIENTATION_CRENAM"
-      | "ORIENTATION_CNT"
-      | "ORIENTATION_CNA";
+      | 'ORIENTATION_HOME'
+      | 'ORIENTATION_CRENAM'
+      | 'ORIENTATION_CNT'
+      | 'ORIENTATION_CNA';
   };
 }

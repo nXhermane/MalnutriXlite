@@ -1,5 +1,5 @@
-import { Result } from "../../core";
-import { Entity, EntityPropsBaseType } from "./Entity";
+import { Result } from '../../core';
+import { Entity, EntityPropsBaseType } from './Entity';
 
 export interface Factory<
   Props extends EntityPropsBaseType,

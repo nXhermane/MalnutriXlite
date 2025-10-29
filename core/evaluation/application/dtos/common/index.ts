@@ -1,1 +1,1 @@
-export * from "./CreatePropsDto";
+export * from './CreatePropsDto';

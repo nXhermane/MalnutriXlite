@@ -11,7 +11,7 @@ import {
   handleError,
   Result,
   SystemCode,
-} from "@shared";
+} from '@shared';
 import {
   Indicator,
   AnthropometricMeasure,
@@ -20,16 +20,16 @@ import {
   CreateGrowthIndicatorValueProps,
   StandardShape,
   GrowthRefChartAndTableCodes,
-} from "../models";
+} from '../models';
 import {
   AnthropometricMeasureRepository,
   IndicatorRepository,
   IGrowthIndicatorService,
-} from "../ports";
-import { AnthropometricVariableObject } from "../common";
-import { IReferenceSelectionService } from "./interfaces/GrowthReferenceSelectionService";
-import { IZScoreCalculationService } from "./interfaces/ZScoreCalculationService";
-import { IZScoreInterpretationService } from "./interfaces/ZScoreInterpretationService";
+} from '../ports';
+import { AnthropometricVariableObject } from '../common';
+import { IReferenceSelectionService } from './interfaces/GrowthReferenceSelectionService';
+import { IZScoreCalculationService } from './interfaces/ZScoreCalculationService';
+import { IZScoreInterpretationService } from './interfaces/ZScoreInterpretationService';
 
 /**
  * @class GrowthIndicatorService
@@ -272,7 +272,7 @@ export class GrowthIndicatorService implements IGrowthIndicatorService {
       // 4. Create Growth Indicator value
       const growthIndicatorValueProps: CreateGrowthIndicatorValueProps = {
         code: indicator.getCode(),
-        unit: "zscore",
+        unit: 'zscore',
         reference: {
           standard: standard,
           source: growthRef.val.getCode() as GrowthRefChartAndTableCodes,

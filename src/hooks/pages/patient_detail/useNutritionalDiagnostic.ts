@@ -1,8 +1,8 @@
-import { usePediatricApp } from "@/adapter";
-import { NutritionalDiagnosticDto } from "@/core/evaluation";
-import { usePatientDetail } from "@/src/context/pages";
-import { uiBus } from "@/uiBus";
-import { useCallback, useEffect, useState } from "react";
+import { usePediatricApp } from '@/adapter';
+import { NutritionalDiagnosticDto } from '@/core/evaluation';
+import { usePatientDetail } from '@/src/context/pages';
+import { uiBus } from '@/uiBus';
+import { useCallback, useEffect, useState } from 'react';
 
 export function useNutritionalDiagnostic() {
   const {
@@ -20,7 +20,7 @@ export function useNutritionalDiagnostic() {
     const result = await nutritionalDiagnosticService.get({
       patientIdOrId: patient.id,
     });
-    if ("data" in result) {
+    if ('data' in result) {
       setNutritionalDiagnostic(result.data[0]);
     } else {
       const _errorContent = JSON.parse(result.content);
@@ -31,12 +31,12 @@ export function useNutritionalDiagnostic() {
   }, [patient]);
   useEffect(() => {
     uiBus.on(
-      "nutritional:diagnostic:update",
+      'nutritional:diagnostic:update',
       async () => await getNutritionalDiagnostic()
     );
     getNutritionalDiagnostic();
     return () =>
-      uiBus.off("nutritional:diagnostic:update", getNutritionalDiagnostic);
+      uiBus.off('nutritional:diagnostic:update', getNutritionalDiagnostic);
   }, [patient]);
 
   return { data: nutritionalDiagnostic, error, onLoading };

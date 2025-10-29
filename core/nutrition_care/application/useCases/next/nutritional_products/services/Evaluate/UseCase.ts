@@ -5,11 +5,11 @@ import {
   Result,
   right,
   UseCase,
-} from "@shared";
-import { EvaluateNutritionalProductRequest } from "./Request";
-import { EvaluateNutritionalProductResponse } from "./Response";
-import { NutritionalProductDosageDto } from "@/core/nutrition_care/application/dtos/next/nutritional_products/services";
-import { NextNutritionCare } from "@/core/nutrition_care/domain";
+} from '@shared';
+import { EvaluateNutritionalProductRequest } from './Request';
+import { EvaluateNutritionalProductResponse } from './Response';
+import { NutritionalProductDosageDto } from '@/core/nutrition_care/application/dtos/next/nutritional_products/services';
+import { NextNutritionCare } from '@/core/nutrition_care/domain';
 
 export class EvaluateNutritionalProductUseCase
   implements

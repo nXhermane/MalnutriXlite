@@ -5,22 +5,24 @@ import {
   NutritionalDiagnosticRepository,
   PatientDiagnosticData,
   PatientDiagnosticDataRepository,
-} from "@core/evaluation";
+} from '@core/evaluation';
 import {
   AggregateID,
   EventHandlerExecutionFailed,
   IEventBus,
   InfraMapToDomainError,
   InfrastructureMapper,
-} from "@shared";
-import { RepositoryException, RepositoryNotFoundError } from "../../../../shared/repository.expo/expo.repository.errors";
-import { FirebaseEntityBaseRepository } from "../../../../shared/repository.firebase";
+} from '@shared';
+import {
+  RepositoryException,
+  RepositoryNotFoundError,
+} from '../../../../shared/repository.expo/expo.repository.errors';
+import { FirebaseEntityBaseRepository } from '../../../../shared/repository.firebase';
 import {
   NutritionalAssessmentResultPersistenceDto,
   NutritionalDiagnosticPersistenceDto,
   PatientDiagnosticDataPersistenceDto,
-} from "../../dtos";
-
+} from '../../dtos';
 
 export interface NutritionalDiagnosticRepoParams {
   result: NutritionalAssessmentResultRepository;
@@ -45,12 +47,15 @@ export class NutritionalDiagnosticRepositoryFirebase
   implements NutritionalDiagnosticRepository
 {
   constructor(
-    mapper: InfrastructureMapper<NutritionalDiagnostic, NutritionalDiagnosticPersistenceDto>,
+    mapper: InfrastructureMapper<
+      NutritionalDiagnostic,
+      NutritionalDiagnosticPersistenceDto
+    >,
     eventBus: IEventBus | null = null,
     private repos: NutritionalDiagnosticRepoParams,
     private mappers: NutritionalDiagnosticMapperParams
   ) {
-    super("nutritionalDiagnostics", mapper, eventBus);
+    super('nutritionalDiagnostics', mapper, eventBus);
   }
 
   override async save(entity: NutritionalDiagnostic): Promise<void> {
@@ -58,7 +63,9 @@ export class NutritionalDiagnosticRepositoryFirebase
       // Save related entities first (works offline)
       await this.repos.diagnosticData.save(entity.getProps().patientData);
       if (entity.getProps().result) {
-        await this.repos.result.save(entity.getProps().result as NutritionalAssessmentResult);
+        await this.repos.result.save(
+          entity.getProps().result as NutritionalAssessmentResult
+        );
       }
 
       // Then save the main entity
@@ -74,11 +81,11 @@ export class NutritionalDiagnosticRepositoryFirebase
   }
 
   override async getAll(): Promise<NutritionalDiagnostic[]> {
-    throw new Error("Not Usable");
+    throw new Error('Not Usable');
   }
 
   override async getById(id: AggregateID): Promise<NutritionalDiagnostic> {
-    throw new Error("Not Usable");
+    throw new Error('Not Usable');
   }
 
   async getByIdOrPatientId(id: AggregateID): Promise<NutritionalDiagnostic> {
@@ -91,7 +98,8 @@ export class NutritionalDiagnosticRepositoryFirebase
       let entityRecord: NutritionalDiagnosticPersistenceDto | null = null;
 
       if (docSnapshot.exists) {
-        entityRecord = docSnapshot.data() as NutritionalDiagnosticPersistenceDto;
+        entityRecord =
+          docSnapshot.data() as NutritionalDiagnosticPersistenceDto;
       } else {
         // Recherche par patientId
         const patientQuery = await collectionRef
@@ -117,7 +125,10 @@ export class NutritionalDiagnosticRepositoryFirebase
 
       return this.mapper.toDomain(entityPersistenceType);
     } catch (e: unknown) {
-      if (e instanceof InfraMapToDomainError || e instanceof RepositoryNotFoundError) {
+      if (
+        e instanceof InfraMapToDomainError ||
+        e instanceof RepositoryNotFoundError
+      ) {
         throw e;
       } else {
         throw new RepositoryException(
@@ -145,7 +156,9 @@ export class NutritionalDiagnosticRepositoryFirebase
     const result = record.result
       ? await this.repos.result.getById(record.result)
       : undefined;
-    const patientData = await this.repos.diagnosticData.getById(record.patientData);
+    const patientData = await this.repos.diagnosticData.getById(
+      record.patientData
+    );
 
     return {
       ...record,

@@ -1,7 +1,7 @@
-import { handleError, left, Result, right, UseCase } from "@shared";
-import { AddNoteToNutritionalDiagnosticRequest } from "./Request";
-import { AddNoteToNutritionalDiagnosticResponse } from "./Response";
-import { NutritionalDiagnosticRepository } from "../../../../../domain";
+import { handleError, left, Result, right, UseCase } from '@shared';
+import { AddNoteToNutritionalDiagnosticRequest } from './Request';
+import { AddNoteToNutritionalDiagnosticResponse } from './Response';
+import { NutritionalDiagnosticRepository } from '../../../../../domain';
 
 export class AddNoteToNutritionalDiagnosticUseCase
   implements

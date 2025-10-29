@@ -6,19 +6,19 @@ import {
   DeletePatientUseCase,
   PatientService,
   PatientRepository,
-} from "@core/patient";
-import { IEventBus } from "@shared";
+} from '@core/patient';
+import { IEventBus } from '@shared';
 import {
   PatientInfraMapper,
   PatientRepositoryWebImpl,
   PatientRepositoryExpoImpl,
-} from "./infra";
-import { patients } from "./infra/repository.expo/db";
-import { IndexedDBConnection, GenerateUUID, isWebEnv } from "../shared";
-import { SQLiteDatabase } from "expo-sqlite";
-import { PatientSyncPortLocal, PatientSyncPortCloud } from "./infra/sync";
-import { ActionQueue } from "../shared/sync/ActionQueue";
-import { QueueStorageSQLite } from "../shared/sync/QueueStorageSQLite";
+} from './infra';
+import { patients } from './infra/repository.expo/db';
+import { IndexedDBConnection, GenerateUUID, isWebEnv } from '../shared';
+import { SQLiteDatabase } from 'expo-sqlite';
+import { PatientSyncPortLocal, PatientSyncPortCloud } from './infra/sync';
+import { ActionQueue } from '../shared/sync/ActionQueue';
+import { QueueStorageSQLite } from '../shared/sync/QueueStorageSQLite';
 
 export class PatientContext {
   private static instance: PatientContext | null = null;
@@ -73,7 +73,9 @@ export class PatientContext {
           this.infraMapper,
           patients,
           this.eventBus,
-          ActionQueue.getInstance(new QueueStorageSQLite(this.expo as SQLiteDatabase))
+          ActionQueue.getInstance(
+            new QueueStorageSQLite(this.expo as SQLiteDatabase)
+          )
         );
 
     // Application

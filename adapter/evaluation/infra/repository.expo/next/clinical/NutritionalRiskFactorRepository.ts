@@ -1,12 +1,12 @@
 import {
   EntityBaseRepositoryExpo,
   RepositoryException,
-} from "@/adapter/shared";
-import { NextClinicalDomain } from "@/core/evaluation";
-import { NextClinicalInfraDtos } from "../../../dtos";
-import { nutritional_risk_factors } from "../../db";
-import { SystemCode } from "@/core/shared";
-import { eq } from "drizzle-orm";
+} from '@/adapter/shared';
+import { NextClinicalDomain } from '@/core/evaluation';
+import { NextClinicalInfraDtos } from '../../../dtos';
+import { nutritional_risk_factors } from '../../db';
+import { SystemCode } from '@/core/shared';
+import { eq } from 'drizzle-orm';
 
 export class NutritionalRiskFactorRepositoryExpoImpl
   extends EntityBaseRepositoryExpo<

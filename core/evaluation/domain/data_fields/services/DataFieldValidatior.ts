@@ -1,11 +1,11 @@
-import { formatError, Guard, handleError, Result } from "@/core/shared";
-import { DataFieldResponse, DataFieldReference } from "../models";
+import { formatError, Guard, handleError, Result } from '@/core/shared';
+import { DataFieldResponse, DataFieldReference } from '../models';
 import {
   DataFieldReferenceRepository,
   IDataFieldValidatationService,
-} from "../ports";
-import { DATA_FIELD_ERROS, handleDataFieldError } from "../errors";
-import { FieldDataType } from "@/core/constants";
+} from '../ports';
+import { DATA_FIELD_ERROS, handleDataFieldError } from '../errors';
+import { FieldDataType } from '@/core/constants';
 
 export class DataFieldValidationService
   implements IDataFieldValidatationService
@@ -43,14 +43,14 @@ export class DataFieldValidationService
       let validationResult: boolean = false;
       switch (findedRefs.getType()) {
         case FieldDataType.BOOL:
-          validationResult = typeof data.getValue() == "boolean";
+          validationResult = typeof data.getValue() == 'boolean';
           break;
 
         case FieldDataType.INT:
-          validationResult = typeof data.getValue() == "number";
+          validationResult = typeof data.getValue() == 'number';
           break;
         case FieldDataType.STR:
-          validationResult = typeof data.getValue() == "string";
+          validationResult = typeof data.getValue() == 'string';
           break;
         case FieldDataType.RANGE:
           {
@@ -59,7 +59,7 @@ export class DataFieldValidationService
               data.getValue() as number,
               findedRefs.getRange()?.[0] as number,
               findedRefs.getRange()?.[1] as number,
-              "dataField"
+              'dataField'
             ).succeeded;
             validationResult = isNumber && inRange;
           }
@@ -77,9 +77,9 @@ export class DataFieldValidationService
           {
             const dataValue: any = data.getValue();
             const isQuantityValue =
-              typeof dataValue == "object" &&
-              "value" in dataValue &&
-              "unit" in dataValue;
+              typeof dataValue == 'object' &&
+              'value' in dataValue &&
+              'unit' in dataValue;
             const haveValidUnit = findedRefs
               .getUnits()!
               .available.find(unit => unit == dataValue.unit);
@@ -87,7 +87,7 @@ export class DataFieldValidationService
           }
           break;
         default:
-          throw new Error("This data type is not supported.");
+          throw new Error('This data type is not supported.');
       }
       if (!validationResult) {
         return handleDataFieldError(

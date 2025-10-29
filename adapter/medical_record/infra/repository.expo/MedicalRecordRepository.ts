@@ -1,13 +1,13 @@
-import { MedicalRecord, MedicalRecordRepository } from "@core/medical_record";
+import { MedicalRecord, MedicalRecordRepository } from '@core/medical_record';
 import {
   EntityBaseRepositoryExpo,
   RepositoryException,
   RepositoryNotFoundError,
-} from "../../../shared";
-import { MedicalRecordPersistenceDto } from "../dtos";
-import { medical_records } from "./db";
-import { AggregateID, InfraMapToDomainError } from "@shared";
-import { eq, or } from "drizzle-orm";
+} from '../../../shared';
+import { MedicalRecordPersistenceDto } from '../dtos';
+import { medical_records } from './db';
+import { AggregateID, InfraMapToDomainError } from '@shared';
+import { eq, or } from 'drizzle-orm';
 
 export class MedicalRecordRepositoryExpoImpl
   extends EntityBaseRepositoryExpo<

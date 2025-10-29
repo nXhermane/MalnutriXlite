@@ -7,7 +7,7 @@ import {
   handleError,
   Result,
   SystemCode,
-} from "@shared";
+} from '@shared';
 import {
   AvailableChart,
   AvailableTable,
@@ -18,9 +18,9 @@ import {
   IAvailableTable,
   IIndicatorInterpreter,
   IndicatorInterpreter,
-} from "../valueObjects";
-import { Condition, Formula, ICondition, IFormula } from "../../../common";
-import { StandardShape, ZScoreComputingStrategyType } from "../constants";
+} from '../valueObjects';
+import { Condition, Formula, ICondition, IFormula } from '../../../common';
+import { StandardShape, ZScoreComputingStrategyType } from '../constants';
 
 /**
  * `Indicator`

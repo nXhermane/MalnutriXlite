@@ -1,7 +1,7 @@
 import {
   PatientCareSessionCreatedData,
   PatientCareSessionCreatedEvent,
-} from "../../../nutrition_care";
+} from '../../../nutrition_care';
 import {
   DomainEventMessage,
   EventHandler,
@@ -9,16 +9,16 @@ import {
   IEventBus,
   EventHandlerExecutionFailed,
   formatError,
-} from "@shared";
+} from '@shared';
 import {
   PerformPatientGlobalVariableRequest,
   PerformPatientGlobalVariableResponse,
-} from "../useCases";
-import { PatientGlobalVariablesPerformedEvent } from "../events";
-import { bindEventHandler } from "domain-eventrix";
+} from '../useCases';
+import { PatientGlobalVariablesPerformedEvent } from '../events';
+import { bindEventHandler } from 'domain-eventrix';
 
 @DomainEventMessage(
-  "After Patient Care Session Created, Start patient current State Computing.",
+  'After Patient Care Session Created, Start patient current State Computing.',
   true
 )
 export class AfterPatientCareSessionCreatedHandler extends EventHandler<

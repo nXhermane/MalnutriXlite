@@ -1,9 +1,9 @@
-import { Result } from "@shared";
-import { NutritionalAssessmentResult } from "../../../models";
-import { EvaluationContext } from "../../../../common";
-import { AnthropometricData } from "../../../../anthropometry";
-import { ClinicalData } from "../../../../clinical";
-import { BiologicalTestResult } from "../../../../biological";
+import { Result } from '@shared';
+import { NutritionalAssessmentResult } from '../../../models';
+import { EvaluationContext } from '../../../../common';
+import { AnthropometricData } from '../../../../anthropometry';
+import { ClinicalData } from '../../../../clinical';
+import { BiologicalTestResult } from '../../../../biological';
 
 export interface INutritionalAssessmentService {
   evaluateNutritionalStatus(

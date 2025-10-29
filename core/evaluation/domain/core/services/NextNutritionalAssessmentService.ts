@@ -5,16 +5,16 @@ import {
   formatError,
   handleError,
   Result,
-} from "@shared";
+} from '@shared';
 import {
   NextNutritionalAssessmentResult,
   GlobalDiagnostic,
   DiagnosticRule,
-} from "../models";
+} from '../models';
 import {
   DiagnosticRuleRepository,
   INextNutritionalAssessmentService,
-} from "../ports";
+} from '../ports';
 import {
   AnthropometricData,
   AnthropometricVariableObject,
@@ -22,7 +22,7 @@ import {
   GrowthIndicatorValue,
   IAnthropometricVariableGeneratorService,
   IGrowthIndicatorService,
-} from "../../anthropometry";
+} from '../../anthropometry';
 import {
   ClinicalVariableObject,
   IClinicalVariableGeneratorService,
@@ -30,19 +30,19 @@ import {
   IClinicalEvaluationService,
   IClinicalInterpretationService,
   ClinicalData,
-  ClinicalNutritionalAnalysisResult
-} from "../../next/clinical";
+  ClinicalNutritionalAnalysisResult,
+} from '../../next/clinical';
 import {
   BiologicalAnalysisInterpretation,
   BiologicalTestResult,
   BiologicalVariableObject,
   IBiologicalInterpretationService,
   IBiologicalVariableGeneratorService,
-} from "../../biological";
-import { EvaluationContext } from "../../common";
-import { CORE_SERVICE_ERRORS, handleDiagnosticCoreError } from "../errors";
-import { CreateNextNutritionalAssessmentResultProps } from "../factories";
-import { CLINICAL_SIGNS } from "@/core/constants";
+} from '../../biological';
+import { EvaluationContext } from '../../common';
+import { CORE_SERVICE_ERRORS, handleDiagnosticCoreError } from '../errors';
+import { CreateNextNutritionalAssessmentResultProps } from '../factories';
+import { CLINICAL_SIGNS } from '@/core/constants';
 
 /**
  * Type representing variables used in global diagnostic evaluation for next clinical
@@ -206,11 +206,20 @@ export class NextNutritionalAssessmentService
     context: EvaluationContext
   ): Promise<Result<ClinicalNutritionalAnalysisResult[]>> {
     try {
-      const evaluationResult = await this.clinicalEvaluationService.evaluate(clinical, context);
+      const evaluationResult = await this.clinicalEvaluationService.evaluate(
+        clinical,
+        context
+      );
       if (evaluationResult.isFailure) {
-        return Result.fail(formatError(evaluationResult, NextNutritionalAssessmentService.name));
+        return Result.fail(
+          formatError(evaluationResult, NextNutritionalAssessmentService.name)
+        );
       }
-      const interpretationResult = await this.clinicalInterpretationService.interpret(evaluationResult.val, context);
+      const interpretationResult =
+        await this.clinicalInterpretationService.interpret(
+          evaluationResult.val,
+          context
+        );
       return interpretationResult;
     } catch (e: unknown) {
       return handleError(e);
@@ -255,8 +264,9 @@ export class NextNutritionalAssessmentService
           context,
           growthIndicatorValues
         );
-      const clinicalVariable =
-        await this.generateClinicalVariableObject(clinicalEvaluationResults);
+      const clinicalVariable = await this.generateClinicalVariableObject(
+        clinicalEvaluationResults
+      );
       const biologicalVariable = await this.generateBiologicalVariableObject(
         biologicalInterpretation
       );
@@ -284,7 +294,7 @@ export class NextNutritionalAssessmentService
         clinicalVariable.val,
         biologicalVariable.val
       );
-      console.log(nextGlobalDiagnosticVariable)
+      console.log(nextGlobalDiagnosticVariable);
       const diagnosticRuleRes = await this.getAllDiagnosticRule();
       if (diagnosticRuleRes.isFailure)
         return handleDiagnosticCoreError(

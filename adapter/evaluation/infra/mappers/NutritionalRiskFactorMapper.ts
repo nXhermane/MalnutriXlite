@@ -1,10 +1,10 @@
-import { NutritionalRiskFactor } from "@/core/evaluation";
+import { NutritionalRiskFactor } from '@/core/evaluation';
 import {
   formatError,
   InfraMapToDomainError,
   InfrastructureMapper,
-} from "@shared";
-import { NutritionalRiskFactorPersistenceDto } from "../dtos";
+} from '@shared';
+import { NutritionalRiskFactorPersistenceDto } from '../dtos';
 
 export class NutritionalRiskFactorInfraMapper
   implements

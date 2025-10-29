@@ -3,19 +3,22 @@ import {
   CarePhaseRepository,
   MonitoringParameterRepository,
   OnGoingTreatmentRepository,
-} from "@core/nutrition_care/domain/next/core";
+} from '@core/nutrition_care/domain/next/core';
 import {
   AggregateID,
   IEventBus,
   InfraMapToDomainError,
   InfrastructureMapper,
-} from "@shared";
-import { RepositoryException, RepositoryNotFoundError } from "../../../../../shared/repository.expo/expo.repository.errors";
-import { FirebaseEntityBaseRepository } from "../../../../../shared/repository.firebase";
+} from '@shared';
+import {
+  RepositoryException,
+  RepositoryNotFoundError,
+} from '../../../../../shared/repository.expo/expo.repository.errors';
+import { FirebaseEntityBaseRepository } from '../../../../../shared/repository.firebase';
 import {
   CarePhasePersistenceDto,
   CarePhasePersistenceRecordDto,
-} from "../../../dtos/next/core";
+} from '../../../dtos/next/core';
 
 export class CarePhaseRepositoryFirebase
   extends FirebaseEntityBaseRepository<
@@ -35,7 +38,7 @@ export class CarePhaseRepositoryFirebase
     private monitoringParameterRepository: MonitoringParameterRepository,
     private onGoingTreatmentRepository: OnGoingTreatmentRepository
   ) {
-    super("carePhases", mapper, eventBus);
+    super('carePhases', mapper, eventBus);
   }
 
   async exist(id: AggregateID): Promise<boolean> {
@@ -49,7 +52,9 @@ export class CarePhaseRepositoryFirebase
       const docSnapshot = await docRef.get();
 
       if (!docSnapshot.exists) {
-        throw new RepositoryNotFoundError(`CarePhase with id [${id}] not found.`);
+        throw new RepositoryNotFoundError(
+          `CarePhase with id [${id}] not found.`
+        );
       }
 
       const record = docSnapshot.data() as CarePhasePersistenceDto;
@@ -59,7 +64,10 @@ export class CarePhaseRepositoryFirebase
 
       return this.mapper.toDomain(recordDto);
     } catch (e: unknown) {
-      if (e instanceof InfraMapToDomainError || e instanceof RepositoryNotFoundError) {
+      if (
+        e instanceof InfraMapToDomainError ||
+        e instanceof RepositoryNotFoundError
+      ) {
         throw e;
       } else {
         throw new RepositoryException(

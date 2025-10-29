@@ -1,7 +1,7 @@
-import { Guard, Result } from "../../../core";
-import { EmptyStringError, handleError } from "../../../exceptions";
-import { DomainPrimitive } from "../../common";
-import { SystemCode } from "./SystemCode";
+import { Guard, Result } from '../../../core';
+import { EmptyStringError, handleError } from '../../../exceptions';
+import { DomainPrimitive } from '../../common';
+import { SystemCode } from './SystemCode';
 
 export class UnitCode extends SystemCode {
   protected validate(props: Readonly<DomainPrimitive<string>>): void {

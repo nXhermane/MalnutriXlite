@@ -1,15 +1,15 @@
-import { formatError, handleError, Result } from "@/core/shared";
-import { ValidateResult } from "../../../common";
-import { ClinicalData } from "../models";
+import { formatError, handleError, Result } from '@/core/shared';
+import { ValidateResult } from '../../../common';
+import { ClinicalData } from '../models';
 import {
   ClinicalSignReferenceRepository,
   IClinicalValidationService,
-} from "../ports";
+} from '../ports';
 import {
   DataFieldResponse,
   DataFieldValidationService,
-} from "../../../data_fields";
-import { CLINICAL_ERRORS, handleClinicalError } from "../errors";
+} from '../../../data_fields';
+import { CLINICAL_ERRORS, handleClinicalError } from '../errors';
 
 export class ClinicalValidationService implements IClinicalValidationService {
   constructor(

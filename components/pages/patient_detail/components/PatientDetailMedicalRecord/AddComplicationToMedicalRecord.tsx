@@ -1,36 +1,36 @@
-import { usePediatricApp } from "@/adapter";
-import { Loading } from "@/components/custom";
-import { FadeInCardX } from "@/components/custom/motion";
-import { Box } from "@/components/ui/box";
+import { usePediatricApp } from '@/adapter';
+import { Loading } from '@/components/custom';
+import { FadeInCardX } from '@/components/custom/motion';
+import { Box } from '@/components/ui/box';
 import {
   Button,
   ButtonIcon,
   ButtonSpinner,
   ButtonText,
-} from "@/components/ui/button";
-import { HStack } from "@/components/ui/hstack";
-import { Text } from "@/components/ui/text";
-import { VStack } from "@/components/ui/vstack";
-import { ComplicationDto } from "@/core/nutrition_care";
-import { useComplicationRefs, useMedicalRecord } from "@/src/hooks";
-import { BottomSheetScrollView } from "@gorhom/bottom-sheet";
-import { Check } from "lucide-react-native";
-import React, { useEffect, useMemo, useState, useCallback } from "react";
-import { remapProps } from "react-native-css-interop";
-import { SegmentedControl } from "segmented-control-rn";
-import { DateManager } from "@/core/shared";
+} from '@/components/ui/button';
+import { HStack } from '@/components/ui/hstack';
+import { Text } from '@/components/ui/text';
+import { VStack } from '@/components/ui/vstack';
+import { ComplicationDto } from '@/core/nutrition_care';
+import { useComplicationRefs, useMedicalRecord } from '@/src/hooks';
+import { BottomSheetScrollView } from '@gorhom/bottom-sheet';
+import { Check } from 'lucide-react-native';
+import React, { useEffect, useMemo, useState, useCallback } from 'react';
+import { remapProps } from 'react-native-css-interop';
+import { SegmentedControl } from 'segmented-control-rn';
+import { DateManager } from '@/core/shared';
 import {
   useAddDataToMedicalRecordModal,
   usePatientDetail,
-} from "@/src/context/pages";
-import { uiBus } from "@/uiBus";
+} from '@/src/context/pages';
+import { uiBus } from '@/uiBus';
 
 const SegmentedControlRM = remapProps(SegmentedControl, {
-  className: "style",
-  activeClassName: "activeSegmentStyle",
+  className: 'style',
+  activeClassName: 'activeSegmentStyle',
 });
 
-export type ComplicationState = "present" | "none" | "absent";
+export type ComplicationState = 'present' | 'none' | 'absent';
 type ComplicationChange = {
   code: string;
   previousState: ComplicationState;
@@ -67,9 +67,9 @@ export const AddComplicationToMedicalRecord: React.FC = () => {
         );
         const state: ComplicationState = existing
           ? existing.isPresent
-            ? "present"
-            : "absent"
-          : "none";
+            ? 'present'
+            : 'absent'
+          : 'none';
         newStates.set(complication.code, state);
       });
 
@@ -88,7 +88,7 @@ export const AddComplicationToMedicalRecord: React.FC = () => {
     return (
       complicationChanges.get(code)?.newState ||
       initialStates.get(code) ||
-      "none"
+      'none'
     );
   };
   useEffect(() => {
@@ -98,7 +98,7 @@ export const AddComplicationToMedicalRecord: React.FC = () => {
   const handleStateChange = useCallback(
     (code: string, newState: ComplicationState) => {
       setComplicationChanges(prev => {
-        const previousState = initialStates.get(code) || "none";
+        const previousState = initialStates.get(code) || 'none';
         const hasChanged = previousState !== newState;
         const updated = new Map(prev);
 
@@ -121,8 +121,8 @@ export const AddComplicationToMedicalRecord: React.FC = () => {
 
   const getChangesToSave = (): { code: string; isPresent: boolean }[] => {
     return Array.from(complicationChanges.values())
-      .filter(c => c.hasChanged && c.newState !== "none")
-      .map(c => ({ code: c.code, isPresent: c.newState === "present" }));
+      .filter(c => c.hasChanged && c.newState !== 'none')
+      .map(c => ({ code: c.code, isPresent: c.newState === 'present' }));
   };
 
   const handleSubmitForm = async () => {
@@ -139,9 +139,9 @@ export const AddComplicationToMedicalRecord: React.FC = () => {
         })),
       },
     });
-    if ("data" in result) {
+    if ('data' in result) {
       setIsSuccess(true);
-      uiBus.emit("medical:update");
+      uiBus.emit('medical:update');
     } else {
       const _errorContext = JSON.parse(result.content);
       console.error(_errorContext);
@@ -180,20 +180,20 @@ export const AddComplicationToMedicalRecord: React.FC = () => {
 
       <HStack className="mb-4 w-full bg-background-primary px-8 py-4">
         <Button
-          className={`h-v-10 w-full rounded-xl ${error ? "bg-red-500" : "bg-primary-c_light"} ${
-            hasChanges ? "bg-primary-c_light" : "bg-gray-400"
+          className={`h-v-10 w-full rounded-xl ${error ? 'bg-red-500' : 'bg-primary-c_light'} ${
+            hasChanges ? 'bg-primary-c_light' : 'bg-gray-400'
           } `}
           onPress={handleSubmitForm}
           disabled={!hasChanges}
         >
           {isSubmitting && (
             <ButtonSpinner
-              size={"small"}
+              size={'small'}
               className="data-[active=true]:text-primary-c_light"
             />
           )}
           <ButtonText className="font-h4 font-medium text-white">
-            Enregistrer {hasChanges ? `(${changesCount})` : ""}
+            Enregistrer {hasChanges ? `(${changesCount})` : ''}
           </ButtonText>
           {isSuccess && <ButtonIcon as={Check} className="text-white" />}
         </Button>
@@ -216,17 +216,17 @@ const segments = [
   {
     active: <ActiveSegment label="Présente" />,
     inactive: <InactiveSegment label="Présente" />,
-    value: "present",
+    value: 'present',
   },
   {
     active: <ActiveSegment label="None" />,
     inactive: <InactiveSegment label="None" />,
-    value: "none",
+    value: 'none',
   },
   {
     active: <ActiveSegment label="Absente" />,
     inactive: <InactiveSegment label="Absente" />,
-    value: "absent",
+    value: 'absent',
   },
 ];
 
@@ -238,24 +238,24 @@ export interface ComplicationFormItemProps {
 }
 
 export const ComplicationFormItem: React.FC<ComplicationFormItemProps> = ({
-  state = "none",
+  state = 'none',
   data,
   hasChanged,
   onStateChange,
 }) => {
   const getIndexFromState = (state: ComplicationState): number =>
-    state === "present" ? 0 : state === "none" ? 1 : 2;
+    state === 'present' ? 0 : state === 'none' ? 1 : 2;
 
   const getStateFromIndex = (index: number): ComplicationState =>
-    index === 0 ? "present" : index === 1 ? "none" : "absent";
+    index === 0 ? 'present' : index === 1 ? 'none' : 'absent';
 
   const getSegmentColor = () => {
-    if (!hasChanged) return "rgb(156, 163, 175)";
-    return state === "present"
-      ? "rgb(34, 197, 94)"
-      : state === "absent"
-        ? "rgb(239, 68, 68)"
-        : "rgb(156, 163, 175)";
+    if (!hasChanged) return 'rgb(156, 163, 175)';
+    return state === 'present'
+      ? 'rgb(34, 197, 94)'
+      : state === 'absent'
+        ? 'rgb(239, 68, 68)'
+        : 'rgb(156, 163, 175)';
   };
 
   const onSegmentChange = useCallback(
@@ -272,8 +272,8 @@ export const ComplicationFormItem: React.FC<ComplicationFormItemProps> = ({
     <VStack
       className={`gap-3 rounded-xl px-3 py-3 ${
         hasChanged
-          ? "border-[0.5px] border-primary-c_light"
-          : "bg-background-secondary"
+          ? 'border-[0.5px] border-primary-c_light'
+          : 'bg-background-secondary'
       }`}
     >
       <HStack className="items-center justify-between">
@@ -285,7 +285,7 @@ export const ComplicationFormItem: React.FC<ComplicationFormItemProps> = ({
           onChange={onSegmentChange}
           segments={segments}
           selectedIndex={getIndexFromState(state)}
-          style={{ backgroundColor: "inherit", borderRadius: 12 }}
+          style={{ backgroundColor: 'inherit', borderRadius: 12 }}
           activeSegmentStyle={{
             backgroundColor: getSegmentColor(),
             borderRadius: 8,

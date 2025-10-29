@@ -1,6 +1,6 @@
-import { GrowthIndicatorValueDto } from "@/core/evaluation";
-import { Sex } from "@/core/shared";
-import { createSlice, nanoid, PayloadAction } from "@reduxjs/toolkit";
+import { GrowthIndicatorValueDto } from '@/core/evaluation';
+import { Sex } from '@/core/shared';
+import { createSlice, nanoid, PayloadAction } from '@reduxjs/toolkit';
 
 export type AnthropometricCalculatorResultDataType = {
   name: string;
@@ -20,7 +20,7 @@ export type AnthropometricCalculatorResultHistory = {
 
 type AddAnthropometricCalculatorResultData = {
   name: string;
-  usedData: AnthropometricCalculatorResultDataType["usedData"];
+  usedData: AnthropometricCalculatorResultDataType['usedData'];
   result: GrowthIndicatorValueDto[];
 };
 
@@ -29,7 +29,7 @@ const initialState: AnthropometricCalculatorResultHistory = {
 };
 
 export const anthropometricCalculatorSlice = createSlice({
-  name: "anthropometricCalculatorResultHistory",
+  name: 'anthropometricCalculatorResultHistory',
   initialState,
   reducers: {
     addAnthropometricCalculatorResult(

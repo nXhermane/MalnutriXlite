@@ -1,5 +1,5 @@
-import { NextMedicinesDto } from "@/core/nutrition_care";
-import { createSlice, nanoid, PayloadAction } from "@reduxjs/toolkit";
+import { NextMedicinesDto } from '@/core/nutrition_care';
+import { createSlice, nanoid, PayloadAction } from '@reduxjs/toolkit';
 
 export type MedicineDosageResultDataType = {
   name: string;
@@ -11,7 +11,7 @@ export type MedicineDosageResultDataType = {
       weight: number;
     };
     dosageInfo: {
-      dailyDosage: NextMedicinesDto.MedicationDosageResultDto["dailyDosage"];
+      dailyDosage: NextMedicinesDto.MedicationDosageResultDto['dailyDosage'];
       dailyFrequency: number;
       administrationRoutes: string[];
     };
@@ -26,7 +26,7 @@ export type MedicineDosageResultHistory = {
 
 type AddMedicineDosageResultData = {
   name: string;
-  usedData: MedicineDosageResultDataType["usedData"];
+  usedData: MedicineDosageResultDataType['usedData'];
   result: NextMedicinesDto.MedicationDosageResultDto & { code: string };
 };
 
@@ -35,7 +35,7 @@ const initialState: MedicineDosageResultHistory = {
 };
 
 export const medicineDosageSlice = createSlice({
-  name: "medicineDosageResultHistory",
+  name: 'medicineDosageResultHistory',
   initialState,
   reducers: {
     addMedicineDosageResult(
@@ -50,10 +50,7 @@ export const medicineDosageSlice = createSlice({
         usedData: action.payload.usedData,
       });
     },
-    deleteMedicineDosageResult(
-      state,
-      action: PayloadAction<{ id: string }>
-    ) {
+    deleteMedicineDosageResult(state, action: PayloadAction<{ id: string }>) {
       const resultIndex = state.histories.findIndex(
         result => result.id === action.payload.id
       );
@@ -62,9 +59,6 @@ export const medicineDosageSlice = createSlice({
   },
 });
 
-export const {
-  addMedicineDosageResult,
-  deleteMedicineDosageResult,
-} = medicineDosageSlice.actions;
-export const medicineDosageResultReducer =
-  medicineDosageSlice.reducer;
+export const { addMedicineDosageResult, deleteMedicineDosageResult } =
+  medicineDosageSlice.actions;
+export const medicineDosageResultReducer = medicineDosageSlice.reducer;

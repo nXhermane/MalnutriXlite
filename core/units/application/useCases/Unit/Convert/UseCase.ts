@@ -6,10 +6,10 @@ import {
   right,
   SystemCode,
   UseCase,
-} from "@shared";
-import { ConvertUnitRequest } from "./Request";
-import { ConvertUnitResponse } from "./Response";
-import { IUnitConverterService, UnitRepository } from "../../../../domain";
+} from '@shared';
+import { ConvertUnitRequest } from './Request';
+import { ConvertUnitResponse } from './Response';
+import { IUnitConverterService, UnitRepository } from '../../../../domain';
 
 export class ConvertUnitUseCase
   implements UseCase<ConvertUnitRequest, ConvertUnitResponse>

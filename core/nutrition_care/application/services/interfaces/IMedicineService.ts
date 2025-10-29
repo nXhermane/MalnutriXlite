@@ -1,10 +1,10 @@
-import { AggregateID, AppServiceResponse, Message } from "@shared";
+import { AggregateID, AppServiceResponse, Message } from '@shared';
 import {
   CreateMedicineRequest,
   GetMedicineRequest,
   GetMedicineDosageRequest,
-} from "../../useCases";
-import { MedicineDto, MedicineDosageResultDto } from "../../dtos";
+} from '../../useCases';
+import { MedicineDto, MedicineDosageResultDto } from '../../dtos';
 
 export interface IMedicineAppService {
   create(

@@ -1,7 +1,7 @@
-import { handleError, left, Result, right, UseCase } from "@shared";
-import { DeletePatientRequest } from "./Request";
-import { DeletePatientResponse } from "./Response";
-import { PatientRepository } from "../../../../domain";
+import { handleError, left, Result, right, UseCase } from '@shared';
+import { DeletePatientRequest } from './Request';
+import { DeletePatientResponse } from './Response';
+import { PatientRepository } from '../../../../domain';
 
 export class DeletePatientUseCase
   implements UseCase<DeletePatientRequest, DeletePatientResponse>

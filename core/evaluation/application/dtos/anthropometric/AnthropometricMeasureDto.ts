@@ -1,5 +1,5 @@
-import { AggregateID } from "@shared";
-import { ValidationRuleDto } from "./ValidationRuleDto";
+import { AggregateID } from '@shared';
+import { ValidationRuleDto } from './ValidationRuleDto';
 
 export interface AnthropometricMeasureDto {
   id: AggregateID;

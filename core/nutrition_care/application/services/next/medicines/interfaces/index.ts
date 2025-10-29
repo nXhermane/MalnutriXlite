@@ -1,1 +1,1 @@
-export * from "./IMedicineAppService";
+export * from './IMedicineAppService';

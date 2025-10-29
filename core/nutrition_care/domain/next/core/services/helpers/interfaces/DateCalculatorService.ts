@@ -1,5 +1,5 @@
-import { IFrequency, IDuration } from "@/core/nutrition_care/domain/modules";
-import { DomainDateTime } from "@/core/shared";
+import { IFrequency, IDuration } from '@/core/nutrition_care/domain/modules';
+import { DomainDateTime } from '@/core/shared';
 
 export interface NextDateCalculationResult {
   nextDate: DomainDateTime;

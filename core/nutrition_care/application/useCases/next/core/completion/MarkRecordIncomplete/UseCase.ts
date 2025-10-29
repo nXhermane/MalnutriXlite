@@ -1,7 +1,7 @@
-import { handleError, left, Result, right, UseCase } from "@shared";
-import { MarkRecordIncompleteRequest } from "./Request";
-import { MarkRecordIncompleteResponse } from "./Response";
-import { NextCore } from "@/core/nutrition_care/domain";
+import { handleError, left, Result, right, UseCase } from '@shared';
+import { MarkRecordIncompleteRequest } from './Request';
+import { MarkRecordIncompleteResponse } from './Response';
+import { NextCore } from '@/core/nutrition_care/domain';
 
 export class MarkRecordIncompleteUseCase
   implements UseCase<MarkRecordIncompleteRequest, MarkRecordIncompleteResponse>
@@ -25,7 +25,7 @@ export class MarkRecordIncompleteUseCase
         Result.ok({
           sessionId: request.sessionId,
           success: result.success,
-          message: result.message || "Record marked as incomplete",
+          message: result.message || 'Record marked as incomplete',
         })
       );
     } catch (e: unknown) {

@@ -1,3 +1,3 @@
-export * from "./Create";
-export * from "./Get";
-export * from "./createRecommendedTreatment";
+export * from './Create';
+export * from './Get';
+export * from './createRecommendedTreatment';

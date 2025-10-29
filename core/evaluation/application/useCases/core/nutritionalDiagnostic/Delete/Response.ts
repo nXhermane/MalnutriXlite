@@ -1,5 +1,5 @@
-import { Either, ExceptionBase, Result } from "@shared";
-import { NutritionalDiagnosticDto } from "../../../../dtos";
+import { Either, ExceptionBase, Result } from '@shared';
+import { NutritionalDiagnosticDto } from '../../../../dtos';
 
 export type DeleteNutritionalDiagnosticResponse = Either<
   ExceptionBase | unknown,

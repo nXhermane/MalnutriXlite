@@ -3,15 +3,15 @@ import {
   ReminderCreatedEvent,
   ReminderCreatedEventData,
   ReminderNotificationInput,
-} from "@/core/reminders";
+} from '@/core/reminders';
 import {
   bindEventHandler,
   DomainEventMessage,
   EventHandler,
   EventHandlerExecutionFailed,
-} from "@shared";
+} from '@shared';
 
-@DomainEventMessage("Schedule notification after reminder created.", true)
+@DomainEventMessage('Schedule notification after reminder created.', true)
 export class OnReminderCreatedScheduleNotificationHandler extends EventHandler<
   ReminderCreatedEventData,
   ReminderCreatedEvent

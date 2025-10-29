@@ -1,11 +1,11 @@
-import { handleError, left, Result, right, UseCase } from "@shared";
-import { GetNormalizedAnthropometricDataRequest } from "./Request";
-import { GetNormalizedAnthropometricDataResponse } from "./Response";
+import { handleError, left, Result, right, UseCase } from '@shared';
+import { GetNormalizedAnthropometricDataRequest } from './Request';
+import { GetNormalizedAnthropometricDataResponse } from './Response';
 import {
-    AnthropometricDataContext,
+  AnthropometricDataContext,
   INormalizeAnthropometricDataACL,
   MedicalRecordRepository,
-} from "../../../../../domain/next";
+} from '../../../../../domain/next';
 
 export class GetNormalizedAnthropometricDataUseCase
   implements
@@ -45,7 +45,7 @@ export class GetNormalizedAnthropometricDataUseCase
               recordedAt: val.getRecordDate(),
               ...val.getMeasurement(),
               createdAt: val.createdAt,
-              updatedAt: val.updatedAt
+              updatedAt: val.updatedAt,
             };
           })
         )

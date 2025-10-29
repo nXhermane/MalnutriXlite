@@ -1,1 +1,1 @@
-export * from "./DiagnosticRuleRepository";
+export * from './DiagnosticRuleRepository';

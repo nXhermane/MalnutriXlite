@@ -1,1 +1,1 @@
-export * from "./GetDailyMonitoringTask";
+export * from './GetDailyMonitoringTask';

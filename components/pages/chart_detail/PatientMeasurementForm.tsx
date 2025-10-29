@@ -2,15 +2,15 @@ import {
   DynamicFormGenerator,
   FormHandler,
   Loading,
-} from "@/components/custom";
-import { Button, ButtonIcon, ButtonText } from "@/components/ui/button";
-import { Heading } from "@/components/ui/heading";
-import { HStack } from "@/components/ui/hstack";
-import { VStack } from "@/components/ui/vstack";
-import React, { Ref } from "react";
-import { MeasurementFormSchema } from "@/src/hooks";
-import { icons } from "lucide-react-native";
-import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
+} from '@/components/custom';
+import { Button, ButtonIcon, ButtonText } from '@/components/ui/button';
+import { Heading } from '@/components/ui/heading';
+import { HStack } from '@/components/ui/hstack';
+import { VStack } from '@/components/ui/vstack';
+import React, { Ref } from 'react';
+import { MeasurementFormSchema } from '@/src/hooks';
+import { icons } from 'lucide-react-native';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 
 export interface PatientMeasurementFormProps {
   schema?: MeasurementFormSchema;
@@ -26,7 +26,7 @@ export const PatientMeasurementForm: React.FC<PatientMeasurementFormProps> = ({
   schema,
   submitBtnLabel,
   submitBtnRightIcon,
-  title = "Données du patient",
+  title = 'Données du patient',
 }) => {
   const LucideIcon = icons[submitBtnRightIcon];
   return (
@@ -41,7 +41,7 @@ export const PatientMeasurementForm: React.FC<PatientMeasurementFormProps> = ({
           <Loading />
         ) : (
           <DynamicFormGenerator
-            schema={[{ fields: schema?.fields || [], section: "" }]}
+            schema={[{ fields: schema?.fields || [], section: '' }]}
             zodSchema={schema?.zodSchema}
             ref={formRef}
             className="p-0 px-0"

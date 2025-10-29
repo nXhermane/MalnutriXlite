@@ -1,6 +1,6 @@
-import { ApplicationMapper } from "@shared";
-import { ComplicationDto } from "../dtos";
-import { Complication } from "../../domain";
+import { ApplicationMapper } from '@shared';
+import { ComplicationDto } from '../dtos';
+import { Complication } from '../../domain';
 
 export class ComplicationMapper
   implements ApplicationMapper<Complication, ComplicationDto>

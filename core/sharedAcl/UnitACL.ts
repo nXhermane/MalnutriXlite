@@ -1,7 +1,7 @@
-import { UnitAcl } from "../evaluation";
-import { handleError, Result, UnitCode } from "@shared";
+import { UnitAcl } from '../evaluation';
+import { handleError, Result, UnitCode } from '@shared';
 
-import { IUnitService } from "./../units";
+import { IUnitService } from './../units';
 
 export class UnitACLImpl implements UnitAcl {
   constructor(private readonly unitService: IUnitService) {}
@@ -18,7 +18,7 @@ export class UnitACLImpl implements UnitAcl {
         value: value,
       });
 
-      if ("data" in response) {
+      if ('data' in response) {
         return Result.ok(response.data.value);
       }
 

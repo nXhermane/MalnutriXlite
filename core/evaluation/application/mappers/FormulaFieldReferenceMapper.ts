@@ -1,6 +1,6 @@
-import { ApplicationMapper } from "@/core/shared";
-import { FormulaFieldReference } from "../../domain";
-import { FormulaFieldReferenceDto } from "../dtos";
+import { ApplicationMapper } from '@/core/shared';
+import { FormulaFieldReference } from '../../domain';
+import { FormulaFieldReferenceDto } from '../dtos';
 
 export class FormulaFieldReferenceMapper
   implements ApplicationMapper<FormulaFieldReference, FormulaFieldReferenceDto>

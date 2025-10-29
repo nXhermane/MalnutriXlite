@@ -1,2 +1,2 @@
-export * from "./Evaluate";
-export * from "./GetDosage";
+export * from './Evaluate';
+export * from './GetDosage';

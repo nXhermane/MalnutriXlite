@@ -2,11 +2,11 @@ import {
   AclAppetiteTestData,
   MedicalRecordACL,
   PatientData,
-} from "../evaluation";
-import { IMedicalRecordService } from "../medical_record";
-import { Result } from "../shared/core";
-import { AggregateID, DomainDateTime } from "../shared/domain";
-import { handleError } from "../shared/exceptions";
+} from '../evaluation';
+import { IMedicalRecordService } from '../medical_record';
+import { Result } from '../shared/core';
+import { AggregateID, DomainDateTime } from '../shared/domain';
+import { handleError } from '../shared/exceptions';
 
 export class MedicalRecordACLImpl implements MedicalRecordACL {
   constructor(private readonly medicalRecordService: IMedicalRecordService) {}
@@ -18,7 +18,7 @@ export class MedicalRecordACLImpl implements MedicalRecordACL {
       const result = await this.medicalRecordService.get({
         patientOrMedicalRecordId: data.patientId,
       });
-      if ("content" in result) {
+      if ('content' in result) {
         const _errorContent = JSON.parse(result.content);
         return Result.fail(_errorContent);
       }
@@ -53,7 +53,7 @@ export class MedicalRecordACLImpl implements MedicalRecordACL {
       const result = await this.medicalRecordService.get({
         patientOrMedicalRecordId: data.patientId,
       });
-      if ("content" in result) {
+      if ('content' in result) {
         const _errorContent = JSON.parse(result.content);
         return Result.fail(_errorContent);
       }
@@ -78,7 +78,7 @@ export class MedicalRecordACLImpl implements MedicalRecordACL {
       const result = await this.medicalRecordService.get({
         patientOrMedicalRecordId: data.patientId,
       });
-      if ("content" in result) {
+      if ('content' in result) {
         const _errorContent = JSON.parse(result.content);
         return Result.fail(_errorContent);
       }

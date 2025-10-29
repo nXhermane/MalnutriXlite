@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { AggregateID, AppServiceResponse, Message, UseCase } from "@shared";
-import { IOrientationServiceNext } from "../../interfaces";
+import { AggregateID, AppServiceResponse, Message, UseCase } from '@shared';
+import { IOrientationServiceNext } from '../../interfaces';
 import {
   CreateOrientationReferenceRequest,
   CreateOrientationReferenceResponse,
@@ -10,7 +10,7 @@ import {
   OrientResponse,
   UpdateOrientationReferenceRequest,
   UpdateOrientationReferenceResponse,
-} from "../../../useCases/next/orientation";
+} from '../../../useCases/next/orientation';
 
 export interface OrientationServiceUseCases {
   createOrientationReferenceUC: UseCase<
@@ -36,7 +36,7 @@ export class OrientationService implements IOrientationServiceNext {
   ): Promise<AppServiceResponse<{ id: AggregateID }> | Message> {
     const res = await this.ucs.createOrientationReferenceUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
 
   async get(
@@ -44,13 +44,13 @@ export class OrientationService implements IOrientationServiceNext {
   ): Promise<AppServiceResponse<any[]> | Message> {
     const res = await this.ucs.getOrientationReferenceUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
 
   async orient(req: OrientRequest): Promise<AppServiceResponse<any> | Message> {
     const res = await this.ucs.orientUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
 
   async update(
@@ -58,6 +58,6 @@ export class OrientationService implements IOrientationServiceNext {
   ): Promise<AppServiceResponse<any> | Message> {
     const res = await this.ucs.updateOrientationReferenceUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
 }

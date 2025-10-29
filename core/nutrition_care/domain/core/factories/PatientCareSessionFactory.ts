@@ -8,19 +8,19 @@ import {
   handleError,
   Result,
   SystemCode,
-} from "@shared";
+} from '@shared';
 import {
   ClinicalEvent,
   PatientCareSession,
   PatientCareSessionStatus,
   PatientCurrentState,
-} from "../models";
+} from '../models';
 import {
   ORIENTATION_REF_CODES,
   TREATMENT_HISTORY_VARIABLES_CODES,
-} from "../../../../constants";
-import { AppetiteTestResult } from "../../modules";
-import { IPatientDailyJournalGenerator } from "../ports";
+} from '../../../../constants';
+import { AppetiteTestResult } from '../../modules';
+import { IPatientDailyJournalGenerator } from '../ports';
 
 export interface CreatePatientCareSessionProps extends EntityPropsBaseType {
   patientId: AggregateID;

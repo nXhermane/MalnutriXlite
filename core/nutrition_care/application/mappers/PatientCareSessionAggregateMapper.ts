@@ -1,10 +1,10 @@
-import { ApplicationMapper } from "@/core/shared";
-import { PatientCareSession } from "../../domain/next/core/models/aggregate";
-import { CarePhase, DailyCareRecord, Message } from "../../domain/next";
-import { MessageDto } from "../dtos/next/core";
-import { PatientCareSessionAggregateDto } from "../dtos/next/core/PatientCareSessionAggregateDto";
-import { DailyCareRecordDto } from "../dtos/next/core/DailyCareRecordDto";
-import { CarePhaseDto } from "../dtos/next/core/CarePhaseDto";
+import { ApplicationMapper } from '@/core/shared';
+import { PatientCareSession } from '../../domain/next/core/models/aggregate';
+import { CarePhase, DailyCareRecord, Message } from '../../domain/next';
+import { MessageDto } from '../dtos/next/core';
+import { PatientCareSessionAggregateDto } from '../dtos/next/core/PatientCareSessionAggregateDto';
+import { DailyCareRecordDto } from '../dtos/next/core/DailyCareRecordDto';
+import { CarePhaseDto } from '../dtos/next/core/CarePhaseDto';
 
 export class PatientCareSessionAggregateMapper
   implements

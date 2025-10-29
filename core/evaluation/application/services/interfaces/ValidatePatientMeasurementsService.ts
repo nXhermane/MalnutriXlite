@@ -1,5 +1,5 @@
-import { AppServiceResponse, Message } from "@shared";
-import { ValidateMeasurementsRequest } from "../../useCases";
+import { AppServiceResponse, Message } from '@shared';
+import { ValidateMeasurementsRequest } from '../../useCases';
 
 export interface IValidatePatientMeasurementsService {
   validate(

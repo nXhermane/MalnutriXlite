@@ -1,10 +1,13 @@
 import {
   IValidatePatientMeasurementsService,
   ValidateMeasurementsRequest,
-} from "@/core/evaluation";
-import { MeasurementData, MeasurementValidationACL } from "@/core/medical_record/domain/next";
+} from '@/core/evaluation';
+import {
+  MeasurementData,
+  MeasurementValidationACL,
+} from '@/core/medical_record/domain/next';
 
-import { AggregateID, handleError, Result } from "@shared";
+import { AggregateID, handleError, Result } from '@shared';
 
 export class MeasurementValidationACLImpl implements MeasurementValidationACL {
   constructor(
@@ -36,13 +39,13 @@ export class MeasurementValidationACLImpl implements MeasurementValidationACL {
         }),
         dataFields: measurements.dataFields.map(field => ({
           code: field.getCode(),
-          value: field.getData()
-        }) )
+          value: field.getData(),
+        })),
       };
 
       const response = await this.validateMeasurementsService.validate(request);
 
-      if ("data" in response) {
+      if ('data' in response) {
         return Result.ok(response.data);
       }
 

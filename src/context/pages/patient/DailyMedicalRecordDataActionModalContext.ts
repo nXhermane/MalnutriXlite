@@ -1,4 +1,4 @@
-import { createContext, useContext } from "react";
+import { createContext, useContext } from 'react';
 
 export interface DailyMedicalRecordDataActionModalContextType {
   close: () => void;
@@ -13,7 +13,7 @@ export function useDailyMedicalRecordDataActionModal() {
   const context = useContext(DailyMedicalRecordDataActionModalContext);
   if (!context)
     throw new Error(
-      "The useDailyMedicalRecordDataActionModal must be called inside of DailyMedicalRecordDataActionModalContext."
+      'The useDailyMedicalRecordDataActionModal must be called inside of DailyMedicalRecordDataActionModalContext.'
     );
 
   return context;

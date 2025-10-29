@@ -1,2 +1,2 @@
-export * from "./ClinicalSignReferenceRepo";
-export * from "./NutritionalRiskFactorRepo";
+export * from './ClinicalSignReferenceRepo';
+export * from './NutritionalRiskFactorRepo';

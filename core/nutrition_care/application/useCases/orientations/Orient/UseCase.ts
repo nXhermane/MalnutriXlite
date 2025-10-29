@@ -1,10 +1,10 @@
-import { handleError, left, Result, right, UseCase } from "@shared";
-import { OrientRequest } from "./Request";
-import { OrientResponse } from "./Response";
+import { handleError, left, Result, right, UseCase } from '@shared';
+import { OrientRequest } from './Request';
+import { OrientResponse } from './Response';
 import {
   IOrientationService,
   OrientationReferenceRepository,
-} from "../../../../domain";
+} from '../../../../domain';
 
 export class OrientUseCase implements UseCase<OrientRequest, OrientResponse> {
   constructor(

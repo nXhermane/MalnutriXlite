@@ -1,10 +1,10 @@
 import {
   DailyMonitoringTask,
   DailyMonitoringTaskRepository,
-} from "@core/nutrition_care/domain/next/core";
-import { AggregateID, IEventBus, InfrastructureMapper } from "@shared";
-import { FirebaseEntityBaseRepository } from "../../../../../shared/repository.firebase";
-import { DailyMonitoringTaskPersistenceDto } from "../../../dtos/next/core";
+} from '@core/nutrition_care/domain/next/core';
+import { AggregateID, IEventBus, InfrastructureMapper } from '@shared';
+import { FirebaseEntityBaseRepository } from '../../../../../shared/repository.firebase';
+import { DailyMonitoringTaskPersistenceDto } from '../../../dtos/next/core';
 
 export class DailyMonitoringTaskRepositoryFirebase
   extends FirebaseEntityBaseRepository<
@@ -14,10 +14,13 @@ export class DailyMonitoringTaskRepositoryFirebase
   implements DailyMonitoringTaskRepository
 {
   constructor(
-    mapper: InfrastructureMapper<DailyMonitoringTask, DailyMonitoringTaskPersistenceDto>,
+    mapper: InfrastructureMapper<
+      DailyMonitoringTask,
+      DailyMonitoringTaskPersistenceDto
+    >,
     eventBus: IEventBus | null = null
   ) {
-    super("dailyMonitoringTasks", mapper, eventBus);
+    super('dailyMonitoringTasks', mapper, eventBus);
   }
 
   async exist(id: AggregateID): Promise<boolean> {

@@ -7,7 +7,7 @@ import {
   SystemCode,
   UnitCode,
   ValueObject,
-} from "@shared";
+} from '@shared';
 
 export interface IBiologicalTestResult {
   code: SystemCode;

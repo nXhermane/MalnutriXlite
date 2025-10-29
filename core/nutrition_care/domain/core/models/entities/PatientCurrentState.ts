@@ -1,15 +1,15 @@
-import { ConditionResult } from "smartcal";
+import { ConditionResult } from 'smartcal';
 import {
   AnthroSystemCodes,
   CLINICAL_SIGNS,
   BIOCHEMICAL_REF_CODES,
   COMPLICATION_CODES,
   TREATMENT_HISTORY_VARIABLES_CODES,
-} from "../../../../../constants";
+} from '../../../../../constants';
 import {
   APPETITE_TEST_CODES,
   APPETITE_TEST_RESULT_CODES,
-} from "../../../modules";
+} from '../../../modules';
 import {
   AggregateID,
   DomainDate,
@@ -17,7 +17,7 @@ import {
   EntityPropsBaseType,
   handleError,
   Result,
-} from "@shared";
+} from '@shared';
 
 export type ValueType<T> = {
   value: T;
@@ -46,10 +46,10 @@ export interface IPatientCurrentState extends EntityPropsBaseType {
   >;
   otherData: {
     [TREATMENT_HISTORY_VARIABLES_CODES.PREVIOUS_TREATMENT]:
-      | "ORIENTATION_HOME"
-      | "ORIENTATION_CRENAM"
-      | "ORIENTATION_CNT"
-      | "ORIENTATION_CNA";
+      | 'ORIENTATION_HOME'
+      | 'ORIENTATION_CRENAM'
+      | 'ORIENTATION_CNT'
+      | 'ORIENTATION_CNA';
   };
 }
 
@@ -75,10 +75,10 @@ export interface CreateCurrentStateProps {
   >;
   otherData: {
     [TREATMENT_HISTORY_VARIABLES_CODES.PREVIOUS_TREATMENT]:
-      | "ORIENTATION_HOME"
-      | "ORIENTATION_CRENAM"
-      | "ORIENTATION_CNT"
-      | "ORIENTATION_CNA";
+      | 'ORIENTATION_HOME'
+      | 'ORIENTATION_CRENAM'
+      | 'ORIENTATION_CNT'
+      | 'ORIENTATION_CNA';
   };
 }
 
@@ -110,7 +110,7 @@ export class PatientCurrentState extends Entity<IPatientCurrentState> {
     value: APPETITE_TEST_RESULT_CODES,
     date: DomainDate
   ) {
-    this.props.appetiteTestResult[code as "appetite_test_result"] = {
+    this.props.appetiteTestResult[code as 'appetite_test_result'] = {
       code,
       value,
       date,
@@ -119,9 +119,9 @@ export class PatientCurrentState extends Entity<IPatientCurrentState> {
   addComplication(code: string, value: number, date: DomainDate) {
     this.props.complicationData[code] = { code, value, date };
   }
-  addOtherData<k extends keyof IPatientCurrentState["otherData"]>(
+  addOtherData<k extends keyof IPatientCurrentState['otherData']>(
     key: k,
-    value: IPatientCurrentState["otherData"][k]
+    value: IPatientCurrentState['otherData'][k]
   ) {
     this.props.otherData[key] = value;
   }
@@ -177,7 +177,7 @@ export class PatientCurrentState extends Entity<IPatientCurrentState> {
       ),
     };
   }
-  getOtherData(): IPatientCurrentState["otherData"] {
+  getOtherData(): IPatientCurrentState['otherData'] {
     return this.props.otherData;
   }
   public validate(): void {
@@ -233,7 +233,7 @@ export class PatientCurrentState extends Entity<IPatientCurrentState> {
           key,
           {
             value:
-              createProps.appetiteTestResult[key as "appetite_test_result"],
+              createProps.appetiteTestResult[key as 'appetite_test_result'],
             code: key,
             date,
           },

@@ -7,9 +7,9 @@ import {
   right,
   Sex,
   UseCase,
-} from "@shared";
-import { PerformPatientGlobalVariableRequest } from "./Request";
-import { PerformPatientGlobalVariableResponse } from "./Response";
+} from '@shared';
+import { PerformPatientGlobalVariableRequest } from './Request';
+import { PerformPatientGlobalVariableResponse } from './Response';
 import {
   AnthropometricData,
   BiologicalTestResult,
@@ -23,12 +23,12 @@ import {
   NutritionalDiagnostic,
   NutritionalDiagnosticRepository,
   PatientDiagnosticData,
-} from "../../../../../domain";
+} from '../../../../../domain';
 import {
   AnthroSystemCodes,
   BIOCHEMICAL_REF_CODES,
   CLINICAL_SIGNS,
-} from "../../../../../../constants";
+} from '../../../../../../constants';
 
 export class PerformPatientGlobalVariableUseCase
   implements

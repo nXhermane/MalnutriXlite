@@ -5,13 +5,13 @@ import {
   Result,
   right,
   UseCase,
-} from "@shared";
-import { CreateClinicalSignReferenceRequest } from "./Request";
-import { CreateClinicalSignReferenceResponse } from "./Response";
+} from '@shared';
+import { CreateClinicalSignReferenceRequest } from './Request';
+import { CreateClinicalSignReferenceResponse } from './Response';
 import {
   ClinicalSignReference,
   ClinicalSignReferenceRepository,
-} from "../../../../../domain";
+} from '../../../../../domain';
 
 export class CreateClinicalSignReferenceUseCase
   implements

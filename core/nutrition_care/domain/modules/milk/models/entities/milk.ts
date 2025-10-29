@@ -12,12 +12,12 @@ import {
   ICondition,
   IFormula,
   Result,
-} from "@shared";
-import { MilkType, RecommendedMilkPerDay } from "../constants";
+} from '@shared';
+import { MilkType, RecommendedMilkPerDay } from '../constants';
 import {
   IRecommendedMilkPerWeightRange,
   RecommendedMilkPerWeightRange,
-} from "../valueObjects";
+} from '../valueObjects';
 
 export interface IMilk extends EntityPropsBaseType {
   name: string;
@@ -87,7 +87,7 @@ export class Milk extends Entity<IMilk> {
     }
     if (Guard.isEmpty(this.props.recommendedMilkPerDay).succeeded) {
       throw new ArgumentNotProvidedException(
-        "The milk must have the recommended milk taken per day."
+        'The milk must have the recommended milk taken per day.'
       );
     }
     this._isValid = true;

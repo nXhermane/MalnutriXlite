@@ -1,7 +1,7 @@
-import { useUI } from "@/src/context";
-import { BlurView } from "expo-blur";
-import { LinearGradient, LinearGradientProps } from "expo-linear-gradient";
-import React, { PropsWithChildren } from "react";
+import { useUI } from '@/src/context';
+import { BlurView } from 'expo-blur';
+import { LinearGradient, LinearGradientProps } from 'expo-linear-gradient';
+import React, { PropsWithChildren } from 'react';
 
 export interface FakeBlurProps
   extends PropsWithChildren,
@@ -13,7 +13,13 @@ export const FakeBlur: React.FC<FakeBlurProps> = React.memo(
   ({ className, colors, ...props }) => {
     const { colorMode } = useUI();
     return (
-      <BlurView className={className}  {...props} tint={colorMode} intensity={100} experimentalBlurMethod="none" />
+      <BlurView
+        className={className}
+        {...props}
+        tint={colorMode}
+        intensity={100}
+        experimentalBlurMethod="none"
+      />
       // <LinearGradient
       //   className={className}
       //   colors={

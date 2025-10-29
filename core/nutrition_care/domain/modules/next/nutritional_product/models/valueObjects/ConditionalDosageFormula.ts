@@ -5,8 +5,8 @@ import {
   handleError,
   Result,
   ValueObject,
-} from "@/core/shared";
-import { CreateDosageFormula, DosageFormula } from "./DosageFormula";
+} from '@/core/shared';
+import { CreateDosageFormula, DosageFormula } from './DosageFormula';
 
 export interface IConditionalDosageFormula {
   applicabilities: Criterion[];

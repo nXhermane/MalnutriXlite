@@ -9,14 +9,14 @@ import {
   handleError,
   Result,
   SystemCode,
-} from "@shared";
-import { MedicineCategory, AdministrationRoute } from "../constants";
+} from '@shared';
+import { MedicineCategory, AdministrationRoute } from '../constants';
 import {
   BaseDosage,
   DosageRange,
   IBaseDosage,
   IDosageRange,
-} from "../valueObjects";
+} from '../valueObjects';
 
 export interface IMedicine extends EntityPropsBaseType {
   name: string;
@@ -118,7 +118,7 @@ export class Medicine extends Entity<IMedicine> {
     }
     if (Guard.isEmpty(this.props.administrationRoutes).succeeded) {
       throw new ArgumentNotProvidedException(
-        "The medicine must have an administration route."
+        'The medicine must have an administration route.'
       );
     }
     this._isValid = true;

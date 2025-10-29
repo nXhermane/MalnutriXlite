@@ -8,9 +8,9 @@ import {
   Result,
   right,
   UseCase,
-} from "@shared";
-import { ValidateMeasurementsRequest } from "./Request";
-import { ValidateMeasurementsResponse } from "./Response";
+} from '@shared';
+import { ValidateMeasurementsRequest } from './Request';
+import { ValidateMeasurementsResponse } from './Response';
 import {
   AnthropometricData,
   BiologicalTestResult,
@@ -21,13 +21,13 @@ import {
   NutritionalDiagnosticRepository,
   PatientDiagnosticData,
   ValidateResult,
-} from "../../../../../domain";
+} from '../../../../../domain';
 
 type MeasurementsData = {
   anthropometricData: AnthropometricData;
   clinicalData: ClinicalData;
   biologicalResults: BiologicalTestResult[];
-  dataFields: DataFieldResponse[]
+  dataFields: DataFieldResponse[];
 };
 export class ValidateMeasurementsUseCase
   implements UseCase<ValidateMeasurementsRequest, ValidateMeasurementsResponse>
@@ -50,9 +50,7 @@ export class ValidateMeasurementsUseCase
         .getPatientData()
         .getProps();
 
-      const measuresResult = await this.buildMeasurements(
-        request
-      );
+      const measuresResult = await this.buildMeasurements(request);
       if (measuresResult.isFailure) return left(measuresResult);
 
       const patientData = this.buildPatientData(
@@ -61,13 +59,22 @@ export class ValidateMeasurementsUseCase
         birthday,
         measuresResult.val
       );
-      const patientDataValidationResult =  await this.validatePatientData(patientData);
-      const dataFieldsValidationResult = await this.dataFieldValidationService.validate(measuresResult.val.dataFields);
-      const combinedRes = Result.combine([patientDataValidationResult,dataFieldsValidationResult as any]);
-      if(combinedRes.isFailure) {
+      const patientDataValidationResult =
+        await this.validatePatientData(patientData);
+      const dataFieldsValidationResult =
+        await this.dataFieldValidationService.validate(
+          measuresResult.val.dataFields
+        );
+      const combinedRes = Result.combine([
+        patientDataValidationResult,
+        dataFieldsValidationResult as any,
+      ]);
+      if (combinedRes.isFailure) {
         return left(combinedRes);
       }
-      const isValid = patientDataValidationResult.val.isValid &&  dataFieldsValidationResult.isSuccess;
+      const isValid =
+        patientDataValidationResult.val.isValid &&
+        dataFieldsValidationResult.isSuccess;
       return right(Result.ok(isValid));
     } catch (error) {
       return left(handleError(error));
@@ -75,7 +82,7 @@ export class ValidateMeasurementsUseCase
   }
 
   private async buildMeasurements(
-    request: ValidateMeasurementsRequest,
+    request: ValidateMeasurementsRequest
   ): Promise<Result<MeasurementsData>> {
     const anthropometricData = AnthropometricData.create({
       anthropometricMeasures: request.anthropometricData.data,
@@ -88,12 +95,14 @@ export class ValidateMeasurementsUseCase
     const biologicalData = request.biologicalTestResults.map(
       BiologicalTestResult.create
     );
-    const dataFieldsRes = request.dataFields.map(props => DataFieldResponse.create(props));
+    const dataFieldsRes = request.dataFields.map(props =>
+      DataFieldResponse.create(props)
+    );
     const combinedRes = Result.combine([
       anthropometricData,
       clinicalData,
       ...biologicalData,
-      ...dataFieldsRes
+      ...dataFieldsRes,
     ]);
 
     if (combinedRes.isFailure)
@@ -105,7 +114,7 @@ export class ValidateMeasurementsUseCase
       anthropometricData: anthropometricData.val,
       clinicalData: clinicalData.val,
       biologicalResults: biologicalData.map(r => r.val),
-      dataFields: dataFieldsRes.map(r => r.val)
+      dataFields: dataFieldsRes.map(r => r.val),
     });
   }
 
@@ -130,6 +139,6 @@ export class ValidateMeasurementsUseCase
   private async validatePatientData(
     patientData: PatientDiagnosticData
   ): Promise<Result<ValidateResult>> {
-      return this.patientValidationService.validate(patientData);
+    return this.patientValidationService.validate(patientData);
   }
 }

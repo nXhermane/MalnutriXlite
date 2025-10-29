@@ -1,17 +1,17 @@
-import { Loading } from "@/components/custom/Loading";
+import { Loading } from '@/components/custom/Loading';
 import {
   FormHandler,
   DynamicFormGenerator,
-} from "@/components/custom/DynamicFormGenerator";
-import { useWizardStep } from "@/components/custom/Wizard";
-import { VStack } from "@/components/ui/vstack";
+} from '@/components/custom/DynamicFormGenerator';
+import { useWizardStep } from '@/components/custom/Wizard';
+import { VStack } from '@/components/ui/vstack';
 import {
   remapSignDataToClinicalSign,
   useClinicalReference,
   useClinicalSignReferenceFormGenerator,
-} from "@/src/hooks";
-import React, { useEffect, useRef } from "react";
-import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
+} from '@/src/hooks';
+import React, { useEffect, useRef } from 'react';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 
 export interface GlobalDiagnosticClinicalStepProps {}
 
@@ -43,7 +43,7 @@ export const GlobalDiagnosticClinicalStep: React.FC<
         });
       } else {
         e.preventDefault();
-        setError("Error de validation du formulaire");
+        setError('Error de validation du formulaire');
       }
     });
     onPrev(e => {});

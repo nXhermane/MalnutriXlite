@@ -1,5 +1,5 @@
-import React from "react";
-import { StackScreenHeader } from "../shared";
+import React from 'react';
+import { StackScreenHeader } from '../shared';
 
 export interface ToolDetailScreenHeaderProps {
   name: string;

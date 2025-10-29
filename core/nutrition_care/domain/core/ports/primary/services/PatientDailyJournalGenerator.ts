@@ -1,5 +1,5 @@
-import { Result } from "@shared";
-import { PatientCareSession } from "../../../models";
+import { Result } from '@shared';
+import { PatientCareSession } from '../../../models';
 
 export interface IPatientDailyJournalGenerator {
   createDailyJournalIfNeeded(

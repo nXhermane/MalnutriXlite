@@ -1,5 +1,5 @@
-import { BiologicalAnalysisInterpretationDto } from "@/core/evaluation";
-import { createSlice, nanoid, PayloadAction } from "@reduxjs/toolkit";
+import { BiologicalAnalysisInterpretationDto } from '@/core/evaluation';
+import { createSlice, nanoid, PayloadAction } from '@reduxjs/toolkit';
 
 export type BiologicalInterpretationResultDataType = {
   name: string;
@@ -24,7 +24,7 @@ export type BiologicalInterpretationResultHistory = {
 
 type AddBiologicalInterpretationResultData = {
   name: string;
-  usedData: BiologicalInterpretationResultDataType["usedData"];
+  usedData: BiologicalInterpretationResultDataType['usedData'];
   result: BiologicalAnalysisInterpretationDto[];
 };
 
@@ -33,7 +33,7 @@ const initialState: BiologicalInterpretationResultHistory = {
 };
 
 export const biologicalInterpretationSlice = createSlice({
-  name: "biologicalInterpretationResultHistory",
+  name: 'biologicalInterpretationResultHistory',
   initialState,
   reducers: {
     addBiologicalInterpretationResult(

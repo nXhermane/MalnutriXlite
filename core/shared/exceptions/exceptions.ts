@@ -13,8 +13,8 @@ import {
   ILLEGAL_DOMAIN_ACTION,
   EVENT_HANDLER_FAILED,
   INFRA_MAP_FAILED,
-} from "./exception.code";
-import { ExceptionBase } from "./exception.base";
+} from './exception.code';
+import { ExceptionBase } from './exception.base';
 
 /**
  * Used to indicate that an incorrect argument was provided to a method/function/class constructor
@@ -64,7 +64,7 @@ export class ConflictException extends ExceptionBase {
  * @extends {ExceptionBase}
  */
 export class NotFoundException extends ExceptionBase {
-  static readonly message = "Not found";
+  static readonly message = 'Not found';
 
   constructor(message = NotFoundException.message) {
     super(message);
@@ -80,7 +80,7 @@ export class NotFoundException extends ExceptionBase {
  * @extends {ExceptionBase}
  */
 export class InternalServerErrorException extends ExceptionBase {
-  static readonly message = "Internal server error";
+  static readonly message = 'Internal server error';
 
   constructor(message = InternalServerErrorException.message) {
     super(message);
@@ -90,56 +90,56 @@ export class InternalServerErrorException extends ExceptionBase {
 }
 
 export class EmptyStringError extends ExceptionBase {
-  static readonly message = "Property cannot be empty";
+  static readonly message = 'Property cannot be empty';
   constructor(message = EmptyStringError.message) {
     super(message);
   }
   readonly code = ARGUMENT_NOT_PROVIDED;
 }
 export class NegativeValueError extends ExceptionBase {
-  static readonly message = "Property cannot be negative";
+  static readonly message = 'Property cannot be negative';
   constructor(message = NegativeValueError.message) {
     super(message);
   }
   readonly code = ARGUMENT_INVALID;
 }
 export class DuplicateValueError extends ExceptionBase {
-  static readonly message = "Property values cannot be duplicated";
+  static readonly message = 'Property values cannot be duplicated';
   constructor(message = DuplicateValueError.message) {
     super(message);
   }
   readonly code = ARGUMENT_INVALID;
 }
 export class AuthValueError extends ExceptionBase {
-  static readonly message = "Property value is not authorized";
+  static readonly message = 'Property value is not authorized';
   constructor(message = AuthValueError.message) {
     super(message);
   }
   readonly code = AUTHORIZATION_ERROR;
 }
 export class InvalidArgumentFormatError extends ExceptionBase {
-  static readonly message = "Property value cannot not be in this format";
+  static readonly message = 'Property value cannot not be in this format';
   constructor(message = InvalidArgumentFormatError.message) {
     super(message);
   }
   readonly code = ARGUMENT_INVALID;
 }
 export class InvalidReference extends ExceptionBase {
-  static readonly message = "Property reference is invalid";
+  static readonly message = 'Property reference is invalid';
   constructor(msg = InvalidReference.message) {
     super(msg);
   }
   readonly code = ARGUMENT_INVALID;
 }
 export class ObjectCreationError extends ExceptionBase {
-  static readonly message = "Failed to create the object";
+  static readonly message = 'Failed to create the object';
   constructor(msg = ObjectCreationError.message) {
     super(msg);
   }
   readonly code = CREATION_FAILED;
 }
 export class InvalidResultError extends ExceptionBase {
-  static readonly message = "The process returned an invalid result";
+  static readonly message = 'The process returned an invalid result';
   constructor(msg = InvalidResultError.message) {
     super(msg);
   }
@@ -148,7 +148,7 @@ export class InvalidResultError extends ExceptionBase {
 
 export class InvalidObject extends ExceptionBase {
   static readonly message =
-    "The object is not valid. For ex. Invalid Entity when .isValid() return false";
+    'The object is not valid. For ex. Invalid Entity when .isValid() return false';
   constructor(msg = InvalidObject.message) {
     super(msg);
   }
@@ -156,21 +156,21 @@ export class InvalidObject extends ExceptionBase {
 }
 export class IllegalStateException extends ExceptionBase {
   readonly code: string = ILLEGAL_DOMAIN_STATUS;
-  static readonly message = "The object status is not valid";
+  static readonly message = 'The object status is not valid';
   constructor(msg = IllegalStateException.message) {
     super(msg);
   }
 }
 export class IllegalActionException extends ExceptionBase {
   readonly code: string = ILLEGAL_DOMAIN_ACTION;
-  static readonly message = "The current action is not legal.";
+  static readonly message = 'The current action is not legal.';
   constructor(msg = IllegalActionException.message) {
     super(msg);
   }
 }
 export class EventHandlerExecutionFailed extends ExceptionBase {
   readonly code: string = EVENT_HANDLER_FAILED;
-  static readonly message = "The current event handler execution failed";
+  static readonly message = 'The current event handler execution failed';
   constructor(msg = EventHandlerExecutionFailed.message) {
     super(msg);
   }
@@ -179,7 +179,7 @@ export class EventHandlerExecutionFailed extends ExceptionBase {
 export class InfraMapToDomainError extends ExceptionBase {
   readonly code: string = INFRA_MAP_FAILED;
   static readonly message =
-    "The infra mapper failed to convert persistence dto to domain model ";
+    'The infra mapper failed to convert persistence dto to domain model ';
   constructor(msg = InfraMapToDomainError.message) {
     super(msg);
   }

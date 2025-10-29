@@ -1,13 +1,13 @@
-import { DomainPrimitive, ValueObject } from "./../../common/ValueObject";
-import { Guard, Result } from "./../../../core";
+import { DomainPrimitive, ValueObject } from './../../common/ValueObject';
+import { Guard, Result } from './../../../core';
 import {
   ArgumentInvalidException,
   ArgumentNotProvidedException,
   ArgumentOutOfRangeException,
   handleError,
   InvalidArgumentFormatError,
-} from "./../../../exceptions";
-import { DateManager } from "./../../../utils";
+} from './../../../exceptions';
+import { DateManager } from './../../../utils';
 
 export class DomainDate extends ValueObject<string> {
   constructor(date?: string) {
@@ -21,7 +21,7 @@ export class DomainDate extends ValueObject<string> {
 
   protected validate(props: Readonly<DomainPrimitive<string>>): void {
     if (Guard.isEmpty(props._value).succeeded) {
-      throw new ArgumentNotProvidedException("The date must be empty.");
+      throw new ArgumentNotProvidedException('The date must be empty.');
     }
 
     const dateFormatsRegex = [
@@ -40,7 +40,7 @@ export class DomainDate extends ValueObject<string> {
 
     if (!validFormat) {
       throw new InvalidArgumentFormatError(
-        "Invalid date format. Use the format YYYY-MM-DD, DD/MM/YYYY or MM/DD/YYYY."
+        'Invalid date format. Use the format YYYY-MM-DD, DD/MM/YYYY or MM/DD/YYYY.'
       );
     }
 
@@ -57,23 +57,23 @@ export class DomainDate extends ValueObject<string> {
       day = parseInt(parts[1]);
     } else {
       throw new InvalidArgumentFormatError(
-        "Invalid date format. You must use this format for year YYYY."
+        'Invalid date format. You must use this format for year YYYY.'
       );
     }
     if (isNaN(year) || isNaN(month) || isNaN(day)) {
-      throw new ArgumentInvalidException("Invalid date.");
+      throw new ArgumentInvalidException('Invalid date.');
     }
 
     if (month < 1 || month > 12) {
       throw new ArgumentOutOfRangeException(
-        "Month of invalid date. Use a value between 1 and 12."
+        'Month of invalid date. Use a value between 1 and 12.'
       );
     }
 
     const daysInMonth = new Date(year, month, 0).getDate();
     if (day < 1 || day > daysInMonth) {
       throw new ArgumentOutOfRangeException(
-        "Invalid day in month. Use a valid day in a month."
+        'Invalid day in month. Use a valid day in a month.'
       );
     }
   }

@@ -1,15 +1,15 @@
-import { VStack } from "@/components/ui/vstack";
-import React, { useState } from "react";
-import { GrowthInteractiveChart } from "./GrowthChartInteractive";
-import { ChartDataDto, GrowthRefChartAndTableCodes } from "@/core/evaluation";
+import { VStack } from '@/components/ui/vstack';
+import React, { useState } from 'react';
+import { GrowthInteractiveChart } from './GrowthChartInteractive';
+import { ChartDataDto, GrowthRefChartAndTableCodes } from '@/core/evaluation';
 import {
   PlottedPointData,
   SelectedChartMeasurementSerie,
   useGrowthChartDataGenerator,
   useSeriePlottingDataGenerator,
-} from "@/src/hooks/pages/tool_detail";
-import { ChartUiDataType, DisplayMode } from "@/src/constants/ui";
-import { GrowthChartInteractiveOptions } from "./GrowthChartInteractiveOptions";
+} from '@/src/hooks/pages/tool_detail';
+import { ChartUiDataType, DisplayMode } from '@/src/constants/ui';
+import { GrowthChartInteractiveOptions } from './GrowthChartInteractiveOptions';
 
 export interface GrowthReferenceChartProps {
   code: GrowthRefChartAndTableCodes;
@@ -48,8 +48,8 @@ export const GrowthReferenceChart: React.FC<GrowthReferenceChartProps> =
             chartUiData={chartUiData as ChartUiDataType}
             displayRange={
               displayedXAxisRange as
-                | ChartUiDataType["availableDisplayRange"][number]["range"]
-                | "all"
+                | ChartUiDataType['availableDisplayRange'][number]['range']
+                | 'all'
             }
             setDisplayRange={setDisplayedXAxisRange as any}
             displayMode={displayMode as DisplayMode}

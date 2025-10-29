@@ -1,5 +1,5 @@
-import { AggregateID } from "@shared";
-import { UnitType } from "../../../../domain";
+import { AggregateID } from '@shared';
+import { UnitType } from '../../../../domain';
 
 export type GetUnitRequest = {
   id?: AggregateID;

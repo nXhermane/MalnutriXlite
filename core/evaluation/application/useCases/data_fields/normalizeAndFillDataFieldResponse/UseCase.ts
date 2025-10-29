@@ -5,14 +5,14 @@ import {
   Result,
   right,
   UseCase,
-} from "@/core/shared";
-import { NormalizeAndFillDefaultDataFieldResponseRequest } from "./Request";
-import { NormalizeAndFillDefaultDataFieldResponseResponse } from "./Response";
+} from '@/core/shared';
+import { NormalizeAndFillDefaultDataFieldResponseRequest } from './Request';
+import { NormalizeAndFillDefaultDataFieldResponseResponse } from './Response';
 import {
   CreateDataFieldResponse,
   DataFieldResponse,
   INormalizeDataFieldResponseService,
-} from "@/core/evaluation/domain";
+} from '@/core/evaluation/domain';
 
 export class NormalizeAndFillDefaultDataFieldResponseUseCase
   implements

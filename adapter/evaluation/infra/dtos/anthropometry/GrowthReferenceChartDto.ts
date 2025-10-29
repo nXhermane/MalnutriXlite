@@ -1,6 +1,6 @@
-import { GrowthStandard } from "@core/constants";
-import { Sex } from "@shared";
-import { EntityPersistenceDto } from "../../../../shared";
+import { GrowthStandard } from '@core/constants';
+import { Sex } from '@shared';
+import { EntityPersistenceDto } from '../../../../shared';
 
 export interface GrowthReferenceChartPersistenceDto
   extends EntityPersistenceDto {

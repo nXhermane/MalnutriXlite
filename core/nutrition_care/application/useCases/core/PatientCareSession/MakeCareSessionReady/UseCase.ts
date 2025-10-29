@@ -1,10 +1,10 @@
-import { handleError, left, Result, right, UseCase } from "@shared";
-import { MakePatientCareSessionReadyRequest } from "./Request";
-import { MakePatientCareSessionReadyResponse } from "./Response";
+import { handleError, left, Result, right, UseCase } from '@shared';
+import { MakePatientCareSessionReadyRequest } from './Request';
+import { MakePatientCareSessionReadyResponse } from './Response';
 import {
   PatientCareSessionRepository,
   PatientCareSessionStatus,
-} from "../../../../../domain";
+} from '../../../../../domain';
 
 export class MakePatientCareSessionReadyUseCase
   implements

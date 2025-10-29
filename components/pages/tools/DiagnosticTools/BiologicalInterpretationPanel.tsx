@@ -5,11 +5,7 @@ import {
   FormButton,
 } from '@/components/custom';
 import { Badge, BadgeText } from '@/components/ui/badge';
-import {
-  Button,
-  ButtonIcon,
-  ButtonText,
-} from '@/components/ui/button';
+import { Button, ButtonIcon, ButtonText } from '@/components/ui/button';
 import { Heading } from '@/components/ui/heading';
 import { HStack } from '@/components/ui/hstack';
 import { Text } from '@/components/ui/text';
@@ -27,11 +23,7 @@ import {
   useBiochemicalReference,
   useForm,
 } from '@/src/hooks';
-import {
-  Plus,
-  RotateCcw,
-  Trash2,
-} from 'lucide-react-native';
+import { Plus, RotateCcw, Trash2 } from 'lucide-react-native';
 import React, { useEffect, useState } from 'react';
 import { ScrollView } from 'react-native';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';

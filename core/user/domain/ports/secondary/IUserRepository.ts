@@ -1,5 +1,5 @@
-import { Repository, Email } from "@shared";
-import { User } from "../../models";
+import { Repository, Email } from '@shared';
+import { User } from '../../models';
 
 export interface IUserRepository extends Repository<User> {
   /**

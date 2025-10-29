@@ -1,9 +1,9 @@
-import { EntityBaseRepositoryWeb } from "@/adapter/shared";
-import { MonitoringElementPersistenceDto } from "../../dtos/carePhase/MonitoringElementPersistenceDto";
+import { EntityBaseRepositoryWeb } from '@/adapter/shared';
+import { MonitoringElementPersistenceDto } from '../../dtos/carePhase/MonitoringElementPersistenceDto';
 import {
   MonitoringElement,
   MonitoringElementRepository,
-} from "@/core/nutrition_care";
+} from '@/core/nutrition_care';
 
 export class MonitoringElementRepositoryWeb
   extends EntityBaseRepositoryWeb<
@@ -12,5 +12,5 @@ export class MonitoringElementRepositoryWeb
   >
   implements MonitoringElementRepository
 {
-  protected storeName = "monitoring_elements";
+  protected storeName = 'monitoring_elements';
 }

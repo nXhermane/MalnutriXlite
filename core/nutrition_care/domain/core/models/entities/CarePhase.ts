@@ -6,7 +6,7 @@ import {
   Guard,
   handleError,
   Result,
-} from "@shared";
+} from '@shared';
 
 export interface ICarePhase extends EntityPropsBaseType {
   name: string;

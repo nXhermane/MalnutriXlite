@@ -1,17 +1,14 @@
-import { FadeInCardY } from "@/components/custom/motion";
-import {
-  GrowthIndicatorValueDto,
-  IndicatorDto,
-} from "@/core/evaluation";
+import { FadeInCardY } from '@/components/custom/motion';
+import { GrowthIndicatorValueDto, IndicatorDto } from '@/core/evaluation';
 import {
   useDynamicFormSchemaForIndicator,
   useGrowthIndicatorValueGeneratorForTable,
-} from "@/src/hooks";
-import React, { useRef, useState } from "react";
-import { PatientMeasurementForm } from "../chart_detail";
-import { FormHandler } from "@/components/custom";
-import { useToast } from "@/src/context";
-import { TableInterpretationResult } from "./TableInterpretationResult";
+} from '@/src/hooks';
+import React, { useRef, useState } from 'react';
+import { PatientMeasurementForm } from '../chart_detail';
+import { FormHandler } from '@/components/custom';
+import { useToast } from '@/src/context';
+import { TableInterpretationResult } from './TableInterpretationResult';
 
 export interface PatientMeasurementPanelProps {
   indicatorDto: IndicatorDto;
@@ -35,12 +32,12 @@ export const PatientMeasurementPanel: React.FC<
     if (data) {
       const result = await submit(data as any);
       if (result) {
-        setGrowthIndicatorValue(result.growthIndicatorValue)
+        setGrowthIndicatorValue(result.growthIndicatorValue);
       } else {
         toast.show(
-          "Error",
-          "Erreur lors de la determination du zscore.",
-          "Veillez verifier si la taille que vous avez entrer et comprise entre 45cm et 120cm pour la table OMS et entre 120cm et 171cm pour la table NCHS"
+          'Error',
+          'Erreur lors de la determination du zscore.',
+          'Veillez verifier si la taille que vous avez entrer et comprise entre 45cm et 120cm pour la table OMS et entre 120cm et 171cm pour la table NCHS'
         );
       }
     }

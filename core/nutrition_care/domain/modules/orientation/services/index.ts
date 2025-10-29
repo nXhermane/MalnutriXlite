@@ -1,1 +1,1 @@
-export * from "./OrientationService";
+export * from './OrientationService';

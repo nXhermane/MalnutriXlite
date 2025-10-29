@@ -1,6 +1,6 @@
-import { ApplicationMapper } from "@shared";
-import { ClinicalSignReference, IClinicalSignData } from "../../domain";
-import { ClinicalSignDataDto, ClinicalSignReferenceDto } from "../dtos";
+import { ApplicationMapper } from '@shared';
+import { ClinicalSignReference, IClinicalSignData } from '../../domain';
+import { ClinicalSignDataDto, ClinicalSignReferenceDto } from '../dtos';
 
 export class ClinicalSignReferenceMapper
   implements ApplicationMapper<ClinicalSignReference, ClinicalSignReferenceDto>
@@ -32,7 +32,7 @@ export class ClinicalSignReferenceMapper
       enumValue: clinicalSignData.enumValue,
     };
     if (clinicalSignData.units) {
-      processedProps["units"] = {
+      processedProps['units'] = {
         available: clinicalSignData.units.available.map(unitCode =>
           unitCode.unpack()
         ),

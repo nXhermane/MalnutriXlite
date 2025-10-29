@@ -1,3 +1,3 @@
-export * from "./MedicalRecordVariableTransformerAcl";
-export * from "./ComputedVariablePerformerAcl";
-export * from "./NextMedicalRecordVariableTransformerAclImpl"
+export * from './MedicalRecordVariableTransformerAcl';
+export * from './ComputedVariablePerformerAcl';
+export * from './NextMedicalRecordVariableTransformerAclImpl';

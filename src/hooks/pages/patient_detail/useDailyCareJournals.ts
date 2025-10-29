@@ -1,7 +1,7 @@
-import { usePediatricApp } from "@/adapter";
-import { usePatientDetail } from "@/src/context/pages/patient";
-import { DailyCareJournalDto } from "@/core/nutrition_care";
-import { useEffect, useState } from "react";
+import { usePediatricApp } from '@/adapter';
+import { usePatientDetail } from '@/src/context/pages/patient';
+import { DailyCareJournalDto } from '@/core/nutrition_care';
+import { useEffect, useState } from 'react';
 
 export function useDailyCareJournals() {
   const {
@@ -22,7 +22,7 @@ export function useDailyCareJournals() {
       const result = await patientCareSession.getDailyJournals({
         patientIdOrSessionId: patient.id,
       });
-      if ("data" in result) {
+      if ('data' in result) {
         setDailyJournals(result.data);
       } else {
         const _error = JSON.parse(result.content);

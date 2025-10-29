@@ -8,13 +8,13 @@ import {
   handleError,
   Result,
   SystemCode,
-} from "@shared";
-import { APPETITE_TEST_PRODUCT_TYPE } from "../constants";
+} from '@shared';
+import { APPETITE_TEST_PRODUCT_TYPE } from '../constants';
 import {
   AppetiteTestTableRange,
   IAppetiteTestTableRange,
-} from "../valueObjects";
-import { APPETITE_TEST_ERRORS } from "../../errors";
+} from '../valueObjects';
+import { APPETITE_TEST_ERRORS } from '../../errors';
 
 export interface IAppetiteTestRef extends EntityPropsBaseType {
   name: string;

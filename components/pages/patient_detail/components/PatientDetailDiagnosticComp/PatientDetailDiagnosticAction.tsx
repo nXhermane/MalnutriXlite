@@ -3,14 +3,14 @@ import {
   ButtonIcon,
   ButtonSpinner,
   ButtonText,
-} from "@/components/ui/button";
-import { VStack } from "@/components/ui/vstack";
-import { useGenerateNutritionalDiagnostic } from "@/src/hooks";
-import { BottomSheetScrollView } from "@gorhom/bottom-sheet";
-import { RotateCcw, StickyNote, View } from "lucide-react-native";
-import { useState } from "react";
-import { AddNoteToNutritionalDiagnosticModal } from "./AddNoteToNutritionalDiagnosticModal";
-import { ShowPatientDiagnosticDataModal } from "./ShowPatientDiagnosticDataModal";
+} from '@/components/ui/button';
+import { VStack } from '@/components/ui/vstack';
+import { useGenerateNutritionalDiagnostic } from '@/src/hooks';
+import { BottomSheetScrollView } from '@gorhom/bottom-sheet';
+import { RotateCcw, StickyNote, View } from 'lucide-react-native';
+import { useState } from 'react';
+import { AddNoteToNutritionalDiagnosticModal } from './AddNoteToNutritionalDiagnosticModal';
+import { ShowPatientDiagnosticDataModal } from './ShowPatientDiagnosticDataModal';
 
 export interface PatientDetailDiagnosticActionProps {}
 
@@ -27,12 +27,12 @@ export const PatientDetailDiagnosticAction: React.FC<
       <BottomSheetScrollView>
         <VStack className="gap-4 px-4 py-v-5">
           <Button
-            className={`h-v-10 w-full rounded-xl ${error ? "bg-red-500" : "bg-primary-c_light"} data-[active=true]:text-white`}
+            className={`h-v-10 w-full rounded-xl ${error ? 'bg-red-500' : 'bg-primary-c_light'} data-[active=true]:text-white`}
             onPress={() => generate()}
           >
             {onLoading ? (
               <ButtonSpinner
-                size={"small"}
+                size={'small'}
                 className="data-[active=true]:text-primary-c_light"
               />
             ) : (

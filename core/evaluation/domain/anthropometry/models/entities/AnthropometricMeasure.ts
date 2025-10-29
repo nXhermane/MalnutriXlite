@@ -9,9 +9,9 @@ import {
   Result,
   SystemCode,
   UnitCode,
-} from "@shared";
-import { IValidationRule, ValidationRule } from "../../../common";
-import { ANTHROPOMETRIC_MEASURE_ERROR } from "../../errors";
+} from '@shared';
+import { IValidationRule, ValidationRule } from '../../../common';
+import { ANTHROPOMETRIC_MEASURE_ERROR } from '../../errors';
 
 export interface IAnthropometricMeasure extends EntityPropsBaseType {
   name: string;

@@ -1,11 +1,11 @@
-import { usePediatricApp } from "@/adapter";
-import { PatientCardInfo } from "@/components/pages/commun";
-import { Message } from "@/core/shared";
-import { PATIENT_STATE } from "@/src/constants/ui";
-import { AppDispatch, Interaction } from "@/src/store";
-import { recordUiState } from "@/src/store/uiState";
-import { useEffect, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { usePediatricApp } from '@/adapter';
+import { PatientCardInfo } from '@/components/pages/commun';
+import { Message } from '@/core/shared';
+import { PATIENT_STATE } from '@/src/constants/ui';
+import { AppDispatch, Interaction } from '@/src/store';
+import { recordUiState } from '@/src/store/uiState';
+import { useEffect, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 export type PatientInfo = PatientCardInfo & {
   date: string;
 };
@@ -46,7 +46,7 @@ export function usePatientList() {
           (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
         )
       );
-      dispatch(recordUiState({ type: "PATIENT_REFRESHED" }));
+      dispatch(recordUiState({ type: 'PATIENT_REFRESHED' }));
       setOnLoading(false);
     };
     getPatientList();

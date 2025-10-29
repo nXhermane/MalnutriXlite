@@ -3,27 +3,27 @@ import {
   FakeBlur,
   FormHandler,
   Loading,
-} from "@/components/custom";
+} from '@/components/custom';
 import {
   Button,
   ButtonIcon,
   ButtonSpinner,
   ButtonText,
-} from "@/components/ui/button";
-import { HStack } from "@/components/ui/hstack";
-import { VStack } from "@/components/ui/vstack";
-import { ClinicalNutritionalAnalysisResultDto } from "@/core/evaluation";
+} from '@/components/ui/button';
+import { HStack } from '@/components/ui/hstack';
+import { VStack } from '@/components/ui/vstack';
+import { ClinicalNutritionalAnalysisResultDto } from '@/core/evaluation';
 import {
   useClinicalReference,
   useClinicalSignReferenceFormGenerator,
-} from "@/src/hooks";
-import { useClinicalSignAnalyser } from "@/src/hooks/pages/tools/useClinicalSignAnlyser";
-import { Check, Stethoscope, X } from "lucide-react-native";
-import { useRef, useState, useEffect } from "react";
-import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
-import { ClinicalEvaluationResultModal } from "./ClinicalEvaluationResultModal";
-import { DiagnosticIntroModal } from "./next/DiagnosticIntroModal";
-import AsyncStorage from "@react-native-async-storage/async-storage";
+} from '@/src/hooks';
+import { useClinicalSignAnalyser } from '@/src/hooks/pages/tools/useClinicalSignAnlyser';
+import { Check, Stethoscope, X } from 'lucide-react-native';
+import { useRef, useState, useEffect } from 'react';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
+import { ClinicalEvaluationResultModal } from './ClinicalEvaluationResultModal';
+import { DiagnosticIntroModal } from './next/DiagnosticIntroModal';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export function ClinicalEvaluationScreen() {
   const { data, onLoading, error } = useClinicalReference();
@@ -48,13 +48,13 @@ export function ClinicalEvaluationScreen() {
     const checkIntroModal = async () => {
       try {
         const dontShow = await AsyncStorage.getItem(
-          "clinical_evaluation_intro_shown"
+          'clinical_evaluation_intro_shown'
         );
         if (!dontShow) {
           setShowIntroModal(true);
         }
       } catch (error) {
-        console.error("Error checking intro modal preference:", error);
+        console.error('Error checking intro modal preference:', error);
       }
     };
     checkIntroModal();
@@ -64,9 +64,9 @@ export function ClinicalEvaluationScreen() {
     setShowIntroModal(false);
     if (dontShowAgain) {
       try {
-        await AsyncStorage.setItem("clinical_evaluation_intro_shown", "true");
+        await AsyncStorage.setItem('clinical_evaluation_intro_shown', 'true');
       } catch (error) {
-        console.error("Error saving intro modal preference:", error);
+        console.error('Error saving intro modal preference:', error);
       }
     }
   };
@@ -77,7 +77,7 @@ export function ClinicalEvaluationScreen() {
     const data = await dynamicFormRef.current?.submit();
     if (data) {
       const result = await handleClinicalEvaluation(data, variableUsageMap!);
-      if (result && "data" in result) {
+      if (result && 'data' in result) {
         setClinicalEvaluationResult(result.data);
         setOnSucess(true);
         setShowResultModal(true);
@@ -113,12 +113,12 @@ export function ClinicalEvaluationScreen() {
       <HStack className="absolute bottom-0 w-full overflow-hidden rounded-xl">
         <FakeBlur className="w-full px-8 py-4">
           <Button
-            className={`h-v-10 w-full rounded-xl ${onError ? "bg-red-500" : "bg-primary-c_light"}`}
+            className={`h-v-10 w-full rounded-xl ${onError ? 'bg-red-500' : 'bg-primary-c_light'}`}
             onPress={handleSubmitForm}
           >
             {onSubmit ? (
               <ButtonSpinner
-                size={"small"}
+                size={'small'}
                 className="data-[active=true]:text-primary-c_light"
               />
             ) : (

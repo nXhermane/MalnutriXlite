@@ -1,10 +1,10 @@
-import { handleError, Result } from "@shared";
-import { EvaluationContext, ValidateResult } from "../../common";
-import { PatientDiagnosticData } from "../models";
-import { IPatientDataValidationService } from "../ports";
-import { IClinicalValidationService } from "../../clinical";
-import { IBiologicalValidationService } from "../../biological";
-import { IAnthropometricValidationService } from "../../anthropometry";
+import { handleError, Result } from '@shared';
+import { EvaluationContext, ValidateResult } from '../../common';
+import { PatientDiagnosticData } from '../models';
+import { IPatientDataValidationService } from '../ports';
+import { IClinicalValidationService } from '../../clinical';
+import { IBiologicalValidationService } from '../../biological';
+import { IAnthropometricValidationService } from '../../anthropometry';
 
 export class PatientDataValidationService
   implements IPatientDataValidationService

@@ -1,13 +1,13 @@
-import { FormField } from "@/components/custom/FormField";
-import { Button, ButtonText } from "@/components/ui/button";
+import { FormField } from '@/components/custom/FormField';
+import { Button, ButtonText } from '@/components/ui/button';
 import {
   Modal,
   ModalBackdrop,
   ModalBody,
   ModalContent,
   ModalFooter,
-} from "@/components/ui/modal";
-import React, { useState } from "react";
+} from '@/components/ui/modal';
+import React, { useState } from 'react';
 
 export interface AnthropometricCalculatorSavingLabelModalProps {
   isOpen?: boolean;
@@ -16,7 +16,7 @@ export interface AnthropometricCalculatorSavingLabelModalProps {
 
 export const AnthropometricCalculatorSavingLabelModal: React.FC<AnthropometricCalculatorSavingLabelModalProps> =
   React.memo(({ isOpen, onClose }) => {
-    const [label, setLabel] = useState<string>("");
+    const [label, setLabel] = useState<string>('');
     const [error, setError] = useState<string | undefined>(undefined);
     return (
       <Modal
@@ -29,11 +29,11 @@ export const AnthropometricCalculatorSavingLabelModal: React.FC<AnthropometricCa
           <ModalBody>
             <FormField
               field={{
-                type: "text",
-                default: "",
+                type: 'text',
+                default: '',
                 label:
-                  "Entrer le nom sous lequel vous voulez enregister le resultat.",
-                name: "label",
+                  'Entrer le nom sous lequel vous voulez enregister le resultat.',
+                name: 'label',
                 helperText:
                   "!! Le nom sous lequel est enregisté un resultat n'est pas modifiable après sa définition",
               }}
@@ -57,16 +57,16 @@ export const AnthropometricCalculatorSavingLabelModal: React.FC<AnthropometricCa
             </Button>
             <Button
               onPress={() => {
-                if (label.trim() === "") {
+                if (label.trim() === '') {
                   setError(
                     "Le nom d'enregistrement du resultat ne peut être vide."
                   );
                   return;
                 }
                 onClose && onClose({ label });
-                setLabel("");
+                setLabel('');
               }}
-              className={`rounded-xl border-[1px] border-primary-border/5 ${error ? "bg-red-500" : "bg-primary-c_light"}`}
+              className={`rounded-xl border-[1px] border-primary-border/5 ${error ? 'bg-red-500' : 'bg-primary-c_light'}`}
             >
               <ButtonText className="font-h4 text-sm font-medium text-white">
                 Enregistrer

@@ -1,1 +1,1 @@
-export * from "./ComplicationDto";
+export * from './ComplicationDto';

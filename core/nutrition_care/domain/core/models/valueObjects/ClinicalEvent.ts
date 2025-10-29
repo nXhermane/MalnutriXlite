@@ -4,10 +4,10 @@ import {
   Result,
   SystemCode,
   ValueObject,
-} from "@shared";
+} from '@shared';
 export enum ClinicalEventType {
-  CLINICAL = "clinical",
-  COMPLICATION = "complication",
+  CLINICAL = 'clinical',
+  COMPLICATION = 'complication',
 }
 export interface IClinicalEvent {
   code: SystemCode;

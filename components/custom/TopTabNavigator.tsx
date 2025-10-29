@@ -1,10 +1,10 @@
-import React, { useRef, useState } from "react";
-import { VStack } from "../ui/vstack";
-import { HStack } from "../ui/hstack";
-import { FlatList, ScrollView } from "react-native";
-import { Pressable } from "../ui/pressable";
-import { Text } from "../ui/text";
-import { Box } from "../ui/box";
+import React, { useRef, useState } from 'react';
+import { VStack } from '../ui/vstack';
+import { HStack } from '../ui/hstack';
+import { FlatList, ScrollView } from 'react-native';
+import { Pressable } from '../ui/pressable';
+import { Text } from '../ui/text';
+import { Box } from '../ui/box';
 
 export interface TopTabNaviagtorProps {
   tabs: { name: string; component: React.ReactNode }[];
@@ -60,10 +60,10 @@ export const TabItem: React.FC<TabItemProps> = ({ label, isCurrentTab }) => {
   return (
     <VStack className={`w-52 flex-grow items-center bg-background-secondary`}>
       <Box
-        className={`h-full w-full items-center justify-center px-3 ${isCurrentTab ? "bg-primary-c_light/5" : ""}`}
+        className={`h-full w-full items-center justify-center px-3 ${isCurrentTab ? 'bg-primary-c_light/5' : ''}`}
       >
         <Text
-          className={`font-h4 text-sm font-medium ${isCurrentTab ? "text-typography-primary" : "text-typography-primary_light"}`}
+          className={`font-h4 text-sm font-medium ${isCurrentTab ? 'text-typography-primary' : 'text-typography-primary_light'}`}
         >
           {label}
         </Text>

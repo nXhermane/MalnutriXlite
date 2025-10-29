@@ -1,4 +1,4 @@
-import { ClinicalDataType } from "@core/constants";
+import { ClinicalDataType } from '@core/constants';
 
 export interface ClinicalSignData {
   name: string;

@@ -1,44 +1,44 @@
 import {
-    InitializationProgress,
-    PediatricSoftwareDataManager,
-    usePediatricApp
-} from "@/adapter";
-import { CORE_CONFIG } from "@config/core";
-import AsyncStorage from "@react-native-async-storage/async-storage";
+  InitializationProgress,
+  PediatricSoftwareDataManager,
+  usePediatricApp,
+} from '@/adapter';
+import { CORE_CONFIG } from '@config/core';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
-    allowedExtensions,
-    IZipProcessorObserver,
-} from "@services/ZipProcessor";
-import ZipProcessor from "@services/ZipProcessor/ZipProcessor";
-import * as FileSystem from "expo-file-system/legacy";
+  allowedExtensions,
+  IZipProcessorObserver,
+} from '@services/ZipProcessor';
+import ZipProcessor from '@services/ZipProcessor/ZipProcessor';
+import * as FileSystem from 'expo-file-system/legacy';
 import React, {
-    createContext,
-    ReactNode,
-    useContext,
-    useEffect,
-    useState,
-} from "react";
-import { useDownloadManager } from "../services/DownloadManager";
+  createContext,
+  ReactNode,
+  useContext,
+  useEffect,
+  useState,
+} from 'react';
+import { useDownloadManager } from '../services/DownloadManager';
 
-const INIT_STATUS_KEY = "app_initialization_status";
-const INIT_PROGRESS_KEY = "app_initialization_progress";
-const INIT_PHASE_KEY = "app_initialization_phase";
+const INIT_STATUS_KEY = 'app_initialization_status';
+const INIT_PROGRESS_KEY = 'app_initialization_progress';
+const INIT_PHASE_KEY = 'app_initialization_phase';
 
 export type InitializationPhase =
-  | "idle"
-  | "downloading"
-  | "extracting"
-  | "processing"
-  | "building"
-  | "completed"
-  | "error";
+  | 'idle'
+  | 'downloading'
+  | 'extracting'
+  | 'processing'
+  | 'building'
+  | 'completed'
+  | 'error';
 
 export type InitializationState =
-  | "idle"
-  | "in_process"
-  | "paused"
-  | "completed"
-  | "error";
+  | 'idle'
+  | 'in_process'
+  | 'paused'
+  | 'completed'
+  | 'error';
 
 export interface InitializationProgressData {
   phase: InitializationPhase;
@@ -83,10 +83,18 @@ export interface InitializationContextType {
   canRetry: () => boolean;
 
   // Observers
-  addProgressObserver: (observer: (progress: InitializationProgressData) => void) => () => void;
-  removeProgressObserver: (observer: (progress: InitializationProgressData) => void) => void;
-  addStateObserver: (observer: (state: InitializationStateData) => void) => () => void;
-  removeStateObserver: (observer: (state: InitializationStateData) => void) => void;
+  addProgressObserver: (
+    observer: (progress: InitializationProgressData) => void
+  ) => () => void;
+  removeProgressObserver: (
+    observer: (progress: InitializationProgressData) => void
+  ) => void;
+  addStateObserver: (
+    observer: (state: InitializationStateData) => void
+  ) => () => void;
+  removeStateObserver: (
+    observer: (state: InitializationStateData) => void
+  ) => void;
 }
 
 export const InitializationContext = createContext<InitializationContextType>(
@@ -100,64 +108,70 @@ export interface InitializationProviderProps {
 export const InitializationProvider: React.FC<InitializationProviderProps> = ({
   children,
 }) => {
-  const { evaluationServices, nutritionCareServices, unitService } = usePediatricApp();
+  const { evaluationServices, nutritionCareServices, unitService } =
+    usePediatricApp();
   const downloadManager = useDownloadManager();
 
   // State management
   const [isInitialized, setIsInitialized] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [progressData, setProgressData] = useState<InitializationProgressData>({
-    phase: "idle",
-    state: "idle",
+    phase: 'idle',
+    state: 'idle',
     overallProgress: 0,
     phaseProgress: 0,
-    currentStage: "",
-    statusMessage: "",
+    currentStage: '',
+    statusMessage: '',
     completedStages: [],
     totalStages: [],
   });
 
   // Initialization state for granular error handling
-  const [initializationState, setInitializationState] = useState<InitializationStateData>({
-    completedStages: [],
-    failedStages: [],
-    isPaused: false,
-    canRetry: false,
-  });
+  const [initializationState, setInitializationState] =
+    useState<InitializationStateData>({
+      completedStages: [],
+      failedStages: [],
+      isPaused: false,
+      canRetry: false,
+    });
 
   // Progress observers
-  const [progressObservers] = useState<Set<(progress: InitializationProgressData) => void>>(new Set());
+  const [progressObservers] = useState<
+    Set<(progress: InitializationProgressData) => void>
+  >(new Set());
 
   // State observers
-  const [stateObservers] = useState<Set<(state: InitializationStateData) => void>>(new Set());
+  const [stateObservers] = useState<
+    Set<(state: InitializationStateData) => void>
+  >(new Set());
 
   // Persistent state management
   useEffect(() => {
     const loadPersistedState = async () => {
       try {
-        const [
-          initStatus,
-          savedProgress,
-          savedPhase
-        ] = await Promise.all([
+        const [initStatus, savedProgress, savedPhase] = await Promise.all([
           AsyncStorage.getItem(INIT_STATUS_KEY),
           AsyncStorage.getItem(INIT_PROGRESS_KEY),
           AsyncStorage.getItem(INIT_PHASE_KEY),
         ]);
 
-        setIsInitialized(initStatus === "completed");
+        setIsInitialized(initStatus === 'completed');
 
         if (savedProgress) {
           const parsedProgress = JSON.parse(savedProgress);
           setProgressData(parsedProgress);
         }
 
-        if (savedPhase && savedPhase !== "completed" && savedPhase !== "idle") {
+        if (savedPhase && savedPhase !== 'completed' && savedPhase !== 'idle') {
           // Resume from previous state if not completed
-          setProgressData(prev => ({ ...prev, state: "paused", phase: savedPhase as InitializationPhase }));
+          setProgressData(prev => ({
+            ...prev,
+            state: 'paused',
+            phase: savedPhase as InitializationPhase,
+          }));
         }
       } catch (error) {
-        console.error("Error loading persisted initialization state:", error);
+        console.error('Error loading persisted initialization state:', error);
       } finally {
         setIsLoading(false);
       }
@@ -174,24 +188,27 @@ export const InitializationProvider: React.FC<InitializationProviderProps> = ({
         AsyncStorage.setItem(INIT_PHASE_KEY, progress.phase),
       ]);
     } catch (error) {
-      console.error("Error saving initialization progress:", error);
+      console.error('Error saving initialization progress:', error);
     }
   };
 
   // Calculate overall progress based on current phase and phase progress
-  const calculateOverallProgress = (phase: InitializationPhase, phaseProgress: number): number => {
+  const calculateOverallProgress = (
+    phase: InitializationPhase,
+    phaseProgress: number
+  ): number => {
     const phaseWeights: Record<string, number> = {
-      downloading: 0.25,  // 25% of total
-      extracting: 0.25,   // 25% of total (25-50%)
-      processing: 0.25,   // 25% of total (50-75%)
-      building: 0.25,     // 25% of total (75-100%)
+      downloading: 0.25, // 25% of total
+      extracting: 0.25, // 25% of total (25-50%)
+      processing: 0.25, // 25% of total (50-75%)
+      building: 0.25, // 25% of total (75-100%)
     };
 
     const phaseOffsets: Record<string, number> = {
-      downloading: 0,     // 0-25%
-      extracting: 0.25,   // 25-50%
-      processing: 0.50,   // 50-75%
-      building: 0.75,     // 75-100%
+      downloading: 0, // 0-25%
+      extracting: 0.25, // 25-50%
+      processing: 0.5, // 50-75%
+      building: 0.75, // 75-100%
     };
 
     const weight = phaseWeights[phase] || 0;
@@ -208,8 +225,14 @@ export const InitializationProvider: React.FC<InitializationProviderProps> = ({
       // Auto-calculate overallProgress if phaseProgress is updated
       if (updates.phaseProgress !== undefined || updates.phase !== undefined) {
         const currentPhase = updates.phase || prev.phase;
-        const currentPhaseProgress = updates.phaseProgress !== undefined ? updates.phaseProgress : prev.phaseProgress;
-        newProgress.overallProgress = calculateOverallProgress(currentPhase, currentPhaseProgress);
+        const currentPhaseProgress =
+          updates.phaseProgress !== undefined
+            ? updates.phaseProgress
+            : prev.phaseProgress;
+        newProgress.overallProgress = calculateOverallProgress(
+          currentPhase,
+          currentPhaseProgress
+        );
       }
 
       saveProgress(newProgress);
@@ -219,7 +242,7 @@ export const InitializationProvider: React.FC<InitializationProviderProps> = ({
         try {
           observer(newProgress);
         } catch (error) {
-          console.error("Error in progress observer:", error);
+          console.error('Error in progress observer:', error);
         }
       });
 
@@ -228,26 +251,36 @@ export const InitializationProvider: React.FC<InitializationProviderProps> = ({
   };
 
   // Observer management
-  const addProgressObserver = (observer: (progress: InitializationProgressData) => void) => {
+  const addProgressObserver = (
+    observer: (progress: InitializationProgressData) => void
+  ) => {
     progressObservers.add(observer);
     return () => progressObservers.delete(observer);
   };
 
-  const removeProgressObserver = (observer: (progress: InitializationProgressData) => void) => {
+  const removeProgressObserver = (
+    observer: (progress: InitializationProgressData) => void
+  ) => {
     progressObservers.delete(observer);
   };
 
-  const addStateObserver = (observer: (state: InitializationStateData) => void) => {
+  const addStateObserver = (
+    observer: (state: InitializationStateData) => void
+  ) => {
     stateObservers.add(observer);
     return () => stateObservers.delete(observer);
   };
 
-  const removeStateObserver = (observer: (state: InitializationStateData) => void) => {
+  const removeStateObserver = (
+    observer: (state: InitializationStateData) => void
+  ) => {
     stateObservers.delete(observer);
   };
 
   // Update initialization state
-  const updateInitializationState = (updates: Partial<InitializationStateData>) => {
+  const updateInitializationState = (
+    updates: Partial<InitializationStateData>
+  ) => {
     setInitializationState(prev => {
       const newState = { ...prev, ...updates };
 
@@ -256,7 +289,7 @@ export const InitializationProvider: React.FC<InitializationProviderProps> = ({
         try {
           observer(newState);
         } catch (error) {
-          console.error("Error in state observer:", error);
+          console.error('Error in state observer:', error);
         }
       });
 
@@ -265,7 +298,9 @@ export const InitializationProvider: React.FC<InitializationProviderProps> = ({
   };
 
   // Initialize with saved state
-  const initializeWithState = async (savedState?: InitializationStateData): Promise<void> => {
+  const initializeWithState = async (
+    savedState?: InitializationStateData
+  ): Promise<void> => {
     if (savedState) {
       setInitializationState(savedState);
     }
@@ -289,12 +324,14 @@ export const InitializationProvider: React.FC<InitializationProviderProps> = ({
       dataFieldService: evaluationServices.dataFields,
       evaluationAppetiteTest: evaluationServices.appetiteTest,
       nextClinicalRefService: evaluationServices.nextClinicalRefs,
-      nextNutritionalRiskRefService: evaluationServices.nextNutritionalRiskFactors,
+      nextNutritionalRiskRefService:
+        evaluationServices.nextNutritionalRiskFactors,
       carePhaseReferenceService: nutritionCareServices.carePhaseReference,
       nextMedicineService: nutritionCareServices.nextMedicine,
       nextMilkService: nutritionCareServices.nextMilk,
-      nextNutritionalProductService: nutritionCareServices.nextNutritionalProduct,
-      nextOrientationService: nutritionCareServices.nextOrientation
+      nextNutritionalProductService:
+        nutritionCareServices.nextNutritionalProduct,
+      nextOrientationService: nutritionCareServices.nextOrientation,
     });
 
     // Add observers for state management
@@ -307,39 +344,42 @@ export const InitializationProvider: React.FC<InitializationProviderProps> = ({
           statusMessage: p.message,
         });
       },
-      onError: (e) => {
+      onError: e => {
         updateInitializationState({
-          failedStages: [...initializationState.failedStages, {
-            stage: e.stage,
-            error: e.error,
-            retryCount: 0
-          }],
-          canRetry: true
+          failedStages: [
+            ...initializationState.failedStages,
+            {
+              stage: e.stage,
+              error: e.error,
+              retryCount: 0,
+            },
+          ],
+          canRetry: true,
         });
         updateProgress({
-          state: "error",
+          state: 'error',
           error: `${e.stage}: ${e.error}`,
-          statusMessage: "An error occurred during initialization",
+          statusMessage: 'An error occurred during initialization',
         });
       },
       onComplete: () => {
         updateInitializationState({
           canRetry: false,
-          isPaused: false
+          isPaused: false,
         });
         updateProgress({
-          phase: "completed",
-          state: "completed",
+          phase: 'completed',
+          state: 'completed',
           overallProgress: 100,
           phaseProgress: 100,
-          currentStage: "completed",
-          statusMessage: "Initialization completed successfully!",
+          currentStage: 'completed',
+          statusMessage: 'Initialization completed successfully!',
         });
         setIsInitialized(true);
       },
-      onStateChange: (state) => {
+      onStateChange: state => {
         updateInitializationState(state);
-      }
+      },
     });
 
     try {
@@ -347,20 +387,25 @@ export const InitializationProvider: React.FC<InitializationProviderProps> = ({
       const zipFilename = `pediatric_data_${Date.now()}.zip`;
       const zipPath = `${FileSystem.cacheDirectory}${zipFilename}`;
 
-      await downloadManager.download({
-        url: CORE_CONFIG.pediatricDataZipUrl,
-        filename: zipFilename,
-        destination: zipPath,
-      }, []);
+      await downloadManager.download(
+        {
+          url: CORE_CONFIG.pediatricDataZipUrl,
+          filename: zipFilename,
+          destination: zipPath,
+        },
+        []
+      );
 
       const processor = new ZipProcessor(allowedExtensions, {
-        onProgress: (event) => {
-          const stepProgress = event.progress ? Math.round(event.progress * 100) : 0;
+        onProgress: event => {
+          const stepProgress = event.progress
+            ? Math.round(event.progress * 100)
+            : 0;
           updateProgress({
             currentStage: event.type,
-            statusMessage: event.message || "",
+            statusMessage: event.message || '',
           });
-        }
+        },
       });
 
       const zipFileData = await processor.processLocalFile(zipPath);
@@ -373,15 +418,14 @@ export const InitializationProvider: React.FC<InitializationProviderProps> = ({
           failedStages: savedState.failedStages.map(f => ({
             stage: f.stage,
             error: f.error,
-            retryCount: f.retryCount
+            retryCount: f.retryCount,
           })),
           isPaused: savedState.isPaused,
-          canRetry: savedState.canRetry
+          canRetry: savedState.canRetry,
         });
       } else {
         await pediatricDataManager.initialize(preparedData);
       }
-
     } catch (error) {
       updateInitializationState({ canRetry: true });
       throw error;
@@ -390,8 +434,11 @@ export const InitializationProvider: React.FC<InitializationProviderProps> = ({
 
   // Retry failed stages
   const retryFailedStages = async (): Promise<void> => {
-    if (!initializationState.canRetry || initializationState.failedStages.length === 0) {
-      throw new Error("No failed stages to retry");
+    if (
+      !initializationState.canRetry ||
+      initializationState.failedStages.length === 0
+    ) {
+      throw new Error('No failed stages to retry');
     }
 
     const pediatricDataManager = new PediatricSoftwareDataManager({
@@ -412,12 +459,14 @@ export const InitializationProvider: React.FC<InitializationProviderProps> = ({
       dataFieldService: evaluationServices.dataFields,
       evaluationAppetiteTest: evaluationServices.appetiteTest,
       nextClinicalRefService: evaluationServices.nextClinicalRefs,
-      nextNutritionalRiskRefService: evaluationServices.nextNutritionalRiskFactors,
+      nextNutritionalRiskRefService:
+        evaluationServices.nextNutritionalRiskFactors,
       carePhaseReferenceService: nutritionCareServices.carePhaseReference,
       nextMedicineService: nutritionCareServices.nextMedicine,
       nextMilkService: nutritionCareServices.nextMilk,
-      nextNutritionalProductService: nutritionCareServices.nextNutritionalProduct,
-      nextOrientationService: nutritionCareServices.nextOrientation
+      nextNutritionalProductService:
+        nutritionCareServices.nextNutritionalProduct,
+      nextOrientationService: nutritionCareServices.nextOrientation,
     });
 
     pediatricDataManager.addObserver({
@@ -429,30 +478,33 @@ export const InitializationProvider: React.FC<InitializationProviderProps> = ({
           statusMessage: p.message,
         });
       },
-      onError: (e) => {
+      onError: e => {
         updateInitializationState({
-          failedStages: [...initializationState.failedStages, {
-            stage: e.stage,
-            error: e.error,
-            retryCount: 0
-          }]
+          failedStages: [
+            ...initializationState.failedStages,
+            {
+              stage: e.stage,
+              error: e.error,
+              retryCount: 0,
+            },
+          ],
         });
       },
       onComplete: () => {
         updateInitializationState({
           canRetry: false,
-          isPaused: false
+          isPaused: false,
         });
         updateProgress({
-          phase: "completed",
-          state: "completed",
+          phase: 'completed',
+          state: 'completed',
           overallProgress: 100,
           phaseProgress: 100,
-          currentStage: "completed",
-          statusMessage: "Retry completed successfully!",
+          currentStage: 'completed',
+          statusMessage: 'Retry completed successfully!',
         });
         setIsInitialized(true);
-      }
+      },
     });
 
     try {
@@ -460,26 +512,28 @@ export const InitializationProvider: React.FC<InitializationProviderProps> = ({
       const zipFilename = `pediatric_data_${Date.now()}.zip`;
       const zipPath = `${FileSystem.cacheDirectory}${zipFilename}`;
 
-      await downloadManager.download({
-        url: CORE_CONFIG.pediatricDataZipUrl,
-        filename: zipFilename,
-        destination: zipPath,
-      }, []);
+      await downloadManager.download(
+        {
+          url: CORE_CONFIG.pediatricDataZipUrl,
+          filename: zipFilename,
+          destination: zipPath,
+        },
+        []
+      );
 
       const processor = new ZipProcessor(allowedExtensions, {
-        onProgress: (event) => {
+        onProgress: event => {
           updateProgress({
             currentStage: event.type,
-            statusMessage: event.message || "",
+            statusMessage: event.message || '',
           });
-        }
+        },
       });
 
       const zipFileData = await processor.processLocalFile(zipPath);
       const preparedData = pediatricDataManager.prepareData(zipFileData);
 
       await pediatricDataManager.retryFailedStages(preparedData);
-
     } catch (error) {
       updateInitializationState({ canRetry: true });
       throw error;
@@ -498,30 +552,30 @@ export const InitializationProvider: React.FC<InitializationProviderProps> = ({
 
   // Initialization logic
   const initializeApp = async (): Promise<void> => {
-    if (progressData.state === "in_process") {
-      throw new Error("Initialization already in progress");
+    if (progressData.state === 'in_process') {
+      throw new Error('Initialization already in progress');
     }
 
     updateProgress({
-      phase: "idle",
-      state: "in_process",
+      phase: 'idle',
+      state: 'in_process',
       overallProgress: 0,
       phaseProgress: 0,
-      currentStage: "Starting initialization...",
-      statusMessage: "Preparing initialization",
+      currentStage: 'Starting initialization...',
+      statusMessage: 'Preparing initialization',
       completedStages: [],
-      totalStages: ["download", "extract", "process", "build"],
+      totalStages: ['download', 'extract', 'process', 'build'],
       error: undefined,
     });
 
     try {
       // Phase 1: Téléchargement séparé
       updateProgress({
-        phase: "downloading",
+        phase: 'downloading',
         phaseProgress: 0, // Chaque phase commence à 0%
         overallProgress: 0,
-        currentStage: "download",
-        statusMessage: "Téléchargement du fichier de données...",
+        currentStage: 'download',
+        statusMessage: 'Téléchargement du fichier de données...',
       });
 
       // downloadManager is already obtained from useDownloadManager hook
@@ -535,30 +589,35 @@ export const InitializationProvider: React.FC<InitializationProviderProps> = ({
       });
 
       // Télécharger le fichier ZIP
-      await downloadManager.download({
-        url: CORE_CONFIG.pediatricDataZipUrl,
-        filename: zipFilename,
-        destination: zipPath,
-      }, []);
+      await downloadManager.download(
+        {
+          url: CORE_CONFIG.pediatricDataZipUrl,
+          filename: zipFilename,
+          destination: zipPath,
+        },
+        []
+      );
 
       updateProgress({
         phaseProgress: 100, // Téléchargement terminé (100% de cette phase)
-        currentStage: "download",
-        statusMessage: "Téléchargement terminé",
+        currentStage: 'download',
+        statusMessage: 'Téléchargement terminé',
       });
 
       // Phase 2: Extraction et traitement
       updateProgress({
-        phase: "extracting",
+        phase: 'extracting',
         phaseProgress: 0, // Nouvelle phase commence à 0%
-        currentStage: "extract",
-        statusMessage: "Extraction des données...",
+        currentStage: 'extract',
+        statusMessage: 'Extraction des données...',
       });
 
       // Créer un observer pour l'extraction
       const observer: IZipProcessorObserver = {
         onProgress(event) {
-          const stepProgress = event.progress ? Math.round(event.progress * 100) : 0;
+          const stepProgress = event.progress
+            ? Math.round(event.progress * 100)
+            : 0;
 
           // Progression cumulative dans la phase extracting
           let phaseProgress = 0;
@@ -574,10 +633,12 @@ export const InitializationProvider: React.FC<InitializationProviderProps> = ({
           updateProgress({
             phaseProgress, // Progression cumulative dans la phase
             currentStage: event.type,
-            statusMessage: event.message || "",
+            statusMessage: event.message || '',
           });
 
-          console.log(`[Zip:${event.type}] ${event.message} (${stepProgress}% step, ${phaseProgress}% phase)`);
+          console.log(
+            `[Zip:${event.type}] ${event.message} (${stepProgress}% step, ${phaseProgress}% phase)`
+          );
         },
       };
 
@@ -587,11 +648,11 @@ export const InitializationProvider: React.FC<InitializationProviderProps> = ({
 
       // Phase 3: Processing (commence après extraction/lecture)
       updateProgress({
-        phase: "processing",
+        phase: 'processing',
         phaseProgress: 0, // Nouvelle phase commence à 0%
-        currentStage: "process",
-        statusMessage: "Traitement des données médicales...",
-        completedStages: ["download", "extract"],
+        currentStage: 'process',
+        statusMessage: 'Traitement des données médicales...',
+        completedStages: ['download', 'extract'],
       });
 
       const pediatricDataManager = new PediatricSoftwareDataManager({
@@ -612,16 +673,18 @@ export const InitializationProvider: React.FC<InitializationProviderProps> = ({
         dataFieldService: evaluationServices.dataFields,
         evaluationAppetiteTest: evaluationServices.appetiteTest,
         nextClinicalRefService: evaluationServices.nextClinicalRefs,
-        nextNutritionalRiskRefService: evaluationServices.nextNutritionalRiskFactors,
+        nextNutritionalRiskRefService:
+          evaluationServices.nextNutritionalRiskFactors,
         carePhaseReferenceService: nutritionCareServices.carePhaseReference,
         nextMedicineService: nutritionCareServices.nextMedicine,
         nextMilkService: nutritionCareServices.nextMilk,
-        nextNutritionalProductService: nutritionCareServices.nextNutritionalProduct,
-        nextOrientationService: nutritionCareServices.nextOrientation
+        nextNutritionalProductService:
+          nutritionCareServices.nextNutritionalProduct,
+        nextOrientationService: nutritionCareServices.nextOrientation,
       });
 
       // Stocker les étapes complétées dans une variable locale
-      const completedStagesRef = { current: ["download", "extract"] };
+      const completedStagesRef = { current: ['download', 'extract'] };
 
       pediatricDataManager.addObserver({
         onProgress: (p: InitializationProgress) => {
@@ -642,21 +705,21 @@ export const InitializationProvider: React.FC<InitializationProviderProps> = ({
             });
           }
         },
-        onError: (e) => {
+        onError: e => {
           updateProgress({
-            state: "error",
+            state: 'error',
             error: `${e.stage}: ${e.error}`,
-            statusMessage: "An error occurred during initialization",
+            statusMessage: 'An error occurred during initialization',
           });
         },
         onComplete: async () => {
           // Phase 4: Building (finalisation)
           updateProgress({
-            phase: "building",
+            phase: 'building',
             phaseProgress: 100, // Finalisation terminée
-            currentStage: "build",
+            currentStage: 'build',
             statusMessage: "Finalisation de l'initialisation...",
-            completedStages: [...completedStagesRef.current, "process"],
+            completedStages: [...completedStagesRef.current, 'process'],
           });
         },
       });
@@ -665,26 +728,25 @@ export const InitializationProvider: React.FC<InitializationProviderProps> = ({
       await pediatricDataManager.initialize(preparedData);
 
       // Phase 4: Complete
-      await AsyncStorage.setItem(INIT_STATUS_KEY, "completed");
+      await AsyncStorage.setItem(INIT_STATUS_KEY, 'completed');
       setIsInitialized(true);
 
       updateProgress({
-        phase: "completed",
-        state: "completed",
+        phase: 'completed',
+        state: 'completed',
         overallProgress: 100,
         phaseProgress: 100,
-        currentStage: "completed",
-        statusMessage: "Initialization completed successfully!",
-        completedStages: [...completedStagesRef.current, "process", "build"],
+        currentStage: 'completed',
+        statusMessage: 'Initialization completed successfully!',
+        completedStages: [...completedStagesRef.current, 'process', 'build'],
       });
-
     } catch (err) {
       const error = err as Error;
       updateProgress({
-        state: "error",
-        phase: "error",
+        state: 'error',
+        phase: 'error',
         error: `Initialization error: ${error.message}`,
-        statusMessage: "An error occurred",
+        statusMessage: 'An error occurred',
       });
       throw error;
     }
@@ -692,7 +754,7 @@ export const InitializationProvider: React.FC<InitializationProviderProps> = ({
 
   // Pause initialization
   const pauseInitialization = async (): Promise<void> => {
-    if (progressData.state !== "in_process") {
+    if (progressData.state !== 'in_process') {
       return;
     }
 
@@ -700,14 +762,14 @@ export const InitializationProvider: React.FC<InitializationProviderProps> = ({
     await downloadManager.cancelAllDownloads();
 
     updateProgress({
-      state: "paused",
-      statusMessage: "Initialization paused",
+      state: 'paused',
+      statusMessage: 'Initialization paused',
     });
   };
 
   // Resume initialization
   const resumeInitialization = async (): Promise<void> => {
-    if (progressData.state !== "paused") {
+    if (progressData.state !== 'paused') {
       return;
     }
 
@@ -720,12 +782,12 @@ export const InitializationProvider: React.FC<InitializationProviderProps> = ({
     await downloadManager.cancelAllDownloads();
 
     updateProgress({
-      state: "idle",
-      phase: "idle",
+      state: 'idle',
+      phase: 'idle',
       overallProgress: 0,
       phaseProgress: 0,
-      currentStage: "",
-      statusMessage: "Initialization cancelled",
+      currentStage: '',
+      statusMessage: 'Initialization cancelled',
       error: undefined,
     });
   };
@@ -740,12 +802,12 @@ export const InitializationProvider: React.FC<InitializationProviderProps> = ({
 
     setIsInitialized(false);
     updateProgress({
-      phase: "idle",
-      state: "idle",
+      phase: 'idle',
+      state: 'idle',
       overallProgress: 0,
       phaseProgress: 0,
-      currentStage: "",
-      statusMessage: "",
+      currentStage: '',
+      statusMessage: '',
       completedStages: [],
       totalStages: [],
       error: undefined,
@@ -785,8 +847,8 @@ export function useInitialization() {
   // Vérification que le hook est utilisé dans le bon contexte
   if (context === undefined) {
     throw new Error(
-      'useInitialization doit être utilisé à l\'intérieur d\'un InitializationProvider. ' +
-      'Assurez-vous que votre composant est englobé par <InitializationProvider>.'
+      "useInitialization doit être utilisé à l'intérieur d'un InitializationProvider. " +
+        'Assurez-vous que votre composant est englobé par <InitializationProvider>.'
     );
   }
 

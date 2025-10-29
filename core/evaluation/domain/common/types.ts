@@ -1,9 +1,9 @@
-import { Sex } from "@shared";
+import { Sex } from '@shared';
 
 export interface ValidateResult {
   isValid: boolean;
   info?: {
-    field: "Anthropometric" | "Clinical" | "Biochemical";
+    field: 'Anthropometric' | 'Clinical' | 'Biochemical';
     fieldName: string;
     indication: string;
     error: string;

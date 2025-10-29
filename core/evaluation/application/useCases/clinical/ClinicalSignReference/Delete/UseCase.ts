@@ -5,14 +5,14 @@ import {
   Result,
   right,
   UseCase,
-} from "@shared";
-import { DeleteClinicalSignReferenceRequest } from "./Request";
-import { DeleteClinicalSignReferenceResponse } from "./Response";
+} from '@shared';
+import { DeleteClinicalSignReferenceRequest } from './Request';
+import { DeleteClinicalSignReferenceResponse } from './Response';
 import {
   ClinicalSignReference,
   ClinicalSignReferenceRepository,
-} from "../../../../../domain";
-import { ClinicalSignReferenceDto } from "../../../../dtos";
+} from '../../../../../domain';
+import { ClinicalSignReferenceDto } from '../../../../dtos';
 
 export class DeleteClinicalSignReferenceUseCase
   implements

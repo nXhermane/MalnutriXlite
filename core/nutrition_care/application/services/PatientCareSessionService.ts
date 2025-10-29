@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { AggregateID, AppServiceResponse, Message, UseCase } from "@shared";
-import { IPatientCareSessionAppService } from "./interfaces";
+import { AggregateID, AppServiceResponse, Message, UseCase } from '@shared';
+import { IPatientCareSessionAppService } from './interfaces';
 import {
   CreatePatientCareSessionRequest,
   CreatePatientCareSessionResponse,
@@ -18,8 +18,8 @@ import {
   OrientationResultDto,
   GetDailyJournalRequest,
   GetDailyJouranlResponse,
-} from "../useCases";
-import { DailyCareJournalDto, PatientCareSessionDto } from "../dtos";
+} from '../useCases';
+import { DailyCareJournalDto, PatientCareSessionDto } from '../dtos';
 
 export interface PatientCareSessionServiceUseCases {
   createUC: UseCase<
@@ -53,7 +53,7 @@ export class PatientCareSessionAppService
   ): Promise<AppServiceResponse<{ id: AggregateID }> | Message> {
     const res = await this.ucs.createUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
 
   async get(
@@ -61,7 +61,7 @@ export class PatientCareSessionAppService
   ): Promise<AppServiceResponse<PatientCareSessionDto> | Message> {
     const res = await this.ucs.getUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
 
   async addData(
@@ -69,7 +69,7 @@ export class PatientCareSessionAppService
   ): Promise<AppServiceResponse<void> | Message> {
     const res = await this.ucs.addDataUC.execute(req);
     if (res.isRight()) return { data: void 0 };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
 
   async evaluatePatientAppetite(
@@ -77,7 +77,7 @@ export class PatientCareSessionAppService
   ): Promise<AppServiceResponse<AppetiteTestResultDto> | Message> {
     const res = await this.ucs.evaluatePatientAppetiteUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
 
   async orientPatient(
@@ -85,7 +85,7 @@ export class PatientCareSessionAppService
   ): Promise<AppServiceResponse<OrientationResultDto> | Message> {
     const res = await this.ucs.orientPatientUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
 
   async makeCareSessionReady(
@@ -93,7 +93,7 @@ export class PatientCareSessionAppService
   ): Promise<AppServiceResponse<boolean> | Message> {
     const res = await this.ucs.makeCareSessionReadyUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
   async getDailyJournals(req: GetDailyJournalRequest): Promise<
     | AppServiceResponse<{
@@ -104,6 +104,6 @@ export class PatientCareSessionAppService
   > {
     const res = await this.ucs.getDailyJournalsUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
 }

@@ -1,11 +1,11 @@
-import { ValueObject } from "../../common";
-import { Guard, Result } from "../../../core";
+import { ValueObject } from '../../common';
+import { Guard, Result } from '../../../core';
 import {
   ArgumentNotProvidedException,
   ArgumentInvalidException,
   handleError,
-} from "../../../exceptions";
-import { DomainDate } from "./Date";
+} from '../../../exceptions';
+import { DomainDate } from './Date';
 
 export interface IDateFrame {
   start: DomainDate;
@@ -21,11 +21,11 @@ export class DateFrame extends ValueObject<IDateFrame> {
       Guard.isEmpty(props.end).succeeded
     )
       throw new ArgumentNotProvidedException(
-        "The start and end date must be provide."
+        'The start and end date must be provide.'
       );
     if (!props.start.isBefore(props.end))
       throw new ArgumentInvalidException(
-        "The start date must be less than end date or equal to it."
+        'The start date must be less than end date or equal to it.'
       );
   }
 

@@ -1,10 +1,10 @@
-import { BiochemicalReference } from "@/core/evaluation";
+import { BiochemicalReference } from '@/core/evaluation';
 import {
   formatError,
   InfraMapToDomainError,
   InfrastructureMapper,
-} from "@shared";
-import { BiochemicalReferencePersistenceDto } from "../dtos";
+} from '@shared';
+import { BiochemicalReferencePersistenceDto } from '../dtos';
 
 export class BiochemicalReferenceInfraMapper
   implements

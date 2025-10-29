@@ -4,12 +4,12 @@ import {
   GenerateUniqueId,
   handleError,
   Result,
-} from "@/core/shared";
-import { IRecommendedTreatment } from "../../../../modules";
-import { OnGoingTreatment, OnGoingTreatmentStatus } from "../../models";
-import { CarePhase } from "../../models/entities/CarePhase";
-import { ITreatmentDateManagementService } from "../interfaces";
-import { ITreatmentManager, TreatmentTransitionResult } from "./interfaces";
+} from '@/core/shared';
+import { IRecommendedTreatment } from '../../../../modules';
+import { OnGoingTreatment, OnGoingTreatmentStatus } from '../../models';
+import { CarePhase } from '../../models/entities/CarePhase';
+import { ITreatmentDateManagementService } from '../interfaces';
+import { ITreatmentManager, TreatmentTransitionResult } from './interfaces';
 
 export class TreatmentManager implements ITreatmentManager {
   constructor(

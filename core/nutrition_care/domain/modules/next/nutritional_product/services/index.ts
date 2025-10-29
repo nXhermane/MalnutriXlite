@@ -1,1 +1,1 @@
-export * from "./NutritionalProductAdvisor";
+export * from './NutritionalProductAdvisor';

@@ -1,4 +1,4 @@
-import { AggregateID, AppServiceResponse, Message } from "@shared";
+import { AggregateID, AppServiceResponse, Message } from '@shared';
 import {
   CreatePatientCareSessionRequest,
   GetPatientCareSessionRequest,
@@ -9,8 +9,8 @@ import {
   AppetiteTestResultDto,
   OrientationResultDto,
   GetDailyJournalRequest,
-} from "../../useCases";
-import { DailyCareJournalDto, PatientCareSessionDto } from "../../dtos";
+} from '../../useCases';
+import { DailyCareJournalDto, PatientCareSessionDto } from '../../dtos';
 
 export interface IPatientCareSessionAppService {
   create(

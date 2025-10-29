@@ -1,7 +1,7 @@
-import { handleError, left, Result, right, UseCase } from "@shared";
-import { CompleteActionRequest } from "./Request";
-import { CompleteActionResponse } from "./Response";
-import { NextCore } from "@/core/nutrition_care/domain";
+import { handleError, left, Result, right, UseCase } from '@shared';
+import { CompleteActionRequest } from './Request';
+import { CompleteActionResponse } from './Response';
+import { NextCore } from '@/core/nutrition_care/domain';
 
 export class CompleteActionUseCase
   implements UseCase<CompleteActionRequest, CompleteActionResponse>
@@ -27,7 +27,7 @@ export class CompleteActionUseCase
           sessionId: request.sessionId,
           actionId: request.actionId,
           success: result.success,
-          message: result.message || "Action completed successfully",
+          message: result.message || 'Action completed successfully',
         })
       );
     } catch (e: unknown) {

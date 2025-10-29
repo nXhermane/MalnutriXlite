@@ -1,6 +1,6 @@
-import { ApplicationMapper } from "@shared";
-import { AnthropometricMeasure } from "../../domain";
-import { AnthropometricMeasureDto } from "../dtos";
+import { ApplicationMapper } from '@shared';
+import { AnthropometricMeasure } from '../../domain';
+import { AnthropometricMeasureDto } from '../dtos';
 
 export class AnthropometricMeasureMapper
   implements ApplicationMapper<AnthropometricMeasure, AnthropometricMeasureDto>

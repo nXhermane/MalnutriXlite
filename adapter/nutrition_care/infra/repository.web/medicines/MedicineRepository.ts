@@ -1,19 +1,19 @@
-import { Medicine, MedicineRepository } from "@core/nutrition_care";
-import { SystemCode } from "@shared";
-import { EntityBaseRepositoryWeb } from "../../../../shared";
-import { MedicinePersistenceDto } from "../../dtos";
+import { Medicine, MedicineRepository } from '@core/nutrition_care';
+import { SystemCode } from '@shared';
+import { EntityBaseRepositoryWeb } from '../../../../shared';
+import { MedicinePersistenceDto } from '../../dtos';
 
 export class MedicineRepositoryWebImpl
   extends EntityBaseRepositoryWeb<Medicine, MedicinePersistenceDto>
   implements MedicineRepository
 {
-  protected storeName = "medicines";
+  protected storeName = 'medicines';
 
   async getByCode(code: SystemCode): Promise<Medicine> {
     try {
       const store = await this.getObjectStore();
       return new Promise((resolve, reject) => {
-        const request = store.index("code").get(code.unpack());
+        const request = store.index('code').get(code.unpack());
 
         request.onsuccess = event => {
           const result = (event.target as IDBRequest).result;
@@ -25,8 +25,8 @@ export class MedicineRepositoryWebImpl
         };
 
         request.onerror = event => {
-          console.error("Error fetching medicine by code:", event);
-          reject(new Error("Failed to fetch medicine"));
+          console.error('Error fetching medicine by code:', event);
+          reject(new Error('Failed to fetch medicine'));
         };
       });
     } catch (error) {
@@ -38,7 +38,7 @@ export class MedicineRepositoryWebImpl
     try {
       const store = await this.getObjectStore();
       return new Promise((resolve, reject) => {
-        const request = store.index("code").count(code.unpack());
+        const request = store.index('code').count(code.unpack());
 
         request.onsuccess = event => {
           const count = (event.target as IDBRequest).result;
@@ -46,8 +46,8 @@ export class MedicineRepositoryWebImpl
         };
 
         request.onerror = event => {
-          console.error("Error checking existence:", event);
-          reject(new Error("Failed to check medicine existence"));
+          console.error('Error checking existence:', event);
+          reject(new Error('Failed to check medicine existence'));
         };
       });
     } catch (error) {

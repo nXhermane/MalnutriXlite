@@ -1,11 +1,11 @@
-import { DURATION_TYPE } from "@/core/constants";
+import { DURATION_TYPE } from '@/core/constants';
 import {
   Guard,
   handleError,
   NegativeValueError,
   Result,
   ValueObject,
-} from "@/core/shared";
+} from '@/core/shared';
 
 export interface IDuration {
   /**

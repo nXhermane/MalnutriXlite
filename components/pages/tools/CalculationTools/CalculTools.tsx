@@ -1,13 +1,13 @@
-import React, { memo } from "react";
+import React, { memo } from 'react';
 import {
   ToolDrawerNavigatorContent,
   ToolDrawerNavigatorHeader,
-} from "../../shared";
-import { createDrawerNavigator } from "@react-navigation/drawer";
-import { VStack } from "@/components/ui/vstack";
-import { NavigationIndependentTree } from "@react-navigation/native";
-import { NutritionalProductDosageScreen } from "./NutritionalProductDosageScreen";
-import { MedicineDosageScreen } from "./MedicineDosageScreen";
+} from '../../shared';
+import { createDrawerNavigator } from '@react-navigation/drawer';
+import { VStack } from '@/components/ui/vstack';
+import { NavigationIndependentTree } from '@react-navigation/native';
+import { NutritionalProductDosageScreen } from './NutritionalProductDosageScreen';
+import { MedicineDosageScreen } from './MedicineDosageScreen';
 
 const Drawer = createDrawerNavigator();
 
@@ -19,17 +19,20 @@ export const CalculTools: React.NamedExoticComponent = memo(() => {
           <Drawer.Navigator
             screenOptions={{
               headerShown: true,
-              header: (props) => <ToolDrawerNavigatorHeader {...props} />,
+              header: props => <ToolDrawerNavigatorHeader {...props} />,
               drawerStyle: {
-                backgroundColor: "transparent",
-                width: "100%",
+                backgroundColor: 'transparent',
+                width: '100%',
               },
-              drawerStatusBarAnimation: "none",
-              drawerPosition: "right",
+              drawerStatusBarAnimation: 'none',
+              drawerPosition: 'right',
             }}
-            drawerContent={(props) => <ToolDrawerNavigatorContent {...props} />}
+            drawerContent={props => <ToolDrawerNavigatorContent {...props} />}
           >
-            <Drawer.Screen name="Dosage Produit Nutritionnel" component={NutritionalProductDosageScreen} />
+            <Drawer.Screen
+              name="Dosage Produit Nutritionnel"
+              component={NutritionalProductDosageScreen}
+            />
             <Drawer.Screen
               name="Dosage Médicamenteux"
               component={MedicineDosageScreen}

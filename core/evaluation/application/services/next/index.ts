@@ -1,1 +1,1 @@
-export * as NextClinicalAppServices from "./clinical";
+export * as NextClinicalAppServices from './clinical';

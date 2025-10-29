@@ -1,5 +1,5 @@
-import { Repository } from "@shared";
-import { Reminder } from "../../../models";
+import { Repository } from '@shared';
+import { Reminder } from '../../../models';
 
 export interface ReminderRepository extends Repository<Reminder> {
   getAll(): Promise<Reminder[]>;

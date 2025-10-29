@@ -5,7 +5,7 @@ import {
   Result,
   Sex,
   ValueObject,
-} from "@shared";
+} from '@shared';
 
 /**
  * @interface ITableData
@@ -44,7 +44,7 @@ export class TableData extends ValueObject<ITableData> {
     ];
     if (isNumbers.some(Boolean)) {
       throw new ArgumentInvalidException(
-        "The value|median|moderate|severe of growth ref table data must be number."
+        'The value|median|moderate|severe of growth ref table data must be number.'
       );
     }
     // TODO: Implementer la logique pour valider que ce n'est pas un nomber négative

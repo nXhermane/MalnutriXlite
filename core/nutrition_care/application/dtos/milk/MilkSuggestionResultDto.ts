@@ -1,4 +1,4 @@
-import { MilkType, RecommendedMilkPerDay } from "../../../domain";
+import { MilkType, RecommendedMilkPerDay } from '../../../domain';
 
 export interface MilkSuggestionResultDto {
   milkType: MilkType;

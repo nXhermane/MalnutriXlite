@@ -1,35 +1,35 @@
-import { Heading } from "@/components/ui/heading";
-import { HStack } from "@/components/ui/hstack";
-import { VStack } from "@/components/ui/vstack";
-import { Text } from "@/components/ui/text";
-import React, { useEffect } from "react";
-import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
-import { DynamicFormGenerator, FakeBlur } from "@/components/custom";
+import { Heading } from '@/components/ui/heading';
+import { HStack } from '@/components/ui/hstack';
+import { VStack } from '@/components/ui/vstack';
+import { Text } from '@/components/ui/text';
+import React, { useEffect } from 'react';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
+import { DynamicFormGenerator, FakeBlur } from '@/components/custom';
 import {
   AddPatientFormSchema,
   AddPatientFormZodSchema,
   PATIENT_STATE,
-} from "@/src/constants/ui";
-import { AppDispatch, recordInteraction } from "@/src/store";
-import { useDispatch } from "react-redux";
+} from '@/src/constants/ui';
+import { AppDispatch, recordInteraction } from '@/src/store';
+import { useDispatch } from 'react-redux';
 import {
   Button,
   ButtonIcon,
   ButtonSpinner,
   ButtonText,
-} from "@/components/ui/button";
-import { Check, X } from "lucide-react-native";
-import { useToast, useUI } from "@/src/context";
-import { recordUiState } from "@/src/store/uiState";
-import { useAddPatientFormHandle } from "@/src/hooks";
+} from '@/components/ui/button';
+import { Check, X } from 'lucide-react-native';
+import { useToast, useUI } from '@/src/context';
+import { recordUiState } from '@/src/store/uiState';
+import { useAddPatientFormHandle } from '@/src/hooks';
 import BottomSheet, {
   BottomSheetBackdrop,
   BottomSheetModal,
   BottomSheetModalProvider,
   BottomSheetScrollView,
-} from "@gorhom/bottom-sheet";
-import colors from "tailwindcss/colors";
-import { BottomSheetDragIndicator } from "@/components/ui/bottomsheet";
+} from '@gorhom/bottom-sheet';
+import colors from 'tailwindcss/colors';
+import { BottomSheetDragIndicator } from '@/components/ui/bottomsheet';
 
 export interface AddPatientBottomSheetProps {
   isVisible?: boolean;
@@ -57,8 +57,8 @@ export const AddPatientBottomSheet: React.FC<AddPatientBottomSheetProps> = ({
   useEffect(() => {
     if (onSuccess && addedPatientInfo) {
       toast.show(
-        "Success",
-        "Patient enregistré",
+        'Success',
+        'Patient enregistré',
         `Les informations de ${addedPatientInfo.fullname} ont été sauvegardées avec succès`
       );
       dispatch(
@@ -69,7 +69,7 @@ export const AddPatientBottomSheet: React.FC<AddPatientBottomSheetProps> = ({
           isFirstVisitToPatientDetail: true,
         })
       );
-      dispatch(recordUiState({ type: "PATIENT_ADDED" }));
+      dispatch(recordUiState({ type: 'PATIENT_ADDED' }));
       onClose && onClose();
     }
   }, [addedPatientInfo, onSuccess]);
@@ -77,8 +77,8 @@ export const AddPatientBottomSheet: React.FC<AddPatientBottomSheetProps> = ({
   useEffect(() => {
     if (error)
       toast.show(
-        "Error",
-        "Erreur technique",
+        'Error',
+        'Erreur technique',
         "Une erreur s'est produite lors de l'enregistrement. Veuillez réessayer dans quelques instants."
       );
   }, [error]);
@@ -86,14 +86,14 @@ export const AddPatientBottomSheet: React.FC<AddPatientBottomSheetProps> = ({
   return (
     <BottomSheetModal
       onDismiss={() => onClose && onClose()}
-      snapPoints={["90%"]}
+      snapPoints={['90%']}
       ref={bottomSheetModalRef}
       handleIndicatorStyle={{
         backgroundColor:
-          colorMode === "light" ? colors.gray["300"] : colors.gray["500"],
+          colorMode === 'light' ? colors.gray['300'] : colors.gray['500'],
       }}
-      handleComponent={(props) => <BottomSheetDragIndicator {...props} />}
-      backgroundComponent={(props) => {
+      handleComponent={props => <BottomSheetDragIndicator {...props} />}
+      backgroundComponent={props => {
         return (
           <VStack {...props} className="rounded-3xl bg-background-secondary" />
         );
@@ -102,7 +102,7 @@ export const AddPatientBottomSheet: React.FC<AddPatientBottomSheetProps> = ({
       enableDynamicSizing={false}
       bottomInset={0}
       detached={true}
-      backdropComponent={(props) => (
+      backdropComponent={props => (
         <BottomSheetBackdrop
           {...props}
           opacity={0.5} // Changez cette valeur (0 à 1)
@@ -112,8 +112,8 @@ export const AddPatientBottomSheet: React.FC<AddPatientBottomSheetProps> = ({
       )}
     >
       <VStack className="flex-1 bg-background-primary">
-        <VStack className="px-7 bg-background-secondary">
-          <Heading className="font-h3 text-xl font-semibold text-typography-primary text-center">
+        <VStack className="bg-background-secondary px-7">
+          <Heading className="text-center font-h3 text-xl font-semibold text-typography-primary">
             Ajouter un nouveau patient
           </Heading>
           {/* <Text className="font-body text-xs text-typography-primary_light">
@@ -135,13 +135,13 @@ export const AddPatientBottomSheet: React.FC<AddPatientBottomSheetProps> = ({
           <HStack className="w-full px-8 py-4">
             <Button
               className={`h-v-10 w-full rounded-xl data-[active=true]:bg-white ${
-                error ? "bg-red-500" : "bg-primary-c_light"
+                error ? 'bg-red-500' : 'bg-primary-c_light'
               }`}
               onPress={handle}
             >
               {onSubmit ? (
                 <ButtonSpinner
-                  size={"small"}
+                  size={'small'}
                   className="data-[active=true]:text-primary-c_light"
                 />
               ) : (

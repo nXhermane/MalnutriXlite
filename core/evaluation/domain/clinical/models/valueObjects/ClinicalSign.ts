@@ -6,7 +6,7 @@ import {
   Result,
   SystemCode,
   ValueObject,
-} from "@shared";
+} from '@shared';
 
 export interface IClinicalSign<T> {
   code: SystemCode;

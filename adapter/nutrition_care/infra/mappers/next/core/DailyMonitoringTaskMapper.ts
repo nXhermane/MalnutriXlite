@@ -1,9 +1,9 @@
-import { InfrastructureMapper } from "@/core/shared";
+import { InfrastructureMapper } from '@/core/shared';
 import {
   DailyMonitoringTask,
   CreateDailyMonitoringTask,
-} from "@/core/nutrition_care/domain/next/core/models/entities";
-import { DailyMonitoringTaskPersistenceDto } from "../../../dtos/next/core";
+} from '@/core/nutrition_care/domain/next/core/models/entities';
+import { DailyMonitoringTaskPersistenceDto } from '../../../dtos/next/core';
 
 export class DailyMonitoringTaskInfraMapper
   implements

@@ -1,2 +1,2 @@
-export * from "./GetAllPatientAppetiteTestResult";
-export * from "./GetLastPatientAppetiteTestResult";
+export * from './GetAllPatientAppetiteTestResult';
+export * from './GetLastPatientAppetiteTestResult';

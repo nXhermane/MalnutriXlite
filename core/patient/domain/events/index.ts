@@ -1,3 +1,3 @@
-export * from "./PatientCreatedEvent";
-export * from "./PatientDeletedEvent";
-export * from "./PatientAgeOrGenderUpdatedEvent";
+export * from './PatientCreatedEvent';
+export * from './PatientDeletedEvent';
+export * from './PatientAgeOrGenderUpdatedEvent';

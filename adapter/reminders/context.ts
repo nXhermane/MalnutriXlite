@@ -1,13 +1,13 @@
-import { SQLiteDatabase } from "expo-sqlite";
-import { GenerateUUID, IndexedDBConnection, isWebEnv } from "../shared";
-import { ReminderSyncPortLocal, ReminderSyncPortCloud } from "./infra/sync";
+import { SQLiteDatabase } from 'expo-sqlite';
+import { GenerateUUID, IndexedDBConnection, isWebEnv } from '../shared';
+import { ReminderSyncPortLocal, ReminderSyncPortCloud } from './infra/sync';
 import {
   ApplicationMapper,
   GenerateUniqueId,
   IEventBus,
   InfrastructureMapper,
   UseCase,
-} from "@shared";
+} from '@shared';
 import {
   CreateReminderRequest,
   CreateReminderResponse,
@@ -28,22 +28,22 @@ import {
   UpdateReminderRequest,
   UpdateReminderResponse,
   UpdateReminderUseCase,
-} from "@/core/reminders";
+} from '@/core/reminders';
 import {
   ReminderInfraMapper,
   ReminderPersistenceDto,
   ReminderRepositoryFirebase,
   ReminderRepositoryExpoImpl,
-} from "./infra";
-import { ActionQueue } from "../shared/sync/ActionQueue";
-import { QueueStorageSQLite } from "../shared/sync/QueueStorageSQLite";
-import { reminders } from "./infra/repository.expo/db";
+} from './infra';
+import { ActionQueue } from '../shared/sync/ActionQueue';
+import { QueueStorageSQLite } from '../shared/sync/QueueStorageSQLite';
+import { reminders } from './infra/repository.expo/db';
 import {
   OnReminderCreatedScheduleNotificationHandler,
   OnReminderDeletedCanceledNotificationHandler,
   OnReminderUpdatedScheduleNotificationHandler,
-} from "./subscribers";
-import ReminderNotificationService from "@services/Notification/Notification";
+} from './subscribers';
+import ReminderNotificationService from '@services/Notification/Notification';
 
 export class ReminderContext {
   private static instance: ReminderContext | null = null;
@@ -108,16 +108,15 @@ export class ReminderContext {
     this.idGenerator = new GenerateUUID();
     this.reminderInfraMapper = new ReminderInfraMapper();
     this.reminderRepo = isWebEnv()
-      ? new ReminderRepositoryFirebase(
-          this.reminderInfraMapper,
-          this.eventBus
-        )
+      ? new ReminderRepositoryFirebase(this.reminderInfraMapper, this.eventBus)
       : new ReminderRepositoryExpoImpl(
           this.expo as SQLiteDatabase,
           this.reminderInfraMapper,
           reminders,
           this.eventBus,
-          ActionQueue.getInstance(new QueueStorageSQLite(this.expo as SQLiteDatabase))
+          ActionQueue.getInstance(
+            new QueueStorageSQLite(this.expo as SQLiteDatabase)
+          )
         );
     this.reminderNotificationService = new ReminderNotificationService();
     this.reminderAppMapper = new ReminderAppMapper();
@@ -182,7 +181,10 @@ export class ReminderContext {
     return this.reminderAppService;
   }
 
-  getSyncPorts(): { local: ReminderSyncPortLocal; cloud: ReminderSyncPortCloud } {
+  getSyncPorts(): {
+    local: ReminderSyncPortLocal;
+    cloud: ReminderSyncPortCloud;
+  } {
     return this.reminderSyncPorts;
   }
 

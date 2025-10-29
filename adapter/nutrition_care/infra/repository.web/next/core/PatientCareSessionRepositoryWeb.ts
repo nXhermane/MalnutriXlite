@@ -1,13 +1,13 @@
-import { EntityBaseRepositoryWeb } from "@/adapter/shared/repository.web";
+import { EntityBaseRepositoryWeb } from '@/adapter/shared/repository.web';
 import {
   PatientCareSession,
   PatientCareSessionRepository,
-} from "@/core/nutrition_care/domain/next/core";
+} from '@/core/nutrition_care/domain/next/core';
 import {
   PatientCareSessionAggregatePersistenceDto,
   PatientCareSessionAggregatePersistenceRecordDto,
-} from "../../../dtos/next/core";
-import { AggregateID } from "@/core/shared";
+} from '../../../dtos/next/core';
+import { AggregateID } from '@/core/shared';
 
 export class PatientCareSessionRepositoryWeb
   extends EntityBaseRepositoryWeb<
@@ -17,16 +17,16 @@ export class PatientCareSessionRepositoryWeb
   >
   implements PatientCareSessionRepository
 {
-  protected storeName = "patient_care_session_aggregates";
+  protected storeName = 'patient_care_session_aggregates';
 
   getById(id: AggregateID): Promise<PatientCareSession> {
-    throw new Error("Method not implemented.");
+    throw new Error('Method not implemented.');
   }
   save(entity: PatientCareSession, trx?: any): Promise<void> {
-    throw new Error("Method not implemented.");
+    throw new Error('Method not implemented.');
   }
   delete(id: AggregateID, trx?: any): Promise<void> {
-    throw new Error("Method not implemented.");
+    throw new Error('Method not implemented.');
   }
 
   async getByIdOrPatientId(
@@ -36,7 +36,7 @@ export class PatientCareSessionRepositoryWeb
       const store = await this.getObjectStore();
       return new Promise((resolve, reject) => {
         // Try to find by ID first
-        const idRequest = store.index("id").get(patientIdOrId.toString());
+        const idRequest = store.index('id').get(patientIdOrId.toString());
 
         idRequest.onsuccess = event => {
           const result = (event.target as IDBRequest).result;
@@ -51,13 +51,13 @@ export class PatientCareSessionRepositoryWeb
 
           // If not found by ID, try by patientId
           const patientIdRequest = store
-            .index("patientId")
+            .index('patientId')
             .get(patientIdOrId.toString());
 
           patientIdRequest.onsuccess = patientEvent => {
             const patientResult = (patientEvent.target as IDBRequest).result;
             if (!patientResult) {
-              reject(new Error("PatientCareSession not found"));
+              reject(new Error('PatientCareSession not found'));
               return;
             }
             resolve(
@@ -68,14 +68,14 @@ export class PatientCareSessionRepositoryWeb
           };
 
           patientIdRequest.onerror = patientEvent => {
-            console.error("Error fetching by patientId:", patientEvent);
-            reject(new Error("Failed to fetch PatientCareSession"));
+            console.error('Error fetching by patientId:', patientEvent);
+            reject(new Error('Failed to fetch PatientCareSession'));
           };
         };
 
         idRequest.onerror = event => {
-          console.error("Error fetching by ID:", event);
-          reject(new Error("Failed to fetch PatientCareSession"));
+          console.error('Error fetching by ID:', event);
+          reject(new Error('Failed to fetch PatientCareSession'));
         };
       });
     } catch (error) {
@@ -88,7 +88,7 @@ export class PatientCareSessionRepositoryWeb
     try {
       const store = await this.getObjectStore();
       return new Promise((resolve, reject) => {
-        const request = store.index("id").get(id.toString());
+        const request = store.index('id').get(id.toString());
 
         request.onsuccess = event => {
           const result = (event.target as IDBRequest).result;
@@ -96,8 +96,8 @@ export class PatientCareSessionRepositoryWeb
         };
 
         request.onerror = event => {
-          console.error("Error checking existence:", event);
-          reject(new Error("Failed to check entity existence"));
+          console.error('Error checking existence:', event);
+          reject(new Error('Failed to check entity existence'));
         };
       });
     } catch (error) {

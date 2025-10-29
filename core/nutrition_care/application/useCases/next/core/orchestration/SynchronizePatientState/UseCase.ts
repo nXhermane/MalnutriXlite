@@ -1,7 +1,7 @@
-import { handleError, left, Result, right, UseCase } from "@shared";
-import { SynchronizePatientStateRequest } from "./Request";
-import { SynchronizePatientStateResponse } from "./Response";
-import { NextCore } from "@/core/nutrition_care/domain";
+import { handleError, left, Result, right, UseCase } from '@shared';
+import { SynchronizePatientStateRequest } from './Request';
+import { SynchronizePatientStateResponse } from './Response';
+import { NextCore } from '@/core/nutrition_care/domain';
 
 export class SynchronizePatientStateUseCase
   implements
@@ -33,7 +33,7 @@ export class SynchronizePatientStateUseCase
         Result.ok({
           sessionId: request.sessionId,
           success: result.success,
-          message: result.message || "Patient state synchronized",
+          message: result.message || 'Patient state synchronized',
           stateSynchronized: result.success,
         })
       );

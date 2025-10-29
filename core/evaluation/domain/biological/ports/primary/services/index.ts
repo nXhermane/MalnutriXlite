@@ -1,3 +1,3 @@
-export * from "./BiologicalInterpretationService";
-export * from "./BiologicalValidationService";
-export * from "./BiologicalVariableGenerator";
+export * from './BiologicalInterpretationService';
+export * from './BiologicalValidationService';
+export * from './BiologicalVariableGenerator';

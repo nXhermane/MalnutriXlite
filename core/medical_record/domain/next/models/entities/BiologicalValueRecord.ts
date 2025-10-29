@@ -10,7 +10,7 @@ import {
   Result,
   SystemCode,
   UnitCode,
-} from "@/core/shared";
+} from '@/core/shared';
 
 export interface IBiologicalValueRecord extends EntityPropsBaseType {
   code: SystemCode;

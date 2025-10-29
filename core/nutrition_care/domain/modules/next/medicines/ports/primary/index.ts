@@ -1,1 +1,1 @@
-export * from "./MedicationDosageCalculator";
+export * from './MedicationDosageCalculator';

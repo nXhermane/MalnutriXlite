@@ -1,10 +1,10 @@
-import { PatientDiagnosticData } from "@/core/evaluation";
+import { PatientDiagnosticData } from '@/core/evaluation';
 import {
   formatError,
   InfraMapToDomainError,
   InfrastructureMapper,
-} from "@shared";
-import { PatientDiagnosticDataPersistenceDto } from "../dtos";
+} from '@shared';
+import { PatientDiagnosticDataPersistenceDto } from '../dtos';
 
 export class PatientDiagnosticDataInfraMapper
   implements

@@ -6,14 +6,14 @@ import {
   right,
   SystemCode,
   UseCase,
-} from "@/core/shared";
-import { GetFormulaFieldReferenceResponse } from "./Response";
-import { GetFormulaFieldReferenceRequest } from "./Request";
+} from '@/core/shared';
+import { GetFormulaFieldReferenceResponse } from './Response';
+import { GetFormulaFieldReferenceRequest } from './Request';
 import {
   FormulaFieldReference,
   FormulaFieldRefrenceRepo,
-} from "@/core/evaluation/domain";
-import { FormulaFieldReferenceDto } from "@/core/evaluation/application/dtos";
+} from '@/core/evaluation/domain';
+import { FormulaFieldReferenceDto } from '@/core/evaluation/application/dtos';
 
 export class GetFormulaFieldReferenceUseCase
   implements

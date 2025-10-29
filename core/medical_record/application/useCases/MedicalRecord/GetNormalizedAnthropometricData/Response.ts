@@ -1,5 +1,5 @@
-import { CreateAnthropometricRecord } from "./../../../../domain";
-import { AggregateID, Either, ExceptionBase, Result } from "@/core/shared";
+import { CreateAnthropometricRecord } from './../../../../domain';
+import { AggregateID, Either, ExceptionBase, Result } from '@/core/shared';
 
 export type GetNormalizedAnthropometricDataResponse = Either<
   ExceptionBase | unknown,

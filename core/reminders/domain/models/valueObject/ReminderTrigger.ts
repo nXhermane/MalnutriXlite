@@ -10,12 +10,12 @@ import {
   Result,
   Time,
   ValueObject,
-} from "@shared";
+} from '@shared';
 import {
   RECURRING_FREQUENCY,
   ReminderTriggerType,
   Weekday,
-} from "../constants";
+} from '../constants';
 
 type IntervalTrigger = {
   type: ReminderTriggerType.INTERVAL;
@@ -69,13 +69,13 @@ export class ReminderTrigger extends ValueObject<IReminderTriggerProps> {
   protected validate(props: Readonly<IReminderTriggerProps>): void {
     if (Guard.isEmpty(props.data).succeeded) {
       throw new ArgumentNotProvidedException(
-        "Reminder trigger data cannot be empty."
+        'Reminder trigger data cannot be empty.'
       );
     }
 
     switch (props.type) {
       case ReminderTriggerType.INTERVAL:
-        if (!("every" in props.data)) {
+        if (!('every' in props.data)) {
           throw new ArgumentNotProvidedException(
             "Missing 'every' in INTERVAL trigger."
           );
@@ -83,7 +83,7 @@ export class ReminderTrigger extends ValueObject<IReminderTriggerProps> {
         break;
 
       case ReminderTriggerType.DATE_TIME:
-        if (!("scheduled" in props.data)) {
+        if (!('scheduled' in props.data)) {
           throw new ArgumentNotProvidedException(
             "Missing 'scheduled' in DATE_TIME trigger."
           );
@@ -122,7 +122,7 @@ export class ReminderTrigger extends ValueObject<IReminderTriggerProps> {
   // Static factory
   static create(props: CreateReminderTriggerProps): Result<ReminderTrigger> {
     try {
-      let data: IReminderTriggerProps["data"];
+      let data: IReminderTriggerProps['data'];
 
       switch (props.type) {
         case ReminderTriggerType.INTERVAL: {
@@ -159,7 +159,7 @@ export class ReminderTrigger extends ValueObject<IReminderTriggerProps> {
         }
 
         default:
-          return Result.fail("Invalid ReminderTrigger type.");
+          return Result.fail('Invalid ReminderTrigger type.');
       }
 
       return Result.ok(
@@ -193,7 +193,7 @@ export class ReminderTrigger extends ValueObject<IReminderTriggerProps> {
         };
       default:
         throw new Error(
-          "Unsupported ReminderTrigger type during serialization"
+          'Unsupported ReminderTrigger type during serialization'
         );
     }
   }

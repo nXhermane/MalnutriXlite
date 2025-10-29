@@ -5,14 +5,14 @@ import {
   GenerateUniqueId,
   handleError,
   Result,
-} from "@/core/shared";
-import { CarePhase, DailyCareRecord } from "../models";
+} from '@/core/shared';
+import { CarePhase, DailyCareRecord } from '../models';
 import {
   IDailyPlanGeneratorService,
   IDailyScheduleService,
   IDailyActionGeneratorService,
   IDailyTaskGeneratorService,
-} from "./interfaces";
+} from './interfaces';
 
 export class DailyPlanGeneratorService implements IDailyPlanGeneratorService {
   constructor(

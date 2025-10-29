@@ -7,16 +7,16 @@ import {
   SystemCode,
   UnitCode,
   ValueObject,
-} from "@shared";
+} from '@shared';
 export enum MonitoringEntryType {
-  ANTHROPOMETRIC = "anthropometric",
-  BIOCHEMICAL = "biochemical",
-  VITAL_SIGN = "vital_sign",
+  ANTHROPOMETRIC = 'anthropometric',
+  BIOCHEMICAL = 'biochemical',
+  VITAL_SIGN = 'vital_sign',
 }
 export enum MonitoredValueSource {
-  CALCULATED = "calculated",
-  MANUAL = "manual",
-  IMPORTED = "imported",
+  CALCULATED = 'calculated',
+  MANUAL = 'manual',
+  IMPORTED = 'imported',
 }
 export interface IMonitoringEntry {
   date: DomainDate;

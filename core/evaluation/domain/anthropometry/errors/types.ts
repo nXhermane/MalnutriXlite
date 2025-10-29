@@ -1,4 +1,4 @@
-import { GROWTH_INDICATOR_ERRORS } from "./messages";
+import { GROWTH_INDICATOR_ERRORS } from './messages';
 
 export type GrowthIndicatorErrorCode = keyof typeof GROWTH_INDICATOR_ERRORS;
 
@@ -10,6 +10,6 @@ export interface DomainError {
 }
 
 export interface GrowthIndicatorError extends DomainError {
-  domain: "GrowthIndicator";
+  domain: 'GrowthIndicator';
   code: GrowthIndicatorErrorCode;
 }

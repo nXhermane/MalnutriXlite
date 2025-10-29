@@ -16,7 +16,12 @@ describe('Patient Sync Integration Tests', () => {
       birthday: '2000-01-01',
       parents: { mother: 'Jane Doe', father: 'John Smith' },
       contact: { email: 'john@example.com', tel: '+1234567890' },
-      address: { street: '123 Main St', city: 'Anytown', postalCode: '12345', country: 'US' },
+      address: {
+        street: '123 Main St',
+        city: 'Anytown',
+        postalCode: '12345',
+        country: 'US',
+      },
       registrationDate: '2024-01-01',
     };
   });
@@ -77,8 +82,12 @@ describe('Patient Sync Integration Tests', () => {
       await expect(localPort.saveRaw(mockPatientData)).resolves.not.toThrow();
       await expect(cloudPort.saveRaw(mockPatientData)).resolves.not.toThrow();
 
-      await expect(localPort.updateRaw('patient-1', mockPatientData)).resolves.not.toThrow();
-      await expect(cloudPort.updateRaw('patient-1', mockPatientData)).resolves.not.toThrow();
+      await expect(
+        localPort.updateRaw('patient-1', mockPatientData)
+      ).resolves.not.toThrow();
+      await expect(
+        cloudPort.updateRaw('patient-1', mockPatientData)
+      ).resolves.not.toThrow();
 
       await expect(localPort.deleteRaw('patient-1')).resolves.not.toThrow();
       await expect(cloudPort.deleteRaw('patient-1')).resolves.not.toThrow();

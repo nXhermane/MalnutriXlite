@@ -1,10 +1,10 @@
 import {
   AnthropometricMeasure,
   AnthropometricMeasureRepository,
-} from "@/core/evaluation";
-import { SystemCode } from "@shared";
-import { EntityBaseRepositoryWeb } from "../../../../shared";
-import { AnthropometricMeasurePersistenceDto } from "../../dtos";
+} from '@/core/evaluation';
+import { SystemCode } from '@shared';
+import { EntityBaseRepositoryWeb } from '../../../../shared';
+import { AnthropometricMeasurePersistenceDto } from '../../dtos';
 
 export class AnthropometricMeasureRepositoryWebImpl
   extends EntityBaseRepositoryWeb<
@@ -13,13 +13,13 @@ export class AnthropometricMeasureRepositoryWebImpl
   >
   implements AnthropometricMeasureRepository
 {
-  protected storeName = "anthropometric_measures";
+  protected storeName = 'anthropometric_measures';
 
   async getByCode(code: SystemCode): Promise<AnthropometricMeasure> {
     try {
       const store = await this.getObjectStore();
       return new Promise((resolve, reject) => {
-        const request = store.index("code").get(code.unpack());
+        const request = store.index('code').get(code.unpack());
 
         request.onsuccess = event => {
           const result = (event.target as IDBRequest).result;
@@ -38,10 +38,10 @@ export class AnthropometricMeasureRepositoryWebImpl
 
         request.onerror = event => {
           console.error(
-            "Error fetching anthropometric measure by code:",
+            'Error fetching anthropometric measure by code:',
             event
           );
-          reject(new Error("Failed to fetch anthropometric measure"));
+          reject(new Error('Failed to fetch anthropometric measure'));
         };
       });
     } catch (error) {
@@ -54,7 +54,7 @@ export class AnthropometricMeasureRepositoryWebImpl
     try {
       const store = await this.getObjectStore();
       return new Promise((resolve, reject) => {
-        const request = store.index("code").getAllKeys();
+        const request = store.index('code').getAllKeys();
 
         request.onsuccess = event => {
           const results = (event.target as IDBRequest).result;
@@ -69,8 +69,8 @@ export class AnthropometricMeasureRepositoryWebImpl
         };
 
         request.onerror = event => {
-          console.error("Error fetching codes:", event);
-          reject(new Error("Failed to fetch codes"));
+          console.error('Error fetching codes:', event);
+          reject(new Error('Failed to fetch codes'));
         };
       });
     } catch (error) {
@@ -82,7 +82,7 @@ export class AnthropometricMeasureRepositoryWebImpl
     try {
       const store = await this.getObjectStore();
       return new Promise((resolve, reject) => {
-        const request = store.index("code").count(code.unpack());
+        const request = store.index('code').count(code.unpack());
 
         request.onsuccess = event => {
           const count = (event.target as IDBRequest).result;
@@ -90,8 +90,8 @@ export class AnthropometricMeasureRepositoryWebImpl
         };
 
         request.onerror = event => {
-          console.error("Error checking existence:", event);
-          reject(new Error("Failed to check measure existence"));
+          console.error('Error checking existence:', event);
+          reject(new Error('Failed to check measure existence'));
         };
       });
     } catch (error) {

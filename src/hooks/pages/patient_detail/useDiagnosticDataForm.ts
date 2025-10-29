@@ -1,16 +1,16 @@
-import { usePediatricApp } from "@/adapter";
+import { usePediatricApp } from '@/adapter';
 import {
-    AnthroSystemCodes,
-    CLINICAL_SIGNS,
-    OBSERVATIONS,
-} from "@/core/constants";
-import { PatientDto } from "@/core/patient";
-import { AggregateID, Message } from "@/core/shared";
-import { PATIENT_STATE } from "@/src/constants/ui";
-import { useToast } from "@/src/context";
-import { AppDispatch, recordInteraction } from "@/src/store";
-import { useRef, useState } from "react";
-import { useDispatch } from "react-redux";
+  AnthroSystemCodes,
+  CLINICAL_SIGNS,
+  OBSERVATIONS,
+} from '@/core/constants';
+import { PatientDto } from '@/core/patient';
+import { AggregateID, Message } from '@/core/shared';
+import { PATIENT_STATE } from '@/src/constants/ui';
+import { useToast } from '@/src/context';
+import { AppDispatch, recordInteraction } from '@/src/store';
+import { useRef, useState } from 'react';
+import { useDispatch } from 'react-redux';
 
 export function useDiagnosticDataForm(
   patientId: AggregateID,
@@ -28,7 +28,7 @@ export function useDiagnosticDataForm(
 
   const showGenericErrorToast = (e: string) => {
     toast.show(
-      "Error",
+      'Error',
       "Erreur d'enregistrement",
       `Impossible d'enregistrer les données.  Vérifiez si les données entrées sont correctes et réessayez.${e}`
     );
@@ -90,7 +90,7 @@ export function useDiagnosticDataForm(
         data: {
           anthropometricData: anthroData.map(value => ({
             code: value.code,
-            context: "admission",
+            context: 'admission',
             unit: value.unit,
             value: value.value,
           })),
@@ -100,7 +100,7 @@ export function useDiagnosticDataForm(
               code: CLINICAL_SIGNS.EDEMA,
               data: {
                 [OBSERVATIONS.EDEMA_PRESENCE]:
-                  (formData as any)["clinical_edema"] === "no" ? false : true,
+                  (formData as any)['clinical_edema'] === 'no' ? false : true,
               },
             },
           ],
@@ -111,9 +111,9 @@ export function useDiagnosticDataForm(
       isSubmit.current = true;
       setSuccess(true);
       toast.show(
-        "Success",
-        "Données enregistrées",
-        "Les données initiales ont été sauvegardées avec succès. Vous pouvez maintenant procéder au diagnostic nutritionnel."
+        'Success',
+        'Données enregistrées',
+        'Les données initiales ont été sauvegardées avec succès. Vous pouvez maintenant procéder au diagnostic nutritionnel.'
       );
       dispatch(
         recordInteraction({

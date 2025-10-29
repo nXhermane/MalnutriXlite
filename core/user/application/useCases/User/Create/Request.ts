@@ -1,4 +1,4 @@
-import { FirebaseUserInfo } from "../../../../domain";
+import { FirebaseUserInfo } from '../../../../domain';
 
 export type CreateUserRequest = {
   data: FirebaseUserInfo;

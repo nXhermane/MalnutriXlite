@@ -1,4 +1,4 @@
-import { AggregateID } from "@shared";
+import { AggregateID } from '@shared';
 
 export type GetNextNutritionalDiagnosticRequest = {
   patientIdOrId: AggregateID;

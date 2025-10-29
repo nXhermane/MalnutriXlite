@@ -1,9 +1,9 @@
-import { Result } from "@/core/shared";
+import { Result } from '@/core/shared';
 import {
   DailyCareAction,
   DailyCareRecord,
   DailyMonitoringTask,
-} from "../../models";
+} from '../../models';
 
 export interface DailyCarePlan {
   actions: DailyCareAction[];

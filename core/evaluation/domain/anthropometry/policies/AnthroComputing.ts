@@ -1,4 +1,4 @@
-import { IAnthroComputingHelper } from "./interfaces/AnthroComputingHelper";
+import { IAnthroComputingHelper } from './interfaces/AnthroComputingHelper';
 
 export class AnthroComputingHelper implements IAnthroComputingHelper {
   computeZScore(y: number, L: number, M: number, S: number): number {

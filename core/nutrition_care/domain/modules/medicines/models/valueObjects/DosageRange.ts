@@ -4,8 +4,8 @@ import {
   NegativeValueError,
   Result,
   ValueObject,
-} from "@shared";
-import { DosageUnit } from "../constants";
+} from '@shared';
+import { DosageUnit } from '../constants';
 
 export type Amount =
   | { value: number; unit: DosageUnit }
@@ -24,7 +24,7 @@ export interface IDosageRange {
 }
 export class DosageRange extends ValueObject<IDosageRange> {
   haveIntervalAmount(): boolean {
-    return !("value" in this.props.amount);
+    return !('value' in this.props.amount);
   }
   protected validate(props: Readonly<IDosageRange>): void {
     if (
@@ -32,12 +32,12 @@ export class DosageRange extends ValueObject<IDosageRange> {
       Guard.isNegative(props.weightRange.max).succeeded
     ) {
       throw new NegativeValueError(
-        "The weight range limit must be a positive number."
+        'The weight range limit must be a positive number.'
       );
     }
     if (Guard.isNegative(props.frequency).succeeded || props.frequency === 0) {
       throw new NegativeValueError(
-        "The frequency of dosage must be greater than zero."
+        'The frequency of dosage must be greater than zero.'
       );
     }
   }

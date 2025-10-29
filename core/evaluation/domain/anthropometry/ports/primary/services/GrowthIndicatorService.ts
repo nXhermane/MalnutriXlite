@@ -4,13 +4,13 @@
  * @module IGrowthIndicatorService
  */
 
-import { Result, SystemCode } from "@shared";
-import { AnthropometricVariableObject } from "../../../common";
+import { Result, SystemCode } from '@shared';
+import { AnthropometricVariableObject } from '../../../common';
 import {
   Indicator,
   AnthropometricMeasure,
   GrowthIndicatorValue,
-} from "../../../models";
+} from '../../../models';
 
 /**
  * @interface IGrowthIndicatorService

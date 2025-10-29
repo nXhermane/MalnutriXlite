@@ -1,4 +1,4 @@
-import { Either, ExceptionBase, Result } from "@shared";
+import { Either, ExceptionBase, Result } from '@shared';
 
 export type ConvertUnitResponse = Either<
   ExceptionBase | unknown,

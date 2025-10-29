@@ -2,7 +2,7 @@ import {
   APPETITE_TEST_PRODUCT_TYPE,
   APPETITE_TEST_SACHET_FRACTION_PARTITION,
   DATA_FIELD_CODE_TYPE,
-} from "@/core/constants";
+} from '@/core/constants';
 import {
   AggregateID,
   ArgumentInvalidException,
@@ -15,8 +15,8 @@ import {
   handleError,
   NegativeValueError,
   Result,
-} from "@/core/shared";
-import { DataFieldResponseValue } from "./DataFieldResponse";
+} from '@/core/shared';
+import { DataFieldResponseValue } from './DataFieldResponse';
 export type TakenAmountOfPot = {
   quantity: number;
 };
@@ -65,14 +65,14 @@ export class AppetiteTestRecord extends Entity<IAppetiteTestRecord> {
           .succeeded
       ) {
         throw new ArgumentInvalidException(
-          "Please if the taken product is in sachet provide a product taken fraction in available options."
+          'Please if the taken product is in sachet provide a product taken fraction in available options.'
         );
       } else if (
         !Object.values(APPETITE_TEST_SACHET_FRACTION_PARTITION).includes(
           (this.props.amount as TakenAmountInSachet)?.fraction
         )
       ) {
-        throw new ArgumentOutOfRangeException("This fraction is not supported");
+        throw new ArgumentOutOfRangeException('This fraction is not supported');
       }
     }
     if (this.props.productType === APPETITE_TEST_PRODUCT_TYPE.IN_POT) {
@@ -81,7 +81,7 @@ export class AppetiteTestRecord extends Entity<IAppetiteTestRecord> {
           .succeeded
       ) {
         throw new ArgumentInvalidException(
-          "Please if the taken product is in pot, provide the taken amount as a number"
+          'Please if the taken product is in pot, provide the taken amount as a number'
         );
       } else if (
         Guard.isNegative((this.props.amount as TakenAmountOfPot).quantity)

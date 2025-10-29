@@ -16,8 +16,8 @@ export function useForm<T extends FormSchema, FormData = any>(
   const reset = () => {
     setError(null);
     setOnSucess(false);
-    setOnSubmit(false)
-  }
+    setOnSubmit(false);
+  };
   const submit = useCallback(async () => {
     setError(null);
     setOnSucess(false);
@@ -48,6 +48,6 @@ export function useForm<T extends FormSchema, FormData = any>(
     onSucess,
     handleSubmit: submit,
     formRef,
-    reset
+    reset,
   };
 }

@@ -1,6 +1,6 @@
-import { AppServiceResponse, Message } from "@/core/shared";
-import { NextClinicalUseCase } from "../../../../useCases/next";
-import { NextClinicalDtos } from "../../../../dtos";
+import { AppServiceResponse, Message } from '@/core/shared';
+import { NextClinicalUseCase } from '../../../../useCases/next';
+import { NextClinicalDtos } from '../../../../dtos';
 
 export interface IClinicalAnalysisService {
   evaluate(

@@ -1,2 +1,2 @@
-export * from "./entities";
-export * from "./valueObject";
+export * from './entities';
+export * from './valueObject';

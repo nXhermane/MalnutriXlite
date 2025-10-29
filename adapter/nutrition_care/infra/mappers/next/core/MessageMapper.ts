@@ -1,9 +1,9 @@
-import { InfrastructureMapper } from "@/core/shared";
+import { InfrastructureMapper } from '@/core/shared';
 import {
   Message,
   CreateMessage,
-} from "@/core/nutrition_care/domain/next/core/models/entities";
-import { MessagePersistenceDto } from "../../../dtos/next/core";
+} from '@/core/nutrition_care/domain/next/core/models/entities';
+import { MessagePersistenceDto } from '../../../dtos/next/core';
 
 export class MessageInfraMapper
   implements InfrastructureMapper<Message, MessagePersistenceDto>

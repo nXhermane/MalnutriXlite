@@ -1,10 +1,10 @@
-import { AggregateID } from "@shared";
+import { AggregateID } from '@shared';
 import {
   AdministrationRoute,
   IBaseDosage,
   IDosageRange,
   MedicineCategory,
-} from "../../../domain";
+} from '../../../domain';
 
 export interface MedicineDto {
   id: AggregateID;

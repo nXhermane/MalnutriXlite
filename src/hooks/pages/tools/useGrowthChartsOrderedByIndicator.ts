@@ -1,12 +1,12 @@
-import { usePediatricApp } from "@/adapter";
-import { GrowthReferenceChartDto } from "@/core/evaluation";
+import { usePediatricApp } from '@/adapter';
+import { GrowthReferenceChartDto } from '@/core/evaluation';
 import {
-    ChartUiDataType,
-    GROWTH_INDICATORS,
-    IndicatorUIType,
-} from "@/src/constants/ui";
-import { useQuery } from "@tanstack/react-query";
-import { useCallback } from "react";
+  ChartUiDataType,
+  GROWTH_INDICATORS,
+  IndicatorUIType,
+} from '@/src/constants/ui';
+import { useQuery } from '@tanstack/react-query';
+import { useCallback } from 'react';
 
 export type GrowthChartListOrderedByIndicatorType = {
   indicator: IndicatorUIType;
@@ -53,7 +53,7 @@ export function useGrowthChartsOrderedByIndicator() {
 
   const fetchGrowthChartAndOrderedByIndicator = async () => {
     const result = await growthChart.get({});
-    if ("data" in result) {
+    if ('data' in result) {
       return orderedByIndicator(result.data);
     } else {
       throw new Error(result.content);
@@ -61,7 +61,7 @@ export function useGrowthChartsOrderedByIndicator() {
   };
 
   return useQuery({
-    queryKey: ["growthChartsDataOnChartTools"],
+    queryKey: ['growthChartsDataOnChartTools'],
     queryFn: fetchGrowthChartAndOrderedByIndicator,
     staleTime: 1000 * 60 * 5,
     refetchOnMount: true,

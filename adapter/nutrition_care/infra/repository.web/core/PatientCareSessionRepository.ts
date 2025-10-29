@@ -1,10 +1,10 @@
 import {
   PatientCareSession,
   PatientCareSessionRepository,
-} from "@core/nutrition_care";
-import { AggregateID, AggregateRoot } from "@shared";
-import { EntityBaseRepositoryWeb } from "../../../../shared";
-import { PatientCareSessionPersistenceDto } from "../../dtos";
+} from '@core/nutrition_care';
+import { AggregateID, AggregateRoot } from '@shared';
+import { EntityBaseRepositoryWeb } from '../../../../shared';
+import { PatientCareSessionPersistenceDto } from '../../dtos';
 
 export class PatientCareSessionRepositoryWebImpl
   extends EntityBaseRepositoryWeb<
@@ -13,7 +13,7 @@ export class PatientCareSessionRepositoryWebImpl
   >
   implements PatientCareSessionRepository
 {
-  protected storeName = "patient_care_sessions";
+  protected storeName = 'patient_care_sessions';
 
   async getByIdOrPatientId(
     sessionIdOrPatientId: AggregateID
@@ -23,7 +23,7 @@ export class PatientCareSessionRepositoryWebImpl
       return new Promise((resolve, reject) => {
         // Essayer d'abord avec l'ID de session
         const idRequest = store
-          .index("id")
+          .index('id')
           .get(sessionIdOrPatientId.toString());
 
         idRequest.onsuccess = async event => {
@@ -32,13 +32,13 @@ export class PatientCareSessionRepositoryWebImpl
           if (!result) {
             // Si pas trouvé par ID, essayer avec l'ID patient
             const patientIdRequest = store
-              .index("patientId")
+              .index('patientId')
               .get(sessionIdOrPatientId.toString());
 
             patientIdRequest.onsuccess = event => {
               result = (event.target as IDBRequest).result;
               if (!result) {
-                reject(new Error("PatientCareSession not found"));
+                reject(new Error('PatientCareSession not found'));
                 return;
               }
               resolve(
@@ -47,8 +47,8 @@ export class PatientCareSessionRepositoryWebImpl
             };
 
             patientIdRequest.onerror = event => {
-              console.error("Error fetching by patient ID:", event);
-              reject(new Error("Failed to fetch by patient ID"));
+              console.error('Error fetching by patient ID:', event);
+              reject(new Error('Failed to fetch by patient ID'));
             };
           } else {
             resolve(
@@ -58,8 +58,8 @@ export class PatientCareSessionRepositoryWebImpl
         };
 
         idRequest.onerror = event => {
-          console.error("Error fetching by ID:", event);
-          reject(new Error("Failed to fetch by ID"));
+          console.error('Error fetching by ID:', event);
+          reject(new Error('Failed to fetch by ID'));
         };
       });
     } catch (error) {
@@ -70,7 +70,7 @@ export class PatientCareSessionRepositoryWebImpl
   async remove(patientCareSession: PatientCareSession): Promise<void> {
     try {
       if (!patientCareSession.id) {
-        throw new Error("Cannot remove patient Care session without id");
+        throw new Error('Cannot remove patient Care session without id');
       }
 
       await this.delete(patientCareSession.id as AggregateID);

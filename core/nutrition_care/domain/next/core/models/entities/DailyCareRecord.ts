@@ -8,22 +8,22 @@ import {
   formatError,
   handleError,
   Result,
-} from "@/core/shared";
+} from '@/core/shared';
 import {
   CreateDailyCareAction,
   DailyCareAction,
   IDailyCareAction,
-} from "./DailyCareAction";
+} from './DailyCareAction';
 import {
   CreateDailyMonitoringTask,
   DailyMonitoringTask,
   IDailyMonitoringTask,
-} from "./DailyMonitoringTask";
+} from './DailyMonitoringTask';
 
 export enum DailyCareRecordStatus {
-  ACTIVE = "active",
-  COMPLETED = "completed",
-  INCOMPLETED = "incompleted",
+  ACTIVE = 'active',
+  COMPLETED = 'completed',
+  INCOMPLETED = 'incompleted',
 }
 
 export interface IDailyCareRecord extends EntityPropsBaseType {
@@ -145,7 +145,7 @@ export class DailyCareRecord extends Entity<IDailyCareRecord> {
     try {
       const action = this.props.treatmentActions.find(a => a.id === actionId);
       if (!action) {
-        return Result.fail("Action not found");
+        return Result.fail('Action not found');
       }
       action.completed();
       this.updateStatus();
@@ -159,7 +159,7 @@ export class DailyCareRecord extends Entity<IDailyCareRecord> {
     try {
       const task = this.props.monitoringTasks.find(t => t.id === taskId);
       if (!task) {
-        return Result.fail("Task not found");
+        return Result.fail('Task not found');
       }
       task.completed();
       this.updateStatus();
@@ -173,7 +173,7 @@ export class DailyCareRecord extends Entity<IDailyCareRecord> {
     try {
       const action = this.props.treatmentActions.find(a => a.id === actionId);
       if (!action) {
-        return Result.fail("Action not found");
+        return Result.fail('Action not found');
       }
       action.notCompleted();
       this.updateStatus();
@@ -187,7 +187,7 @@ export class DailyCareRecord extends Entity<IDailyCareRecord> {
     try {
       const task = this.props.monitoringTasks.find(t => t.id === taskId);
       if (!task) {
-        return Result.fail("Task not found");
+        return Result.fail('Task not found');
       }
       task.notCompleted();
       this.updateStatus();
@@ -229,7 +229,7 @@ export class DailyCareRecord extends Entity<IDailyCareRecord> {
     const today = DomainDateTime.now();
     if (this.props.date.isAfter(today)) {
       throw new ArgumentOutOfRangeException(
-        "Cannot create daily records for future dates"
+        'Cannot create daily records for future dates'
       );
     }
     this._isValid = true;

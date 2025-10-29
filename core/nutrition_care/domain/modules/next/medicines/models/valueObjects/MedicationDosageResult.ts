@@ -1,5 +1,5 @@
-import { formatError, handleError, Result, ValueObject } from "@/core/shared";
-import { Amount, DosageRange, IDosageRange } from "./DosageRange";
+import { formatError, handleError, Result, ValueObject } from '@/core/shared';
+import { Amount, DosageRange, IDosageRange } from './DosageRange';
 
 export interface IMedicationDosageResult {
   dailyDosage: Amount;

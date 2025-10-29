@@ -1,7 +1,7 @@
-import { Guard } from "@/core/shared";
+import { Guard } from '@/core/shared';
 
 export function emptyToUndefined(value: any): undefined | any {
-  if (typeof value === "object") {
+  if (typeof value === 'object') {
     const emptyProps = Object.values(value).every(
       v => Guard.isEmpty(v).succeeded
     );

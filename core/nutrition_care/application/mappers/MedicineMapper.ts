@@ -1,6 +1,6 @@
-import { ApplicationMapper } from "@shared";
-import { Medicine } from "../../domain";
-import { MedicineDto } from "../dtos";
+import { ApplicationMapper } from '@shared';
+import { Medicine } from '../../domain';
+import { MedicineDto } from '../dtos';
 
 export class MedicineMapper
   implements ApplicationMapper<Medicine, MedicineDto>

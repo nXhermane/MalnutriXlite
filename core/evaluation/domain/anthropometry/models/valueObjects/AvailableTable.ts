@@ -4,8 +4,8 @@ import {
   Result,
   SystemCode,
   ValueObject,
-} from "@shared";
-import { Condition, ICondition } from "../../../common";
+} from '@shared';
+import { Condition, ICondition } from '../../../common';
 
 export interface IAvailableTable {
   tableCode: SystemCode;

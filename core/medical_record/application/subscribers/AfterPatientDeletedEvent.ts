@@ -1,19 +1,18 @@
-
 import {
   bindEventHandler,
   DomainEventMessage,
   EventHandler,
   EventHandlerExecutionFailed,
   UseCase,
-} from "@shared";
-import { PatientDeletedData, PatientDeletedEvent } from "../../../patient";
+} from '@shared';
+import { PatientDeletedData, PatientDeletedEvent } from '../../../patient';
 import {
   DeleteMedicalRecordRequest,
   DeleteMedicalRecordResponse,
-} from "../useCases";
+} from '../useCases';
 
 @DomainEventMessage(
-  "After Patient Deleted, On MedicalRecord Bc, Delete associated Medical Record",
+  'After Patient Deleted, On MedicalRecord Bc, Delete associated Medical Record',
   true
 )
 export class AfterPatientDeletedMedicalRecordHandler extends EventHandler<

@@ -4,8 +4,8 @@ import {
   Result,
   SystemCode,
   ValueObject,
-} from "@shared";
-import { APPETITE_TEST_RESULT_CODES } from "../constants";
+} from '@shared';
+import { APPETITE_TEST_RESULT_CODES } from '../constants';
 
 export interface IAppetiteTestResult {
   code: SystemCode;

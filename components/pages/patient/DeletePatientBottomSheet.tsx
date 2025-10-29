@@ -1,28 +1,28 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState } from 'react';
 import {
   Actionsheet,
   ActionsheetBackdrop,
   ActionsheetContent,
   ActionsheetDragIndicatorWrapper,
   ActionsheetDragIndicator,
-} from "@/components/ui/actionsheet";
-import { VStack } from "@/components/ui/vstack";
-import { HStack } from "@/components/ui/hstack";
-import { Icon } from "@/components/ui/icon";
-import { AlertTriangle } from "lucide-react-native";
-import { Heading } from "@/components/ui/heading";
-import { Text } from "@/components/ui/text";
-import { Center } from "@/components/ui/center";
-import { Avatar, AvatarFallbackText } from "@/components/ui/avatar";
-import { CardPressEffect } from "@/components/custom/motion";
-import { AggregateID, Message } from "@/core/shared";
-import { ScrollView } from "react-native";
-import { Button, ButtonSpinner, ButtonText } from "@/components/ui/button";
-import { usePediatricApp } from "@/adapter";
-import { useToast } from "@/src/context";
-import { useDispatch } from "react-redux";
-import { AppDispatch, deleteInteraction } from "@/src/store";
-import { recordUiState } from "@/src/store/uiState";
+} from '@/components/ui/actionsheet';
+import { VStack } from '@/components/ui/vstack';
+import { HStack } from '@/components/ui/hstack';
+import { Icon } from '@/components/ui/icon';
+import { AlertTriangle } from 'lucide-react-native';
+import { Heading } from '@/components/ui/heading';
+import { Text } from '@/components/ui/text';
+import { Center } from '@/components/ui/center';
+import { Avatar, AvatarFallbackText } from '@/components/ui/avatar';
+import { CardPressEffect } from '@/components/custom/motion';
+import { AggregateID, Message } from '@/core/shared';
+import { ScrollView } from 'react-native';
+import { Button, ButtonSpinner, ButtonText } from '@/components/ui/button';
+import { usePediatricApp } from '@/adapter';
+import { useToast } from '@/src/context';
+import { useDispatch } from 'react-redux';
+import { AppDispatch, deleteInteraction } from '@/src/store';
+import { recordUiState } from '@/src/store/uiState';
 
 type SelectedPatient = {
   name: string;
@@ -56,14 +56,14 @@ export const DeletePatientBottomSheet: React.FC<
     );
     if (deletePatientResults.some(res => res instanceof Message)) {
       toast.show(
-        "Error",
-        "Echec de suppression",
-        "Suppression des patients selectionnés echouer. Veillez ressayer plutard."
+        'Error',
+        'Echec de suppression',
+        'Suppression des patients selectionnés echouer. Veillez ressayer plutard.'
       );
     } else {
-      toast.show("Success", "Patients supprimés avec success.");
+      toast.show('Success', 'Patients supprimés avec success.');
       patientIds.map(id => dispatch(deleteInteraction(id)));
-      dispatch(recordUiState({ type: "PATIENT_DELETED" }));
+      dispatch(recordUiState({ type: 'PATIENT_DELETED' }));
       handleOnClose();
       onDeleteSucceed && onDeleteSucceed();
     }
@@ -81,31 +81,31 @@ export const DeletePatientBottomSheet: React.FC<
   return (
     <Actionsheet isOpen={isVivible} onClose={handleOnClose}>
       <ActionsheetBackdrop />
-      <ActionsheetContent className={"border-0 bg-background-secondary px-0"}>
+      <ActionsheetContent className={'border-0 bg-background-secondary px-0'}>
         <ActionsheetDragIndicatorWrapper>
-          <ActionsheetDragIndicator className={"h-v-1 w-5 rounded-sm"} />
+          <ActionsheetDragIndicator className={'h-v-1 w-5 rounded-sm'} />
         </ActionsheetDragIndicatorWrapper>
-        <VStack className={"max-h-[60vh] gap-4 px-4 pb-0 pt-v-4"}>
-          <VStack className={"gap-2"}>
-            <HStack className={"gap-3"}>
-              <Icon as={AlertTriangle} className={"h-7 w-7 text-warning-500"} />
-              <Heading className={"font-h4 text-2xl text-red-500"}>
+        <VStack className={'max-h-[60vh] gap-4 px-4 pb-0 pt-v-4'}>
+          <VStack className={'gap-2'}>
+            <HStack className={'gap-3'}>
+              <Icon as={AlertTriangle} className={'h-7 w-7 text-warning-500'} />
+              <Heading className={'font-h4 text-2xl text-red-500'}>
                 Confirmer la suppression
               </Heading>
             </HStack>
-            <Text className={"font-body text-sm text-typography-primary_light"}>
-              Vous êtes sur le point de supprimer définitivement{" "}
-              {deletedPatients.length}{" "}
-              {deletedPatients.length === 1 ? "un patient" : "patients"}.
+            <Text className={'font-body text-sm text-typography-primary_light'}>
+              Vous êtes sur le point de supprimer définitivement{' '}
+              {deletedPatients.length}{' '}
+              {deletedPatients.length === 1 ? 'un patient' : 'patients'}.
             </Text>
           </VStack>
           <VStack
             className={
-              "gap-1 rounded-xl border-[1px] border-red-600/50 bg-red-500/5 px-4 py-2"
+              'gap-1 rounded-xl border-[1px] border-red-600/50 bg-red-500/5 px-4 py-2'
             }
           >
-            <Text className={"font-body text-xs text-red-400"}>
-              <Text bold className={"font-body text-xs text-red-400"}>
+            <Text className={'font-body text-xs text-red-400'}>
+              <Text bold className={'font-body text-xs text-red-400'}>
                 Attention !
               </Text>
               Cette action est irréversible. Toutes les données associées aux
@@ -113,8 +113,8 @@ export const DeletePatientBottomSheet: React.FC<
             </Text>
           </VStack>
           <ScrollView
-            className={"h-fit"}
-            contentContainerClassName={"gap-2 max-h-v-52"}
+            className={'h-fit'}
+            contentContainerClassName={'gap-2 max-h-v-52'}
           >
             {deletedPatients.map((patient, index) => (
               <CardPressEffect
@@ -127,37 +127,37 @@ export const DeletePatientBottomSheet: React.FC<
               >
                 <HStack
                   className={
-                    "items-center gap-4 rounded-lg border-[0.5px] border-primary-border/5 bg-background-primary px-4 py-v-3"
+                    'items-center gap-4 rounded-lg border-[0.5px] border-primary-border/5 bg-background-primary px-4 py-v-3'
                   }
                 >
-                  <Avatar className={"h-8 w-8 bg-red-500/5"}>
+                  <Avatar className={'h-8 w-8 bg-red-500/5'}>
                     <AvatarFallbackText className="font-h4 font-medium text-red-600 dark:text-red-500">
                       {patient.name}
                     </AvatarFallbackText>
                   </Avatar>
-                  <Text className={"font-h4 text-base text-typography-primary"}>
+                  <Text className={'font-h4 text-base text-typography-primary'}>
                     {patient.name}
                   </Text>
                 </HStack>
               </CardPressEffect>
             ))}
           </ScrollView>
-          <HStack className={"justify-between gap-4"}>
+          <HStack className={'justify-between gap-4'}>
             <Button
-              className={"flex-1 rounded-xl bg-primary-c_light"}
+              className={'flex-1 rounded-xl bg-primary-c_light'}
               onPress={handleOnClose}
             >
-              <ButtonText className={"font-h4 text-sm text-white"}>
+              <ButtonText className={'font-h4 text-sm text-white'}>
                 Annuler
               </ButtonText>
             </Button>
             <Button
-              className={"flex-1 rounded-xl border-red-500"}
+              className={'flex-1 rounded-xl border-red-500'}
               onPress={handleOnDelete}
-              variant={"outline"}
+              variant={'outline'}
             >
               {onDeletion && <ButtonSpinner />}
-              <ButtonText className={"font-h4 text-sm text-red-500"}>
+              <ButtonText className={'font-h4 text-sm text-red-500'}>
                 Supprimer
               </ButtonText>
             </Button>

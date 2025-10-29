@@ -8,13 +8,13 @@ import {
   Result,
   right,
   UseCase,
-} from "@shared";
-import { AnthroSystemCodes, DATA_FIELD_CODE_TYPE } from "@/core/constants";
-import { GetLatestValuesUntilDateRequest } from "./Request";
+} from '@shared';
+import { AnthroSystemCodes, DATA_FIELD_CODE_TYPE } from '@/core/constants';
+import { GetLatestValuesUntilDateRequest } from './Request';
 import {
   GetLatestValuesUntilDateResponse,
   GetLatestValuesUntilDateDto,
-} from "./Response";
+} from './Response';
 import {
   AnthropometricRecord,
   CreateAnthropometricRecord,
@@ -31,11 +31,11 @@ import {
   IAppetiteTestRecord,
   DataFieldContext,
   AnthropometricDataContext,
-} from "../../../../../domain/next";
+} from '../../../../../domain/next';
 import {
   AppetiteTestResultDto,
   IAppetiteTestAppService,
-} from "@/core/evaluation";
+} from '@/core/evaluation';
 
 export class GetLatestValuesUntilDateUseCase
   implements
@@ -52,7 +52,9 @@ export class GetLatestValuesUntilDateUseCase
     request: GetLatestValuesUntilDateRequest
   ): Promise<GetLatestValuesUntilDateResponse> {
     try {
-      const dateRes = request.date ? Result.ok(request.date) : DomainDateTime.create();
+      const dateRes = request.date
+        ? Result.ok(request.date)
+        : DomainDateTime.create();
       if (dateRes.isFailure) {
         return left(dateRes);
       }
@@ -205,12 +207,12 @@ export class GetLatestValuesUntilDateUseCase
         await this.evaluateAppetiteTestService.evaluateAppetite({
           givenProductType: appetiteTest.productType,
           takenAmount:
-            "fraction" in appetiteTest.amount
+            'fraction' in appetiteTest.amount
               ? { takenFraction: appetiteTest.amount.fraction }
               : { takenQuantity: appetiteTest.amount.quantity },
           patientWeight: patientWeight.value,
         });
-      if ("content" in appetiteTestEvaluationRes) {
+      if ('content' in appetiteTestEvaluationRes) {
         const { content } = appetiteTestEvaluationRes;
         return Result.fail(JSON.parse(content));
       }

@@ -1,18 +1,18 @@
-import { HStack } from "@/components/ui/hstack";
-import { Pressable } from "@/components/ui/pressable";
-import { Text } from "@/components/ui/text";
-import { VStack } from "@/components/ui/vstack";
-import { icons } from "lucide-react-native";
+import { HStack } from '@/components/ui/hstack';
+import { Pressable } from '@/components/ui/pressable';
+import { Text } from '@/components/ui/text';
+import { VStack } from '@/components/ui/vstack';
+import { icons } from 'lucide-react-native';
 import {
   TabList,
   Tabs,
   TabSlot,
   TabTrigger,
   TabTriggerSlotProps,
-} from "expo-router/ui";
-import React, { ReactNode } from "react";
-import { Icon } from "@/components/ui/icon";
-import { ProtectedRoute } from "@/components/pages/shared/ProtectedRoute";
+} from 'expo-router/ui';
+import React, { ReactNode } from 'react';
+import { Icon } from '@/components/ui/icon';
+import { ProtectedRoute } from '@/components/pages/shared/ProtectedRoute';
 
 export default function Layout() {
   return (
@@ -22,22 +22,22 @@ export default function Layout() {
         <TabList asChild>
           <CustomTabList>
             <TabTrigger name="Home" href="/(tabs)" asChild>
-              <CustomTabButton name={"Accueil"} icon={"House"} />
+              <CustomTabButton name={'Accueil'} icon={'House'} />
             </TabTrigger>
-                <TabTrigger name="(Next)Home" href="/(tabs)/next_index" asChild>
-              <CustomTabButton name={"(Next)Accueil"} icon={"House"} />
+            <TabTrigger name="(Next)Home" href="/(tabs)/next_index" asChild>
+              <CustomTabButton name={'(Next)Accueil'} icon={'House'} />
             </TabTrigger>
-             <TabTrigger name="Patients" href="/(tabs)/next_patient" asChild>
-              <CustomTabButton name={"Patients"} icon={"Users"} />
-              </TabTrigger>
+            <TabTrigger name="Patients" href="/(tabs)/next_patient" asChild>
+              <CustomTabButton name={'Patients'} icon={'Users'} />
+            </TabTrigger>
             {/* <TabTrigger name="Patients" href="/(tabs)/patients" asChild>
               <CustomTabButton name={"(Legacy)Patients"} icon={"Users"} />
             </TabTrigger> */}
             <TabTrigger name="Reminders" href="/(tabs)/reminders" asChild>
-              <CustomTabButton name={"Rappels"} icon={"Bell"} />
+              <CustomTabButton name={'Rappels'} icon={'Bell'} />
             </TabTrigger>
             <TabTrigger name="Profile" href="/(tabs)/profile" asChild>
-              <CustomTabButton name={"Profil"} icon={"User"} />
+              <CustomTabButton name={'Profil'} icon={'User'} />
             </TabTrigger>
           </CustomTabList>
         </TabList>
@@ -53,7 +53,7 @@ const CustomTabList: React.FC<CustomTabBarProps> = ({ children }) => {
   return (
     <HStack
       className={
-        "h-v-12 w-full items-center justify-between bg-background-secondary px-5 py-1"
+        'h-v-12 w-full items-center justify-between bg-background-secondary px-5 py-1'
       }
     >
       {children}
@@ -75,10 +75,10 @@ const CustomTabButton: React.FC<CustomTabButtonProps> = ({
 }) => {
   return (
     <Pressable {...props}>
-      <VStack className={"items-center"}>
+      <VStack className={'items-center'}>
         <CustomTabButtonIcon name={icon} isFocused={isFocused} />
         <Text
-          className={`font-light text-2xs font-normal text-typography-primary_light ${isFocused ? "text-primary-c_light" : ""} `}
+          className={`font-light text-2xs font-normal text-typography-primary_light ${isFocused ? 'text-primary-c_light' : ''} `}
         >
           {name}
         </Text>
@@ -100,7 +100,7 @@ const CustomTabButtonIcon: React.FC<CustomTabButtonIconProps> = ({
   return (
     <Icon
       as={LucideIcon}
-      className={`h-v-5 w-5 text-typography-primary_light ${isFocused ? "text-primary-c_light" : ""}`}
+      className={`h-v-5 w-5 text-typography-primary_light ${isFocused ? 'text-primary-c_light' : ''}`}
     />
   );
 };

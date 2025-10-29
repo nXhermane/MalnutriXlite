@@ -4,8 +4,8 @@ import {
   handleError,
   Result,
   ValueObject,
-} from "@shared";
-import { APPETITE_TEST_SACHET_FRACTION_PARTITION } from "../constants";
+} from '@shared';
+import { APPETITE_TEST_SACHET_FRACTION_PARTITION } from '../constants';
 
 export interface IAppetiteTestTableRange {
   weightRange: [number, number];

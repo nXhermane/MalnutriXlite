@@ -1,5 +1,5 @@
-import { Either, ExceptionBase, Result } from "@shared";
-import { AnthropometricMeasureDto } from "../../../../dtos";
+import { Either, ExceptionBase, Result } from '@shared';
+import { AnthropometricMeasureDto } from '../../../../dtos';
 
 export type UpdateAnthropometricMeasureResponse = Either<
   ExceptionBase | unknown,

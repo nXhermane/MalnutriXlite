@@ -1,3 +1,3 @@
-import { MilkSuggestionInput } from "../../../../domain";
+import { MilkSuggestionInput } from '../../../../domain';
 
 export type SuggestMilkRequest = MilkSuggestionInput;

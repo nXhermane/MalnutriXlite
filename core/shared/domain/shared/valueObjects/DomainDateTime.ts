@@ -1,12 +1,12 @@
-import { DomainPrimitive, ValueObject } from "./../../common/ValueObject";
-import { Guard, Result } from "./../../../core";
+import { DomainPrimitive, ValueObject } from './../../common/ValueObject';
+import { Guard, Result } from './../../../core';
 import {
   ArgumentInvalidException,
   ArgumentNotProvidedException,
   ArgumentOutOfRangeException,
   handleError,
   InvalidArgumentFormatError,
-} from "./../../../exceptions";
+} from './../../../exceptions';
 
 export class DomainDateTime extends ValueObject<string> {
   constructor(dateTime?: string | Date) {
@@ -22,7 +22,7 @@ export class DomainDateTime extends ValueObject<string> {
 
   protected validate(props: Readonly<DomainPrimitive<string>>): void {
     if (Guard.isEmpty(props._value).succeeded) {
-      throw new ArgumentNotProvidedException("The datetime must not be empty.");
+      throw new ArgumentNotProvidedException('The datetime must not be empty.');
     }
 
     // Formats supportés :
@@ -47,14 +47,14 @@ export class DomainDateTime extends ValueObject<string> {
 
     if (!validFormat) {
       throw new InvalidArgumentFormatError(
-        "Invalid datetime format. Use ISO 8601 format (YYYY-MM-DDTHH:mm:ss.sssZ) or similar supported formats."
+        'Invalid datetime format. Use ISO 8601 format (YYYY-MM-DDTHH:mm:ss.sssZ) or similar supported formats.'
       );
     }
 
     // Validation de la date en créant un objet Date
     const date = new Date(props._value);
     if (isNaN(date.getTime())) {
-      throw new ArgumentInvalidException("Invalid datetime value.");
+      throw new ArgumentInvalidException('Invalid datetime value.');
     }
 
     // Validation des composants de temps
@@ -65,25 +65,25 @@ export class DomainDateTime extends ValueObject<string> {
 
     if (hours < 0 || hours > 23) {
       throw new ArgumentOutOfRangeException(
-        "Invalid hour. Use a value between 0 and 23."
+        'Invalid hour. Use a value between 0 and 23.'
       );
     }
 
     if (minutes < 0 || minutes > 59) {
       throw new ArgumentOutOfRangeException(
-        "Invalid minute. Use a value between 0 and 59."
+        'Invalid minute. Use a value between 0 and 59.'
       );
     }
 
     if (seconds < 0 || seconds > 59) {
       throw new ArgumentOutOfRangeException(
-        "Invalid second. Use a value between 0 and 59."
+        'Invalid second. Use a value between 0 and 59.'
       );
     }
 
     if (milliseconds < 0 || milliseconds > 999) {
       throw new ArgumentOutOfRangeException(
-        "Invalid millisecond. Use a value between 0 and 999."
+        'Invalid millisecond. Use a value between 0 and 999.'
       );
     }
   }
@@ -231,12 +231,12 @@ export class DomainDateTime extends ValueObject<string> {
 
   public toDateOnly(): string {
     const date = new Date(this.props._value);
-    return date.toISOString().split("T")[0];
+    return date.toISOString().split('T')[0];
   }
 
   public toTimeOnly(): string {
     const date = new Date(this.props._value);
-    return date.toISOString().split("T")[1].replace("Z", "");
+    return date.toISOString().split('T')[1].replace('Z', '');
   }
 
   public toString(): string {
@@ -268,7 +268,7 @@ export class DomainDateTime extends ValueObject<string> {
     try {
       const date = new Date(timestamp);
       if (isNaN(date.getTime())) {
-        throw new ArgumentInvalidException("Invalid timestamp value.");
+        throw new ArgumentInvalidException('Invalid timestamp value.');
       }
       return Result.ok<DomainDateTime>(new DomainDateTime(date));
     } catch (e: unknown) {

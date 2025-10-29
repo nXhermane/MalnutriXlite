@@ -1,3 +1,3 @@
-export * from "./AddDataToMedicalRecordModalContext";
-export * from "./DailyMedicalRecordDataActionModalContext";
-export * from "./PatientDetailContext";
+export * from './AddDataToMedicalRecordModalContext';
+export * from './DailyMedicalRecordDataActionModalContext';
+export * from './PatientDetailContext';

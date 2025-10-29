@@ -1,5 +1,5 @@
-import { Sex } from "@shared";
-import { EntityPersistenceDto } from "../../../../shared";
+import { Sex } from '@shared';
+import { EntityPersistenceDto } from '../../../../shared';
 
 export interface PatientDiagnosticDataPersistenceDto
   extends EntityPersistenceDto {

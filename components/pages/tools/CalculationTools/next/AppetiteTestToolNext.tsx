@@ -1,11 +1,11 @@
-import * as React from "react";
-import { useWindowDimensions, BackHandler } from "react-native";
-import { useNavigation } from "@react-navigation/native";
-import { TabView, SceneMap, TabBar } from "react-native-tab-view";
-import { AppetiteTestPanel } from "./AppetiteTestPanel";
-import { AppetiteTestHistory } from "./AppetiteTestHistory";
-import { TabBarItem } from "../../../shared";
-import { router } from "expo-router";
+import * as React from 'react';
+import { useWindowDimensions, BackHandler } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
+import { TabView, SceneMap, TabBar } from 'react-native-tab-view';
+import { AppetiteTestPanel } from './AppetiteTestPanel';
+import { AppetiteTestHistory } from './AppetiteTestHistory';
+import { TabBarItem } from '../../../shared';
+import { router } from 'expo-router';
 
 const renderScene = SceneMap({
   first: AppetiteTestPanel,
@@ -13,8 +13,8 @@ const renderScene = SceneMap({
 });
 
 const routes = [
-  { key: "first", title: "Test" },
-  { key: "second", title: "Historique" },
+  { key: 'first', title: 'Test' },
+  { key: 'second', title: 'Historique' },
 ];
 
 function AppetiteTestToolNextComponent() {
@@ -33,7 +33,7 @@ function AppetiteTestToolNextComponent() {
     };
 
     const backHandler = BackHandler.addEventListener(
-      "hardwareBackPress",
+      'hardwareBackPress',
       backAction
     );
 
@@ -58,6 +58,4 @@ function AppetiteTestToolNextComponent() {
   );
 }
 
-export const AppetiteTestToolNext = React.memo(
-  AppetiteTestToolNextComponent
-);
+export const AppetiteTestToolNext = React.memo(AppetiteTestToolNextComponent);

@@ -1,10 +1,10 @@
 import {
   APPETITE_TEST_PRODUCT_TYPE,
   DATA_FIELD_CODE_TYPE,
-} from "@/core/constants";
-import { DataFieldResponseValue } from "@/core/evaluation/domain/data_fields";
-import { TakenAmountInSachet, TakenAmountOfPot } from "@/core/medical_record";
-import { AggregateID, DomainDateTime, Result } from "@/core/shared";
+} from '@/core/constants';
+import { DataFieldResponseValue } from '@/core/evaluation/domain/data_fields';
+import { TakenAmountInSachet, TakenAmountOfPot } from '@/core/medical_record';
+import { AggregateID, DomainDateTime, Result } from '@/core/shared';
 
 export interface PatientData {
   anthroData: { code: string; value: number; unit: string }[];

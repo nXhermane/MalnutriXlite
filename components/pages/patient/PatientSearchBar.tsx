@@ -1,6 +1,6 @@
-import React from "react";
-import { SearchBar, SearchBarProps } from "../shared";
-import { Box } from "lucide-react-native";
+import React from 'react';
+import { SearchBar, SearchBarProps } from '../shared';
+import { Box } from 'lucide-react-native';
 
 export interface PatientSeachBarProps extends SearchBarProps {}
 export const PatientSeachBar: React.FC<PatientSeachBarProps> = ({
@@ -10,7 +10,7 @@ export const PatientSeachBar: React.FC<PatientSeachBarProps> = ({
   return (
     <SearchBar
       fieldProps={{
-        placeholder: "Rechercher un patient...",
+        placeholder: 'Rechercher un patient...',
         ...fieldProps,
       }}
       {...props}

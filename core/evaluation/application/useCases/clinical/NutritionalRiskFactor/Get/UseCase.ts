@@ -6,14 +6,14 @@ import {
   right,
   SystemCode,
   UseCase,
-} from "@shared";
-import { GetNutritionalRiskFactorRequest } from "./Request";
-import { GetNutritionalRiskFactorResponse } from "./Response";
+} from '@shared';
+import { GetNutritionalRiskFactorRequest } from './Request';
+import { GetNutritionalRiskFactorResponse } from './Response';
 import {
   NutritionalRiskFactor,
   NutritionalRiskFactorRepository,
-} from "../../../../../domain";
-import { NutritionalRiskFactorDto } from "../../../../dtos";
+} from '../../../../../domain';
+import { NutritionalRiskFactorDto } from '../../../../dtos';
 
 export class GetNutritionalRiskFactorUseCase
   implements

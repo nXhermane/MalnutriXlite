@@ -1,9 +1,10 @@
-import { MedicalRecord } from "../../domain";
-import { ApplicationMapper } from "@shared";
-import { MedicalRecordDto } from "../dtos";
+import { MedicalRecord } from '../../domain';
+import { ApplicationMapper } from '@shared';
+import { MedicalRecordDto } from '../dtos';
 
 export class MedicalRecordMapper
-  implements ApplicationMapper<MedicalRecord, MedicalRecordDto> {
+  implements ApplicationMapper<MedicalRecord, MedicalRecordDto>
+{
   toResponse(entity: MedicalRecord): MedicalRecordDto {
     const {
       anthropometricData,
@@ -20,14 +21,14 @@ export class MedicalRecordMapper
         context: anthrop.getContext(),
         recordedAt: anthrop.getRecordDate(),
         ...anthrop.getMeasurement(),
-        updatedAt: anthrop.updatedAt
+        updatedAt: anthrop.updatedAt,
       })),
       biologicalData: biologicalData.map(test => ({
         code: test.getCode(),
         id: test.id,
         recordedAt: test.getRecordAt(),
         ...test.getMeasurement(),
-        updatedAt: test.updatedAt
+        updatedAt: test.updatedAt,
       })),
       clinicalData: clinicalData.map(sign => ({
         code: sign.getCode(),
@@ -35,20 +36,21 @@ export class MedicalRecordMapper
         data: sign.getData(),
         isPresent: sign.getIsPresent(),
         recordedAt: sign.getRecordAt(),
-        updatedAt: sign.updatedAt
+        updatedAt: sign.updatedAt,
       })),
       complicationData: complicationData.map(complication => ({
         code: complication.getCode(),
         id: complication.id,
         isPresent: complication.getIsPresent(),
-        recordedAt: complication.getRecordAt(), updatedAt: complication.updatedAt
+        recordedAt: complication.getRecordAt(),
+        updatedAt: complication.updatedAt,
       })),
       dataFieldResponse: entity.getDataFields().map(field => ({
         code: field.code.unpack(),
         data: field.data,
         id: field.id,
         recordedAt: field.recordAt.unpack(),
-        updatedAt: field.updatedAt
+        updatedAt: field.updatedAt,
       })),
       appetiteTests: entity.getAppetiteTest().map(test => ({
         amount: test.amount,
@@ -56,7 +58,7 @@ export class MedicalRecordMapper
         productType: test.productType,
         fieldResponses: test.fieldResponses,
         recordedAt: test.recordAt.unpack(),
-        updatedAt: test.updatedAt
+        updatedAt: test.updatedAt,
       })),
       orientationRecords: entity.getOrientationRecord().map(orientation => ({
         id: orientation.id,

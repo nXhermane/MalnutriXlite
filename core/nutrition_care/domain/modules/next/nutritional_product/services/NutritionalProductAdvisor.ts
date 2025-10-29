@@ -4,7 +4,7 @@ import {
   DosageFormulaUnit,
   FeedingFrequenciePerDay,
   NUTRITIONAL_PRODUCT_CODE,
-} from "@/core/constants";
+} from '@/core/constants';
 import {
   CalculatedQuantity,
   ConditionalDosageFormula,
@@ -13,12 +13,12 @@ import {
   NutritionalProduct,
   NutritionalProductDosage,
   RecommendedQuantity,
-} from "../models";
+} from '../models';
 import {
   INutritionalProductAdvisorService,
   NutritionalProductAdvisorContext,
   NutritionalProductRepository,
-} from "../ports";
+} from '../ports';
 import {
   catchEvaluationError,
   ConditionResult,
@@ -29,7 +29,7 @@ import {
   handleError,
   Result,
   SystemCode,
-} from "@/core/shared";
+} from '@/core/shared';
 
 export class NutritionalProductAdvisorService
   implements INutritionalProductAdvisorService
@@ -65,7 +65,7 @@ export class NutritionalProductAdvisorService
           adjustmentPercentage
         );
       }
-      return Result.fail("Product not found.");
+      return Result.fail('Product not found.');
     } catch (e: unknown) {
       return handleError(e);
     }
@@ -84,7 +84,7 @@ export class NutritionalProductAdvisorService
         );
       }
       if (dosageScenarioRes.val === null) {
-        return Result.fail("This product is not usable in this context.");
+        return Result.fail('This product is not usable in this context.');
       }
       return this.getDosageFromDosageScenario(
         dosageScenarioRes.val,
@@ -171,7 +171,7 @@ export class NutritionalProductAdvisorService
         return false;
       });
       if (!isApplicableFormula) {
-        return Result.fail("No applicable dosage formula found.");
+        return Result.fail('No applicable dosage formula found.');
       }
       const dosageFormula = isApplicableFormula.unpack().formula.unpack();
       const minDosageRes = this.evaluateFormula(
@@ -208,7 +208,12 @@ export class NutritionalProductAdvisorService
     adjustmentPercentage: number = 100
   ): Result<RecommendedQuantity> {
     try {
-      const weight = context[dosageScenario.isAdmissionWeight ? admissionVariable(AnthroSystemCodes.WEIGHT) : AnthroSystemCodes.WEIGHT];
+      const weight =
+        context[
+          dosageScenario.isAdmissionWeight
+            ? admissionVariable(AnthroSystemCodes.WEIGHT)
+            : AnthroSystemCodes.WEIGHT
+        ];
       const dosageRes = this.getDosageByWeight(dosageScenario.dosages, weight);
       if (dosageRes.isFailure) {
         return Result.fail(
@@ -216,7 +221,7 @@ export class NutritionalProductAdvisorService
         );
       }
       const dosage = dosageRes.val;
-      const values: RecommendedQuantity["values"] = Object.fromEntries(
+      const values: RecommendedQuantity['values'] = Object.fromEntries(
         (Object.keys(dosage.getDosePerMeal()) as FeedingFrequenciePerDay[]).map(
           (feedingPerDay: FeedingFrequenciePerDay) => {
             // recommendedValue ==> 100
@@ -264,7 +269,7 @@ export class NutritionalProductAdvisorService
           rightIndex = midIndex - 1;
         }
       }
-      return Result.fail("The dosage weight range not found.");
+      return Result.fail('The dosage weight range not found.');
     } catch (e: unknown) {
       return handleError(e);
     }

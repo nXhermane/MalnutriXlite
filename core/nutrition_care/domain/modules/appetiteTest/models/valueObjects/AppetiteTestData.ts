@@ -5,11 +5,11 @@ import {
   NegativeValueError,
   Result,
   ValueObject,
-} from "@shared";
+} from '@shared';
 import {
   APPETITE_TEST_PRODUCT_TYPE,
   APPETITE_TEST_SACHET_FRACTION_PARTITION,
-} from "../constants";
+} from '../constants';
 
 export type TakenAmountOfPot = {
   takenQuantity: number;
@@ -36,7 +36,7 @@ export class AppetiteTestData extends ValueObject<IAppetiteTestData> {
           .succeeded
       ) {
         throw new ArgumentInvalidException(
-          "Please if the taken product is in sachet provide a product taken fraction in available options."
+          'Please if the taken product is in sachet provide a product taken fraction in available options.'
         );
       }
       // BETA: Donnons d'abord la liberter de donne n'importe quelle fraction
@@ -49,7 +49,7 @@ export class AppetiteTestData extends ValueObject<IAppetiteTestData> {
           .succeeded
       )
         throw new ArgumentInvalidException(
-          "Please if the taken product is in pot, provide the taken amount as a number"
+          'Please if the taken product is in pot, provide the taken amount as a number'
         );
       else if (
         Guard.isNegative((props.takenAmount as TakenAmountOfPot).takenQuantity)

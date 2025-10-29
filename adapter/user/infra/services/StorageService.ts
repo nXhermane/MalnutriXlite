@@ -1,11 +1,15 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { IStorageService } from "@core/user";
-import { Result } from "@shared";
+import { IStorageService } from '@core/user';
+import { Result } from '@shared';
 
 export class StorageServiceExpoImpl implements IStorageService {
   private readonly USER_DATA_PREFIX = '@user_data_';
 
-  async setUserItem(userId: string, key: string, value: string): Promise<Result<void>> {
+  async setUserItem(
+    userId: string,
+    key: string,
+    value: string
+  ): Promise<Result<void>> {
     try {
       const storageKey = `${this.USER_DATA_PREFIX}${userId}_${key}`;
       await AsyncStorage.setItem(storageKey, value);
@@ -15,7 +19,10 @@ export class StorageServiceExpoImpl implements IStorageService {
     }
   }
 
-  async getUserItem(userId: string, key: string): Promise<Result<string | null>> {
+  async getUserItem(
+    userId: string,
+    key: string
+  ): Promise<Result<string | null>> {
     try {
       const storageKey = `${this.USER_DATA_PREFIX}${userId}_${key}`;
       const value = await AsyncStorage.getItem(storageKey);
@@ -38,7 +45,9 @@ export class StorageServiceExpoImpl implements IStorageService {
   async clearUserData(userId: string): Promise<Result<void>> {
     try {
       const keys = await AsyncStorage.getAllKeys();
-      const userKeys = keys.filter(key => key.startsWith(`${this.USER_DATA_PREFIX}${userId}_`));
+      const userKeys = keys.filter(key =>
+        key.startsWith(`${this.USER_DATA_PREFIX}${userId}_`)
+      );
       await AsyncStorage.multiRemove(userKeys);
       return Result.ok(undefined);
     } catch (error) {

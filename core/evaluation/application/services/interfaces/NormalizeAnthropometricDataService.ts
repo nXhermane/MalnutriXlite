@@ -1,16 +1,16 @@
-import { AppServiceResponse, Message } from "@/core/shared";
+import { AppServiceResponse, Message } from '@/core/shared';
 import {
   NormalizeAndFillDefaultDataFieldResponseRequest,
   NormalizeAnthropometricDataRequest,
-} from "../../useCases";
-import { CreateAnthropometricData } from "../../../domain";
-import { DATA_FIELD_CODE_TYPE } from "@/core/constants";
+} from '../../useCases';
+import { CreateAnthropometricData } from '../../../domain';
+import { DATA_FIELD_CODE_TYPE } from '@/core/constants';
 
 export interface INormalizeDataAppService {
   normalizeAnthropometricData(
     req: NormalizeAnthropometricDataRequest
   ): Promise<
-    | AppServiceResponse<CreateAnthropometricData["anthropometricMeasures"]>
+    | AppServiceResponse<CreateAnthropometricData['anthropometricMeasures']>
     | Message
   >;
   normalizeAndFillDefault(

@@ -1,7 +1,7 @@
-import { handleError, left, Result, right, UseCase } from "@shared";
-import { StartContinuousOrchestrationRequest } from "./Request";
-import { StartContinuousOrchestrationResponse } from "./Response";
-import { NextCore } from "@/core/nutrition_care/domain";
+import { handleError, left, Result, right, UseCase } from '@shared';
+import { StartContinuousOrchestrationRequest } from './Request';
+import { StartContinuousOrchestrationResponse } from './Response';
+import { NextCore } from '@/core/nutrition_care/domain';
 
 export class StartContinuousOrchestrationUseCase
   implements
@@ -38,7 +38,7 @@ export class StartContinuousOrchestrationUseCase
         Result.ok({
           sessionId: request.sessionId,
           success: result.success,
-          message: result.message || "Continuous orchestration completed",
+          message: result.message || 'Continuous orchestration completed',
         })
       );
     } catch (e: unknown) {

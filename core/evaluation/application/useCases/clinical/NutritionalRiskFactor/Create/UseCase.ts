@@ -7,14 +7,14 @@ import {
   SystemCode,
   UseCase,
   ValueType,
-} from "@shared";
-import { CreateNutritionalRiskFactorRequest } from "./Request";
-import { CreateNutritionalRiskFactorResponse } from "./Response";
+} from '@shared';
+import { CreateNutritionalRiskFactorRequest } from './Request';
+import { CreateNutritionalRiskFactorResponse } from './Response';
 import {
   ClinicalSignReferenceRepository,
   NutritionalRiskFactor,
   NutritionalRiskFactorRepository,
-} from "../../../../../domain";
+} from '../../../../../domain';
 
 export class CreateNutritionalRiskFactorUseCase
   implements
@@ -61,7 +61,7 @@ export class CreateNutritionalRiskFactorUseCase
       );
       if (!findResult)
         return Result.fail(
-          "The code of nutritional risk factor is not correspond to any clinicalSignReference on a system."
+          'The code of nutritional risk factor is not correspond to any clinicalSignReference on a system.'
         );
       return Result.ok();
     } catch (e: unknown) {

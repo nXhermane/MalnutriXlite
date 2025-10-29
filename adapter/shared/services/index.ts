@@ -1,1 +1,1 @@
-export * from "./GenerateUUID";
+export * from './GenerateUUID';

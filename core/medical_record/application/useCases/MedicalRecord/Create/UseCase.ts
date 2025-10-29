@@ -6,15 +6,15 @@ import {
   Result,
   right,
   UseCase,
-} from "@shared";
-import { CreateMedicalRecordRequest } from "./Request";
-import { CreateMedicalRecordResponse } from "./Response";
+} from '@shared';
+import { CreateMedicalRecordRequest } from './Request';
+import { CreateMedicalRecordResponse } from './Response';
 
 import {
   PatientACL,
   MedicalRecordRepository,
   MedicalRecord,
-} from "./../../../../domain";
+} from './../../../../domain';
 
 export class CreateMedicalRecordUseCase
   implements UseCase<CreateMedicalRecordRequest, CreateMedicalRecordResponse>
@@ -51,7 +51,7 @@ export class CreateMedicalRecordUseCase
       const patient = await this.patientAcl.getPatientInfo(patientId);
       if (!patient)
         return Result.fail(
-          "Patient Not found. Please the medical record must be create for an existing patient"
+          'Patient Not found. Please the medical record must be create for an existing patient'
         );
       return Result.ok(true);
     } catch (e: unknown) {

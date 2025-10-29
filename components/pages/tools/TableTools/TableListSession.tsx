@@ -1,17 +1,17 @@
-import { Heading } from "@/components/ui/heading";
-import { HStack } from "@/components/ui/hstack";
-import { Spinner } from "@/components/ui/spinner";
-import { VStack } from "@/components/ui/vstack";
-import { useGrowthTables } from "@/src/hooks";
-import { useEffect } from "react";
-import { ScrollView } from "react-native";
-import colors from "tailwindcss/colors";
-import { TableCard } from "./TableCard";
-import { TABLE_UI_DATA } from "@/src/constants/ui";
-import { FadeInCardY } from "@/components/custom/motion";
-import { router } from "expo-router";
-import { useToast } from "@/src/context";
-import { Loading } from "@/components/custom";
+import { Heading } from '@/components/ui/heading';
+import { HStack } from '@/components/ui/hstack';
+import { Spinner } from '@/components/ui/spinner';
+import { VStack } from '@/components/ui/vstack';
+import { useGrowthTables } from '@/src/hooks';
+import { useEffect } from 'react';
+import { ScrollView } from 'react-native';
+import colors from 'tailwindcss/colors';
+import { TableCard } from './TableCard';
+import { TABLE_UI_DATA } from '@/src/constants/ui';
+import { FadeInCardY } from '@/components/custom/motion';
+import { router } from 'expo-router';
+import { useToast } from '@/src/context';
+import { Loading } from '@/components/custom';
 
 export const TableListSession = () => {
   const toast = useToast();
@@ -20,9 +20,9 @@ export const TableListSession = () => {
   useEffect(() => {
     if (error)
       toast.show(
-        "Error",
-        "Erreur de chargement",
-        "Erreur lors du chargement des courbes de croissance. Veillez reessayer"
+        'Error',
+        'Erreur de chargement',
+        'Erreur lors du chargement des courbes de croissance. Veillez reessayer'
       );
   }, [error]);
   if (onLoading) return <Loading />;
@@ -44,7 +44,7 @@ export const TableListSession = () => {
               uiData={TABLE_UI_DATA[table.code as keyof typeof TABLE_UI_DATA]}
               onPress={() => {
                 router.navigate({
-                  pathname: "/(screens)/table_detail/[code]",
+                  pathname: '/(screens)/table_detail/[code]',
                   params: {
                     code: table.code,
                     indicatorCode:

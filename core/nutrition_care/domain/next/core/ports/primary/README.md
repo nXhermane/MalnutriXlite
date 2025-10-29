@@ -182,7 +182,7 @@ if (result.isFailure) {
 
 // Erreurs avec contexte métier
 if (result.isFailure) {
-  return Result.fail("Échec synchronisation état");
+  return Result.fail('Échec synchronisation état');
 }
 ```
 

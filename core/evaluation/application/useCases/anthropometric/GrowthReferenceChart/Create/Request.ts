@@ -1,4 +1,4 @@
-import { CreatePropsDto, GrowthReferenceChartDto } from "../../../../dtos";
+import { CreatePropsDto, GrowthReferenceChartDto } from '../../../../dtos';
 
 export type CreateGrowthReferenceChartRequest =
   CreatePropsDto<GrowthReferenceChartDto>;

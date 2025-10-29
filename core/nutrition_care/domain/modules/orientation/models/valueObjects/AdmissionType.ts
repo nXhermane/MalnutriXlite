@@ -8,7 +8,7 @@ import {
   Result,
   handleError,
   formatError,
-} from "@shared";
+} from '@shared';
 
 export interface IAdmissionType {
   name: string;

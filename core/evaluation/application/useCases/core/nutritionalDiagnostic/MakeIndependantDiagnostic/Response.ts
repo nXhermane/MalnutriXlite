@@ -1,5 +1,5 @@
-import { NutritionalAssessmentResultDto } from "../../../../dtos";
-import { Either, ExceptionBase, Result } from "@shared";
+import { NutritionalAssessmentResultDto } from '../../../../dtos';
+import { Either, ExceptionBase, Result } from '@shared';
 
 export type MakeIndependantDiagnosticResponse = Either<
   ExceptionBase | unknown,

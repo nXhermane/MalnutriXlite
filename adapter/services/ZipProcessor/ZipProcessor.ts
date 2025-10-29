@@ -1,5 +1,5 @@
-import { IZipProcessor } from "./IZipProcessor";
-import { IZipProcessorObserver } from "./ZipProcessorObserver";
+import { IZipProcessor } from './IZipProcessor';
+import { IZipProcessorObserver } from './ZipProcessorObserver';
 
 class ZipProcessor implements IZipProcessor {
   constructor(

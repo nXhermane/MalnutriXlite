@@ -2,7 +2,7 @@ import {
   DosageFormulaUnit,
   FeedingFrequenciePerDay,
   NUTRITIONAL_PRODUCT_CODE,
-} from "@/core/constants";
+} from '@/core/constants';
 import {
   ArgumentNotProvidedException,
   formatError,
@@ -12,7 +12,7 @@ import {
   Result,
   SystemCode,
   ValueObject,
-} from "@/core/shared";
+} from '@/core/shared';
 
 export type CalculatedQuantity = {
   minValue: number;
@@ -61,7 +61,7 @@ export class NutritionalProductDosage extends ValueObject<INutritionalProductDos
     }
     if (Guard.isEmpty(props.feedingFrequencies).succeeded) {
       throw new ArgumentNotProvidedException(
-        "The feeding frequencies must be provided."
+        'The feeding frequencies must be provided.'
       );
     }
   }

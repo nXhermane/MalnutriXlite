@@ -1,8 +1,8 @@
 import {
   UserResponse,
   CreateUserRespone,
-} from "@/core/nutrition_care/domain/next/core/models/valueObjects";
-import { UserResponseSummaryPersistenceDto } from "../../../dtos/next/core";
+} from '@/core/nutrition_care/domain/next/core/models/valueObjects';
+import { UserResponseSummaryPersistenceDto } from '../../../dtos/next/core';
 
 export class UserResponseSummaryInfraMapper {
   toPersistence(entity: UserResponse): UserResponseSummaryPersistenceDto {

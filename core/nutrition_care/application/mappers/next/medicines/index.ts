@@ -1,2 +1,2 @@
-export * from "./MedicineMapper";
-export * from "./MedicationDosageResultMapper";
+export * from './MedicineMapper';
+export * from './MedicationDosageResultMapper';

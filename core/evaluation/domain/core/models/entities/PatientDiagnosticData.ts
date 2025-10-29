@@ -9,19 +9,19 @@ import {
   handleError,
   Result,
   Sex,
-} from "@shared";
+} from '@shared';
 import {
   AnthropometricData,
   DAY_IN_MONTHS,
   DAY_IN_YEARS,
   MAX_AGE_IN_PEDIATRIC,
   CreateAnthropometricData,
-} from "../../../anthropometry";
+} from '../../../anthropometry';
 import {
   BiologicalTestResult,
   CreateBiologicalTestResult,
-} from "../../../biological";
-import { ClinicalData, CreateClinicalData } from "../../../clinical";
+} from '../../../biological';
+import { ClinicalData, CreateClinicalData } from '../../../clinical';
 
 export interface IPatientDiagnosticData extends EntityPropsBaseType {
   gender: Gender;

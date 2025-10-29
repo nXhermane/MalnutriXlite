@@ -1,12 +1,12 @@
-import { FakeBlur } from "@/components/custom";
-import { HStack } from "@/components/ui/hstack";
-import { Icon } from "@/components/ui/icon";
-import { Pressable } from "@/components/ui/pressable";
-import { VStack } from "@/components/ui/vstack";
-import { Text } from "@/components/ui/text";
-import { DrawerContentComponentProps } from "@react-navigation/drawer";
-import { X } from "lucide-react-native";
-import React, { memo } from "react";
+import { FakeBlur } from '@/components/custom';
+import { HStack } from '@/components/ui/hstack';
+import { Icon } from '@/components/ui/icon';
+import { Pressable } from '@/components/ui/pressable';
+import { VStack } from '@/components/ui/vstack';
+import { Text } from '@/components/ui/text';
+import { DrawerContentComponentProps } from '@react-navigation/drawer';
+import { X } from 'lucide-react-native';
+import React, { memo } from 'react';
 
 export type ToolDrawerNavigatorContentProps = DrawerContentComponentProps;
 
@@ -60,15 +60,15 @@ export const ToolDrawerNavigatorContentItem: React.NamedExoticComponent<ToolDraw
           <HStack
             className={`h-v-10 items-center justify-center rounded-xl border-[1px] px-4 ${
               isActive
-                ? "border-primary-c_light/10 bg-primary-c_light dark:bg-primary-c_light/5"
-                : "border-primary-border/5 bg-background-secondary"
+                ? 'border-primary-c_light/10 bg-primary-c_light dark:bg-primary-c_light/5'
+                : 'border-primary-border/5 bg-background-secondary'
             }`}
           >
             <Text
               className={`w-full text-left font-h4 text-sm font-medium ${
                 isActive
-                  ? "text-white dark:text-primary-c_light"
-                  : "text-typography-primary_light"
+                  ? 'text-white dark:text-primary-c_light'
+                  : 'text-typography-primary_light'
               }`}
             >
               {label}

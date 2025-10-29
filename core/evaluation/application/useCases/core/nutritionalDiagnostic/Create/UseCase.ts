@@ -7,16 +7,16 @@ import {
   Result,
   right,
   UseCase,
-} from "@shared";
-import { CreateNutritionalDiagnosticRequest } from "./Request";
-import { CreateNutritionalDiagnosticResponse } from "./Response";
+} from '@shared';
+import { CreateNutritionalDiagnosticRequest } from './Request';
+import { CreateNutritionalDiagnosticResponse } from './Response';
 import {
   CreateNutritionalDiagnosticProps,
   NutritionalDiagnostic,
   NutritionalDiagnosticRepository,
   PatientACL,
   PatientInfo,
-} from "../../../../../domain";
+} from '../../../../../domain';
 
 export class CreateNutritionalDiagnosticUseCase
   implements
@@ -67,7 +67,7 @@ export class CreateNutritionalDiagnosticUseCase
 
       if (patientRes.val === null)
         return Result.fail(
-          "Patient Not found. Please the diagnostic must be create for an existing patient"
+          'Patient Not found. Please the diagnostic must be create for an existing patient'
         );
       return Result.ok(patientRes.val);
     } catch (e: unknown) {

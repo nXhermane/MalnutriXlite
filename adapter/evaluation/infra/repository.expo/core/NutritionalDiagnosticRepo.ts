@@ -5,28 +5,28 @@ import {
   NutritionalDiagnosticRepository,
   PatientDiagnosticData,
   PatientDiagnosticDataRepository,
-} from "@/core/evaluation";
+} from '@/core/evaluation';
 import {
   EntityBaseRepositoryExpo,
   RepositoryException,
   RepositoryNotFoundError,
-} from "../../../../shared";
+} from '../../../../shared';
 import {
   NutritionalAssessmentResultPersistenceDto,
   NutritionalDiagnosticPersistenceDto,
   PatientDiagnosticDataPersistenceDto,
-} from "../..";
-import { nutritional_diagnostics } from "../db";
+} from '../..';
+import { nutritional_diagnostics } from '../db';
 import {
   AggregateID,
   EventHandlerExecutionFailed,
   IEventBus,
   InfraMapToDomainError,
   InfrastructureMapper,
-} from "@shared";
-import { SQLiteDatabase } from "expo-sqlite";
-import { eq, or } from "drizzle-orm";
-import { ActionQueue } from "../../../../shared/sync/ActionQueue";
+} from '@shared';
+import { SQLiteDatabase } from 'expo-sqlite';
+import { eq, or } from 'drizzle-orm';
+import { ActionQueue } from '../../../../shared/sync/ActionQueue';
 
 export interface NutritionalDiagnosticRepoParams {
   result: NutritionalAssessmentResultRepository;
@@ -105,10 +105,10 @@ export class NutritionalDiagnosticRepositoryExpoImpl
     }
   }
   override async getAll(): Promise<NutritionalDiagnostic[]> {
-    throw new Error("Not Usable");
+    throw new Error('Not Usable');
   }
   override async getById(id: AggregateID): Promise<NutritionalDiagnostic> {
-    throw new Error("Not Usable");
+    throw new Error('Not Usable');
   }
   async getByIdOrPatientId(id: AggregateID): Promise<NutritionalDiagnostic> {
     try {

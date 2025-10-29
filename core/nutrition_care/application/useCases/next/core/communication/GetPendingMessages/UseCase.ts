@@ -5,11 +5,11 @@ import {
   Result,
   right,
   UseCase,
-} from "@shared";
-import { GetPendingMessagesRequest } from "./Request";
-import { GetPendingMessagesResponse } from "./Response";
-import { NextCore } from "@/core/nutrition_care/domain";
-import { MessageDto } from "@/core/nutrition_care/application/dtos/next/core";
+} from '@shared';
+import { GetPendingMessagesRequest } from './Request';
+import { GetPendingMessagesResponse } from './Response';
+import { NextCore } from '@/core/nutrition_care/domain';
+import { MessageDto } from '@/core/nutrition_care/application/dtos/next/core';
 
 export class GetPendingMessagesUseCase
   implements UseCase<GetPendingMessagesRequest, GetPendingMessagesResponse>

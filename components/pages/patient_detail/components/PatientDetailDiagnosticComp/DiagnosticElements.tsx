@@ -1,5 +1,5 @@
-import { PatientDetailMedicalRecordSession } from "../PatientDetailMedicalRecord";
-import { NutritionalDiagnosticDto } from "@/core/evaluation";
+import { PatientDetailMedicalRecordSession } from '../PatientDetailMedicalRecord';
+import { NutritionalDiagnosticDto } from '@/core/evaluation';
 import {
   Accordion,
   AccordionContent,
@@ -7,23 +7,23 @@ import {
   AccordionIcon,
   AccordionItem,
   AccordionTrigger,
-} from "@/components/ui/accordion";
-import { HStack } from "@/components/ui/hstack";
-import { Center } from "@/components/ui/center";
-import { Text } from "@/components/ui/text";
-import { Icon } from "@/components/ui/icon";
+} from '@/components/ui/accordion';
+import { HStack } from '@/components/ui/hstack';
+import { Center } from '@/components/ui/center';
+import { Text } from '@/components/ui/text';
+import { Icon } from '@/components/ui/icon';
 import {
   ChevronDownIcon,
   ChevronUpIcon,
   FlaskConical,
   Ruler,
   Stethoscope,
-} from "lucide-react-native";
-import { FadeInCardX, FadeInCardY } from "@/components/custom/motion";
-import { IndicatorCard } from "@/components/pages/tools/DiagnosticTools/IndicatorCard";
-import { ClinicalEvalutationResultItem } from "@/components/pages/tools/DiagnosticTools/ClinicalEvaluationResult";
-import { BiologicalInterpretationItem } from "@/components/pages/tools/DiagnosticTools/BiologicalInterpretationResults";
-import React from "react";
+} from 'lucide-react-native';
+import { FadeInCardX, FadeInCardY } from '@/components/custom/motion';
+import { IndicatorCard } from '@/components/pages/tools/DiagnosticTools/IndicatorCard';
+import { ClinicalEvalutationResultItem } from '@/components/pages/tools/DiagnosticTools/ClinicalEvaluationResult';
+import { BiologicalInterpretationItem } from '@/components/pages/tools/DiagnosticTools/BiologicalInterpretationResults';
+import React from 'react';
 
 export interface DiagnosticElmentsProps {
   nutDiagnosticDto: NutritionalDiagnosticDto;

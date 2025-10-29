@@ -1,5 +1,5 @@
-import { NextNutritionCare } from "@/core/nutrition_care/domain/modules";
-import { formatError, handleError, Result, ValueObject } from "@/core/shared";
+import { NextNutritionCare } from '@/core/nutrition_care/domain/modules';
+import { formatError, handleError, Result, ValueObject } from '@/core/shared';
 
 export interface IMedicalAction {
   dailyDosage: NextNutritionCare.Amount;

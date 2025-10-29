@@ -1,40 +1,40 @@
-import { Heading } from "@/components/ui/heading";
-import { VStack } from "@/components/ui/vstack";
-import { Text } from "@/components/ui/text";
-import { MedicalRecordDto } from "@/core/medical_record";
-import { BottomSheetScrollView } from "@gorhom/bottom-sheet";
-import React, { useEffect, useMemo, useRef, useState } from "react";
-import { HStack } from "@/components/ui/hstack";
-import { GetClinicalSignReferenceRequest } from "@/core/evaluation";
+import { Heading } from '@/components/ui/heading';
+import { VStack } from '@/components/ui/vstack';
+import { Text } from '@/components/ui/text';
+import { MedicalRecordDto } from '@/core/medical_record';
+import { BottomSheetScrollView } from '@gorhom/bottom-sheet';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { HStack } from '@/components/ui/hstack';
+import { GetClinicalSignReferenceRequest } from '@/core/evaluation';
 import {
   remapSignDataToClinicalSign,
   useClinicalReference,
   useClinicalSignReferenceFormGenerator,
-} from "@/src/hooks";
+} from '@/src/hooks';
 import {
   DynamicFormGenerator,
   FormHandler,
   Loading,
-} from "@/components/custom";
-import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
-import { usePediatricApp } from "@/adapter";
+} from '@/components/custom';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
+import { usePediatricApp } from '@/adapter';
 import {
   Button,
   ButtonGroup,
   ButtonIcon,
   ButtonSpinner,
   ButtonText,
-} from "@/components/ui/button";
-import { Check, X } from "lucide-react-native";
-import { Alert } from "react-native";
+} from '@/components/ui/button';
+import { Check, X } from 'lucide-react-native';
+import { Alert } from 'react-native';
 import {
   useDailyMedicalRecordDataActionModal,
   usePatientDetail,
-} from "@/src/context/pages";
-import { uiBus } from "@/uiBus";
+} from '@/src/context/pages';
+import { uiBus } from '@/uiBus';
 
 export interface MedicalRecordClinicalSignDataActionProps {
-  data: MedicalRecordDto["clinicalData"][number];
+  data: MedicalRecordDto['clinicalData'][number];
 }
 
 export const MedicalRecordClinicalSignDataAction: React.FC<
@@ -91,9 +91,9 @@ export const MedicalRecordClinicalSignDataAction: React.FC<
           ],
         },
       });
-      if ("data" in result) {
+      if ('data' in result) {
         setIsSuccessOnUpdateForm(true);
-        uiBus.emit("medical:update");
+        uiBus.emit('medical:update');
       } else {
         const _errorContent = JSON.parse(result.content);
         console.error(_errorContent);
@@ -108,18 +108,18 @@ export const MedicalRecordClinicalSignDataAction: React.FC<
     setIsSubmittingDelete(true);
     Alert.alert(
       "Confirmation de l'action",
-      "Voulez-vous vraiment supprimer définitivement cette mesure ?",
+      'Voulez-vous vraiment supprimer définitivement cette mesure ?',
       [
         {
-          text: "Oui",
+          text: 'Oui',
           async onPress() {
             const result = await medicalRecordService.deleteData({
               medicalRecordId: patient.id,
               data: { clinicalData: [data.id] },
             });
-            if ("data" in result) {
+            if ('data' in result) {
               setIsSuccessDelete(true);
-              uiBus.emit("medical:update");
+              uiBus.emit('medical:update');
             } else {
               const _errorContent = JSON.parse(result.content);
               console.error(_errorContent);
@@ -127,11 +127,11 @@ export const MedicalRecordClinicalSignDataAction: React.FC<
             }
           },
           isPreferred: true,
-          style: "default",
+          style: 'default',
         },
         {
-          text: "Non",
-          style: "destructive",
+          text: 'Non',
+          style: 'destructive',
           onPress: () => {
             return void 0;
           },
@@ -168,12 +168,12 @@ export const MedicalRecordClinicalSignDataAction: React.FC<
               </Text>
               <Text>•</Text>
               <Text className="font-h4 text-sm font-medium text-typography-primary">
-                {data.isPresent ? "Présent" : "Absent"}
+                {data.isPresent ? 'Présent' : 'Absent'}
               </Text>
               <Text>•</Text>
               <Text className="font-body text-sm font-normal text-typography-primary_light">
-                {"Ajouté le " +
-                  new Date(data.recordedAt).toLocaleDateString("fr-FR")}
+                {'Ajouté le ' +
+                  new Date(data.recordedAt).toLocaleDateString('fr-FR')}
               </Text>
             </HStack>
           </VStack>
@@ -192,12 +192,12 @@ export const MedicalRecordClinicalSignDataAction: React.FC<
             <ButtonGroup className="flex-1">
               <Button
                 isDisabled={isSuccessDelete}
-                className={`h-v-10 w-full rounded-xl ${errorOnUpdateSubmit ? "bg-red-500" : "bg-primary-c_light"}`}
+                className={`h-v-10 w-full rounded-xl ${errorOnUpdateSubmit ? 'bg-red-500' : 'bg-primary-c_light'}`}
                 onPress={handleSubmitUpdateForm}
               >
                 {isSubmittingUpdateForm && (
                   <ButtonSpinner
-                    size={"small"}
+                    size={'small'}
                     className="data-[active=true]:text-primary-c_light"
                   />
                 )}
@@ -212,12 +212,12 @@ export const MedicalRecordClinicalSignDataAction: React.FC<
                 )}
               </Button>
               <Button
-                className={`h-v-10 w-full rounded-xl ${errorOnDelete ? "bg-red-800" : "bg-red-500"}`}
+                className={`h-v-10 w-full rounded-xl ${errorOnDelete ? 'bg-red-800' : 'bg-red-500'}`}
                 onPress={handleDelete}
               >
                 {isSubmittingDelete && (
                   <ButtonSpinner
-                    size={"small"}
+                    size={'small'}
                     className="data-[active=true]:text-red-500"
                   />
                 )}

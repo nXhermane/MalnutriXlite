@@ -5,10 +5,10 @@ import {
   Result,
   right,
   UseCase,
-} from "@shared";
-import { CreateIndicatorRequest } from "./Request";
-import { CreateIndicatorResponse } from "./Response";
-import { Indicator, IndicatorRepository } from "../../../../../domain";
+} from '@shared';
+import { CreateIndicatorRequest } from './Request';
+import { CreateIndicatorResponse } from './Response';
+import { Indicator, IndicatorRepository } from '../../../../../domain';
 
 export class CreateIndicatorUseCase
   implements UseCase<CreateIndicatorRequest, CreateIndicatorResponse>

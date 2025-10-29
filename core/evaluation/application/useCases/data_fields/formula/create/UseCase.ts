@@ -1,5 +1,5 @@
-import { CreateFormulaFieldReferenceResponse } from "./Response";
-import { CreateFormulaFieldReferenceRequest } from "./Request";
+import { CreateFormulaFieldReferenceResponse } from './Response';
+import { CreateFormulaFieldReferenceRequest } from './Request';
 import {
   GenerateUniqueId,
   handleError,
@@ -7,12 +7,12 @@ import {
   Result,
   right,
   UseCase,
-} from "@/core/shared";
+} from '@/core/shared';
 import {
   CreateFormulaFieldReference,
   FormulaFieldReference,
   FormulaFieldRefrenceRepo,
-} from "@/core/evaluation/domain";
+} from '@/core/evaluation/domain';
 export class CreateFormulaFieldReferenceUseCase
   implements
     UseCase<

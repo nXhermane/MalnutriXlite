@@ -9,7 +9,7 @@ import {
   handleError,
   InvalidReference,
   Result,
-} from "@/core/shared";
+} from '@/core/shared';
 import {
   CreateMedicalAction,
   CreateNutritionalAction,
@@ -17,18 +17,18 @@ import {
   INutritionalAction,
   MedicalAction,
   NutritionalAction,
-} from "../valueObjects";
-import { asc } from "drizzle-orm";
+} from '../valueObjects';
+import { asc } from 'drizzle-orm';
 
 export enum DailyCareActionStatus {
-  COMPLETED = "completed",
-  NOT_COMPLETED = "not_completed",
-  IN_WAITING = "in_waiting",
-  IN_PROGRESS = "in_progress",
+  COMPLETED = 'completed',
+  NOT_COMPLETED = 'not_completed',
+  IN_WAITING = 'in_waiting',
+  IN_PROGRESS = 'in_progress',
 }
 export enum DailyCareActionType {
-  NUTRITIONAL_ACTION = "nutritional_action",
-  MEDICAL_ACTION = "medical_action",
+  NUTRITIONAL_ACTION = 'nutritional_action',
+  MEDICAL_ACTION = 'medical_action',
 }
 
 export interface IDailyCareAction extends EntityPropsBaseType {
@@ -106,7 +106,7 @@ export class DailyCareAction extends Entity<IDailyCareAction> {
         this.props.type === DailyCareActionType.NUTRITIONAL_ACTION)
     ) {
       throw new ArgumentInvalidException(
-        "Please when action is provided, provid a right action type."
+        'Please when action is provided, provid a right action type.'
       );
     }
     this._isValid = true;

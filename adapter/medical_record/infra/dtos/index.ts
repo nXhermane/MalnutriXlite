@@ -1,1 +1,1 @@
-export * from "./MedicalRecordPersistenceDto";
+export * from './MedicalRecordPersistenceDto';

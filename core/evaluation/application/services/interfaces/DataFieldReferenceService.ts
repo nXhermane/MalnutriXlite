@@ -1,10 +1,10 @@
-import { AggregateID, AppServiceResponse, Message } from "@/core/shared";
+import { AggregateID, AppServiceResponse, Message } from '@/core/shared';
 import {
   CreateDataFieldRefRequest,
   GetDataFieldRefRequest,
   ValidateDataFieldResponseRequest,
-} from "../../useCases";
-import { DataFieldReferenceDto } from "../../dtos";
+} from '../../useCases';
+import { DataFieldReferenceDto } from '../../dtos';
 
 export interface IDataFieldReferenceService {
   create(

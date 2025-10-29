@@ -1,4 +1,4 @@
-import { UseCase } from "@shared";
+import { UseCase } from '@shared';
 import {
   CreateUserRequest,
   CreateUserResponse,
@@ -20,7 +20,7 @@ import {
   GetUserPreferencesResponse,
   FindByFirebaseIdRequest,
   FindByFirebaseIdResponse,
-} from "../useCases";
+} from '../useCases';
 
 export interface UserServiceUseCases {
   createUC: UseCase<CreateUserRequest, CreateUserResponse>;
@@ -29,8 +29,14 @@ export interface UserServiceUseCases {
   updateUC: UseCase<UpdateUserRequest, UpdateUserResponse>;
   deleteUC: UseCase<DeleteUserRequest, DeleteUserResponse>;
   findByEmailUC: UseCase<FindByEmailRequest, FindByEmailResponse>;
-  findByFirebaseIdUC: UseCase<FindByFirebaseIdRequest, FindByFirebaseIdResponse>;
+  findByFirebaseIdUC: UseCase<
+    FindByFirebaseIdRequest,
+    FindByFirebaseIdResponse
+  >;
   existsUC: UseCase<ExistsRequest, ExistsResponse>;
   getProfileUC: UseCase<GetUserProfileRequest, GetUserProfileResponse>;
-  getPreferencesUC: UseCase<GetUserPreferencesRequest, GetUserPreferencesResponse>;
+  getPreferencesUC: UseCase<
+    GetUserPreferencesRequest,
+    GetUserPreferencesResponse
+  >;
 }

@@ -1,5 +1,5 @@
-import { Sex } from "@shared";
-import { AnthroSystemCodes } from "./models";
+import { Sex } from '@shared';
+import { AnthroSystemCodes } from './models';
 
 export type AnthropometricVariableObject = Partial<
   Record<AnthroSystemCodes, Sex | number>

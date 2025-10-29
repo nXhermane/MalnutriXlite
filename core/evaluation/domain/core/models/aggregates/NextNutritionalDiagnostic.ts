@@ -8,12 +8,10 @@ import {
   Guard,
   InvalidResultError,
   Result,
-} from "@shared";
-import {
-  NextNutritionalAssessmentResult,
-} from "../entities";
-import { NextDiagnosticModification } from "../valueObjects";
-import { Note } from "../valueObjects/Note";
+} from '@shared';
+import { NextNutritionalAssessmentResult } from '../entities';
+import { NextDiagnosticModification } from '../valueObjects';
+import { Note } from '../valueObjects/Note';
 
 export interface INextNutritionalDiagnostic extends EntityPropsBaseType {
   patientId: AggregateID;
@@ -67,7 +65,7 @@ export class NextNutritionalDiagnostic extends AggregateRoot<INextNutritionalDia
   updateNote(noteId: string, newContent: string): Result<Note> {
     const note = this.props.notes.find(n => n.getId() === noteId);
     if (!note) {
-      return Result.fail("Note not found");
+      return Result.fail('Note not found');
     }
 
     const updateResult = note.updateContent(newContent);
@@ -83,7 +81,9 @@ export class NextNutritionalDiagnostic extends AggregateRoot<INextNutritionalDia
     return Result.ok(updatedNote);
   }
 
-  saveDiagnostic(patientDiagnosticResult: NextNutritionalAssessmentResult): void {
+  saveDiagnostic(
+    patientDiagnosticResult: NextNutritionalAssessmentResult
+  ): void {
     this.props.result = patientDiagnosticResult;
     this.props.atInit = false;
   }
@@ -108,7 +108,7 @@ export class NextNutritionalDiagnostic extends AggregateRoot<INextNutritionalDia
       );
     if (!this.props.atInit && Guard.isEmpty(this.props.result).succeeded)
       throw new ArgumentNotProvidedException(
-        "The result of diagnostic must be provide when atInit equal to false."
+        'The result of diagnostic must be provide when atInit equal to false.'
       );
     if (this.props.atInit && !Guard.isEmpty(this.props.result).succeeded)
       throw new ArgumentOutOfRangeException(

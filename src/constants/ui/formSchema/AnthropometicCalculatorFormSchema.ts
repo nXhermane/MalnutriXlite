@@ -1,4 +1,4 @@
-import { FormSchema } from "@/components/custom";
+import { FormSchema } from '@/components/custom';
 import {
   AgeField,
   AgeZodSchema,
@@ -18,18 +18,18 @@ import {
   TSFZodSchema,
   WeightField,
   WeightZodSchema,
-} from "./sharedAnthropometricDataForm";
-import { z } from "zod";
-import { AnthroSystemCodes } from "@/core/constants";
-import { makeOptionalSchema, validateWithSchemaPipeline } from "./utils";
+} from './sharedAnthropometricDataForm';
+import { z } from 'zod';
+import { AnthroSystemCodes } from '@/core/constants';
+import { makeOptionalSchema, validateWithSchemaPipeline } from './utils';
 
 export const AnthropometricCalculatorFormSchema: FormSchema = [
   {
-    section: "Informations générales",
+    section: 'Informations générales',
     fields: [AgeField, SexField],
   },
   {
-    section: "Anthropometrie",
+    section: 'Anthropometrie',
     fields: [
       WeightField,
       HeightField,
@@ -83,7 +83,7 @@ export const AnthropometricCalculatorFormZodSchema = {
           },
           {
             message:
-              "Juste une taille des deux doit être fournir, soit la taille couchée soit la taille debout.",
+              'Juste une taille des deux doit être fournir, soit la taille couchée soit la taille debout.',
             path: [AnthroSystemCodes.HEIGHT, AnthroSystemCodes.LENGTH],
           }
         ),

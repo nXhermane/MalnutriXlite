@@ -1,17 +1,18 @@
 import {
   CreateDataFieldReference,
   DataFieldReference,
-} from "@/core/evaluation";
+} from '@/core/evaluation';
 import {
   formatError,
   InfraMapToDomainError,
   InfrastructureMapper,
-} from "@/core/shared";
-import { DataFieldReferencePersistenceDto } from "../dtos";
+} from '@/core/shared';
+import { DataFieldReferencePersistenceDto } from '../dtos';
 
 export class DataFieldReferenceInfraMapper
   implements
-  InfrastructureMapper<DataFieldReference, DataFieldReferencePersistenceDto> {
+    InfrastructureMapper<DataFieldReference, DataFieldReferencePersistenceDto>
+{
   toPersistence(entity: DataFieldReference): DataFieldReferencePersistenceDto {
     return {
       id: entity.id,
@@ -39,7 +40,7 @@ export class DataFieldReferenceInfraMapper
         type: record.type as any,
         dataRange: record.range,
         enumValue: record.enum,
-        units: record.units
+        units: record.units,
       },
       record.id
     );

@@ -1,5 +1,5 @@
-import { NextMedicinesDto } from "@/core/nutrition_care/application/dtos";
-import { Either, ExceptionBase, Result } from "@/core/shared";
+import { NextMedicinesDto } from '@/core/nutrition_care/application/dtos';
+import { Either, ExceptionBase, Result } from '@/core/shared';
 
 export type GetMedicineResponse = Either<
   ExceptionBase | unknown,

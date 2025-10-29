@@ -1,20 +1,17 @@
-import { Patient, PatientRepository } from "@core/patient";
-import { AggregateID, IEventBus, InfrastructureMapper } from "@shared";
-import { FirebaseEntityBaseRepository } from "../../../shared/repository.firebase";
-import { PatientPersistenceDto } from "../dtos";
+import { Patient, PatientRepository } from '@core/patient';
+import { AggregateID, IEventBus, InfrastructureMapper } from '@shared';
+import { FirebaseEntityBaseRepository } from '../../../shared/repository.firebase';
+import { PatientPersistenceDto } from '../dtos';
 
 export class PatientRepositoryFirebase
-  extends FirebaseEntityBaseRepository<
-    Patient,
-    PatientPersistenceDto
-  >
+  extends FirebaseEntityBaseRepository<Patient, PatientPersistenceDto>
   implements PatientRepository
 {
   constructor(
     mapper: InfrastructureMapper<Patient, PatientPersistenceDto>,
     eventBus: IEventBus | null = null
   ) {
-    super("patients", mapper, eventBus);
+    super('patients', mapper, eventBus);
   }
 
   async exist(id: AggregateID): Promise<boolean> {

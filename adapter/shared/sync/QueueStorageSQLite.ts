@@ -1,8 +1,8 @@
-import { SQLiteDatabase } from "expo-sqlite";
-import { drizzle, ExpoSQLiteDatabase } from "drizzle-orm/expo-sqlite";
-import { eq } from "drizzle-orm";
-import { actionQueues } from "../../db/actionQueues";
-import { IQueueStorage, ActionItem } from "./types";
+import { SQLiteDatabase } from 'expo-sqlite';
+import { drizzle, ExpoSQLiteDatabase } from 'drizzle-orm/expo-sqlite';
+import { eq } from 'drizzle-orm';
+import { actionQueues } from '../../db/actionQueues';
+import { IQueueStorage, ActionItem } from './types';
 
 export class QueueStorageSQLite implements IQueueStorage {
   protected readonly db: ExpoSQLiteDatabase;
@@ -58,9 +58,7 @@ export class QueueStorageSQLite implements IQueueStorage {
   }
 
   async delete(actionId: string): Promise<void> {
-    await this.db
-      .delete(actionQueues)
-      .where(eq(actionQueues.id, actionId));
+    await this.db.delete(actionQueues).where(eq(actionQueues.id, actionId));
   }
 
   async consolidate(entityId: string, newAction: ActionItem): Promise<void> {
@@ -90,14 +88,18 @@ export class QueueStorageSQLite implements IQueueStorage {
           timestamp: newAction.timestamp.toISOString(),
         })
         .where(eq(actionQueues.id, lastAction.id));
-    }
-    else if (lastAction.action === 'CREATE' && newAction.action === 'DELETE') {
+    } else if (
+      lastAction.action === 'CREATE' &&
+      newAction.action === 'DELETE'
+    ) {
       // Supprimer toute la séquence (entité jamais créée)
       await this.db
         .delete(actionQueues)
         .where(eq(actionQueues.entityId, entityId));
-    }
-    else if (lastAction.action === 'UPDATE' && newAction.action === 'UPDATE') {
+    } else if (
+      lastAction.action === 'UPDATE' &&
+      newAction.action === 'UPDATE'
+    ) {
       // Remplacer l'ancien UPDATE par le nouveau
       await this.db
         .update(actionQueues)
@@ -107,8 +109,10 @@ export class QueueStorageSQLite implements IQueueStorage {
           timestamp: newAction.timestamp.toISOString(),
         })
         .where(eq(actionQueues.id, lastAction.id));
-    }
-    else if (lastAction.action === 'UPDATE' && newAction.action === 'DELETE') {
+    } else if (
+      lastAction.action === 'UPDATE' &&
+      newAction.action === 'DELETE'
+    ) {
       // Garder seulement le DELETE
       await this.db
         .update(actionQueues)
@@ -119,8 +123,7 @@ export class QueueStorageSQLite implements IQueueStorage {
           timestamp: newAction.timestamp.toISOString(),
         })
         .where(eq(actionQueues.id, lastAction.id));
-    }
-    else {
+    } else {
       // Actions incompatibles, ajouter la nouvelle
       await this.save(newAction);
     }

@@ -1,5 +1,5 @@
-import { AggregateID, ICondition } from "@shared";
-import { CreateAdmissionType } from "../../../domain";
+import { AggregateID, ICondition } from '@shared';
+import { CreateAdmissionType } from '../../../domain';
 
 export interface OrientationRefDto {
   id: AggregateID;

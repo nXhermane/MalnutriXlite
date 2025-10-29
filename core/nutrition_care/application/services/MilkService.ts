@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { AggregateID, AppServiceResponse, Message, UseCase } from "@shared";
-import { IMilkAppService } from "./interfaces";
+import { AggregateID, AppServiceResponse, Message, UseCase } from '@shared';
+import { IMilkAppService } from './interfaces';
 import {
   CreateMilkRequest,
   CreateMilkResponse,
@@ -8,8 +8,8 @@ import {
   GetMilkResponse,
   SuggestMilkRequest,
   SuggestMilkResponse,
-} from "../useCases";
-import { MilkDto, MilkSuggestionResultDto } from "../dtos";
+} from '../useCases';
+import { MilkDto, MilkSuggestionResultDto } from '../dtos';
 
 export interface MilkServiceUseCases {
   createUC: UseCase<CreateMilkRequest, CreateMilkResponse>;
@@ -25,7 +25,7 @@ export class MilkAppService implements IMilkAppService {
   ): Promise<AppServiceResponse<{ id: AggregateID }> | Message> {
     const res = await this.ucs.createUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
 
   async get(
@@ -33,7 +33,7 @@ export class MilkAppService implements IMilkAppService {
   ): Promise<AppServiceResponse<MilkDto[]> | Message> {
     const res = await this.ucs.getUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
 
   async suggestMilk(
@@ -41,6 +41,6 @@ export class MilkAppService implements IMilkAppService {
   ): Promise<AppServiceResponse<MilkSuggestionResultDto> | Message> {
     const res = await this.ucs.suggestMilkUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
 }

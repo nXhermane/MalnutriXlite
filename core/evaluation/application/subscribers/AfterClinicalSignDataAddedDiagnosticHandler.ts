@@ -1,7 +1,7 @@
 import {
   LastClinicalSignDataChangedEvent,
   LastClinicalSignDataChangedEventData,
-} from "../../../medical_record";
+} from '../../../medical_record';
 import {
   bindEventHandler,
   DomainEventMessage,
@@ -9,14 +9,14 @@ import {
   EventHandlerExecutionFailed,
   formatError,
   UseCase,
-} from "@shared";
+} from '@shared';
 import {
   UpdatePatientDiagnosticDataRequest,
   UpdatePatientDiagnosticDataResponse,
-} from "../useCases";
+} from '../useCases';
 
 @DomainEventMessage(
-  "After Clinical Sign Added to Medical Record, add it to patient diagnostic data.",
+  'After Clinical Sign Added to Medical Record, add it to patient diagnostic data.',
   true
 )
 export class AfterClinicalSignDataAddedDiagnosticHandler extends EventHandler<
@@ -50,7 +50,7 @@ export class AfterClinicalSignDataAddedDiagnosticHandler extends EventHandler<
       },
     });
     if (result.isRight()) {
-      console.debug("Add Clinical Sign to Patient Diagnostic Succeed.");
+      console.debug('Add Clinical Sign to Patient Diagnostic Succeed.');
     } else {
       const error = (result.value as any).err;
       throw new EventHandlerExecutionFailed(

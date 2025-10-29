@@ -1,10 +1,10 @@
 import {
   DailyCareJournal,
   DailyCareJournalRepository,
-} from "@core/nutrition_care";
-import { AggregateID, IEventBus, InfrastructureMapper } from "@shared";
-import { FirebaseEntityBaseRepository } from "../../../../shared/repository.firebase";
-import { DailyJournalPersistenceDto } from "../../dtos";
+} from '@core/nutrition_care';
+import { AggregateID, IEventBus, InfrastructureMapper } from '@shared';
+import { FirebaseEntityBaseRepository } from '../../../../shared/repository.firebase';
+import { DailyJournalPersistenceDto } from '../../dtos';
 
 export class DailyCareJournalRepositoryFirebase
   extends FirebaseEntityBaseRepository<
@@ -17,7 +17,7 @@ export class DailyCareJournalRepositoryFirebase
     mapper: InfrastructureMapper<DailyCareJournal, DailyJournalPersistenceDto>,
     eventBus: IEventBus | null = null
   ) {
-    super("dailyCareJournals", mapper, eventBus);
+    super('dailyCareJournals', mapper, eventBus);
   }
 
   // Expose protected methods as public to satisfy interface

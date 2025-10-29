@@ -1,4 +1,4 @@
-import { BiochemicalReferenceDto, CreatePropsDto } from "../../../../dtos";
+import { BiochemicalReferenceDto, CreatePropsDto } from '../../../../dtos';
 
 export type CreateBiochemicalReferenceRequest =
   CreatePropsDto<BiochemicalReferenceDto>;

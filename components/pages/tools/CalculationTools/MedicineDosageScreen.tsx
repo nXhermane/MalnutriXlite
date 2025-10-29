@@ -1,11 +1,11 @@
-import * as React from "react";
-import { useWindowDimensions, BackHandler } from "react-native";
-import { useNavigation } from "@react-navigation/native";
-import { TabView, SceneMap, TabBar } from "react-native-tab-view";
-import { MedicineDosagePanel } from "./next";
-import { MedicineDosageHistory } from "./next/MedicineDosageHistory";
-import { TabBarItem } from "../../shared";
-import { router } from "expo-router";
+import * as React from 'react';
+import { useWindowDimensions, BackHandler } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
+import { TabView, SceneMap, TabBar } from 'react-native-tab-view';
+import { MedicineDosagePanel } from './next';
+import { MedicineDosageHistory } from './next/MedicineDosageHistory';
+import { TabBarItem } from '../../shared';
+import { router } from 'expo-router';
 
 const renderScene = SceneMap({
   first: MedicineDosagePanel,
@@ -13,8 +13,8 @@ const renderScene = SceneMap({
 });
 
 const routes = [
-  { key: "first", title: "Calcul" },
-  { key: "second", title: "Historique" },
+  { key: 'first', title: 'Calcul' },
+  { key: 'second', title: 'Historique' },
 ];
 
 function MedicineDosageScreenComponent() {
@@ -33,7 +33,7 @@ function MedicineDosageScreenComponent() {
     };
 
     const backHandler = BackHandler.addEventListener(
-      "hardwareBackPress",
+      'hardwareBackPress',
       backAction
     );
 
@@ -57,6 +57,4 @@ function MedicineDosageScreenComponent() {
   );
 }
 
-export const MedicineDosageScreen = React.memo(
-  MedicineDosageScreenComponent
-);
+export const MedicineDosageScreen = React.memo(MedicineDosageScreenComponent);

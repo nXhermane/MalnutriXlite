@@ -1,14 +1,15 @@
-import { NextNutritionCare } from "@/core/nutrition_care";
+import { NextNutritionCare } from '@/core/nutrition_care';
 import {
   formatError,
   InfraMapToDomainError,
   InfrastructureMapper,
-} from "@/core/shared";
-import { MedicinePersistenceDto } from "../../../dtos/next/medicines";
+} from '@/core/shared';
+import { MedicinePersistenceDto } from '../../../dtos/next/medicines';
 
 export class MedicineInfraMapper
   implements
-  InfrastructureMapper<NextNutritionCare.Medicine, MedicinePersistenceDto> {
+    InfrastructureMapper<NextNutritionCare.Medicine, MedicinePersistenceDto>
+{
   toPersistence(entity: NextNutritionCare.Medicine): MedicinePersistenceDto {
     return {
       id: entity.id,
@@ -21,9 +22,9 @@ export class MedicineInfraMapper
         condition: {
           condition: dosageCase.condition.getCondition(),
           description: dosageCase.condition.getDescription(),
-          variablesExplanation: dosageCase.condition.getVariablesExplanation()
+          variablesExplanation: dosageCase.condition.getVariablesExplanation(),
         },
-        ranges: dosageCase.ranges.map(range => range.unpack())
+        ranges: dosageCase.ranges.map(range => range.unpack()),
       })),
       warnings: entity.getWarings(),
       contraindications: entity.getContraIndications(),

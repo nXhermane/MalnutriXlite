@@ -1,10 +1,10 @@
-import { usePediatricApp } from "@/adapter";
-import { PatientCardInfo } from "@/components/pages/commun";
-import { Message } from "@/core/shared";
-import { PATIENT_STATE } from "@/src/constants/ui";
-import { Interaction } from "@/src/store";
-import { useEffect, useState } from "react";
-import { useSelector } from "react-redux";
+import { usePediatricApp } from '@/adapter';
+import { PatientCardInfo } from '@/components/pages/commun';
+import { Message } from '@/core/shared';
+import { PATIENT_STATE } from '@/src/constants/ui';
+import { Interaction } from '@/src/store';
+import { useEffect, useState } from 'react';
+import { useSelector } from 'react-redux';
 
 export function useLastPatientList() {
   const { patientService } = usePediatricApp();

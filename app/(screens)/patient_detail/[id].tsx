@@ -1,8 +1,8 @@
-import { PatientDetail } from "@/components/pages/patient_detail";
-import { Interaction, recordInteraction } from "@/src/store";
-import { useLocalSearchParams } from "expo-router";
-import React, { useEffect, useRef, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { PatientDetail } from '@/components/pages/patient_detail';
+import { Interaction, recordInteraction } from '@/src/store';
+import { useLocalSearchParams } from 'expo-router';
+import React, { useEffect, useRef, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 
 const PatientDetailScreen = () => {
   const { id: patientId } = useLocalSearchParams();

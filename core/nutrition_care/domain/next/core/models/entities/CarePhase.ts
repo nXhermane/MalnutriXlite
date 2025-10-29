@@ -1,4 +1,4 @@
-import { CARE_PHASE_CODES } from "@/core/constants";
+import { CARE_PHASE_CODES } from '@/core/constants';
 import {
   AggregateID,
   ArgumentOutOfRangeException,
@@ -11,21 +11,21 @@ import {
   InvalidObject,
   Result,
   SystemCode,
-} from "@/core/shared";
+} from '@/core/shared';
 import {
   CreateMonitoringParameter,
   IMonitoringParameter,
   MonitoringParameter,
-} from "./MonitoringParameter";
+} from './MonitoringParameter';
 import {
   CreateOnGoindTreatment,
   IOnGoingTreatment,
   OnGoingTreatment,
-} from "./OnGoingTreatment";
+} from './OnGoingTreatment';
 export enum CarePhaseStatus {
-  FAILED = "failed",
-  SUCCEED = "succeed",
-  IN_PROGRESS = "in_progress",
+  FAILED = 'failed',
+  SUCCEED = 'succeed',
+  IN_PROGRESS = 'in_progress',
 }
 export interface ICarePhase extends EntityPropsBaseType {
   code: SystemCode<CARE_PHASE_CODES>;
@@ -110,7 +110,7 @@ export class CarePhase extends Entity<ICarePhase> {
       this.props.startDate.isAfter(this.props.endDate)
     ) {
       throw new ArgumentOutOfRangeException(
-        "The start date cannot come after the end date."
+        'The start date cannot come after the end date.'
       );
     }
     if (
@@ -128,7 +128,7 @@ export class CarePhase extends Entity<ICarePhase> {
       this.props.endDate === null
     ) {
       throw new InvalidObject(
-        "The end date must be provided when the care phase failed or succeed."
+        'The end date must be provided when the care phase failed or succeed.'
       );
     }
 

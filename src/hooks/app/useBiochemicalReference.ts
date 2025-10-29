@@ -1,9 +1,9 @@
-import { usePediatricApp } from "@/adapter";
+import { usePediatricApp } from '@/adapter';
 import {
-    BiochemicalReferenceDto,
-    GetBiochemicalReferenceRequest,
-} from "@/core/evaluation";
-import { useEffect, useState } from "react";
+  BiochemicalReferenceDto,
+  GetBiochemicalReferenceRequest,
+} from '@/core/evaluation';
+import { useEffect, useState } from 'react';
 
 export function useBiochemicalReference(req?: GetBiochemicalReferenceRequest) {
   const {
@@ -20,7 +20,7 @@ export function useBiochemicalReference(req?: GetBiochemicalReferenceRequest) {
       setError(null);
       setOnLoading(true);
       const result = await biochemicalReference.get(req ? req : {});
-      if ("data" in result) {
+      if ('data' in result) {
         setBiochemicalRefList(result.data);
       } else {
         console.log(JSON.parse(result.content));

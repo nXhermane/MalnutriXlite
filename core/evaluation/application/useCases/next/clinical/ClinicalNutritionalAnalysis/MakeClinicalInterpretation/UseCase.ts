@@ -6,22 +6,21 @@ import {
   right,
   SystemCode,
   UseCase,
-} from "@/core/shared";
-import { MakeClinicalInterpretationRequest } from "./Request";
-import { MakeClinicalInterpretationResponse } from "./Response";
-import {
-  NextClinicalDomain,
-} from "@/core/evaluation/domain";
+} from '@/core/shared';
+import { MakeClinicalInterpretationRequest } from './Request';
+import { MakeClinicalInterpretationResponse } from './Response';
+import { NextClinicalDomain } from '@/core/evaluation/domain';
 
 export class MakeClinicalInterpretationUseCase
   implements
-  UseCase<
-    MakeClinicalInterpretationRequest,
-    MakeClinicalInterpretationResponse
-  > {
+    UseCase<
+      MakeClinicalInterpretationRequest,
+      MakeClinicalInterpretationResponse
+    >
+{
   constructor(
     private readonly clinicalDataInterpretorService: NextClinicalDomain.IClinicalInterpretationService
-  ) { }
+  ) {}
 
   async execute(
     request: MakeClinicalInterpretationRequest
@@ -56,7 +55,7 @@ export class MakeClinicalInterpretationUseCase
   }
 
   private createClinicalEvaluations(
-    data: MakeClinicalInterpretationRequest["data"]
+    data: MakeClinicalInterpretationRequest['data']
   ): Result<NextClinicalDomain.ClinicalEvaluationResult[]> {
     const clinicalEvaluationResults = [];
     for (const evaluationResult of data) {

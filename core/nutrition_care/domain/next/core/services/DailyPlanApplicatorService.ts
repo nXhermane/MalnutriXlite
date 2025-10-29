@@ -1,6 +1,6 @@
-import { handleError, Result } from "@/core/shared";
-import { DailyCareRecord } from "../models";
-import { DailyCarePlan, IDailyPlanApplicatorService } from "./interfaces";
+import { handleError, Result } from '@/core/shared';
+import { DailyCareRecord } from '../models';
+import { DailyCarePlan, IDailyPlanApplicatorService } from './interfaces';
 
 export class DailyPlanApplicatorService implements IDailyPlanApplicatorService {
   applyPlan(

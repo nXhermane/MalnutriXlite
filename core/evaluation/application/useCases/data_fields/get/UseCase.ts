@@ -8,14 +8,14 @@ import {
   right,
   SystemCode,
   UseCase,
-} from "@/core/shared";
-import { GetDataFieldRefRequest } from "./Request";
-import { GetDataFieldRefResponse } from "./Response";
+} from '@/core/shared';
+import { GetDataFieldRefRequest } from './Request';
+import { GetDataFieldRefResponse } from './Response';
 import {
   DataFieldReference,
   DataFieldReferenceRepository,
-} from "../../../../domain";
-import { DataFieldReferenceDto } from "../../../dtos";
+} from '../../../../domain';
+import { DataFieldReferenceDto } from '../../../dtos';
 
 export class GetDataFieldRefUseCase
   implements UseCase<GetDataFieldRefRequest, GetDataFieldRefResponse>

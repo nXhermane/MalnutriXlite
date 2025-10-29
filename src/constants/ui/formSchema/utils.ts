@@ -2,8 +2,8 @@ import {
   AnthroSystemCodes,
   DAY_IN_MONTHS,
   DAY_IN_YEARS,
-} from "@/core/constants";
-import z from "zod";
+} from '@/core/constants';
+import z from 'zod';
 import {
   AgeField,
   AgeZodSchema,
@@ -24,9 +24,9 @@ import {
   TSFZodSchema,
   WeightField,
   WeightZodSchema,
-} from "./sharedAnthropometricDataForm";
-import { IField } from "@/components/custom/FormField";
-import { parse } from "@babel/core";
+} from './sharedAnthropometricDataForm';
+import { IField } from '@/components/custom/FormField';
+import { parse } from '@babel/core';
 
 // Fonction utilitaire pour rendre un schema optionnel obligatoire
 export const makeRequired = <T extends z.ZodTypeAny>(
@@ -120,7 +120,7 @@ export function getAnthropDataFormSchemaWithCode(code: AnthroSystemCodes) {
             },
             {
               message:
-                "Juste une taille des deux doit être fournir, soit la taille couchée soit la taille debout.",
+                'Juste une taille des deux doit être fournir, soit la taille couchée soit la taille debout.',
               path: [AnthroSystemCodes.HEIGHT, AnthroSystemCodes.LENGTH],
             }
           )
@@ -152,11 +152,11 @@ export function getAnthropDataFormSchemaWithCode(code: AnthroSystemCodes) {
       return {
         code: AnthroSystemCodes.AGE_IN_MONTH,
         field: [AgeField],
-        zodSchema:AgeZodSchema
+        zodSchema: AgeZodSchema,
       };
     }
     default: {
-      console.warn("This Measure is not supported for the moment.");
+      console.warn('This Measure is not supported for the moment.');
       return null;
     }
   }
@@ -193,14 +193,14 @@ export function makeOptionalSchema<T extends z.ZodTypeAny>(
     const inner = schema._def.schema;
 
     switch (schema._def.effect?.type) {
-      case "preprocess":
+      case 'preprocess':
         return z.preprocess(schema._def.effect.transform, inner.optional());
-      case "transform":
+      case 'transform':
         return z
           .object((inner as z.ZodObject<any>).shape)
           .optional()
           .transform(schema._def.effect.transform);
-      case "refinement":
+      case 'refinement':
         return inner.optional().refine(schema._def.effect.refinement);
       default:
         return inner.optional(); // fallback

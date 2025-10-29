@@ -1,10 +1,10 @@
-import { AggregateID, AppServiceResponse, Message } from "@shared";
+import { AggregateID, AppServiceResponse, Message } from '@shared';
 import {
   CreateOrientationReferenceRequest,
   GetOrientationReferenceRequest,
   OrientRequest,
   UpdateOrientationReferenceRequest,
-} from "../../useCases/next/orientation";
+} from '../../useCases/next/orientation';
 
 export interface IOrientationServiceNext {
   create(

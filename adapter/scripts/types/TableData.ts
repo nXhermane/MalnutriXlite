@@ -11,5 +11,5 @@ export interface TableData {
   severeNeg: number;
   hightSeverNeg?: number;
   isUnisex: boolean;
-  sex?: "M" | "F";
+  sex?: 'M' | 'F';
 }

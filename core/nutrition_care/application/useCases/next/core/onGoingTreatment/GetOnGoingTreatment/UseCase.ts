@@ -5,12 +5,12 @@ import {
   Result,
   right,
   UseCase,
-} from "@/core/shared";
-import { GetOnGoingTreatmentRequest } from "./Request";
-import { GetOnGoingTreatmentResponse } from "./Response";
-import { OnGoingTreatmentRepository } from "@/core/nutrition_care/domain/next/core/ports/secondary/repositories";
-import { OnGoingTreatmentDto } from "@/core/nutrition_care/application/dtos";
-import { OnGoingTreatment } from "@/core/nutrition_care/domain/next";
+} from '@/core/shared';
+import { GetOnGoingTreatmentRequest } from './Request';
+import { GetOnGoingTreatmentResponse } from './Response';
+import { OnGoingTreatmentRepository } from '@/core/nutrition_care/domain/next/core/ports/secondary/repositories';
+import { OnGoingTreatmentDto } from '@/core/nutrition_care/application/dtos';
+import { OnGoingTreatment } from '@/core/nutrition_care/domain/next';
 
 export class GetOnGoingTreatmentUseCase
   implements UseCase<GetOnGoingTreatmentRequest, GetOnGoingTreatmentResponse>

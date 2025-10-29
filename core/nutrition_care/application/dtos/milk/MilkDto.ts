@@ -1,9 +1,9 @@
-import { AggregateID, ICondition, IFormula } from "@shared";
+import { AggregateID, ICondition, IFormula } from '@shared';
 import {
   IRecommendedMilkPerWeightRange,
   MilkType,
   RecommendedMilkPerDay,
-} from "../../../domain";
+} from '../../../domain';
 
 export interface MilkDto {
   id: AggregateID;

@@ -1,3 +1,3 @@
-export * from "./MeasurementValidationACLImpl";
-export * from "./NormalizeAnthropometricDataACL";
-export * from "./NormalizeDataFieldResponseACL";
+export * from './MeasurementValidationACLImpl';
+export * from './NormalizeAnthropometricDataACL';
+export * from './NormalizeDataFieldResponseACL';

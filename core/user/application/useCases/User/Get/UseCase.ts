@@ -1,17 +1,13 @@
-import {
-  handleError,
-  left,
-  Result,
-  right,
-  UseCase,
-} from "@shared";
-import { GetUserRequest } from "./Request";
-import { GetUserResponse } from "./Response";
-import { User } from "../../../../domain";
-import { IUserRepository } from "../../../../domain";
-import { UserMapper } from "../../../mappers";
+import { handleError, left, Result, right, UseCase } from '@shared';
+import { GetUserRequest } from './Request';
+import { GetUserResponse } from './Response';
+import { User } from '../../../../domain';
+import { IUserRepository } from '../../../../domain';
+import { UserMapper } from '../../../mappers';
 
-export class GetUserUseCase implements UseCase<GetUserRequest, GetUserResponse> {
+export class GetUserUseCase
+  implements UseCase<GetUserRequest, GetUserResponse>
+{
   constructor(
     private readonly userRepository: IUserRepository,
     private readonly userMapper: UserMapper

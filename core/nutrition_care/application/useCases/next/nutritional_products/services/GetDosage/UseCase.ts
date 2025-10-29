@@ -6,11 +6,11 @@ import {
   right,
   UseCase,
   SystemCode,
-} from "@shared";
-import { GetNutritionalProductDosageRequest } from "./Request";
-import { GetNutritionalProductDosageResponse } from "./Response";
-import { NutritionalProductDosageDto } from "@/core/nutrition_care/application/dtos/next/nutritional_products/services";
-import { NextNutritionCare } from "@/core/nutrition_care/domain";
+} from '@shared';
+import { GetNutritionalProductDosageRequest } from './Request';
+import { GetNutritionalProductDosageResponse } from './Response';
+import { NutritionalProductDosageDto } from '@/core/nutrition_care/application/dtos/next/nutritional_products/services';
+import { NextNutritionCare } from '@/core/nutrition_care/domain';
 
 export class GetNutritionalProductDosageUseCase
   implements

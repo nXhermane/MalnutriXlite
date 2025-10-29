@@ -6,15 +6,15 @@ import {
   right,
   UnitCode,
   UseCase,
-} from "@shared";
-import { UpdateAnthropometricMeasureRequest } from "./Request";
-import { UpdateAnthropometricMeasureResponse } from "./Response";
+} from '@shared';
+import { UpdateAnthropometricMeasureRequest } from './Request';
+import { UpdateAnthropometricMeasureResponse } from './Response';
 import {
   AnthropometricMeasure,
   AnthropometricMeasureRepository,
   ValidationRule,
-} from "../../../../../domain";
-import { AnthropometricMeasureDto } from "../../../../dtos";
+} from '../../../../../domain';
+import { AnthropometricMeasureDto } from '../../../../dtos';
 
 export class UpdateAnthropometricMeasureUseCase
   implements
@@ -50,7 +50,7 @@ export class UpdateAnthropometricMeasureUseCase
 
   private updateAnthropometricMeasure(
     measure: AnthropometricMeasure,
-    data: UpdateAnthropometricMeasureRequest["data"]
+    data: UpdateAnthropometricMeasureRequest['data']
   ): Result<unknown> {
     try {
       if (data.name) {

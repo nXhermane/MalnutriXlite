@@ -1,14 +1,14 @@
-import React from "react";
-import { VStack } from "@/components/ui/vstack";
-import { HStack } from "@/components/ui/hstack";
-import { Text } from "react-native";
-import { Eye, Trash2 } from "lucide-react-native";
-import { Icon } from "@/components/ui/icon";
-import { Pressable } from "@/components/ui/pressable";
-import { Divider } from "@/components/ui/divider";
-import { CardPressEffect } from "@/components/custom/motion";
-import { HumanDateFormatter } from "@/utils";
-import { AnthropometricCalculatorResultDataType } from "@/src/store";
+import React from 'react';
+import { VStack } from '@/components/ui/vstack';
+import { HStack } from '@/components/ui/hstack';
+import { Text } from 'react-native';
+import { Eye, Trash2 } from 'lucide-react-native';
+import { Icon } from '@/components/ui/icon';
+import { Pressable } from '@/components/ui/pressable';
+import { Divider } from '@/components/ui/divider';
+import { CardPressEffect } from '@/components/custom/motion';
+import { HumanDateFormatter } from '@/utils';
+import { AnthropometricCalculatorResultDataType } from '@/src/store';
 
 interface HistoryItemProps {
   item: AnthropometricCalculatorResultDataType;
@@ -35,18 +35,18 @@ export const AnthropometricCalculatorHistoryItem: React.FC<
           </Pressable> */}
           <HStack className="items-center gap-4">
             <Text className="font-body text-2xs font-normal text-typography-primary_light">
-              {"Sexe: "} {item.usedData.sex.toUpperCase()}
+              {'Sexe: '} {item.usedData.sex.toUpperCase()}
             </Text>
             <Text className="font-body text-2xs font-normal text-typography-primary_light">
-              {"Âge(mois): "} {Math.trunc(item.usedData.age_in_month)}
+              {'Âge(mois): '} {Math.trunc(item.usedData.age_in_month)}
             </Text>
           </HStack>
         </HStack>
 
-        <Divider className={"mb-1 mt-1 h-[1px] border-primary-border/10"} />
+        <Divider className={'mb-1 mt-1 h-[1px] border-primary-border/10'} />
         <HStack className="items-center justify-between">
           <Text
-            className={"font-body text-2xs font-normal text-primary-border/50"}
+            className={'font-body text-2xs font-normal text-primary-border/50'}
           >
             {createdAtUIDate}
           </Text>

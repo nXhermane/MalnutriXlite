@@ -1,6 +1,6 @@
-import { ApplicationMapper } from "@shared";
-import { DailyCareJournal } from "../../domain";
-import { DailyCareJournalDto } from "../dtos";
+import { ApplicationMapper } from '@shared';
+import { DailyCareJournal } from '../../domain';
+import { DailyCareJournalDto } from '../dtos';
 
 export class DailyCareJournalMapper
   implements ApplicationMapper<DailyCareJournal, DailyCareJournalDto>

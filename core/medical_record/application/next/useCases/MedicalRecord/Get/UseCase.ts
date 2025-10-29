@@ -1,18 +1,11 @@
-import {
-  handleError,
-  left,
-  Result,
-  right,
-  UseCase,
-} from "@shared";
-import { GetMedicalRecordRequest } from "./Request";
-import { GetMedicalRecordResponse } from "./Response";
-import { MedicalRecordRepository } from "../../../../../domain/next/ports/secondary/repositories";
-import { MedicalRecordMapper } from "../../../mappers/MedicalRecordMapper";
+import { handleError, left, Result, right, UseCase } from '@shared';
+import { GetMedicalRecordRequest } from './Request';
+import { GetMedicalRecordResponse } from './Response';
+import { MedicalRecordRepository } from '../../../../../domain/next/ports/secondary/repositories';
+import { MedicalRecordMapper } from '../../../mappers/MedicalRecordMapper';
 
 export class GetMedicalRecordUseCase
-  implements
-    UseCase<GetMedicalRecordRequest, GetMedicalRecordResponse>
+  implements UseCase<GetMedicalRecordRequest, GetMedicalRecordResponse>
 {
   constructor(
     private readonly repository: MedicalRecordRepository,

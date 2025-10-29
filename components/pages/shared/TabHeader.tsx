@@ -1,9 +1,9 @@
-import { Box } from "@/components/ui/box";
-import { Heading } from "@/components/ui/heading";
-import { VStack } from "@/components/ui/vstack";
-import { Text } from "@/components/ui/text";
-import React, { ReactNode } from "react";
-import { HStack } from "@/components/ui/hstack";
+import { Box } from '@/components/ui/box';
+import { Heading } from '@/components/ui/heading';
+import { VStack } from '@/components/ui/vstack';
+import { Text } from '@/components/ui/text';
+import React, { ReactNode } from 'react';
+import { HStack } from '@/components/ui/hstack';
 export interface TabHeaderProps {
   name: string;
   desc?: string;
@@ -17,23 +17,23 @@ export const TabHeader: React.FC<TabHeaderProps> = ({
   return (
     <HStack
       className={
-        "p-safe elevation-sm h-v-20 w-full justify-between bg-background-secondary"
+        'p-safe elevation-sm h-v-20 w-full justify-between bg-background-secondary'
       }
     >
-      <VStack className={"ml-4 justify-center"}>
+      <VStack className={'ml-4 justify-center'}>
         <Heading
-          className={"font-h2 text-xl font-semibold text-typography-primary"}
+          className={'font-h2 text-xl font-semibold text-typography-primary'}
         >
           {name}
         </Heading>
         {desc && (
-          <Text className={"font-body text-sm text-typography-primary_light"}>
+          <Text className={'font-body text-sm text-typography-primary_light'}>
             {desc}
           </Text>
         )}
       </VStack>
       {headerRight && (
-        <Box className={"mr-4 h-full max-w-[40%]"}>{headerRight}</Box>
+        <Box className={'mr-4 h-full max-w-[40%]'}>{headerRight}</Box>
       )}
     </HStack>
   );

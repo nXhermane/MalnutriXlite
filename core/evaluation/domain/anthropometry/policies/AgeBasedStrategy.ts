@@ -8,12 +8,12 @@ import {
   MAX_AGE_IN_PEDIATRIC,
   MAX_AGE_TO_USE_AGE_IN_DAY,
   ZScoreComputingStrategyType,
-} from "../models";
-import { IAnthroComputingHelper } from "./interfaces/AnthroComputingHelper";
+} from '../models';
+import { IAnthroComputingHelper } from './interfaces/AnthroComputingHelper';
 import {
   AbstractZScoreComputingStrategy,
   ZScoreComputingData,
-} from "./interfaces/ZScoreComputingStrategy";
+} from './interfaces/ZScoreComputingStrategy';
 
 export class AgeBasedStrategy extends AbstractZScoreComputingStrategy {
   standard: GrowthStandard = GrowthStandard.OMS;

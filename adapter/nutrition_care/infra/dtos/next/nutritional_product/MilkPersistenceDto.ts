@@ -1,5 +1,5 @@
-import { MilkType } from "@/core/constants";
-import { AggregateID } from "@/core/shared";
+import { MilkType } from '@/core/constants';
+import { AggregateID } from '@/core/shared';
 
 export interface MilkPersistenceDto {
   id: AggregateID;

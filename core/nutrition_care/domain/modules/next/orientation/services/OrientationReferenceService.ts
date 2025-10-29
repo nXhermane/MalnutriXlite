@@ -5,14 +5,14 @@ import {
   Guard,
   handleError,
   Result,
-} from "@/core/shared";
+} from '@/core/shared';
 import {
   IOrientationService,
   OrientationContext,
   OrientationReferenceRepository,
   OrientationResult,
-} from "../ports";
-import { OrientationReference } from "../models";
+} from '../ports';
+import { OrientationReference } from '../models';
 
 export class OrientationService implements IOrientationService {
   constructor(
@@ -24,7 +24,7 @@ export class OrientationService implements IOrientationService {
     try {
       const orientationReferences = await this.getAllOrientationReference();
       if (Guard.isEmpty(orientationReferences).succeeded) {
-        return Result.fail("The orientation reference not found.");
+        return Result.fail('The orientation reference not found.');
       }
       const orientationResults = this.evaluateOrientations(
         context,
@@ -37,7 +37,7 @@ export class OrientationService implements IOrientationService {
       }
       if (orientationResults.length > 1) {
         return Result.fail(
-          "The system is comfusing because he got two orientation for the same orientation context. "
+          'The system is comfusing because he got two orientation for the same orientation context. '
         );
       }
       return Result.ok(orientationResults[0]);
@@ -77,9 +77,9 @@ export class OrientationService implements IOrientationService {
           orientationContext as any
         )
       );
-      if ("result" in evaluationResult) {
+      if ('result' in evaluationResult) {
         return evaluationResult.result === ConditionResult.True;
-      } else if ("variables" in evaluationResult) {
+      } else if ('variables' in evaluationResult) {
         throw new Error(
           `The variable missing error. La variable ${evaluationResult.variables?.variableName} (${criteria.variablesExplanation[evaluationResult.variables?.variableName as string]}) n'est pas disponible. [Error]:${evaluationResult.message}.`
         );

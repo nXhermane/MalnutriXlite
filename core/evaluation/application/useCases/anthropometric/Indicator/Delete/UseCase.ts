@@ -5,11 +5,11 @@ import {
   Result,
   right,
   UseCase,
-} from "@shared";
-import { DeleteIndicatorRequest } from "./Request";
-import { DeleteIndicatorResponse } from "./Response";
-import { Indicator, IndicatorRepository } from "../../../../../domain";
-import { IndicatorDto } from "../../../../dtos";
+} from '@shared';
+import { DeleteIndicatorRequest } from './Request';
+import { DeleteIndicatorResponse } from './Response';
+import { Indicator, IndicatorRepository } from '../../../../../domain';
+import { IndicatorDto } from '../../../../dtos';
 
 export class DeleteIndicatorUseCase
   implements UseCase<DeleteIndicatorRequest, DeleteIndicatorResponse>

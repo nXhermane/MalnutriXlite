@@ -7,11 +7,11 @@ import {
   UseCase,
   SystemCode,
   Guard,
-} from "@shared";
-import { GetMilkRequest } from "./Request";
-import { GetMilkResponse } from "./Response";
-import { MilkDto } from "@/core/nutrition_care/application/dtos/next/milk";
-import { NextNutritionCare } from "@/core/nutrition_care/domain";
+} from '@shared';
+import { GetMilkRequest } from './Request';
+import { GetMilkResponse } from './Response';
+import { MilkDto } from '@/core/nutrition_care/application/dtos/next/milk';
+import { NextNutritionCare } from '@/core/nutrition_care/domain';
 
 export class GetMilkUseCase
   implements UseCase<GetMilkRequest, GetMilkResponse>
@@ -37,7 +37,7 @@ export class GetMilkUseCase
         milks.push(...(await this.repo.getAll()));
       }
       if (Guard.isEmpty(milks).succeeded) {
-        return left(Result.fail("The milks not found."));
+        return left(Result.fail('The milks not found.'));
       }
       return right(Result.ok(milks.map(milk => this.mapper.toResponse(milk))));
     } catch (e: unknown) {

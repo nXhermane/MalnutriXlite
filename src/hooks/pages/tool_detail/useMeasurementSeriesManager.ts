@@ -1,35 +1,35 @@
-import { usePediatricApp } from "@/adapter";
-import { GrowthRefChartAndTableCodes } from "@/core/constants";
-import { Sex } from "@/core/shared";
-import { ChartDetailMenuOtpionData } from "@/src/constants/ui";
-import { useToast } from "@/src/context";
+import { usePediatricApp } from '@/adapter';
+import { GrowthRefChartAndTableCodes } from '@/core/constants';
+import { Sex } from '@/core/shared';
+import { ChartDetailMenuOtpionData } from '@/src/constants/ui';
+import { useToast } from '@/src/context';
 import {
-    addNewSerie,
-    AppDispatch,
-    ChartMeasurementSerie,
-    deleteMeasureFromSerie,
-    deleteSerie,
-} from "@/src/store";
+  addNewSerie,
+  AppDispatch,
+  ChartMeasurementSerie,
+  deleteMeasureFromSerie,
+  deleteSerie,
+} from '@/src/store';
 import {
-    addMeasureToSerie,
-    ChartMeasurement,
-} from "@/src/store/chartToolStore";
-import { useCallback, useState } from "react";
-import { Alert } from "react-native";
-import { useDispatch, useSelector } from "react-redux";
-import { usePicker } from "../../utils/usePicker";
+  addMeasureToSerie,
+  ChartMeasurement,
+} from '@/src/store/chartToolStore';
+import { useCallback, useState } from 'react';
+import { Alert } from 'react-native';
+import { useDispatch, useSelector } from 'react-redux';
+import { usePicker } from '../../utils/usePicker';
 
 export type SelectedChartMeasurementSerie = Omit<
   ChartMeasurementSerie,
-  "createdAt" | "updatedAt"
+  'createdAt' | 'updatedAt'
 >;
 
 type ActionCodeItemKeyType =
-  | (typeof ChartDetailMenuOtpionData)[number]["key"]
-  | "deleteMeasure"
-  | "deleteSerie"
-  | "addMeasure"
-  | "multipleSelection";
+  | (typeof ChartDetailMenuOtpionData)[number]['key']
+  | 'deleteMeasure'
+  | 'deleteSerie'
+  | 'addMeasure'
+  | 'multipleSelection';
 
 export function useMeasurementSeriesManager(
   chartCode: GrowthRefChartAndTableCodes,
@@ -65,7 +65,7 @@ export function useMeasurementSeriesManager(
     (value: ActionCodeItemKeyType) => {
       if (!chartCode || !sex || !indicatorCode) return () => {};
       switch (value) {
-        case "new": {
+        case 'new': {
           return async () => {
             const returnValue = await openLabelPicker();
             if (!returnValue) return null;
@@ -78,7 +78,7 @@ export function useMeasurementSeriesManager(
             return void 0;
           };
         }
-        case "choose": {
+        case 'choose': {
           return ({ serieId }: { serieId: string }) => {
             if (selectedSerie === null) {
               setSelectedSerie({ serieId });
@@ -89,7 +89,7 @@ export function useMeasurementSeriesManager(
             }
           };
         }
-        case "multipleSelection": {
+        case 'multipleSelection': {
           return ({ serieId }: { serieId: string }) => {
             const serieObject = measurementSeries.find(
               serie => serie.id === serieId
@@ -133,15 +133,15 @@ export function useMeasurementSeriesManager(
             }
           };
         }
-        case "delete": {
+        case 'delete': {
           return () => {
             if (!measurementSeries) return void 0;
             Alert.alert(
               "Confirmation de l'action",
-              "Voulez-vous vraiment supprimer toutes les series de mesures de cette courbe de croissance ? ",
+              'Voulez-vous vraiment supprimer toutes les series de mesures de cette courbe de croissance ? ',
               [
                 {
-                  text: "Oui",
+                  text: 'Oui',
                   onPress() {
                     const serieIds = measurementSeries.map(serie => serie.id);
                     serieIds.forEach(serieId =>
@@ -149,11 +149,11 @@ export function useMeasurementSeriesManager(
                     );
                   },
                   isPreferred: true,
-                  style: "default",
+                  style: 'default',
                 },
                 {
-                  text: "Non",
-                  style: "destructive",
+                  text: 'Non',
+                  style: 'destructive',
                   onPress: () => {
                     return void 0;
                   },
@@ -163,7 +163,7 @@ export function useMeasurementSeriesManager(
             return void 0;
           };
         }
-        case "deleteSerie": {
+        case 'deleteSerie': {
           return (serieId: string) => {
             if (!measurementSeries) return void 0;
             const findedSerie = measurementSeries.find(
@@ -175,16 +175,16 @@ export function useMeasurementSeriesManager(
               `Voulez-vous vraiment supprimer la serie de mesures ${findedSerie.label}? `,
               [
                 {
-                  text: "Oui",
+                  text: 'Oui',
                   onPress() {
                     dispatch(deleteSerie({ chartCode, serieId }));
                   },
                   isPreferred: true,
-                  style: "default",
+                  style: 'default',
                 },
                 {
-                  text: "Non",
-                  style: "destructive",
+                  text: 'Non',
+                  style: 'destructive',
                   onPress: () => {
                     return void 0;
                   },
@@ -193,7 +193,7 @@ export function useMeasurementSeriesManager(
             );
           };
         }
-        case "deleteMeasure": {
+        case 'deleteMeasure': {
           return (measurementId: string) => {
             if (selectedSerie) {
               dispatch(
@@ -206,30 +206,30 @@ export function useMeasurementSeriesManager(
               return void 0;
             }
             toast.show(
-              "Info",
-              "Mesure non supprimer.",
-              "Vous devez choisir une serie de mesure avant de supprimer. Appuis long sur la serie que vous voulez choisir."
+              'Info',
+              'Mesure non supprimer.',
+              'Vous devez choisir une serie de mesure avant de supprimer. Appuis long sur la serie que vous voulez choisir.'
             );
           };
         }
-        case "addMeasure": {
-          return async (data: ChartMeasurement["data"]) => {
+        case 'addMeasure': {
+          return async (data: ChartMeasurement['data']) => {
             if (selectedSerie) {
               const result = await growthIndicatorValue.calculateIndicator({
                 anthropometricData: {
                   anthropometricMeasures: Object.values(data).filter(
                     value =>
-                      typeof value !== "number" && value.code !== "lenhei"
+                      typeof value !== 'number' && value.code !== 'lenhei'
                   ),
                 },
-                age_in_day: (data["age_in_day"] as number) || 0,
-                age_in_month: (data["age_in_month"] as number) || 0,
+                age_in_day: (data['age_in_day'] as number) || 0,
+                age_in_month: (data['age_in_month'] as number) || 0,
                 indicatorCode: indicatorCode,
                 sex: sex,
               });
-              console.log(result)
-              console.log(data)
-              if ("data" in result) {
+              console.log(result);
+              console.log(data);
+              if ('data' in result) {
                 dispatch(
                   addMeasureToSerie({
                     chartCode,
@@ -245,7 +245,7 @@ export function useMeasurementSeriesManager(
               } else {
                 console.error(result.content);
                 toast.show(
-                  "Error",
+                  'Error',
                   "Une erreur s'est produite",
                   "Pour des erreurs ici veillez verifier si les données entrées sont valides pour la courbe choisie.Par exemple si vous choisissez la courbe 3 mois a 5 ans et que le temps entre la date de naissance et la date d'enregistrement n'est pas supperieur ou égale à 3 mois et inférieur a 5 ans cela peut générer d'erreur."
                 );
@@ -253,8 +253,8 @@ export function useMeasurementSeriesManager(
               }
             }
             toast.show(
-              "Info",
-              "Mesure non ajouter.",
+              'Info',
+              'Mesure non ajouter.',
               "Vous devez choisir une serie de mesure avant d'ajouter.Appuis long sur la serie que vous voulez choisir."
             );
             return null;
@@ -262,7 +262,7 @@ export function useMeasurementSeriesManager(
         }
         default: {
           console.warn(
-            "This key is not supported on chart tools action.[key]:",
+            'This key is not supported on chart tools action.[key]:',
             value
           );
           return () => {};

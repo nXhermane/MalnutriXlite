@@ -563,7 +563,6 @@ const fuseOptions = {
   includeScore: true,
 };
 
-
 /**
  * Vérifie si un patient correspond au filtre de sexe sélectionné.
  *

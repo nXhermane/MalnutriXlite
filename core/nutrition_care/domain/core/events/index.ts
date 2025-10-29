@@ -1,1 +1,1 @@
-export * from "./PatientCareSessionCreatedEvent";
+export * from './PatientCareSessionCreatedEvent';

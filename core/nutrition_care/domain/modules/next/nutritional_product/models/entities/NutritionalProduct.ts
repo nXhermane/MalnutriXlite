@@ -1,4 +1,4 @@
-import { NUTRITIONAL_PRODUCT_CODE } from "@/core/constants";
+import { NUTRITIONAL_PRODUCT_CODE } from '@/core/constants';
 import {
   AggregateID,
   Entity,
@@ -7,12 +7,12 @@ import {
   handleError,
   Result,
   SystemCode,
-} from "@/core/shared";
+} from '@/core/shared';
 import {
   CreateDosageScenario,
   DosageScenario,
   IDosageScenario,
-} from "../valueObjects";
+} from '../valueObjects';
 
 export interface INutritionalProduct extends EntityPropsBaseType {
   code: SystemCode<NUTRITIONAL_PRODUCT_CODE>;

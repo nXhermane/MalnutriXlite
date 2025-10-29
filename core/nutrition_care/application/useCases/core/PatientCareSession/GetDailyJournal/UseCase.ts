@@ -1,8 +1,8 @@
-import { handleError, left, Result, right, UseCase } from "@/core/shared";
-import { GetDailyJouranlResponse } from "./Response";
-import { GetDailyJournalRequest } from "./Request";
-import { GetPatientCareSessionRequest } from "../Get/Request";
-import { GetPatientCareSessionResponse } from "../Get/Response";
+import { handleError, left, Result, right, UseCase } from '@/core/shared';
+import { GetDailyJouranlResponse } from './Response';
+import { GetDailyJournalRequest } from './Request';
+import { GetPatientCareSessionRequest } from '../Get/Request';
+import { GetPatientCareSessionResponse } from '../Get/Response';
 
 export class GetDailyJournalUseCase
   implements UseCase<GetDailyJournalRequest, GetDailyJouranlResponse>

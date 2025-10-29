@@ -1,29 +1,29 @@
-import { BottomSheetDragIndicator } from "@/components/ui/bottomsheet";
-import { VStack } from "@/components/ui/vstack";
-import { MedicalRecordDto } from "@/core/medical_record";
-import { useUI } from "@/src/context";
-import { BottomSheetBackdrop, BottomSheetModal } from "@gorhom/bottom-sheet";
-import React from "react";
-import colors from "tailwindcss/colors";
-import { DailyMedicalRecordDataAction } from "./DailyMedicalRecordDataAction";
-import { DailyMedicalRecordDataActionModalContext } from "@/src/context/pages";
+import { BottomSheetDragIndicator } from '@/components/ui/bottomsheet';
+import { VStack } from '@/components/ui/vstack';
+import { MedicalRecordDto } from '@/core/medical_record';
+import { useUI } from '@/src/context';
+import { BottomSheetBackdrop, BottomSheetModal } from '@gorhom/bottom-sheet';
+import React from 'react';
+import colors from 'tailwindcss/colors';
+import { DailyMedicalRecordDataAction } from './DailyMedicalRecordDataAction';
+import { DailyMedicalRecordDataActionModalContext } from '@/src/context/pages';
 
 export type MedicalRecordDataType =
   | {
-      tag: "anthropometric";
-      data: MedicalRecordDto["anthropometricData"][number];
+      tag: 'anthropometric';
+      data: MedicalRecordDto['anthropometricData'][number];
     }
   | {
-      tag: "biological";
-      data: MedicalRecordDto["biologicalData"][number];
+      tag: 'biological';
+      data: MedicalRecordDto['biologicalData'][number];
     }
   | {
-      tag: "clinical";
-      data: MedicalRecordDto["clinicalData"][number];
+      tag: 'clinical';
+      data: MedicalRecordDto['clinicalData'][number];
     }
   | {
-      tag: "complication";
-      data: MedicalRecordDto["complicationData"][number];
+      tag: 'complication';
+      data: MedicalRecordDto['complicationData'][number];
     };
 export interface DailyMedicalRecordDataActionModalProps {
   onClose?: () => void;
@@ -46,11 +46,11 @@ export const DailyMedicalRecordDataActionModal: React.FC<
   return (
     <BottomSheetModal
       onDismiss={() => onClose && onClose()}
-      snapPoints={["60%"]}
+      snapPoints={['60%']}
       ref={bottomSheetModalRef}
       handleIndicatorStyle={{
         backgroundColor:
-          colorMode === "light" ? colors.gray["300"] : colors.gray["500"],
+          colorMode === 'light' ? colors.gray['300'] : colors.gray['500'],
       }}
       handleComponent={props => <BottomSheetDragIndicator {...props} />}
       backgroundComponent={props => {
@@ -59,8 +59,8 @@ export const DailyMedicalRecordDataActionModal: React.FC<
         );
       }}
       enablePanDownToClose={true}
-       enableDynamicSizing={false}
-      backdropComponent={(props) => (
+      enableDynamicSizing={false}
+      backdropComponent={props => (
         <BottomSheetBackdrop
           {...props}
           opacity={0.5} // Changez cette valeur (0 à 1)

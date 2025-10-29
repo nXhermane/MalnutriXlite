@@ -37,7 +37,11 @@ export const QuickActionSession: React.NamedExoticComponent = memo(() => {
             onPress={() => setShowAddPatientModal(true)}
           />
           <QuickActionItem label="Nouveau rappel" icon={BellPlus} />
-          <QuickActionItem label="Diagnostic" icon={Weight} onPress={() => setShowQuickDiagnosticModal(true)} />
+          <QuickActionItem
+            label="Diagnostic"
+            icon={Weight}
+            onPress={() => setShowQuickDiagnosticModal(true)}
+          />
         </HStack>
       </VStack>
       <AddPatientModal

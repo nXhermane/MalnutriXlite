@@ -1,4 +1,4 @@
-import { IQueueStorage, ActionItem, ActionType } from "./types";
+import { IQueueStorage, ActionItem, ActionType } from './types';
 
 export class ActionQueue {
   private static instance: ActionQueue;
@@ -32,7 +32,7 @@ export class ActionQueue {
       version,
       timestamp: new Date(),
     };
-    console.log(actionItem)
+    console.log(actionItem);
     // Utiliser la consolidation du storage
     await this.storage.consolidate(entityId, actionItem);
   }
@@ -80,8 +80,6 @@ export class ActionQueue {
    * Marque plusieurs actions comme traitées
    */
   async markActionsProcessed(actionIds: string[]): Promise<void> {
-    await Promise.all(
-      actionIds.map(id => this.markActionProcessed(id))
-    );
+    await Promise.all(actionIds.map(id => this.markActionProcessed(id)));
   }
 }

@@ -11,8 +11,8 @@
  * - otherSigns: Additional clinical observations
  */
 
-import { formatError, handleError, Result, ValueObject } from "@shared";
-import { ClinicalSign } from "./ClinicalSign";
+import { formatError, handleError, Result, ValueObject } from '@shared';
+import { ClinicalSign } from './ClinicalSign';
 
 export interface IClinicalData {
   clinicalSigns: ClinicalSign<object>[];

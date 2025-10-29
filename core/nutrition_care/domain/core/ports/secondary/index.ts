@@ -1,2 +1,2 @@
-export * from "./repositories";
-export * from "./acl";
+export * from './repositories';
+export * from './acl';

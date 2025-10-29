@@ -23,13 +23,13 @@ import {
   handleError,
   Result,
   SystemCode,
-} from "@shared";
+} from '@shared';
 import {
   ClinicalSignData,
   CreateClinicalSignData,
   IClinicalSignData,
-} from "../valueObjects";
-import { Condition, ICondition } from "../../../common";
+} from '../valueObjects';
+import { Condition, ICondition } from '../../../common';
 
 export interface IClinicalSignReference extends EntityPropsBaseType {
   name: string;

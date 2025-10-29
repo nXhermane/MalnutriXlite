@@ -1,19 +1,19 @@
-import { Patient, PatientRepository } from "@core/patient";
-import { AggregateID, AggregateRoot } from "@shared";
-import { EntityBaseRepositoryWeb } from "../../../shared";
-import { PatientPersistenceDto } from "../dtos";
+import { Patient, PatientRepository } from '@core/patient';
+import { AggregateID, AggregateRoot } from '@shared';
+import { EntityBaseRepositoryWeb } from '../../../shared';
+import { PatientPersistenceDto } from '../dtos';
 
 export class PatientRepositoryWebImpl
   extends EntityBaseRepositoryWeb<Patient, PatientPersistenceDto>
   implements PatientRepository
 {
-  protected storeName = "patients";
+  protected storeName = 'patients';
 
   async exist(id: AggregateID): Promise<boolean> {
     try {
       const store = await this.getObjectStore();
       return new Promise((resolve, reject) => {
-        const request = store.index("id").count(id.toString());
+        const request = store.index('id').count(id.toString());
 
         request.onsuccess = event => {
           const count = (event.target as IDBRequest).result;
@@ -21,8 +21,8 @@ export class PatientRepositoryWebImpl
         };
 
         request.onerror = event => {
-          console.error("Error checking patient existence:", event);
-          reject(new Error("Failed to check patient existence"));
+          console.error('Error checking patient existence:', event);
+          reject(new Error('Failed to check patient existence'));
         };
       });
     } catch (error) {
@@ -34,7 +34,7 @@ export class PatientRepositoryWebImpl
   async remove(patient: Patient): Promise<void> {
     try {
       if (!patient.id) {
-        throw new Error("Cannot remove patient without id");
+        throw new Error('Cannot remove patient without id');
       }
 
       await this.delete(patient.id as AggregateID);

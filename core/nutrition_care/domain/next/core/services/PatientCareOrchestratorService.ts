@@ -91,8 +91,8 @@ import {
   handleError,
   Result,
   SystemCode,
-} from "@/core/shared";
-import { CARE_PHASE_CODES } from "@/core/constants";
+} from '@/core/shared';
+import { CARE_PHASE_CODES } from '@/core/constants';
 import {
   PatientCareSession,
   UserResponse,
@@ -103,7 +103,7 @@ import {
   UserDecisionAction,
   Message,
   UserDecisionItemType,
-} from "../models";
+} from '../models';
 import {
   ICarePhaseDailyCareRecordManager,
   ICarePhaseManagerService,
@@ -111,8 +111,8 @@ import {
   OrchestratorContext,
   OrchestratorOperation,
   OrchestratorResult,
-} from "./interfaces";
-import { CarePhaseDecision } from "@/core/nutrition_care/domain/modules";
+} from './interfaces';
+import { CarePhaseDecision } from '@/core/nutrition_care/domain/modules';
 
 export class PatientCareOrchestratorService
   implements IPatientCareOrchestratorService
@@ -260,7 +260,7 @@ export class PatientCareOrchestratorService
             success: true,
             operation: currentOperation,
             session,
-            message: "Orchestration interrompue - réponse utilisateur requise",
+            message: 'Orchestration interrompue - réponse utilisateur requise',
             requiresUserAction: true,
             nextOperation: OrchestratorOperation.HANDLE_USER_RESPONSE,
           });
@@ -359,12 +359,12 @@ export class PatientCareOrchestratorService
       // Validation: s'assurer que currentPhase est null
       if (session.getCurrentPhase() !== null) {
         return Result.fail(
-          "Session déjà initialisée - phase existante détectée"
+          'Session déjà initialisée - phase existante détectée'
         );
       }
 
       // Créer le code de phase avec SystemCode
-      const phaseCodeValue = context?.phaseCode || ""; // Pour que le empty string puisse entrainer le failure du code. sinon on ne peut pas supposer de phase de traitement
+      const phaseCodeValue = context?.phaseCode || ''; // Pour que le empty string puisse entrainer le failure du code. sinon on ne peut pas supposer de phase de traitement
       const phaseCodeResult = SystemCode.create<CARE_PHASE_CODES>(
         phaseCodeValue as any
       );
@@ -407,7 +407,7 @@ export class PatientCareOrchestratorService
         success: true,
         operation: OrchestratorOperation.INITIALIZE_SESSION,
         session,
-        message: "Session de soin initialisée avec succès",
+        message: 'Session de soin initialisée avec succès',
         nextOperation: OrchestratorOperation.GENERATE_DAILY_PLAN,
       });
     } catch (e) {
@@ -428,7 +428,7 @@ export class PatientCareOrchestratorService
     try {
       const currentPhase = session.getCurrentPhase();
       if (!currentPhase) {
-        return Result.fail("Aucune phase active dans la session");
+        return Result.fail('Aucune phase active dans la session');
       }
 
       const targetDate = context?.targetDate || DomainDateTime.now();
@@ -478,7 +478,7 @@ export class PatientCareOrchestratorService
       const currentRecord = session.getCurrentDailyRecord();
 
       if (!currentPhase || !currentRecord) {
-        return Result.fail("Phase ou record quotidien manquant");
+        return Result.fail('Phase ou record quotidien manquant');
       }
 
       const patientId = session.getPatientId();
@@ -502,7 +502,7 @@ export class PatientCareOrchestratorService
         success: true,
         operation: OrchestratorOperation.UPDATE_DAILY_PLAN,
         session,
-        message: "Plan de soin mis à jour avec succès",
+        message: 'Plan de soin mis à jour avec succès',
         nextOperation: OrchestratorOperation.COMPLETE_DAILY_RECORD,
       });
     } catch (e) {
@@ -519,7 +519,7 @@ export class PatientCareOrchestratorService
     try {
       const currentRecord = session.getCurrentDailyRecord();
       if (!currentRecord) {
-        return Result.fail("Aucun record quotidien actif");
+        return Result.fail('Aucun record quotidien actif');
       }
 
       // Évaluer l'état des actions et tasks
@@ -535,7 +535,7 @@ export class PatientCareOrchestratorService
           success: true,
           operation: OrchestratorOperation.COMPLETE_DAILY_RECORD,
           session,
-          message: "Record quotidien terminé",
+          message: 'Record quotidien terminé',
           nextOperation: OrchestratorOperation.TRANSITION_PHASE,
         });
       } else {
@@ -571,7 +571,7 @@ export class PatientCareOrchestratorService
     try {
       const currentPhase = session.getCurrentPhase();
       if (!currentPhase) {
-        return Result.fail("Aucune phase active");
+        return Result.fail('Aucune phase active');
       }
 
       const patientId = session.getPatientId();
@@ -623,14 +623,14 @@ export class PatientCareOrchestratorService
   ): Promise<Result<OrchestratorResult>> {
     try {
       if (!context?.userResponse) {
-        return Result.fail("Aucune réponse utilisateur fournie");
+        return Result.fail('Aucune réponse utilisateur fournie');
       }
 
       // Traiter la réponse
       const success = session.receiveUserResponse(context.userResponse);
 
       if (!success) {
-        return Result.fail("Échec du traitement de la réponse utilisateur");
+        return Result.fail('Échec du traitement de la réponse utilisateur');
       }
 
       // Gérer les réponses liées à la completion
@@ -653,7 +653,7 @@ export class PatientCareOrchestratorService
         success: true,
         operation: OrchestratorOperation.HANDLE_USER_RESPONSE,
         session,
-        message: "Réponse utilisateur traitée",
+        message: 'Réponse utilisateur traitée',
         nextOperation,
       });
     } catch (e) {
@@ -671,7 +671,7 @@ export class PatientCareOrchestratorService
     try {
       const currentRecord = session.getCurrentDailyRecord();
       if (!currentRecord) {
-        return Result.fail("Aucun record quotidien actif");
+        return Result.fail('Aucun record quotidien actif');
       }
 
       const { action, items } = decisionData;
@@ -717,7 +717,7 @@ export class PatientCareOrchestratorService
           success: true,
           operation: OrchestratorOperation.HANDLE_USER_RESPONSE,
           session,
-          message: "Record terminé suite à la réponse utilisateur",
+          message: 'Record terminé suite à la réponse utilisateur',
           nextOperation: OrchestratorOperation.TRANSITION_PHASE,
         });
       }
@@ -726,7 +726,7 @@ export class PatientCareOrchestratorService
         success: true,
         operation: OrchestratorOperation.HANDLE_USER_RESPONSE,
         session,
-        message: "Réponse de completion traitée",
+        message: 'Réponse de completion traitée',
         nextOperation: OrchestratorOperation.COMPLETE_DAILY_RECORD,
       });
     } catch (e) {
@@ -761,7 +761,7 @@ export class PatientCareOrchestratorService
           success: true,
           operation: OrchestratorOperation.SYNCHRONIZE_STATE,
           session,
-          message: "État synchronisé - record à jour",
+          message: 'État synchronisé - record à jour',
           nextOperation: OrchestratorOperation.COMPLETE_DAILY_RECORD,
         });
       }
@@ -789,13 +789,13 @@ export class PatientCareOrchestratorService
           success: true,
           operation: OrchestratorOperation.SYNCHRONIZE_STATE,
           session,
-          message: "État synchronisé - rejeu terminé",
+          message: 'État synchronisé - rejeu terminé',
           nextOperation: OrchestratorOperation.COMPLETE_DAILY_RECORD,
         });
       }
 
       // Record dans le futur - anomalie
-      return Result.fail("Record quotidien dans le futur détecté");
+      return Result.fail('Record quotidien dans le futur détecté');
     } catch (e) {
       return handleError(e);
     }
@@ -808,7 +808,7 @@ export class PatientCareOrchestratorService
     try {
       // Vérifier les messages en attente
       if (session.hasPendingMessages()) {
-        return Result.fail("Messages en attente de réponse utilisateur");
+        return Result.fail('Messages en attente de réponse utilisateur');
       }
 
       // Vérifier la cohérence des dates
@@ -818,7 +818,7 @@ export class PatientCareOrchestratorService
         const today = DomainDateTime.now();
 
         if (recordDate.isAfter(today)) {
-          return Result.fail("Record quotidien dans le futur");
+          return Result.fail('Record quotidien dans le futur');
         }
       }
 
@@ -861,7 +861,7 @@ export class PatientCareOrchestratorService
     try {
       const currentRecord = session.getCurrentDailyRecord();
       if (!currentRecord) {
-        return Result.fail("Aucun record quotidien actif");
+        return Result.fail('Aucun record quotidien actif');
       }
 
       if (!context?.actionId) {
@@ -882,7 +882,7 @@ export class PatientCareOrchestratorService
           success: true,
           operation: OrchestratorOperation.COMPLETE_ACTION,
           session,
-          message: "Action complétée - Record terminé",
+          message: 'Action complétée - Record terminé',
           nextOperation: OrchestratorOperation.TRANSITION_PHASE,
         });
       }
@@ -891,7 +891,7 @@ export class PatientCareOrchestratorService
         success: true,
         operation: OrchestratorOperation.COMPLETE_ACTION,
         session,
-        message: "Action marquée comme complétée",
+        message: 'Action marquée comme complétée',
         nextOperation: OrchestratorOperation.COMPLETE_DAILY_RECORD,
       });
     } catch (e) {
@@ -911,11 +911,11 @@ export class PatientCareOrchestratorService
     try {
       const currentRecord = session.getCurrentDailyRecord();
       if (!currentRecord) {
-        return Result.fail("Aucun record quotidien actif");
+        return Result.fail('Aucun record quotidien actif');
       }
 
       if (!context?.taskId) {
-        return Result.fail("ID de la tâche requis");
+        return Result.fail('ID de la tâche requis');
       }
 
       const result = currentRecord.completeTask(context.taskId);
@@ -932,7 +932,7 @@ export class PatientCareOrchestratorService
           success: true,
           operation: OrchestratorOperation.COMPLETE_TASK,
           session,
-          message: "Tâche complétée - Record terminé",
+          message: 'Tâche complétée - Record terminé',
           nextOperation: OrchestratorOperation.TRANSITION_PHASE,
         });
       }
@@ -941,7 +941,7 @@ export class PatientCareOrchestratorService
         success: true,
         operation: OrchestratorOperation.COMPLETE_TASK,
         session,
-        message: "Tâche marquée comme complétée",
+        message: 'Tâche marquée comme complétée',
         nextOperation: OrchestratorOperation.COMPLETE_DAILY_RECORD,
       });
     } catch (e) {
@@ -961,7 +961,7 @@ export class PatientCareOrchestratorService
     try {
       const currentRecord = session.getCurrentDailyRecord();
       if (!currentRecord) {
-        return Result.fail("Aucun record quotidien actif");
+        return Result.fail('Aucun record quotidien actif');
       }
 
       if (!context?.actionId) {
@@ -979,7 +979,7 @@ export class PatientCareOrchestratorService
         success: true,
         operation: OrchestratorOperation.MARK_ACTION_INCOMPLETE,
         session,
-        message: "Action marquée comme non complétée",
+        message: 'Action marquée comme non complétée',
         nextOperation: OrchestratorOperation.COMPLETE_DAILY_RECORD,
       });
     } catch (e) {
@@ -999,11 +999,11 @@ export class PatientCareOrchestratorService
     try {
       const currentRecord = session.getCurrentDailyRecord();
       if (!currentRecord) {
-        return Result.fail("Aucun record quotidien actif");
+        return Result.fail('Aucun record quotidien actif');
       }
 
       if (!context?.taskId) {
-        return Result.fail("ID de la tâche requis");
+        return Result.fail('ID de la tâche requis');
       }
 
       const result = currentRecord.markTaskAsNotCompleted(context.taskId);
@@ -1017,7 +1017,7 @@ export class PatientCareOrchestratorService
         success: true,
         operation: OrchestratorOperation.MARK_TASK_INCOMPLETE,
         session,
-        message: "Tâche marquée comme non complétée",
+        message: 'Tâche marquée comme non complétée',
         nextOperation: OrchestratorOperation.COMPLETE_DAILY_RECORD,
       });
     } catch (e) {
@@ -1034,7 +1034,7 @@ export class PatientCareOrchestratorService
     try {
       const currentRecord = session.getCurrentDailyRecord();
       if (!currentRecord) {
-        return Result.fail("Aucun record quotidien actif");
+        return Result.fail('Aucun record quotidien actif');
       }
 
       // Vérifier les règles de l'utilisateur
@@ -1043,7 +1043,7 @@ export class PatientCareOrchestratorService
 
       if (recordDate.isSameDay(today)) {
         return Result.fail(
-          "Impossible de marquer un record du jour comme incomplet"
+          'Impossible de marquer un record du jour comme incomplet'
         );
       }
 
@@ -1053,7 +1053,7 @@ export class PatientCareOrchestratorService
         success: true,
         operation: OrchestratorOperation.MARK_RECORD_INCOMPLETE,
         session,
-        message: "Record marqué comme incomplet",
+        message: 'Record marqué comme incomplet',
         nextOperation: OrchestratorOperation.SYNCHRONIZE_STATE,
       });
     } catch (e) {
@@ -1076,7 +1076,7 @@ export class PatientCareOrchestratorService
           success: true,
           operation: OrchestratorOperation.SYNCHRONIZE_STATE,
           session,
-          message: "Aucun record actif",
+          message: 'Aucun record actif',
           nextOperation: OrchestratorOperation.SYNCHRONIZE_STATE,
         });
       }
@@ -1094,7 +1094,7 @@ export class PatientCareOrchestratorService
           success: true,
           operation: OrchestratorOperation.SYNCHRONIZE_STATE,
           session,
-          message: "Record déjà terminé",
+          message: 'Record déjà terminé',
           nextOperation: OrchestratorOperation.SYNCHRONIZE_STATE,
         });
       }
@@ -1177,7 +1177,7 @@ export class PatientCareOrchestratorService
         success: true,
         operation: OrchestratorOperation.SYNCHRONIZE_STATE,
         session,
-        message: "Vérification de completion terminée",
+        message: 'Vérification de completion terminée',
         nextOperation: OrchestratorOperation.SYNCHRONIZE_STATE,
       });
     } catch (e) {

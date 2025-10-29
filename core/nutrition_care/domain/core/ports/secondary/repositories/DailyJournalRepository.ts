@@ -1,5 +1,5 @@
-import { Repository } from "@shared";
-import { DailyCareJournal } from "../../../models";
+import { Repository } from '@shared';
+import { DailyCareJournal } from '../../../models';
 
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface DailyCareJournalRepository

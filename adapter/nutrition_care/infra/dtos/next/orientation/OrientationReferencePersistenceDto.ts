@@ -1,5 +1,5 @@
-import { CARE_PHASE_CODES } from "@/core/constants";
-import { AggregateID, CreateCriterion } from "@/core/shared";
+import { CARE_PHASE_CODES } from '@/core/constants';
+import { AggregateID, CreateCriterion } from '@/core/shared';
 
 export interface OrientationReferencePersistenceDto {
   id: AggregateID;

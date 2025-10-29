@@ -7,9 +7,9 @@ import {
   right,
   UseCase,
   ValueType,
-} from "@shared";
-import { UpdatePatientDiagnosticDataRequest } from "./Request";
-import { UpdatePatientDiagnosticDataResponse } from "./Response";
+} from '@shared';
+import { UpdatePatientDiagnosticDataRequest } from './Request';
+import { UpdatePatientDiagnosticDataResponse } from './Response';
 import {
   AnthropometricData,
   BiologicalTestResult,
@@ -21,8 +21,8 @@ import {
   NutritionalDiagnostic,
   NutritionalDiagnosticRepository,
   PatientDiagnosticData,
-} from "../../../../../domain";
-import { PatientDiagnosticDataDto } from "../../../../dtos";
+} from '../../../../../domain';
+import { PatientDiagnosticDataDto } from '../../../../dtos';
 
 export class UpdatePatientDiagnosticDataUseCase
   implements
@@ -70,7 +70,7 @@ export class UpdatePatientDiagnosticDataUseCase
   }
   private updatePatientDiagnosticData(
     nutritionalDiagnostic: NutritionalDiagnostic,
-    data: UpdatePatientDiagnosticDataRequest["patientDiagnosticData"]
+    data: UpdatePatientDiagnosticDataRequest['patientDiagnosticData']
   ): Result<ValueType> {
     try {
       if (data.anthropometricData) {

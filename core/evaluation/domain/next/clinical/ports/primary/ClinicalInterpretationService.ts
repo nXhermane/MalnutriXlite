@@ -1,7 +1,7 @@
-import { Result } from "@/core/shared";
-import { ClinicalEvaluationResult } from "./ClinicalEvaluationService";
-import { ClinicalNutritionalAnalysisResult } from "../../models";
-import { EvaluationContext } from "./../../../../common";
+import { Result } from '@/core/shared';
+import { ClinicalEvaluationResult } from './ClinicalEvaluationService';
+import { ClinicalNutritionalAnalysisResult } from '../../models';
+import { EvaluationContext } from './../../../../common';
 
 export interface IClinicalInterpretationService {
   interpret(

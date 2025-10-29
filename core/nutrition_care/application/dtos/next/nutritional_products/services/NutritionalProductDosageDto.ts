@@ -1,4 +1,4 @@
-import { NUTRITIONAL_PRODUCT_CODE, DosageFormulaUnit } from "@/core/constants";
+import { NUTRITIONAL_PRODUCT_CODE, DosageFormulaUnit } from '@/core/constants';
 
 export interface NutritionalProductDosageDto {
   calculatedQuantity: {

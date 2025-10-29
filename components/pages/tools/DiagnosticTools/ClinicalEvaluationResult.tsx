@@ -1,7 +1,7 @@
-import { VStack } from "@/components/ui/vstack";
-import { Text } from "@/components/ui/text";
-import { ClinicalNutritionalAnalysisResultDto } from "@/core/evaluation";
-import React, { useMemo } from "react";
+import { VStack } from '@/components/ui/vstack';
+import { Text } from '@/components/ui/text';
+import { ClinicalNutritionalAnalysisResultDto } from '@/core/evaluation';
+import React, { useMemo } from 'react';
 import {
   Accordion,
   AccordionContent,
@@ -10,20 +10,20 @@ import {
   AccordionItem,
   AccordionTitleText,
   AccordionTrigger,
-} from "@/components/ui/accordion";
-import { FadeInCardY } from "@/components/custom/motion/FadeInCardY";
-import { HStack } from "@/components/ui/hstack";
+} from '@/components/ui/accordion';
+import { FadeInCardY } from '@/components/custom/motion/FadeInCardY';
+import { HStack } from '@/components/ui/hstack';
 import {
   ArrowBigDownDash,
   ArrowBigUpDash,
   ChevronDown,
   ChevronUp,
-} from "lucide-react-native";
-import { useClinicalReference } from "@/src/hooks";
-import { Badge, BadgeIcon, BadgeText } from "@/components/ui/badge";
-import { Heading } from "@/components/ui/heading";
-import { Loading } from "@/components/custom";
-import { Center } from "@/components/ui/center";
+} from 'lucide-react-native';
+import { useClinicalReference } from '@/src/hooks';
+import { Badge, BadgeIcon, BadgeText } from '@/components/ui/badge';
+import { Heading } from '@/components/ui/heading';
+import { Loading } from '@/components/custom';
+import { Center } from '@/components/ui/center';
 
 export interface ClinicalEvaluationResultProps {
   title?: string;
@@ -47,7 +47,7 @@ export const ClinicalEvaluationResult: React.FC<
         {results.length === 0 ? (
           <VStack className="h-v-80 w-full">
             <Center className="flex-1 px-5">
-              <Text className="font-body text-center text-sm font-normal text-typography-primary_light">
+              <Text className="text-center font-body text-sm font-normal text-typography-primary_light">
                 Aucun signe clinique n’est présent chez l’enfant, ou les données
                 fournies ne sont pas suffisantes pour déterminer la présence
                 d’un quelconque signe clinique.
@@ -118,7 +118,7 @@ export const ClinicalEvalutationResultItem: React.FC<
                   {result.suspectedNutrients.length != 0 && (
                     <HStack>
                       <Text className="font-body text-xs font-normal text-typography-primary_light">
-                        {result.suspectedNutrients.length} déficience(s) •{" "}
+                        {result.suspectedNutrients.length} déficience(s) •{' '}
                         {result.recommendedTests.length} test(s)
                       </Text>
                     </HStack>
@@ -140,7 +140,7 @@ export const ClinicalEvalutationResultItem: React.FC<
                 </Text>
               </HStack>
               <VStack className="gap-1">
-                {result.suspectedNutrients.map((nutrient) => (
+                {result.suspectedNutrients.map(nutrient => (
                   <HStack
                     key={nutrient.nutrient}
                     className="justify-between gap-1 rounded-lg bg-background-secondary px-2 py-2"
@@ -151,12 +151,12 @@ export const ClinicalEvalutationResultItem: React.FC<
 
                     <Badge
                       className={`rounded-full py-0 ${
-                        nutrient.effect === "excess"
-                          ? "bg-rose-50"
-                          : "bg-red-50"
+                        nutrient.effect === 'excess'
+                          ? 'bg-rose-50'
+                          : 'bg-red-50'
                       }`}
                     >
-                      {nutrient.effect === "excess" ? (
+                      {nutrient.effect === 'excess' ? (
                         <BadgeIcon
                           as={ArrowBigUpDash}
                           className="h-3 w-3 text-rose-500"
@@ -169,9 +169,9 @@ export const ClinicalEvalutationResultItem: React.FC<
                       )}
                       <BadgeText
                         className={`font-light text-2xs ${
-                          nutrient.effect === "excess"
-                            ? "text-rose-500"
-                            : "text-red-500"
+                          nutrient.effect === 'excess'
+                            ? 'text-rose-500'
+                            : 'text-red-500'
                         }`}
                       >
                         {nutrient.effect}
@@ -188,7 +188,7 @@ export const ClinicalEvalutationResultItem: React.FC<
                 </Text>
               </HStack>
               <VStack className="gap-1">
-                {result.recommendedTests.map((test) => (
+                {result.recommendedTests.map(test => (
                   <VStack
                     key={test.testName}
                     className="gap-1 rounded-lg bg-background-secondary px-2 py-2"

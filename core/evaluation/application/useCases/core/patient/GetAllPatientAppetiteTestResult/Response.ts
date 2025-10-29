@@ -1,5 +1,5 @@
-import { AggregateID, Either, ExceptionBase, Result } from "@/core/shared";
-import { AppetiteTestResultDto } from "../../../appetite_test";
+import { AggregateID, Either, ExceptionBase, Result } from '@/core/shared';
+import { AppetiteTestResultDto } from '../../../appetite_test';
 
 export type GetAllPatientAppetiteTestResultResponse = Either<
   ExceptionBase | unknown,

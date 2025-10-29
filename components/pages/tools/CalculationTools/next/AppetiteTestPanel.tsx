@@ -1,29 +1,29 @@
-import { usePediatricApp } from "@/adapter";
-import { FakeBlur, FormButton } from "@/components/custom";
-import { HStack } from "@/components/ui/hstack";
-import { VStack } from "@/components/ui/vstack";
+import { usePediatricApp } from '@/adapter';
+import { FakeBlur, FormButton } from '@/components/custom';
+import { HStack } from '@/components/ui/hstack';
+import { VStack } from '@/components/ui/vstack';
 import {
   AppetiteTestResultDto,
   EvaluateAppetiteRequest,
-} from "@/core/nutrition_care";
-import React, { memo, useState, useEffect } from "react";
-import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
-import { AppetiteTestResultModal } from "./AppetiteTestResultModal";
-import { AppetiteTestSavingLabelModal } from "./AppetiteTestSavedLabelModal";
-import { useDispatch } from "react-redux";
-import { addAppetiteTestResult } from "@/src/store/appetiteTestResultStore";
-import { AppetiteTestIntroModal } from "./AppetiteTestIntroModal";
-import { AppetiteTestForm } from "./AppetiteTestForm";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { FadeInCardY } from "@/components/custom/motion";
-import { Button, ButtonSpinner, ButtonText } from "@/components/ui/button";
-import { Icon } from "@/components/ui/icon";
-import { useToast } from "@/src/context";
-import { X } from "lucide-react-native";
+} from '@/core/nutrition_care';
+import React, { memo, useState, useEffect } from 'react';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
+import { AppetiteTestResultModal } from './AppetiteTestResultModal';
+import { AppetiteTestSavingLabelModal } from './AppetiteTestSavedLabelModal';
+import { useDispatch } from 'react-redux';
+import { addAppetiteTestResult } from '@/src/store/appetiteTestResultStore';
+import { AppetiteTestIntroModal } from './AppetiteTestIntroModal';
+import { AppetiteTestForm } from './AppetiteTestForm';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { FadeInCardY } from '@/components/custom/motion';
+import { Button, ButtonSpinner, ButtonText } from '@/components/ui/button';
+import { Icon } from '@/components/ui/icon';
+import { useToast } from '@/src/context';
+import { X } from 'lucide-react-native';
 import {
   APPETITE_TEST_PRODUCT_TYPE,
   APPETITE_TEST_SACHET_FRACTION_PARTITION,
-} from "@/core/evaluation";
+} from '@/core/evaluation';
 
 export const AppetiteTestPanel: React.NamedExoticComponent = memo(() => {
   const {
@@ -53,13 +53,13 @@ export const AppetiteTestPanel: React.NamedExoticComponent = memo(() => {
     const checkIntroModal = async () => {
       try {
         const dontShow = await AsyncStorage.getItem(
-          "appetite_test_intro_shown"
+          'appetite_test_intro_shown'
         );
         if (!dontShow) {
           setShowIntroModal(true);
         }
       } catch (error) {
-        console.error("Error checking intro modal preference:", error);
+        console.error('Error checking intro modal preference:', error);
       }
     };
     checkIntroModal();
@@ -69,13 +69,12 @@ export const AppetiteTestPanel: React.NamedExoticComponent = memo(() => {
     setShowIntroModal(false);
     if (dontShowAgain) {
       try {
-        await AsyncStorage.setItem("appetite_test_intro_shown", "true");
+        await AsyncStorage.setItem('appetite_test_intro_shown', 'true');
       } catch (error) {
-        console.error("Error saving intro modal preference:", error);
+        console.error('Error saving intro modal preference:', error);
       }
     }
   };
-
 
   const handleSaveResult = () => {
     setShowSaveModal(true);
@@ -109,7 +108,7 @@ export const AppetiteTestPanel: React.NamedExoticComponent = memo(() => {
     setOnSuccess(false);
     try {
       const result = await appetiteTest.evaluateAppetite(appetiteTestData);
-      if ("data" in result) {
+      if ('data' in result) {
         console.log(result.data);
         setCurrentFormData(appetiteTestData);
         setShowResultModal(true);
@@ -119,17 +118,17 @@ export const AppetiteTestPanel: React.NamedExoticComponent = memo(() => {
         const _errorContent = JSON.stringify(result.content);
         setOnError(true);
         toast.show(
-          "Error",
-          "Erreur lors du test",
-          "Veillez vérifier les données entrées et réessayer"
+          'Error',
+          'Erreur lors du test',
+          'Veillez vérifier les données entrées et réessayer'
         );
       }
     } catch (err) {
       setOnError(true);
       toast.show(
-        "Error",
-        "Erreur lors du test",
-        "Veillez vérifier les données entrées et réessayer"
+        'Error',
+        'Erreur lors du test',
+        'Veillez vérifier les données entrées et réessayer'
       );
     }
     setOnSubmit(false);
@@ -175,7 +174,7 @@ export const AppetiteTestPanel: React.NamedExoticComponent = memo(() => {
       />
       <AppetiteTestSavingLabelModal
         isOpen={showSaveModal}
-        onClose={(value) => {
+        onClose={value => {
           if (value) {
             handleSaveConfirm(value);
           } else {

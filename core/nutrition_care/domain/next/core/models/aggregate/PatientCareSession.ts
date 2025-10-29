@@ -1,11 +1,11 @@
-import { UserResponse } from "../valueObjects";
+import { UserResponse } from '../valueObjects';
 import {
   CarePhase,
   DailyCareRecord,
   DecisionType,
   Message,
   MessageType,
-} from "./../entities";
+} from './../entities';
 import {
   AggregateID,
   AggregateRoot,
@@ -16,12 +16,12 @@ import {
   handleError,
   InvalidObject,
   Result,
-} from "@/core/shared";
+} from '@/core/shared';
 
 export enum PatientCareSessionStatus {
-  IN_PROGRESS = "IN_PROGRESS",
-  COMPLETED = "COMPLETED",
-  WAITING_FOR_USER_RESPONSE = "WAITING_FOR_USER_RESPONSE",
+  IN_PROGRESS = 'IN_PROGRESS',
+  COMPLETED = 'COMPLETED',
+  WAITING_FOR_USER_RESPONSE = 'WAITING_FOR_USER_RESPONSE',
 }
 
 export interface IPatientCareSession extends EntityPropsBaseType {
@@ -193,7 +193,7 @@ export class PatientCareSession extends AggregateRoot<IPatientCareSession> {
       {
         type: MessageType.MISSING_VARIABLES_NOTIFICATION,
         decisionType: DecisionType.VARIABLE_PROVISION,
-        content: `Variables manquantes pour continuer : ${missingVars.join(", ")}. Veuillez les fournir.`,
+        content: `Variables manquantes pour continuer : ${missingVars.join(', ')}. Veuillez les fournir.`,
         requiresResponse: true,
       },
       notifId
@@ -284,7 +284,7 @@ export class PatientCareSession extends AggregateRoot<IPatientCareSession> {
       this.props.startDate.isAfter(this.props.endDate)
     ) {
       throw new ArgumentOutOfRangeException(
-        "Start date cannot be after end date"
+        'Start date cannot be after end date'
       );
     }
 
@@ -293,7 +293,7 @@ export class PatientCareSession extends AggregateRoot<IPatientCareSession> {
       !this.props.endDate
     ) {
       throw new InvalidObject(
-        "End date must be provided when session is completed"
+        'End date must be provided when session is completed'
       );
     }
 
@@ -302,7 +302,7 @@ export class PatientCareSession extends AggregateRoot<IPatientCareSession> {
       this.props.endDate
     ) {
       throw new InvalidObject(
-        "End date cannot be provided when session is in progress"
+        'End date cannot be provided when session is in progress'
       );
     }
     this._isValid = true;

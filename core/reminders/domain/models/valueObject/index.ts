@@ -1,2 +1,2 @@
-export * from "./ReminderAction";
-export * from "./ReminderTrigger";
+export * from './ReminderAction';
+export * from './ReminderTrigger';

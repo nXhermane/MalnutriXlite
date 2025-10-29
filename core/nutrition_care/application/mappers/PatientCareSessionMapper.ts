@@ -1,16 +1,16 @@
-import { ApplicationMapper } from "@shared";
+import { ApplicationMapper } from '@shared';
 import {
   CarePhase,
   DailyCareJournal,
   PatientCareSession,
   PatientCurrentState,
-} from "../../domain";
+} from '../../domain';
 import {
   DailyCareJournalDto,
   PatientCareSessionDto,
   PatientCurrentStateDto,
-} from "../dtos";
-import { CarePhaseDto } from "../dtos/core";
+} from '../dtos';
+import { CarePhaseDto } from '../dtos/core';
 
 export class PatientCareSessionMapper
   implements ApplicationMapper<PatientCareSession, PatientCareSessionDto>

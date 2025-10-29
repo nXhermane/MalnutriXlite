@@ -1,17 +1,17 @@
-import { VStack } from "@/components/ui/vstack";
-import React, { useEffect, useRef } from "react";
-import { HStack } from "@/components/ui/hstack";
+import { VStack } from '@/components/ui/vstack';
+import React, { useEffect, useRef } from 'react';
+import { HStack } from '@/components/ui/hstack';
 import {
   Button,
   ButtonIcon,
   ButtonSpinner,
   ButtonText,
-} from "@/components/ui/button";
-import { Check, X } from "lucide-react-native";
-import { FormHandler } from "@/components/custom";
-import { useAddAnthropometricMeasureToMedicalRecord } from "@/src/hooks";
-import { AddAnthropometricDataToMedicalRecordForm } from "./AddAnthropometricDataToMedicalRecordForm";
-import { useAddDataToMedicalRecordModal } from "@/src/context/pages";
+} from '@/components/ui/button';
+import { Check, X } from 'lucide-react-native';
+import { FormHandler } from '@/components/custom';
+import { useAddAnthropometricMeasureToMedicalRecord } from '@/src/hooks';
+import { AddAnthropometricDataToMedicalRecordForm } from './AddAnthropometricDataToMedicalRecordForm';
+import { useAddDataToMedicalRecordModal } from '@/src/context/pages';
 
 export interface AddAnthropometricDataToMedicalRecordProps {}
 
@@ -37,12 +37,12 @@ export const AddAnthropometricDataToMedicalRecord: React.FC<
         <AddAnthropometricDataToMedicalRecordForm formRef={formRef} />
         <HStack className="w-full px-8 py-4">
           <Button
-            className={`h-v-10 w-full rounded-xl ${error ? "bg-red-500" : "bg-primary-c_light"}`}
+            className={`h-v-10 w-full rounded-xl ${error ? 'bg-red-500' : 'bg-primary-c_light'}`}
             onPress={handleFormSubmit}
           >
             {isSubmitting && (
               <ButtonSpinner
-                size={"small"}
+                size={'small'}
                 className="data-[active=true]:text-primary-c_light"
               />
             )}

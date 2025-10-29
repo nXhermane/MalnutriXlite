@@ -1,23 +1,23 @@
-import { FormHandler, Loading } from "@/components/custom";
-import { VStack } from "@/components/ui/vstack";
+import { FormHandler, Loading } from '@/components/custom';
+import { VStack } from '@/components/ui/vstack';
 import {
   AnthroSystemCodes,
   GrowthRefChartAndTableCodes,
   GrowthReferenceChartDto,
   IndicatorDto,
-} from "@/core/evaluation";
+} from '@/core/evaluation';
 import {
   useMeasurementSeriesManager,
   useDynamicFormSchemaForIndicator,
   SelectedChartMeasurementSerie,
-} from "@/src/hooks";
-import React, { useEffect, useRef } from "react";
-import { MeasurementSeriesList } from "./MeasurementSeriesList";
-import { SeriesLabelInputModal } from "./SeriesLabelInputModal";
-import { PatientMeasurementForm } from "./PatientMeasurementForm";
-import { MeasurementSeriesHeader } from "./MeasurementSeriesHeader";
-import { FadeInCardY } from "@/components/custom/motion";
-import { Sex } from "@/core/shared";
+} from '@/src/hooks';
+import React, { useEffect, useRef } from 'react';
+import { MeasurementSeriesList } from './MeasurementSeriesList';
+import { SeriesLabelInputModal } from './SeriesLabelInputModal';
+import { PatientMeasurementForm } from './PatientMeasurementForm';
+import { MeasurementSeriesHeader } from './MeasurementSeriesHeader';
+import { FadeInCardY } from '@/components/custom/motion';
+import { Sex } from '@/core/shared';
 
 export interface PatientMeasurementPanelProps {
   growthChartDto: GrowthReferenceChartDto;
@@ -49,17 +49,20 @@ export const PatientMeasurementPanel: React.FC<
   const handleSubmitAddForm = async () => {
     const data = await dynamicFormRef.current?.submit();
     if (data) {
-      const {age,...otherData} = data;
-      const result = await handleSeriesAction("addMeasure")({...age,...otherData} as any);
+      const { age, ...otherData } = data;
+      const result = await handleSeriesAction('addMeasure')({
+        ...age,
+        ...otherData,
+      } as any);
       if (result) dynamicFormRef.current?.reset();
     }
   };
   const handleAddSeries = async () => {
-    handleSeriesAction("new")({} as any);
+    handleSeriesAction('new')({} as any);
   };
   const handleDeleteSerieAction = async () => {
-    if (selectedSerie === null) await handleSeriesAction("delete")({} as any);
-    else handleSeriesAction("deleteSerie")(selectedSerie.serieId as any);
+    if (selectedSerie === null) await handleSeriesAction('delete')({} as any);
+    else handleSeriesAction('deleteSerie')(selectedSerie.serieId as any);
   };
   useEffect(() => {
     onSelectedSeriesChange && onSelectedSeriesChange(selectedSeries);
@@ -100,13 +103,13 @@ export const PatientMeasurementPanel: React.FC<
                 serieId: serie.id,
               }))}
               onMultipleSerieSelection={(serieId: string) =>
-                handleSeriesAction("multipleSelection")({ serieId } as any)
+                handleSeriesAction('multipleSelection')({ serieId } as any)
               }
               onChooseAction={value =>
-                handleSeriesAction("choose")({ serieId: value.serieId } as any)
+                handleSeriesAction('choose')({ serieId: value.serieId } as any)
               }
               onDeleteMeasureAction={(measureId: string) => {
-                handleSeriesAction("deleteMeasure")(measureId as any);
+                handleSeriesAction('deleteMeasure')(measureId as any);
               }}
               neededMeasureCodes={
                 indicatorDto?.neededMeasureCodes as AnthroSystemCodes[]

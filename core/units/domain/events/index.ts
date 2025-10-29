@@ -1,2 +1,2 @@
-export * from "./UnitCreatedEvent";
-export * from "./UnitDeletedEvent";
+export * from './UnitCreatedEvent';
+export * from './UnitDeletedEvent';

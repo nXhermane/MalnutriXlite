@@ -1,8 +1,8 @@
-import { AggregateID } from "@shared";
-import { OrientationResult } from "../../../domain";
-import { PatientCurrentStateDto } from "./PatientCurrentStateDto";
-import { DailyCareJournalDto } from "./DailyCareJournalDto";
-import { CarePhaseDto } from "./CarePhase";
+import { AggregateID } from '@shared';
+import { OrientationResult } from '../../../domain';
+import { PatientCurrentStateDto } from './PatientCurrentStateDto';
+import { DailyCareJournalDto } from './DailyCareJournalDto';
+import { CarePhaseDto } from './CarePhase';
 
 export interface PatientCareSessionDto {
   id: AggregateID;
@@ -14,7 +14,7 @@ export interface PatientCareSessionDto {
   currentState: PatientCurrentStateDto;
   dailyJournals: DailyCareJournalDto[];
   currentDailyJournal?: DailyCareJournalDto;
-  status: "not_ready" | "in_progress" | "completed";
+  status: 'not_ready' | 'in_progress' | 'completed';
   createdAt: string;
   updatedAt: string;
 }

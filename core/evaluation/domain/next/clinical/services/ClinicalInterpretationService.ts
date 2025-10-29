@@ -4,14 +4,14 @@ import {
   formatError,
   handleError,
   Result,
-} from "@/core/shared";
-import { EvaluationContext } from "../../../common";
-import { ClinicalNutritionalAnalysisResult } from "../models";
+} from '@/core/shared';
+import { EvaluationContext } from '../../../common';
+import { ClinicalNutritionalAnalysisResult } from '../models';
 import {
   ClinicalEvaluationResult,
   IClinicalInterpretationService,
   NutritionalRiskFactorRepository,
-} from "../ports";
+} from '../ports';
 
 export class ClinicalInterpretationService
   implements IClinicalInterpretationService
@@ -61,8 +61,8 @@ export class ClinicalInterpretationService
             condition,
             context
           );
-          if (typeof modulationConditionResult == "string") {
-            throw new Error("Invalide modulation condition evaluation result.");
+          if (typeof modulationConditionResult == 'string') {
+            throw new Error('Invalide modulation condition evaluation result.');
           }
           return ConditionResult.True == modulationConditionResult
             ? true

@@ -16,9 +16,9 @@ import {
   Result,
   SystemCode,
   ValueObject,
-} from "@shared";
-import { CreateNutrientImpact, NutrientImpact } from "./NutrientImpact";
-import { IRecommendedTest, RecommendedTest } from "./RecommendedTest";
+} from '@shared';
+import { CreateNutrientImpact, NutrientImpact } from './NutrientImpact';
+import { IRecommendedTest, RecommendedTest } from './RecommendedTest';
 
 export interface IClinicalNutritionalAnalysisResult {
   signCode: SystemCode;

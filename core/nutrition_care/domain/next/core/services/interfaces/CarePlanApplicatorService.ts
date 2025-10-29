@@ -1,9 +1,9 @@
 import {
   CarePlanRecommendation,
   CarePlanAjustement,
-} from "./../../../../modules";
-import { CarePhase } from "../../models";
-import { Result } from "@/core/shared";
+} from './../../../../modules';
+import { CarePhase } from '../../models';
+import { Result } from '@/core/shared';
 /**
  * Service responsable de l'application des plans de soins à une phase de soins.
  *

@@ -1,5 +1,5 @@
-import { Result } from "@shared";
-import { GoogleUserInfo } from "../../models";
+import { Result } from '@shared';
+import { GoogleUserInfo } from '../../models';
 
 export interface IGoogleAuthAdapter {
   /**

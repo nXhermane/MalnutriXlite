@@ -1,8 +1,8 @@
-import { EntityPersistenceDto } from "../../../shared";
+import { EntityPersistenceDto } from '../../../shared';
 
 export interface PatientPersistenceDto extends EntityPersistenceDto {
   name: string;
-  gender: "M" | "F" | "O";
+  gender: 'M' | 'F' | 'O';
   birthday: string;
   parents: {
     mother?: string;

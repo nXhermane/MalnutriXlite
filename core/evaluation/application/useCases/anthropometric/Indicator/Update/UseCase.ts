@@ -6,9 +6,9 @@ import {
   right,
   SystemCode,
   UseCase,
-} from "@shared";
-import { UpdateIndicatorRequest } from "./Request";
-import { UpdateIndicatorResponse } from "./Response";
+} from '@shared';
+import { UpdateIndicatorRequest } from './Request';
+import { UpdateIndicatorResponse } from './Response';
 import {
   AvailableChart,
   Condition,
@@ -16,8 +16,8 @@ import {
   Indicator,
   IndicatorInterpreter,
   IndicatorRepository,
-} from "../../../../../domain";
-import { IndicatorDto } from "../../../../dtos";
+} from '../../../../../domain';
+import { IndicatorDto } from '../../../../dtos';
 
 export class UpdateIndicatorUseCase
   implements UseCase<UpdateIndicatorRequest, UpdateIndicatorResponse>
@@ -41,7 +41,7 @@ export class UpdateIndicatorUseCase
   }
   private updateIndicator(
     indicator: Indicator,
-    data: UpdateIndicatorRequest["data"]
+    data: UpdateIndicatorRequest['data']
   ): Result<unknown> {
     try {
       if (data.name) {

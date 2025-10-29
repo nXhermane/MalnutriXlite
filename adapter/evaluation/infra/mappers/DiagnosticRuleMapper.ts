@@ -1,10 +1,10 @@
-import { DiagnosticRule } from "@/core/evaluation";
+import { DiagnosticRule } from '@/core/evaluation';
 import {
   formatError,
   InfraMapToDomainError,
   InfrastructureMapper,
-} from "@shared";
-import { DiagnosticRulePersistenceDto } from "../dtos";
+} from '@shared';
+import { DiagnosticRulePersistenceDto } from '../dtos';
 
 export class DiagnosticRuleInfraMapper
   implements InfrastructureMapper<DiagnosticRule, DiagnosticRulePersistenceDto>

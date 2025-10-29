@@ -1,6 +1,6 @@
-import { IRecommendedTreatment } from "@/core/nutrition_care/domain/modules";
-import { BaseEntityProps, Result } from "@/core/shared";
-import { OnGoingTreatment, CarePhase } from "../../../models";
+import { IRecommendedTreatment } from '@/core/nutrition_care/domain/modules';
+import { BaseEntityProps, Result } from '@/core/shared';
+import { OnGoingTreatment, CarePhase } from '../../../models';
 
 export interface TriggerExecutionResult {
   executedTriggers: {

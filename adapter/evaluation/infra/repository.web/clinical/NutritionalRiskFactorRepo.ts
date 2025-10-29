@@ -1,10 +1,10 @@
 import {
   NutritionalRiskFactor,
   NutritionalRiskFactorRepository,
-} from "@/core/evaluation";
-import { SystemCode } from "@shared";
-import { EntityBaseRepositoryWeb } from "../../../../shared";
-import { NutritionalRiskFactorPersistenceDto } from "../../dtos";
+} from '@/core/evaluation';
+import { SystemCode } from '@shared';
+import { EntityBaseRepositoryWeb } from '../../../../shared';
+import { NutritionalRiskFactorPersistenceDto } from '../../dtos';
 
 export class NutritionalRiskFactorRepoWebImpl
   extends EntityBaseRepositoryWeb<
@@ -13,7 +13,7 @@ export class NutritionalRiskFactorRepoWebImpl
   >
   implements NutritionalRiskFactorRepository
 {
-  protected storeName: string = "nutritional_risk_factors";
+  protected storeName: string = 'nutritional_risk_factors';
 
   async getByClinicalRefCode(
     code: SystemCode
@@ -22,7 +22,7 @@ export class NutritionalRiskFactorRepoWebImpl
       const store = await this.getObjectStore();
 
       return new Promise((resolve, reject) => {
-        const request = store.index("clinicalSignCode").getAll(code.unpack());
+        const request = store.index('clinicalSignCode').getAll(code.unpack());
 
         request.onsuccess = event => {
           const results = (event.target as IDBRequest).result;
@@ -39,7 +39,7 @@ export class NutritionalRiskFactorRepoWebImpl
         };
 
         request.onerror = event => {
-          console.error("Error fetching nutritional risk factors:", event);
+          console.error('Error fetching nutritional risk factors:', event);
           reject(
             new Error(
               `Failed to fetch nutritional risk factors for code ${code.unpack()}`

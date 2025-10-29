@@ -1,6 +1,6 @@
-import { ApplicationMapper } from "@shared";
-import { GrowthReferenceTable } from "../../domain";
-import { GrowthReferenceTableDto } from "../dtos";
+import { ApplicationMapper } from '@shared';
+import { GrowthReferenceTable } from '../../domain';
+import { GrowthReferenceTableDto } from '../dtos';
 
 export class GrowthReferenceTableMapper
   implements ApplicationMapper<GrowthReferenceTable, GrowthReferenceTableDto>

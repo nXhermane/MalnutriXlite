@@ -1,6 +1,6 @@
-import React, { PropsWithChildren } from "react";
-import { InitPatient } from "./InitPatient";
-import { usePatientDetail } from "@/src/context/pages";
+import React, { PropsWithChildren } from 'react';
+import { InitPatient } from './InitPatient';
+import { usePatientDetail } from '@/src/context/pages';
 
 export const InitPatientRootSecure: React.FC<PropsWithChildren> = ({
   children,

@@ -1,8 +1,8 @@
-import { AggregateID } from "@shared";
-import { GrowthIndicatorValueDto } from "../anthropometric";
-import { BiologicalAnalysisInterpretationDto } from "../biological";
-import { GlobalDiagnosticDto } from "./GlobalDiagnosticDto";
-import { ClinicalNutritionalAnalysisResultDto } from "../clinical";
+import { AggregateID } from '@shared';
+import { GrowthIndicatorValueDto } from '../anthropometric';
+import { BiologicalAnalysisInterpretationDto } from '../biological';
+import { GlobalDiagnosticDto } from './GlobalDiagnosticDto';
+import { ClinicalNutritionalAnalysisResultDto } from '../clinical';
 
 export interface NextNutritionalAssessmentResultDto {
   id: AggregateID;

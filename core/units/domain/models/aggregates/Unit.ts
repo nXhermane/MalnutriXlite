@@ -8,9 +8,9 @@ import {
   handleError,
   Result,
   SystemCode,
-} from "@shared";
-import { UnitType } from "../constants";
-import { UnitCreatedEvent, UnitDeletedEvent } from "../../events";
+} from '@shared';
+import { UnitType } from '../constants';
+import { UnitCreatedEvent, UnitDeletedEvent } from '../../events';
 
 export interface IUnit extends EntityPropsBaseType {
   name: string;

@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { AggregateID, AppServiceResponse, Message, UseCase } from "@shared";
-import { IAppetiteTestAppService } from "./interfaces";
+import { AggregateID, AppServiceResponse, Message, UseCase } from '@shared';
+import { IAppetiteTestAppService } from './interfaces';
 import {
   CreateAppetiteTestRequest,
   CreateAppetiteTestResponse,
@@ -9,8 +9,8 @@ import {
   EvaluateAppetiteRequest,
   EvaluateAppetiteResponse,
   AppetiteTestResultDto,
-} from "../useCases";
-import { AppetiteTestRefDto } from "../dtos";
+} from '../useCases';
+import { AppetiteTestRefDto } from '../dtos';
 
 export interface AppetiteTestAppServiceUseCases {
   createUC: UseCase<CreateAppetiteTestRequest, CreateAppetiteTestResponse>;
@@ -29,7 +29,7 @@ export class AppetiteTestAppService implements IAppetiteTestAppService {
   ): Promise<AppServiceResponse<{ id: AggregateID }> | Message> {
     const res = await this.ucs.createUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
 
   async get(
@@ -37,7 +37,7 @@ export class AppetiteTestAppService implements IAppetiteTestAppService {
   ): Promise<AppServiceResponse<AppetiteTestRefDto> | Message> {
     const res = await this.ucs.getUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
 
   async evaluateAppetite(
@@ -45,6 +45,6 @@ export class AppetiteTestAppService implements IAppetiteTestAppService {
   ): Promise<AppServiceResponse<AppetiteTestResultDto> | Message> {
     const res = await this.ucs.evaluateAppetiteUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
 }

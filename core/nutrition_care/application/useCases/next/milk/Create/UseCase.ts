@@ -6,10 +6,10 @@ import {
   right,
   UseCase,
   SystemCode,
-} from "@shared";
-import { CreateMilkRequest } from "./Request";
-import { CreateMilkResponse } from "./Response";
-import { NextNutritionCare } from "@/core/nutrition_care/domain";
+} from '@shared';
+import { CreateMilkRequest } from './Request';
+import { CreateMilkResponse } from './Response';
+import { NextNutritionCare } from '@/core/nutrition_care/domain';
 
 export class CreateMilkUseCase
   implements UseCase<CreateMilkRequest, CreateMilkResponse>

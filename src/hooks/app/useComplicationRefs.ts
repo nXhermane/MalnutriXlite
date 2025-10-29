@@ -1,7 +1,7 @@
-import { usePediatricApp } from "@/adapter";
-import { ClinicalSignReferenceDto } from "@/core/evaluation";
-import { ComplicationDto, GetComplicationRequest } from "@/core/nutrition_care";
-import { useEffect, useState } from "react";
+import { usePediatricApp } from '@/adapter';
+import { ClinicalSignReferenceDto } from '@/core/evaluation';
+import { ComplicationDto, GetComplicationRequest } from '@/core/nutrition_care';
+import { useEffect, useState } from 'react';
 
 export function useComplicationRefs(req?: GetComplicationRequest) {
   const {
@@ -17,7 +17,7 @@ export function useComplicationRefs(req?: GetComplicationRequest) {
       setError(null);
       setOnLoading(true);
       const result = await complication.get(req ? req : {});
-      if ("data" in result) setComplicationRefList(result.data);
+      if ('data' in result) setComplicationRefList(result.data);
       else {
         console.error(JSON.parse(result.content));
         setError(JSON.parse(result.content));

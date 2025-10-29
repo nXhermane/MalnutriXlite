@@ -1,4 +1,4 @@
-import { AggregateID, DomainDateTime } from "@shared";
+import { AggregateID, DomainDateTime } from '@shared';
 
 export type GetLatestValuesUntilDateRequest = {
   medicalRecordId: AggregateID;

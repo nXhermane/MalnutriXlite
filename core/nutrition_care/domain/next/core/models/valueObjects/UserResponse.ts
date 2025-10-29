@@ -7,21 +7,21 @@ import {
   handleError,
   Result,
   ValueObject,
-} from "@/core/shared";
+} from '@/core/shared';
 export enum UserDecisionAction {
-  COMPLETE_ITEMS = "COMPLETE_ITEMS",
-  MARK_INCOMPLETE = "MARK_INCOMPLETE",
-  COMPLETE_ALL = "COMPLETE_ALL",
+  COMPLETE_ITEMS = 'COMPLETE_ITEMS',
+  MARK_INCOMPLETE = 'MARK_INCOMPLETE',
+  COMPLETE_ALL = 'COMPLETE_ALL',
 }
 export enum UserDecisionType {
-  COMPLETION_RESPONSE = "COMPLETION_RESPONSE",
-  PHASE_TRANSITION = "PHASE_TRANSITION",
-  TREATMENT_ADJUSTMENT = "TREATMENT_ADJUSTMENT",
-  VARIABLE_PROVISION = "VARIABLE_PROVISION",
+  COMPLETION_RESPONSE = 'COMPLETION_RESPONSE',
+  PHASE_TRANSITION = 'PHASE_TRANSITION',
+  TREATMENT_ADJUSTMENT = 'TREATMENT_ADJUSTMENT',
+  VARIABLE_PROVISION = 'VARIABLE_PROVISION',
 }
 export enum UserDecisionItemType {
-  ACTION = "action",
-  TASK = "task",
+  ACTION = 'action',
+  TASK = 'task',
 }
 export type UserDecisionData = {
   type: UserDecisionType;

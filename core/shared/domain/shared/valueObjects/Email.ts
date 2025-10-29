@@ -1,6 +1,6 @@
-import { ValueObject, ValueObjectProps } from "./../../common";
-import { InvalidArgumentFormatError, handleError } from "./../../../exceptions";
-import { Result } from "./../../../core";
+import { ValueObject, ValueObjectProps } from './../../common';
+import { InvalidArgumentFormatError, handleError } from './../../../exceptions';
+import { Result } from './../../../core';
 export class Email extends ValueObject<string> {
   private static isValidEmailFormat(value: string): boolean {
     const emailRegex = /^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/;
@@ -10,7 +10,7 @@ export class Email extends ValueObject<string> {
   protected validate(props: ValueObjectProps<string>): void {
     if (!Email.isValidEmailFormat(props._value)) {
       throw new InvalidArgumentFormatError(
-        "The email must be in a valid format."
+        'The email must be in a valid format.'
       );
     }
   }

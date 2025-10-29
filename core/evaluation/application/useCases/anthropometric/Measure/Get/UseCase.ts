@@ -6,14 +6,14 @@ import {
   right,
   SystemCode,
   UseCase,
-} from "@shared";
-import { GetAnthropometricMeasureRequest } from "./Request";
-import { GetAnthropometricMeasureResponse } from "./Response";
+} from '@shared';
+import { GetAnthropometricMeasureRequest } from './Request';
+import { GetAnthropometricMeasureResponse } from './Response';
 import {
   AnthropometricMeasure,
   AnthropometricMeasureRepository,
-} from "../../../../../domain";
-import { AnthropometricMeasureDto } from "../../../../dtos";
+} from '../../../../../domain';
+import { AnthropometricMeasureDto } from '../../../../dtos';
 
 /**
  * @class GetAnthropometricMeasureUseCase

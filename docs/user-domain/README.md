@@ -7,12 +7,14 @@ Le domaine **User** gère l'authentification, les profils et les préférences d
 ## 🏗️ Architecture
 
 ### Principes
+
 - **Domain-Driven Design (DDD)** : Modélisation métier centrée domaine
 - **Clean Architecture** : Séparation claire des couches
 - **Result Pattern** : Gestion fonctionnelle des erreurs
 - **Value Objects** : Immutabilité et validation métier
 
 ### Structure
+
 ```
 core/user/domain/
 ├── models/
@@ -37,21 +39,25 @@ core/user/domain/
 ## 📋 Fonctionnalités
 
 ### Authentification Google OAuth
+
 - Connexion transparente via Google
 - Validation automatique des tokens
 - Gestion des sessions utilisateur
 
 ### Gestion des Profils
+
 - **Informations de base** : Nom, email, avatar
 - **Profil médical** : Spécialité, institution, certifications
 - **Préférences** : Thème, langue, notifications
 
 ### Isolation des Données
+
 - Stockage local préfixé par `userId`
 - Séparation complète des données utilisateur
 - Sécurité garantie même en multi-utilisateur
 
 ### Validation Métier
+
 - **Email** : Format RFC valide
 - **Nom** : Non vide, caractères autorisés
 - **Spécialité** : Valeurs prédéfinies médicales
@@ -60,6 +66,7 @@ core/user/domain/
 ## 🔄 Workflows Principaux
 
 ### Création d'utilisateur
+
 ```mermaid
 sequenceDiagram
     participant App
@@ -77,6 +84,7 @@ sequenceDiagram
 ```
 
 ### Mise à jour du profil
+
 ```mermaid
 sequenceDiagram
     participant UI
@@ -94,6 +102,7 @@ sequenceDiagram
 ## 🎭 Value Objects
 
 ### Email
+
 ```typescript
 class Email extends ValueObject<string> {
   // Validation regex email complète
@@ -102,6 +111,7 @@ class Email extends ValueObject<string> {
 ```
 
 ### FullName
+
 ```typescript
 class FullName extends ValueObject<string> {
   // Validation non-vide
@@ -110,6 +120,7 @@ class FullName extends ValueObject<string> {
 ```
 
 ### Specialty
+
 ```typescript
 enum SpecialtyType {
   PEDIATRIE = 'Pédiatrie',
@@ -121,6 +132,7 @@ enum SpecialtyType {
 ## 🏭 Factory Pattern
 
 ### UserFactory
+
 ```typescript
 class UserFactory {
   constructor(private idGenerator: GenerateUniqueId) {}
@@ -136,6 +148,7 @@ class UserFactory {
 ```
 
 ### Gestion d'erreurs
+
 ```typescript
 const emailResult = Email.create(googleUser.email);
 const nameResult = FullName.create(googleUser.name);
@@ -149,9 +162,14 @@ if (combinedResult.isFailure) {
 ## 💾 Stockage Utilisateur-Spécifique
 
 ### Interface IStorageService
+
 ```typescript
 interface IStorageService {
-  setUserItem(userId: string, key: string, value: string): Promise<Result<void>>;
+  setUserItem(
+    userId: string,
+    key: string,
+    value: string
+  ): Promise<Result<void>>;
   getUserItem(userId: string, key: string): Promise<Result<string | null>>;
   removeUserItem(userId: string, key: string): Promise<Result<void>>;
   clearUserData(userId: string): Promise<Result<void>>;
@@ -159,6 +177,7 @@ interface IStorageService {
 ```
 
 ### Implémentation avec préfixage
+
 ```typescript
 class StorageService implements IStorageService {
   async setUserItem(userId: string, key: string, value: string) {
@@ -171,13 +190,14 @@ class StorageService implements IStorageService {
 ## 📖 Utilisation
 
 ### Création d'utilisateur
+
 ```typescript
 const factory = new UserFactory(idGenerator);
 const googleUser: GoogleUserInfo = {
   sub: 'google_user_id',
   email: 'doctor@example.com',
   name: 'Dr. John Doe',
-  picture: 'https://...'
+  picture: 'https://...',
 };
 
 const result = factory.createFromGoogleAuth(googleUser);
@@ -191,6 +211,7 @@ if (result.isSuccess) {
 ```
 
 ### Mise à jour des préférences
+
 ```typescript
 const language = Language.create('fr');
 const theme = ThemePreference.create('dark');
@@ -199,7 +220,7 @@ if (language.isSuccess && theme.isSuccess) {
   user.updatePreferences({
     language: language.val,
     theme: theme.val,
-    notificationsEnabled: true
+    notificationsEnabled: true,
   });
 }
 ```
@@ -207,10 +228,13 @@ if (language.isSuccess && theme.isSuccess) {
 ## 🧪 Testing
 
 ### Tests unitaires
+
 ```typescript
 describe('UserFactory', () => {
   it('should create user from Google auth', () => {
-    const googleUser = { /* ... */ };
+    const googleUser = {
+      /* ... */
+    };
     const result = factory.createFromGoogleAuth(googleUser);
 
     expect(result.isSuccess).toBe(true);
@@ -229,12 +253,14 @@ describe('UserFactory', () => {
 ## � Documentation Complète
 
 ### Domain Layer
+
 - [Domain Model Details](./domain-model.md) - Modèle de domaine complet
 - [Business Rules](./business-rules.md) - Règles métier détaillées
 - [Technical Specifications](./technical-spec.md) - Spécifications techniques
 - [API Reference](./api-reference.md) - Référence API complète
 
 ### Application Layer
+
 - [Application Layer](./application-layer.md) - Couche Application complète
   - DTOs et Mappers
   - Use Cases (10 implémentés)

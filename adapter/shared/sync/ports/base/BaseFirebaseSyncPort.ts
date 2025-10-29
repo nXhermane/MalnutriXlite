@@ -1,5 +1,5 @@
 import firestore, {
-  FirebaseFirestoreTypes
+  FirebaseFirestoreTypes,
 } from '@react-native-firebase/firestore';
 import auth from '@react-native-firebase/auth';
 import { ISyncPort } from '../../syncTypes';
@@ -8,9 +8,9 @@ import { FirebaseSyncTransaction } from './FirebaseSyncTransaction';
 // Classe de base pour les sync ports Firebase avec généricité rigoureuse
 export abstract class BaseFirebaseSyncPort<
   EntityType extends string,
-  PersistenceDto extends object
-> implements ISyncPort<EntityType> {
-
+  PersistenceDto extends object,
+> implements ISyncPort<EntityType>
+{
   abstract readonly entityType: EntityType;
   protected abstract collectionName: string;
 
@@ -37,7 +37,7 @@ export abstract class BaseFirebaseSyncPort<
   async getRawData(entityId: string): Promise<PersistenceDto | null> {
     try {
       const doc = await this.getCollectionRef().doc(entityId).get();
-      return doc.exists ? doc.data() as PersistenceDto : null;
+      return doc.exists ? (doc.data() as PersistenceDto) : null;
     } catch (error) {
       console.error(`Erreur récupération données ${this.entityType}:`, error);
       return null;
@@ -46,7 +46,7 @@ export abstract class BaseFirebaseSyncPort<
 
   async saveRaw(data: PersistenceDto): Promise<void> {
     try {
-      console.log("\n Save Base Firebase Sync Port",data);
+      console.log('\n Save Base Firebase Sync Port', data);
       const docRef = this.getCollectionRef().doc((data as any).id);
       await docRef.set(data);
     } catch (error) {
@@ -57,7 +57,7 @@ export abstract class BaseFirebaseSyncPort<
 
   async updateRaw(entityId: string, data: PersistenceDto): Promise<void> {
     try {
-      console.log("\n \n Base Firebase Sync Port Update",data);
+      console.log('\n \n Base Firebase Sync Port Update', data);
       const docRef = this.getCollectionRef().doc(entityId);
       await docRef.update(data);
     } catch (error) {

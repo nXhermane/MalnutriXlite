@@ -1,10 +1,10 @@
-import { AppServiceResponse, Message, UseCase } from "@/core/shared";
+import { AppServiceResponse, Message, UseCase } from '@/core/shared';
 import {
   MakeClinicalAnalysisRequest,
   MakeClinicalAnalysisResponse,
-} from "../useCases";
-import { IClinicalNutritionalAnalysisAppService } from "./interfaces";
-import { ClinicalNutritionalAnalysisResultDto } from "../dtos";
+} from '../useCases';
+import { IClinicalNutritionalAnalysisAppService } from './interfaces';
+import { ClinicalNutritionalAnalysisResultDto } from '../dtos';
 
 export interface ClinicalNutritionalAnalysisAppServiceUseCases {
   makeClinicalAnalysis: UseCase<
@@ -27,6 +27,6 @@ export class ClinicalNutritionalAnalysisAppService
   > {
     const res = await this.ucs.makeClinicalAnalysis.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
 }

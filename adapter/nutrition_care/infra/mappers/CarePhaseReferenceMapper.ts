@@ -1,4 +1,4 @@
-import { CarePhaseReference, FollowUpAction } from "@/core/nutrition_care";
+import { CarePhaseReference, FollowUpAction } from '@/core/nutrition_care';
 import {
   Criterion,
   formatError,
@@ -6,11 +6,11 @@ import {
   InfrastructureMapper,
   Result,
   SystemCode,
-} from "@/core/shared";
+} from '@/core/shared';
 import {
   CarePhaseReferencePersistenceDto,
   CarePhaseReferencePersistenceRecordDto,
-} from "../dtos/carePhase";
+} from '../dtos/carePhase';
 
 export class CarePhaseReferenceInfraMapper
   implements

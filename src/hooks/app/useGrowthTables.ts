@@ -1,9 +1,9 @@
-import { usePediatricApp } from "@/adapter";
+import { usePediatricApp } from '@/adapter';
 import {
-    GetGrowthReferenceTableRequest,
-    GrowthReferenceTableDto,
-} from "@/core/evaluation";
-import { useEffect, useState } from "react";
+  GetGrowthReferenceTableRequest,
+  GrowthReferenceTableDto,
+} from '@/core/evaluation';
+import { useEffect, useState } from 'react';
 
 export function useGrowthTables(request?: GetGrowthReferenceTableRequest) {
   const {
@@ -20,7 +20,7 @@ export function useGrowthTables(request?: GetGrowthReferenceTableRequest) {
       setError(null);
       setOnLoading(true);
       const result = await growthTable.get(request ? request : {});
-      if ("data" in result) {
+      if ('data' in result) {
         setGrowthTableList(result.data);
       } else {
         console.error(result.content);

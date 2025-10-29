@@ -2,10 +2,10 @@ import {
   EmptyStringError,
   formatError,
   handleError,
-} from "@/core/shared/exceptions";
-import { ValueObject } from "../../common";
-import { Condition, ICondition } from "./Condition";
-import { Guard, Result } from "@/core/shared/core";
+} from '@/core/shared/exceptions';
+import { ValueObject } from '../../common';
+import { Condition, ICondition } from './Condition';
+import { Guard, Result } from '@/core/shared/core';
 
 export interface ICriterion {
   description: string;

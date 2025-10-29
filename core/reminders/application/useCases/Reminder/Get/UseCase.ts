@@ -5,11 +5,11 @@ import {
   Result,
   right,
   UseCase,
-} from "@shared";
-import { GetReminderRequest } from "./Request";
-import { GetReminderResponse } from "./Response";
-import { Reminder, ReminderRepository } from "../../../../domain";
-import { ReminderDto } from "../../../dtos";
+} from '@shared';
+import { GetReminderRequest } from './Request';
+import { GetReminderResponse } from './Response';
+import { Reminder, ReminderRepository } from '../../../../domain';
+import { ReminderDto } from '../../../dtos';
 
 export class GetReminderUseCase
   implements UseCase<GetReminderRequest, GetReminderResponse>
@@ -29,7 +29,7 @@ export class GetReminderUseCase
         reminders.push(...remindersRes);
       }
       if (reminders.length === 0)
-        return left(Result.fail("No reminders found"));
+        return left(Result.fail('No reminders found'));
       const remindersDto = reminders.map(this.mapper.toResponse);
       return right(Result.ok(remindersDto));
     } catch (e: unknown) {

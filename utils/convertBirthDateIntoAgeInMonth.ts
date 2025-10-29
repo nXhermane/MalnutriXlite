@@ -2,7 +2,7 @@ import {
   AnthroSystemCodes,
   DAY_IN_MONTHS,
   DAY_IN_YEARS,
-} from "@/core/constants";
+} from '@/core/constants';
 
 export function convertBirthDateIntoAgeInMonth(birthDate: Date) {
   const date = new Date();

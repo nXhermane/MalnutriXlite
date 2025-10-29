@@ -26,7 +26,7 @@ export const DeletePatientModal: React.NamedExoticComponent<DeletePatientModalPr
         setTimeout(() => {
           toast.show('Success', 'Patients supprimés avec success.');
           onClose();
-               
+
           reset();
         }, 100);
       }

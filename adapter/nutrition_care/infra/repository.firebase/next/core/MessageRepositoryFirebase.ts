@@ -1,23 +1,20 @@
 import {
   Message,
   CareMessageRepository,
-} from "@core/nutrition_care/domain/next/core";
-import { AggregateID, IEventBus, InfrastructureMapper } from "@shared";
-import { FirebaseEntityBaseRepository } from "../../../../../shared/repository.firebase";
-import { MessagePersistenceDto } from "../../../dtos/next/core";
+} from '@core/nutrition_care/domain/next/core';
+import { AggregateID, IEventBus, InfrastructureMapper } from '@shared';
+import { FirebaseEntityBaseRepository } from '../../../../../shared/repository.firebase';
+import { MessagePersistenceDto } from '../../../dtos/next/core';
 
 export class MessageRepositoryFirebase
-  extends FirebaseEntityBaseRepository<
-    Message,
-    MessagePersistenceDto
-  >
+  extends FirebaseEntityBaseRepository<Message, MessagePersistenceDto>
   implements CareMessageRepository
 {
   constructor(
     mapper: InfrastructureMapper<Message, MessagePersistenceDto>,
     eventBus: IEventBus | null = null
   ) {
-    super("messages", mapper, eventBus);
+    super('messages', mapper, eventBus);
   }
 
   async exist(id: AggregateID): Promise<boolean> {

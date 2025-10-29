@@ -5,18 +5,21 @@ import {
   Result,
   right,
   UseCase,
-} from "@shared";
-import { GetNextNutritionalDiagnosticRequest } from "./Request";
-import { GetNextNutritionalDiagnosticResponse } from "./Response";
+} from '@shared';
+import { GetNextNutritionalDiagnosticRequest } from './Request';
+import { GetNextNutritionalDiagnosticResponse } from './Response';
 import {
   NextNutritionalDiagnostic,
   NextNutritionalDiagnosticRepository,
-} from "../../../../../domain";
-import { NextNutritionalDiagnosticDto } from "../../../../dtos";
+} from '../../../../../domain';
+import { NextNutritionalDiagnosticDto } from '../../../../dtos';
 
 export class GetNextNutritionalDiagnosticUseCase
   implements
-    UseCase<GetNextNutritionalDiagnosticRequest, GetNextNutritionalDiagnosticResponse>
+    UseCase<
+      GetNextNutritionalDiagnosticRequest,
+      GetNextNutritionalDiagnosticResponse
+    >
 {
   constructor(
     private readonly nextNutritionalDiagnosticRepo: NextNutritionalDiagnosticRepository,

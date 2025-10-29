@@ -6,12 +6,16 @@ import {
   LastPatientsSession,
   NextReminderSession,
   QuickAccessSession,
-} from "@pages/home";
-import { Box } from "@/components/ui/box";
-import React, { useEffect, useState } from "react";
-import { ScrollView } from "react-native";
-import { useFirebaseAuth, useGoogleAuth, useInitialization } from "@/src/context";
-import { FadeInCardY as FadeInCard } from "@/components/custom/motion";
+} from '@pages/home';
+import { Box } from '@/components/ui/box';
+import React, { useEffect, useState } from 'react';
+import { ScrollView } from 'react-native';
+import {
+  useFirebaseAuth,
+  useGoogleAuth,
+  useInitialization,
+} from '@/src/context';
+import { FadeInCardY as FadeInCard } from '@/components/custom/motion';
 
 export default function Home() {
   const [showInitializationSheet, setShowInitializationSheet] =
@@ -30,7 +34,7 @@ export default function Home() {
   }, [isInitialized, user]);
 
   return (
-    <Box className={"flex-1 bg-background-primary"}>
+    <Box className={'flex-1 bg-background-primary'}>
       <HomeHeader />
       <ScrollView
         contentContainerClassName="px-4 gap-v-4 py-v-3"

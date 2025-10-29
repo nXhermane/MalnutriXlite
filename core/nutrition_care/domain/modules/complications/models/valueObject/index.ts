@@ -1,1 +1,1 @@
-export * from "./ComplicationData";
+export * from './ComplicationData';

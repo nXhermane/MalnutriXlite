@@ -1,5 +1,5 @@
-import { AggregateID, AppServiceResponse, Message, UseCase } from "@shared";
-import { IMedicineAppService } from "./interfaces/IMedicineAppService";
+import { AggregateID, AppServiceResponse, Message, UseCase } from '@shared';
+import { IMedicineAppService } from './interfaces/IMedicineAppService';
 import {
   CreateMedicineRequest,
   CreateMedicineResponse,
@@ -7,8 +7,8 @@ import {
   GetMedicineResponse,
   GetMedicineDosageRequest,
   GetMedicineDosageResponse,
-} from "../../../useCases/next/medicines";
-import { NextMedicinesDto } from "../../../dtos";
+} from '../../../useCases/next/medicines';
+import { NextMedicinesDto } from '../../../dtos';
 
 export interface MedicineServiceUseCases {
   createUC: UseCase<CreateMedicineRequest, CreateMedicineResponse>;
@@ -24,7 +24,7 @@ export class MedicineAppService implements IMedicineAppService {
   ): Promise<AppServiceResponse<{ id: AggregateID }> | Message> {
     const res = await this.ucs.createUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
 
   async get(
@@ -32,7 +32,7 @@ export class MedicineAppService implements IMedicineAppService {
   ): Promise<AppServiceResponse<NextMedicinesDto.MedicineDto[]> | Message> {
     const res = await this.ucs.getUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
 
   async getDosage(
@@ -42,6 +42,6 @@ export class MedicineAppService implements IMedicineAppService {
   > {
     const res = await this.ucs.getDosageUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
 }

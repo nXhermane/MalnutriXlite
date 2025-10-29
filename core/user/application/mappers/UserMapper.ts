@@ -1,6 +1,6 @@
-import { ApplicationMapper } from "@shared";
-import { User } from "../../domain";
-import { UserDto } from "../dtos";
+import { ApplicationMapper } from '@shared';
+import { User } from '../../domain';
+import { UserDto } from '../dtos';
 
 export class UserMapper implements ApplicationMapper<User, UserDto> {
   toResponse(user: User): UserDto {
@@ -10,17 +10,19 @@ export class UserMapper implements ApplicationMapper<User, UserDto> {
       email: user.getEmail(),
       name: user.getName(),
       avatar: user.getAvatar(),
-      profile: user.getProfile() ? {
-        id: user.getProfile()!.id,
-        specialty: user.getProfile()!.getSpecialty(),
-        institution: user.getProfile()!.getInstitution(),
-        licenseNumber: user.getProfile()!.getLicenseNumber(),
-        certifications: user.getProfile()!.getCertifications(),
-        bio: user.getProfile()!.getBio(),
-        yearsOfExperience: user.getProfile()!.getYearsOfExperience(),
-        createdAt: user.getProfile()!.createdAt,
-        updatedAt: user.getProfile()!.updatedAt,
-      } : undefined,
+      profile: user.getProfile()
+        ? {
+            id: user.getProfile()!.id,
+            specialty: user.getProfile()!.getSpecialty(),
+            institution: user.getProfile()!.getInstitution(),
+            licenseNumber: user.getProfile()!.getLicenseNumber(),
+            certifications: user.getProfile()!.getCertifications(),
+            bio: user.getProfile()!.getBio(),
+            yearsOfExperience: user.getProfile()!.getYearsOfExperience(),
+            createdAt: user.getProfile()!.createdAt,
+            updatedAt: user.getProfile()!.updatedAt,
+          }
+        : undefined,
       preferences: {
         id: user.getPreferences().id,
         language: user.getPreferences().getLanguage(),
@@ -34,7 +36,7 @@ export class UserMapper implements ApplicationMapper<User, UserDto> {
       },
       lastLoginAt: user.getLastLoginAt(),
       createdAt: user.createdAt,
-      updatedAt: user.updatedAt
+      updatedAt: user.updatedAt,
     };
   }
 }

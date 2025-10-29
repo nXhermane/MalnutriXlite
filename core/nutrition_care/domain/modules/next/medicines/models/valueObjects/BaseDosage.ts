@@ -1,4 +1,4 @@
-import { DosageUnit } from "@/core/constants";
+import { DosageUnit } from '@/core/constants';
 import {
   ArgumentOutOfRangeException,
   EmptyStringError,
@@ -6,7 +6,7 @@ import {
   handleError,
   Result,
   ValueObject,
-} from "@shared";
+} from '@shared';
 
 export interface IBaseDosage {
   label: string;

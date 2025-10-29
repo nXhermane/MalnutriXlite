@@ -1,1 +1,1 @@
-export * from "./GlobalDiagnosticSession";
+export * from './GlobalDiagnosticSession';

@@ -1,4 +1,4 @@
-import { UnitType } from "@core/constants";
+import { UnitType } from '@core/constants';
 
 export interface UnitProps {
   name: string;

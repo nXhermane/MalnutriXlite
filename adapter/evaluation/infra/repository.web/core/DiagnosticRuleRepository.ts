@@ -1,19 +1,19 @@
-import { DiagnosticRule, DiagnosticRuleRepository } from "@/core/evaluation";
-import { SystemCode } from "@shared";
-import { EntityBaseRepositoryWeb } from "../../../../shared";
-import { DiagnosticRulePersistenceDto } from "../../dtos";
+import { DiagnosticRule, DiagnosticRuleRepository } from '@/core/evaluation';
+import { SystemCode } from '@shared';
+import { EntityBaseRepositoryWeb } from '../../../../shared';
+import { DiagnosticRulePersistenceDto } from '../../dtos';
 
 export class DiagnosticRuleRepositoryWebImpl
   extends EntityBaseRepositoryWeb<DiagnosticRule, DiagnosticRulePersistenceDto>
   implements DiagnosticRuleRepository
 {
-  protected storeName = "diagnostic_rules";
+  protected storeName = 'diagnostic_rules';
 
   async getByCode(code: SystemCode): Promise<DiagnosticRule> {
     try {
       const store = await this.getObjectStore();
       return new Promise((resolve, reject) => {
-        const request = store.index("code").get(code.unpack());
+        const request = store.index('code').get(code.unpack());
 
         request.onsuccess = event => {
           const result = (event.target as IDBRequest).result;
@@ -27,8 +27,8 @@ export class DiagnosticRuleRepositoryWebImpl
         };
 
         request.onerror = event => {
-          console.error("Error fetching diagnostic rule by code:", event);
-          reject(new Error("Failed to fetch diagnostic rule"));
+          console.error('Error fetching diagnostic rule by code:', event);
+          reject(new Error('Failed to fetch diagnostic rule'));
         };
       });
     } catch (error) {
@@ -41,7 +41,7 @@ export class DiagnosticRuleRepositoryWebImpl
     try {
       const store = await this.getObjectStore();
       return new Promise((resolve, reject) => {
-        const request = store.index("code").getAllKeys();
+        const request = store.index('code').getAllKeys();
 
         request.onsuccess = event => {
           const results = (event.target as IDBRequest).result;
@@ -56,8 +56,8 @@ export class DiagnosticRuleRepositoryWebImpl
         };
 
         request.onerror = event => {
-          console.error("Error fetching codes:", event);
-          reject(new Error("Failed to fetch codes"));
+          console.error('Error fetching codes:', event);
+          reject(new Error('Failed to fetch codes'));
         };
       });
     } catch (error) {
@@ -69,7 +69,7 @@ export class DiagnosticRuleRepositoryWebImpl
     try {
       const store = await this.getObjectStore();
       return new Promise((resolve, reject) => {
-        const request = store.index("code").count(code.unpack());
+        const request = store.index('code').count(code.unpack());
 
         request.onsuccess = event => {
           const count = (event.target as IDBRequest).result;
@@ -77,8 +77,8 @@ export class DiagnosticRuleRepositoryWebImpl
         };
 
         request.onerror = event => {
-          console.error("Error checking existence:", event);
-          reject(new Error("Failed to check diagnostic rule existence"));
+          console.error('Error checking existence:', event);
+          reject(new Error('Failed to check diagnostic rule existence'));
         };
       });
     } catch (error) {

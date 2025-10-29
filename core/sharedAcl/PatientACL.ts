@@ -1,5 +1,5 @@
-import { PatientACL, PatientInfo } from "../evaluation";
-import { IPatientService, GetPatientRequest } from "./../patient";
+import { PatientACL, PatientInfo } from '../evaluation';
+import { IPatientService, GetPatientRequest } from './../patient';
 import {
   AggregateID,
   Birthday,
@@ -7,7 +7,7 @@ import {
   handleError,
   Result,
   Sex,
-} from "@shared";
+} from '@shared';
 
 export class PatientACLImpl implements PatientACL {
   constructor(private readonly patientService: IPatientService) {}
@@ -22,7 +22,7 @@ export class PatientACLImpl implements PatientACL {
 
       const response = await this.patientService.get(request);
 
-      if ("data" in response) {
+      if ('data' in response) {
         if (response.data.length === 0) return Result.ok(null);
         const patient = response.data[0];
 

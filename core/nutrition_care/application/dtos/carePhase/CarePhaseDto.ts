@@ -1,10 +1,10 @@
-import { CARE_PHASE_CODES } from "@/core/constants";
+import { CARE_PHASE_CODES } from '@/core/constants';
 import {
   CreateFollowUpAction,
   CreateMonitoringElement,
   CreateRecommededTreatment,
-} from "@/core/nutrition_care/domain";
-import { AggregateID, CreateCriterion } from "@/core/shared";
+} from '@/core/nutrition_care/domain';
+import { AggregateID, CreateCriterion } from '@/core/shared';
 
 export interface CarePhaseReferenceDto {
   id: AggregateID;

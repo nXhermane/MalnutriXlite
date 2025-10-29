@@ -1,5 +1,5 @@
-import { AggregateID, DomainEvent, DomainEventMessage } from "@shared";
-import { DataFieldResponseValue } from "../models";
+import { AggregateID, DomainEvent, DomainEventMessage } from '@shared';
+import { DataFieldResponseValue } from '../models';
 
 export interface LastDataFieldResponseChangedEventData {
   patientId: AggregateID;
@@ -9,5 +9,5 @@ export interface LastDataFieldResponseChangedEventData {
   };
 }
 
-@DomainEventMessage("The data field response added to medical record.", true)
+@DomainEventMessage('The data field response added to medical record.', true)
 export class LastDataFieldResponseChangedEvent extends DomainEvent<LastDataFieldResponseChangedEventData> {}

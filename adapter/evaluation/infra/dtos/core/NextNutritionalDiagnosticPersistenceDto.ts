@@ -1,5 +1,5 @@
-import { EntityPersistenceDto } from "../../../../shared";
-import { NextNutritionalAssessmentResultPersistenceDto } from "./NextNutritionalAssessmentResultDto";
+import { EntityPersistenceDto } from '../../../../shared';
+import { NextNutritionalAssessmentResultPersistenceDto } from './NextNutritionalAssessmentResultDto';
 
 export interface NotePersistenceDto {
   id: string;

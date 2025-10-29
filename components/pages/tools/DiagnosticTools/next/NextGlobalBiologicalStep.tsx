@@ -1,26 +1,26 @@
-import { Loading } from "@/components/custom/Loading";
+import { Loading } from '@/components/custom/Loading';
 import {
   FormHandler,
   DynamicFormGenerator,
-} from "@/components/custom/DynamicFormGenerator";
-import { useWizardStep } from "@/components/custom/Wizard";
-import { Button, ButtonIcon, ButtonText } from "@/components/ui/button";
-import { Heading } from "@/components/ui/heading";
-import { HStack } from "@/components/ui/hstack";
-import { Text } from "@/components/ui/text";
-import { VStack } from "@/components/ui/vstack";
+} from '@/components/custom/DynamicFormGenerator';
+import { useWizardStep } from '@/components/custom/Wizard';
+import { Button, ButtonIcon, ButtonText } from '@/components/ui/button';
+import { Heading } from '@/components/ui/heading';
+import { HStack } from '@/components/ui/hstack';
+import { Text } from '@/components/ui/text';
+import { VStack } from '@/components/ui/vstack';
 import {
   useBiochemicalReference,
   useBiologicalInterpretationFormManager,
   useBiologicalFieldSelector,
-} from "@/src/hooks";
-import { Plus, RotateCcw, Trash2 } from "lucide-react-native";
-import React, { useEffect, useRef, useState } from "react";
-import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
-import { ScrollView } from "react-native";
-import { BiologicalInterpretationBiomakerSelectorModal } from "../BiologicalInterpretationBiomakerSelectorModal";
-import { BIOLOGICAL_DEFAULT_TEMPLATE } from "@/src/constants/ui";
-import { Badge, BadgeText } from "@/components/ui/badge";
+} from '@/src/hooks';
+import { Plus, RotateCcw, Trash2 } from 'lucide-react-native';
+import React, { useEffect, useRef, useState } from 'react';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
+import { ScrollView } from 'react-native';
+import { BiologicalInterpretationBiomakerSelectorModal } from '../BiologicalInterpretationBiomakerSelectorModal';
+import { BIOLOGICAL_DEFAULT_TEMPLATE } from '@/src/constants/ui';
+import { Badge, BadgeText } from '@/components/ui/badge';
 
 export interface NextGlobalBiologicalStepProps {}
 
@@ -41,13 +41,13 @@ export const NextGlobalBiologicalStep: React.FC<
     toggleField,
     resetToDefault,
     clearAll,
-    totalSelected
+    totalSelected,
   } = useBiologicalFieldSelector();
 
   // Hook de formulaire avec filtrage des données sélectionnées
   const { formSchema, zodValidation } = useBiologicalInterpretationFormManager(
-    biochemicalDtos?.filter((field) => selectedBioMarker.includes(field.code)),
-    false  // Wizard gère les infos générales
+    biochemicalDtos?.filter(field => selectedBioMarker.includes(field.code)),
+    false // Wizard gère les infos générales
   );
 
   const dynamicFormRef = useRef<FormHandler<any>>(null);
@@ -64,7 +64,7 @@ export const NextGlobalBiologicalStep: React.FC<
         });
       } else {
         e.preventDefault();
-        setError("Erreur de validation.");
+        setError('Erreur de validation.');
       }
     });
     onPrev(e => {});
@@ -77,92 +77,92 @@ export const NextGlobalBiologicalStep: React.FC<
   if (onLoading) return <Loading>Chargement...</Loading>;
   return (
     <React.Fragment>
-        <KeyboardAwareScrollView
-             className="w-full flex-1 bg-background-primary"
-             showsVerticalScrollIndicator={false}
-             contentContainerStyle={{}}
-             keyboardShouldPersistTaps="handled"
-           >
-             <VStack className="gap-v-3 bg-background-primary px-4 pb-3 pt-3">
-               <HStack className="w-full items-center justify-between rounded-xl bg-background-secondary p-3">
-                 <VStack className="flex-1">
-                   <HStack className="mb-1 items-center justify-between gap-10">
-                     <Heading className="font-h4 text-lg font-medium text-typography-primary">
-                       Évaluation biologique
-                     </Heading>
-                     {selectedBioMarker.length ===
-                       BIOLOGICAL_DEFAULT_TEMPLATE.length && (
-                       <Badge className="right-0 rounded-xl bg-green-100">
-                         <BadgeText className="text-2xs text-green-700">
-                           Recommandée
-                         </BadgeText>
-                       </Badge>
-                     )}
-                   </HStack>
-                   <Text className="mb-1 font-body text-xs font-normal text-typography-primary_light">
-                     6 biomarqueurs essentiels pré-sélectionnés pour l'évaluation
-                     nutritionnelle.
-                   </Text>
-                   <Text className="font-body text-xs font-medium text-primary-c_light">
-                     {totalSelected} biomarqueur(s) sélectionné(s)
-                   </Text>
-                 </VStack>
-                 <Button
-                   className="ml-3 h-fit rounded-full bg-primary-c_light p-0 px-2 py-2"
-                   onPress={() => setShowSelectionModal(true)}
-                 >
-                   <ButtonIcon as={Plus} className="h-5 w-5 text-white" />
-                 </Button>
-               </HStack>
-               <HStack className="items-center justify-between rounded-xl bg-background-secondary px-4 py-2">
-                 <Button
-                   variant="outline"
-                   size="sm"
-                   className="mr-2 flex-1 rounded-xl"
-                   onPress={resetToDefault}
-                   isDisabled={
-                     selectedBioMarker.length ===
-                       BIOLOGICAL_DEFAULT_TEMPLATE.length &&
-                     BIOLOGICAL_DEFAULT_TEMPLATE.every(field =>
-                       selectedBioMarker.includes(field)
-                     )
-                   }
-                 >
-                   <ButtonIcon as={RotateCcw} className="text-primary-c_light" />
-                   <ButtonText className="font-body text-xs text-primary-c_light">
-                     Réinitialiser
-                   </ButtonText>
-                 </Button>
-     
-                 <Button
-                   variant="outline"
-                   size="sm"
-                   className="ml-2 flex-1 rounded-xl"
-                   onPress={clearAll}
-                   isDisabled={selectedBioMarker.length === 0}
-                 >
-                   <ButtonIcon as={Trash2} className="text-red-500" />
-                   <ButtonText className="font-body text-xs text-red-500">
-                     Tout vider
-                   </ButtonText>
-                 </Button>
-               </HStack>
-             </VStack>
-     
-             <VStack className="px-4 pb-16">
-               <ScrollView
-                 showsVerticalScrollIndicator={false}
-                 scrollEnabled={false}
-               >
-                 <DynamicFormGenerator
-                   schema={formSchema}
-                   zodSchema={zodValidation}
-                   ref={dynamicFormRef}
-                   className="p-0 px-0"
-                 />
-               </ScrollView>
-             </VStack>
-           </KeyboardAwareScrollView>
+      <KeyboardAwareScrollView
+        className="w-full flex-1 bg-background-primary"
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={{}}
+        keyboardShouldPersistTaps="handled"
+      >
+        <VStack className="gap-v-3 bg-background-primary px-4 pb-3 pt-3">
+          <HStack className="w-full items-center justify-between rounded-xl bg-background-secondary p-3">
+            <VStack className="flex-1">
+              <HStack className="mb-1 items-center justify-between gap-10">
+                <Heading className="font-h4 text-lg font-medium text-typography-primary">
+                  Évaluation biologique
+                </Heading>
+                {selectedBioMarker.length ===
+                  BIOLOGICAL_DEFAULT_TEMPLATE.length && (
+                  <Badge className="right-0 rounded-xl bg-green-100">
+                    <BadgeText className="text-2xs text-green-700">
+                      Recommandée
+                    </BadgeText>
+                  </Badge>
+                )}
+              </HStack>
+              <Text className="mb-1 font-body text-xs font-normal text-typography-primary_light">
+                6 biomarqueurs essentiels pré-sélectionnés pour l'évaluation
+                nutritionnelle.
+              </Text>
+              <Text className="font-body text-xs font-medium text-primary-c_light">
+                {totalSelected} biomarqueur(s) sélectionné(s)
+              </Text>
+            </VStack>
+            <Button
+              className="ml-3 h-fit rounded-full bg-primary-c_light p-0 px-2 py-2"
+              onPress={() => setShowSelectionModal(true)}
+            >
+              <ButtonIcon as={Plus} className="h-5 w-5 text-white" />
+            </Button>
+          </HStack>
+          <HStack className="items-center justify-between rounded-xl bg-background-secondary px-4 py-2">
+            <Button
+              variant="outline"
+              size="sm"
+              className="mr-2 flex-1 rounded-xl"
+              onPress={resetToDefault}
+              isDisabled={
+                selectedBioMarker.length ===
+                  BIOLOGICAL_DEFAULT_TEMPLATE.length &&
+                BIOLOGICAL_DEFAULT_TEMPLATE.every(field =>
+                  selectedBioMarker.includes(field)
+                )
+              }
+            >
+              <ButtonIcon as={RotateCcw} className="text-primary-c_light" />
+              <ButtonText className="font-body text-xs text-primary-c_light">
+                Réinitialiser
+              </ButtonText>
+            </Button>
+
+            <Button
+              variant="outline"
+              size="sm"
+              className="ml-2 flex-1 rounded-xl"
+              onPress={clearAll}
+              isDisabled={selectedBioMarker.length === 0}
+            >
+              <ButtonIcon as={Trash2} className="text-red-500" />
+              <ButtonText className="font-body text-xs text-red-500">
+                Tout vider
+              </ButtonText>
+            </Button>
+          </HStack>
+        </VStack>
+
+        <VStack className="px-4 pb-16">
+          <ScrollView
+            showsVerticalScrollIndicator={false}
+            scrollEnabled={false}
+          >
+            <DynamicFormGenerator
+              schema={formSchema}
+              zodSchema={zodValidation}
+              ref={dynamicFormRef}
+              className="p-0 px-0"
+            />
+          </ScrollView>
+        </VStack>
+      </KeyboardAwareScrollView>
       <BiologicalInterpretationBiomakerSelectorModal
         biomarkers={biochemicalDtos ?? []}
         isVisible={showSelectionModal}

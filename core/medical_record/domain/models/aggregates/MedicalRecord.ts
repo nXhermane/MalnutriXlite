@@ -8,7 +8,7 @@ import {
   Result,
   SystemCode,
   UnitCode,
-} from "@shared";
+} from '@shared';
 import {
   LastAnthropometricDataChangedEvent,
   LastAppetiteTestRecordChangedEvent,
@@ -17,7 +17,7 @@ import {
   LastComplicationDataChangedEvent,
   LastDataFieldResponseChangedEvent,
   LastOrientationRecordChangedEvent,
-} from "../../events";
+} from '../../events';
 import {
   AnthropometricRecord,
   AppetiteTestRecord,
@@ -34,12 +34,12 @@ import {
   IDataFieldResponse,
   IOrientationRecord,
   OrientationRecord,
-} from "../entities";
-import { APPETITE_TEST_PRODUCT_TYPE, CARE_PHASE_CODES } from "@/core/constants";
+} from '../entities';
+import { APPETITE_TEST_PRODUCT_TYPE, CARE_PHASE_CODES } from '@/core/constants';
 import {
   TakenAmountInSachet,
   TakenAmountOfPot,
-} from "../entities/AppetiteTestRecord";
+} from '../entities/AppetiteTestRecord';
 
 export interface IMedicalRecord extends EntityPropsBaseType {
   patientId: AggregateID;
@@ -631,7 +631,7 @@ export class MedicalRecord extends AggregateRoot<IMedicalRecord> {
     T extends { recordAt: DomainDateTime } | { recordedAt: DomainDateTime },
   >(data: T[], date: DomainDateTime): T[] {
     return data.filter(value =>
-      "recordedAt" in value
+      'recordedAt' in value
         ? value.recordedAt.isBefore(date)
         : value.recordAt.isBefore(date)
     );

@@ -1,7 +1,7 @@
-import { handleError, left, right, UseCase, Result } from "@shared";
-import { OrientRequest } from "./Request";
-import { OrientResponse } from "./Response";
-import { IOrientationService } from "../../../../../domain/modules/next/orientation";
+import { handleError, left, right, UseCase, Result } from '@shared';
+import { OrientRequest } from './Request';
+import { OrientResponse } from './Response';
+import { IOrientationService } from '../../../../../domain/modules/next/orientation';
 
 export class OrientUseCase implements UseCase<OrientRequest, OrientResponse> {
   constructor(private readonly orientationService: IOrientationService) {}

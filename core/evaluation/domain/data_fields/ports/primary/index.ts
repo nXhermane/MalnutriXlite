@@ -1,2 +1,2 @@
-export * from "./DataFieldValidator";
-export * from "./NormalizeDataFieldResponse";
+export * from './DataFieldValidator';
+export * from './NormalizeDataFieldResponse';

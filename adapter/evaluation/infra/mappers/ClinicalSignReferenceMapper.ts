@@ -2,13 +2,13 @@ import {
   ClinicalSignDataDto,
   ClinicalSignReference,
   IClinicalSignData,
-} from "@/core/evaluation";
+} from '@/core/evaluation';
 import {
   formatError,
   InfraMapToDomainError,
   InfrastructureMapper,
-} from "@shared";
-import { ClinicalSignReferencePersistenceDto } from "../dtos";
+} from '@shared';
+import { ClinicalSignReferencePersistenceDto } from '../dtos';
 
 export class ClinicalSignReferenceInfraMapper
   implements
@@ -62,7 +62,7 @@ export class ClinicalSignReferenceInfraMapper
       enumValue: clinicalSignData.enumValue,
     };
     if (clinicalSignData.units) {
-      processedProps["units"] = {
+      processedProps['units'] = {
         available: clinicalSignData.units.available.map(unitCode =>
           unitCode.unpack()
         ),

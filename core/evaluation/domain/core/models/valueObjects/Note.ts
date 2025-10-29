@@ -6,7 +6,7 @@ import {
   handleError,
   Result,
   ValueObject,
-} from "@shared";
+} from '@shared';
 
 export interface INote {
   id: string;
@@ -18,19 +18,21 @@ export interface INote {
 export class Note extends ValueObject<INote> {
   protected validate(props: Readonly<INote>): void {
     if (Guard.isEmpty(props.id).succeeded)
-      throw new ArgumentInvalidException("Note ID cannot be empty");
+      throw new ArgumentInvalidException('Note ID cannot be empty');
 
     if (Guard.isEmpty(props.content).succeeded)
-      throw new EmptyStringError("Note content cannot be empty");
+      throw new EmptyStringError('Note content cannot be empty');
 
     if (!props.createdAt)
-      throw new ArgumentInvalidException("Note creation date is required");
+      throw new ArgumentInvalidException('Note creation date is required');
 
     if (!props.updatedAt)
-      throw new ArgumentInvalidException("Note update date is required");
+      throw new ArgumentInvalidException('Note update date is required');
   }
 
-  static create(props: Omit<INote, 'id' | 'createdAt' | 'updatedAt'> & { id?: string }): Result<Note> {
+  static create(
+    props: Omit<INote, 'id' | 'createdAt' | 'updatedAt'> & { id?: string }
+  ): Result<Note> {
     try {
       const now = DomainDateTime.now();
       const noteProps: INote = {
@@ -71,7 +73,7 @@ export class Note extends ValueObject<INote> {
 
   updateContent(newContent: string): Result<Note> {
     if (Guard.isEmpty(newContent).succeeded) {
-      return Result.fail("Note content cannot be empty");
+      return Result.fail('Note content cannot be empty');
     }
 
     const updatedProps: INote = {

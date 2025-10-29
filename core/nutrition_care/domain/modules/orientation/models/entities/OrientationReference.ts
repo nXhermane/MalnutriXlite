@@ -11,12 +11,12 @@ import {
   ICondition,
   Result,
   SystemCode,
-} from "@shared";
+} from '@shared';
 import {
   AdmissionType,
   CreateAdmissionType,
   IAdmissionType,
-} from "../valueObjects";
+} from '../valueObjects';
 
 export interface IOrientationReference extends EntityPropsBaseType {
   name: string;
@@ -66,7 +66,7 @@ export class OrientationReference extends Entity<IOrientationReference> {
     }
     if (Guard.isEmpty(this.props.admissionCriteria).succeeded) {
       throw new ArgumentNotProvidedException(
-        "The orientation reference must have greater than zero admission criteria."
+        'The orientation reference must have greater than zero admission criteria.'
       );
     }
     this._isValid = true;

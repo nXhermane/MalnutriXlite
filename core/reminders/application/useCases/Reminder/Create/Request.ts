@@ -1,3 +1,3 @@
-import { CreateReminderProps } from "../../../../domain";
+import { CreateReminderProps } from '../../../../domain';
 
 export type CreateReminderRequest = CreateReminderProps;

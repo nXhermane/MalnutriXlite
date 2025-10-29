@@ -1,4 +1,4 @@
-import { NextNutritionalAssessmentResultDto } from "./NextNutritionalAssessmentResultDto";
+import { NextNutritionalAssessmentResultDto } from './NextNutritionalAssessmentResultDto';
 
 export interface NextDiagnosticModificationDto {
   prevResult: NextNutritionalAssessmentResultDto;

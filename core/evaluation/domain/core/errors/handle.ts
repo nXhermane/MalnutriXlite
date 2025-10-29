@@ -1,5 +1,5 @@
-import { ErrorPath, getNestedError, Result } from "@shared";
-import { CORE_SERVICE_ERRORS } from "./message";
+import { ErrorPath, getNestedError, Result } from '@shared';
+import { CORE_SERVICE_ERRORS } from './message';
 
 export function handleDiagnosticCoreError(
   errorPath: ErrorPath,
@@ -11,7 +11,7 @@ export function handleDiagnosticCoreError(
     return Result.fail(`Unknown error code: ${errorPath}`);
   }
 
-  const errorMessage = `[${error.code}] ${error.message}${details ? ` - ${details}` : ""}`;
+  const errorMessage = `[${error.code}] ${error.message}${details ? ` - ${details}` : ''}`;
 
   return Result.fail(errorMessage);
 }

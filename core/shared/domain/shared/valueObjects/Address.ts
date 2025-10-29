@@ -1,9 +1,9 @@
-import { ValueObject } from "./../../common";
-import { Guard, Result } from "../../../core";
+import { ValueObject } from './../../common';
+import { Guard, Result } from '../../../core';
 import {
   ArgumentNotProvidedException,
   handleError,
-} from "./../../../exceptions";
+} from './../../../exceptions';
 export interface IAddress {
   street?: string;
   city?: string;
@@ -14,20 +14,20 @@ export interface IAddress {
 export class Address extends ValueObject<IAddress> {
   protected validate(props: IAddress): void {
     if (Guard.isEmpty(props.country).succeeded) {
-      throw new ArgumentNotProvidedException("Le pays de doit etre founir.");
+      throw new ArgumentNotProvidedException('Le pays de doit etre founir.');
     }
   }
 
   get street(): string {
-    return this.props?.street || "";
+    return this.props?.street || '';
   }
 
   get city(): string {
-    return this.props?.city || "";
+    return this.props?.city || '';
   }
 
   get postalCode(): string {
-    return this.props?.postalCode || "";
+    return this.props?.postalCode || '';
   }
 
   get country(): string {

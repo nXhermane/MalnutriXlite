@@ -1,4 +1,4 @@
-import { DataFieldCategory, FieldDataType } from "@/core/constants";
+import { DataFieldCategory, FieldDataType } from '@/core/constants';
 import {
   AggregateID,
   ArgumentInvalidException,
@@ -13,7 +13,7 @@ import {
   Result,
   SystemCode,
   UnitCode,
-} from "@/core/shared";
+} from '@/core/shared';
 
 export interface IDataFieldReference extends EntityPropsBaseType {
   code: SystemCode;
@@ -111,7 +111,7 @@ export class DataFieldReference extends Entity<IDataFieldReference> {
     if (Guard.isEmpty(this.props.question).succeeded) {
       throw new EmptyStringError("The asking on DataField can't be empty.");
     }
-    
+
     switch (this.props.type) {
       case FieldDataType.ENUM:
         {
@@ -143,11 +143,11 @@ export class DataFieldReference extends Entity<IDataFieldReference> {
               this.props.defaultValue,
               this.props.range?.[0] as number,
               this.props.range?.[1] as number,
-              "range"
+              'range'
             ).succeeded
           ) {
             throw new ArgumentOutOfRangeException(
-              "The default value of Ranged DataField must be in interval of provided range."
+              'The default value of Ranged DataField must be in interval of provided range.'
             );
           }
         }
@@ -156,7 +156,7 @@ export class DataFieldReference extends Entity<IDataFieldReference> {
         {
           if (Guard.isEmpty(this.props.units).succeeded) {
             throw new ArgumentNotProvidedException(
-              "The quantity dataField must be containt on untis props.Please provided it."
+              'The quantity dataField must be containt on untis props.Please provided it.'
             );
           }
           const availableUnits = this.props.units?.available;
@@ -166,7 +166,7 @@ export class DataFieldReference extends Entity<IDataFieldReference> {
           );
           if (!isContaintInAvailableUnits) {
             throw new ArgumentInvalidException(
-              "The defaults units must be containt in availables units."
+              'The defaults units must be containt in availables units.'
             );
           }
           if (!Guard.isNumber(this.props.defaultValue).succeeded) {
@@ -178,7 +178,7 @@ export class DataFieldReference extends Entity<IDataFieldReference> {
         break;
       case FieldDataType.BOOL:
         {
-          if (typeof this.props.defaultValue != "boolean") {
+          if (typeof this.props.defaultValue != 'boolean') {
             throw new ArgumentInvalidException(
               "The boolean data Field default value can't be other than true / false"
             );
@@ -196,7 +196,7 @@ export class DataFieldReference extends Entity<IDataFieldReference> {
         break;
       case FieldDataType.STR:
         {
-          if (typeof this.props.defaultValue != "string") {
+          if (typeof this.props.defaultValue != 'string') {
             throw new ArgumentInvalidException(
               "The string DataField can't accepts other value than string."
             );
@@ -205,7 +205,7 @@ export class DataFieldReference extends Entity<IDataFieldReference> {
         break;
       default: {
         throw new ArgumentOutOfRangeException(
-          "The provided Datafield Type is not supported !"
+          'The provided Datafield Type is not supported !'
         );
       }
     }

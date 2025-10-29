@@ -1,21 +1,21 @@
-import React, { useCallback, useState } from "react";
-import { Alert, ScrollView, Text } from "react-native";
-import { VStack } from "@/components/ui/vstack";
-import { useDispatch, useSelector } from "react-redux";
+import React, { useCallback, useState } from 'react';
+import { Alert, ScrollView, Text } from 'react-native';
+import { VStack } from '@/components/ui/vstack';
+import { useDispatch, useSelector } from 'react-redux';
 import {
   ClinicalEvaluationResultDataType,
   deleteClinicalEvaluationResult,
-} from "@/src/store/clinicalEvaluationResultStore";
-import { RootState } from "@/src/store";
-import { ClinicalEvaluationHistoryItem } from "./ClinicalEvaluationHistoryItem";
-import { NextClinicalDtos } from "@/core/evaluation";
-import { ClinicalInterpretationResultModal } from "./ClinicalInterpretationResultModal";
-import { FadeInCardX } from "@/components/custom/motion";
-import { HStack } from "@/components/ui/hstack";
-import { useToast, useUI } from "@/src/context";
-import { Button, ButtonText } from "@/components/ui/button";
-import { FakeBlur } from "@/components/custom";
-import { useExportClinicalEvaluationResultToXlsx } from "@/src/hooks/pages/tools/useExportClinicalEvaluationResultToXlsx";
+} from '@/src/store/clinicalEvaluationResultStore';
+import { RootState } from '@/src/store';
+import { ClinicalEvaluationHistoryItem } from './ClinicalEvaluationHistoryItem';
+import { NextClinicalDtos } from '@/core/evaluation';
+import { ClinicalInterpretationResultModal } from './ClinicalInterpretationResultModal';
+import { FadeInCardX } from '@/components/custom/motion';
+import { HStack } from '@/components/ui/hstack';
+import { useToast, useUI } from '@/src/context';
+import { Button, ButtonText } from '@/components/ui/button';
+import { FakeBlur } from '@/components/custom';
+import { useExportClinicalEvaluationResultToXlsx } from '@/src/hooks/pages/tools/useExportClinicalEvaluationResultToXlsx';
 
 export const ClinicalEvaluationHistory = () => {
   const { colorMode } = useUI();
@@ -23,9 +23,7 @@ export const ClinicalEvaluationHistory = () => {
   const savedResults = useSelector<
     RootState,
     ClinicalEvaluationResultDataType[]
-  >(
-    (state: RootState) => state.clinicalEvaluationResultReducer.histories
-  );
+  >((state: RootState) => state.clinicalEvaluationResultReducer.histories);
   const dispatch = useDispatch();
   const exportHistoryToXlsx = useExportClinicalEvaluationResultToXlsx();
 
@@ -37,19 +35,19 @@ export const ClinicalEvaluationHistory = () => {
     (results: ClinicalEvaluationResultDataType[]) => {
       Alert.alert(
         "Suppression de l'historique",
-        "Cette action effacera définitivement tous les résultats enregistrés. Voulez-vous continuer ?",
+        'Cette action effacera définitivement tous les résultats enregistrés. Voulez-vous continuer ?',
         [
           {
-            text: "Oui",
+            text: 'Oui',
             onPress() {
               results.forEach(result => deleteResult(result.id));
             },
             isPreferred: true,
-            style: "default",
+            style: 'default',
           },
           {
-            text: "Non",
-            style: "destructive",
+            text: 'Non',
+            style: 'destructive',
             onPress: () => {
               return void 0;
             },
@@ -60,7 +58,9 @@ export const ClinicalEvaluationHistory = () => {
     []
   );
 
-  const [clinicalEvaluationResult, setClinicalEvaluationResult] = useState<NextClinicalDtos.ClinicalNutritionalAnalysisDto[] | null>(null);
+  const [clinicalEvaluationResult, setClinicalEvaluationResult] = useState<
+    NextClinicalDtos.ClinicalNutritionalAnalysisDto[] | null
+  >(null);
   const [currentTitle, setCurrentTitle] = useState<string | null>(null);
   const [showResultModal, setShowResultModal] = useState<boolean>(false);
 
@@ -71,7 +71,8 @@ export const ClinicalEvaluationHistory = () => {
           Aucun résultat sauvegardé pour le moment.
         </Text>
         <Text className="mt-2 text-center font-body text-xs text-typography-primary_light">
-          Effectuez une évaluation et sauvegardez-la pour la voir apparaître ici.
+          Effectuez une évaluation et sauvegardez-la pour la voir apparaître
+          ici.
         </Text>
       </VStack>
     );
@@ -107,9 +108,7 @@ export const ClinicalEvaluationHistory = () => {
       </ScrollView>
 
       <HStack className="absolute bottom-0 w-full overflow-hidden rounded-xl">
-        <FakeBlur
-          className="w-full flex-row gap-3 px-4 py-4"
-        >
+        <FakeBlur className="w-full flex-row gap-3 px-4 py-4">
           <Button
             className={`flex-grow rounded-xl border-red-500`}
             variant="outline"
@@ -127,9 +126,9 @@ export const ClinicalEvaluationHistory = () => {
               const result = await exportHistoryToXlsx(savedResults);
               if (result === null)
                 toast.show(
-                  "Error",
+                  'Error',
                   "Erreur lors de l'exportation",
-                  "Veuillez vérifier si vous êtes connecté à internet et réessayez."
+                  'Veuillez vérifier si vous êtes connecté à internet et réessayez.'
                 );
             }}
           >
@@ -139,10 +138,14 @@ export const ClinicalEvaluationHistory = () => {
           </Button>
         </FakeBlur>
       </HStack>
-      <ClinicalInterpretationResultModal isVisible={showResultModal} onClose={() => {
-        setShowResultModal(false);
-        setClinicalEvaluationResult(null);
-      }} results={clinicalEvaluationResult || []} />
+      <ClinicalInterpretationResultModal
+        isVisible={showResultModal}
+        onClose={() => {
+          setShowResultModal(false);
+          setClinicalEvaluationResult(null);
+        }}
+        results={clinicalEvaluationResult || []}
+      />
     </React.Fragment>
   );
 };

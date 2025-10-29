@@ -1,4 +1,4 @@
-import { createContext, useContext } from "react";
+import { createContext, useContext } from 'react';
 
 export interface AddDataToMedicalRecordModalContextType {
   close: () => void;
@@ -13,7 +13,7 @@ export function useAddDataToMedicalRecordModal() {
   const context = useContext(AddDataToMedicalRecordModalContext);
   if (!context)
     throw new Error(
-      "The useAddDataToMedicalRecordModal must be called inside of AddDataToMedicalRecordModal."
+      'The useAddDataToMedicalRecordModal must be called inside of AddDataToMedicalRecordModal.'
     );
 
   return context;

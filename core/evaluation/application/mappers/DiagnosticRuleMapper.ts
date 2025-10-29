@@ -1,6 +1,6 @@
-import { ApplicationMapper } from "@shared";
-import { DiagnosticRuleDto } from "../dtos";
-import { DiagnosticRule } from "../../domain";
+import { ApplicationMapper } from '@shared';
+import { DiagnosticRuleDto } from '../dtos';
+import { DiagnosticRule } from '../../domain';
 
 export class DiagnosticRuleMapper
   implements ApplicationMapper<DiagnosticRule, DiagnosticRuleDto>

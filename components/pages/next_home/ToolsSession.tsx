@@ -32,7 +32,7 @@ export const QuickToolsSession: React.NamedExoticComponent = memo(() => {
           </Pressable> */}
         </HStack>
         <VStack className="px-4 py-2">
-          <HStack className="flex-wrap gap-3 rounded-xl bg-background-secondary px-3 py-3 border-[0.5px] border-primary-border/5 justify-center">
+          <HStack className="flex-wrap justify-center gap-3 rounded-xl border-[0.5px] border-primary-border/5 bg-background-secondary px-3 py-3">
             {TOOLS_DATA.map((item, index) => (
               <QuickToolsItem
                 icon={icons[item.iconName]}
@@ -71,7 +71,7 @@ const QuickToolsItem: React.NamedExoticComponent<QuickToolsItemProps> = memo(
             type: 'timing',
             delay: 300,
           }}
-          className="h-v-18 w-[30%]  items-center justify-center gap-1 rounded-lg border-[0.5px] border-primary-c_light/50 bg-primary-c_light/5"
+          className="h-v-18 w-[30%] items-center justify-center gap-1 rounded-lg border-[0.5px] border-primary-c_light/50 bg-primary-c_light/5"
           onPress={() => {
             router.navigate({
               pathname: '/(screens)/tools/[tool]',

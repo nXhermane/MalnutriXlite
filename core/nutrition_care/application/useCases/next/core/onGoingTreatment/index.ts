@@ -1,1 +1,1 @@
-export * from "./GetOnGoingTreatment";
+export * from './GetOnGoingTreatment';

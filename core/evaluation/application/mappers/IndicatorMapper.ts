@@ -1,6 +1,6 @@
-import { ApplicationMapper } from "@shared";
-import { Indicator } from "../../domain";
-import { IndicatorDto } from "../dtos";
+import { ApplicationMapper } from '@shared';
+import { Indicator } from '../../domain';
+import { IndicatorDto } from '../dtos';
 
 export class IndicatorMapper
   implements ApplicationMapper<Indicator, IndicatorDto>

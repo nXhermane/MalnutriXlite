@@ -1,16 +1,16 @@
-import { VStack } from "@/components/ui/vstack";
-import { Text } from "@/components/ui/text";
-import { useClinicalReference } from "@/src/hooks";
-import React, { useState } from "react";
-import { HStack } from "@/components/ui/hstack";
-import { Heading } from "@/components/ui/heading";
-import { Button, ButtonIcon } from "@/components/ui/button";
-import { ArrowLeft, Plus } from "lucide-react-native";
-import { ClinicalSignReferenceDto } from "@/core/evaluation";
-import { Icon } from "@/components/ui/icon";
-import { Pressable } from "@/components/ui/pressable";
-import { AddClinicalDataToMedicalRecordClinicalSignSelectorModal } from "./AddClinicalDataToMedicalRecordClinicalSignSelectorModal";
-import { AddClinicalDataToMedicalRecordForm } from "./AddClinicalDataToMedicalRecordForm";
+import { VStack } from '@/components/ui/vstack';
+import { Text } from '@/components/ui/text';
+import { useClinicalReference } from '@/src/hooks';
+import React, { useState } from 'react';
+import { HStack } from '@/components/ui/hstack';
+import { Heading } from '@/components/ui/heading';
+import { Button, ButtonIcon } from '@/components/ui/button';
+import { ArrowLeft, Plus } from 'lucide-react-native';
+import { ClinicalSignReferenceDto } from '@/core/evaluation';
+import { Icon } from '@/components/ui/icon';
+import { Pressable } from '@/components/ui/pressable';
+import { AddClinicalDataToMedicalRecordClinicalSignSelectorModal } from './AddClinicalDataToMedicalRecordClinicalSignSelectorModal';
+import { AddClinicalDataToMedicalRecordForm } from './AddClinicalDataToMedicalRecordForm';
 
 export interface AddClinicalDataToMedicalRecordProps {}
 
@@ -71,7 +71,7 @@ export const AddClinicalDataToMedicalRecord: React.FC<
               onPress={() => {
                 setShowSelectionModal(true);
               }}
-              className={"flex-row"}
+              className={'flex-row'}
             >
               <Icon as={ArrowLeft} className="h-5 w-5" />
               <Text className="text-typography-primary">Retour</Text>

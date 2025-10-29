@@ -4,17 +4,21 @@ import React, {
   ReactNode,
   useContext,
   useMemo,
-} from "react";
+} from 'react';
 import NotificationService, {
   NotificationType,
   ProgressNotificationData,
   SystemNotificationData,
-} from "@/adapter/services/Notification/NotificationService";
+} from '@/adapter/services/Notification/NotificationService';
 
 export interface NotificationServiceContextType {
   // Progress notifications
   notifyDownloadStart: (filename: string) => Promise<void>;
-  notifyDownloadProgress: (filename: string, progress: number, speed?: string) => Promise<void>;
+  notifyDownloadProgress: (
+    filename: string,
+    progress: number,
+    speed?: string
+  ) => Promise<void>;
   notifyDownloadComplete: (filename: string) => Promise<void>;
 
   notifyTaskStart: (taskName: string) => Promise<void>;
@@ -22,20 +26,36 @@ export interface NotificationServiceContextType {
   notifyTaskComplete: (taskName: string, success?: boolean) => Promise<void>;
 
   // Indeterminate progress (loading without percentage)
-  notifyIndeterminateProgress: (id: string, title: string, message: string, type?: NotificationType) => Promise<void>;
+  notifyIndeterminateProgress: (
+    id: string,
+    title: string,
+    message: string,
+    type?: NotificationType
+  ) => Promise<void>;
 
   // Medical notifications
   notifyPatientAdded: (patientName: string) => Promise<void>;
   notifyMedicalAlert: (patientName: string, alertType: string) => Promise<void>;
-  notifyEvaluationComplete: (patientName: string, evaluationType: string) => Promise<void>;
+  notifyEvaluationComplete: (
+    patientName: string,
+    evaluationType: string
+  ) => Promise<void>;
 
   // System notifications
   notifyUpdateAvailable: (version: string) => Promise<void>;
-  notifyDataSync: (status: 'started' | 'completed' | 'error', details?: string) => Promise<void>;
+  notifyDataSync: (
+    status: 'started' | 'completed' | 'error',
+    details?: string
+  ) => Promise<void>;
   notifyBackupComplete: (success?: boolean) => Promise<void>;
 
   // Generic notifications
-  showProgressNotification: (id: string, title: string, data: ProgressNotificationData, type?: NotificationType) => Promise<void>;
+  showProgressNotification: (
+    id: string,
+    title: string,
+    data: ProgressNotificationData,
+    type?: NotificationType
+  ) => Promise<void>;
   showSystemNotification: (data: SystemNotificationData) => Promise<void>;
 
   // Management
@@ -43,55 +63,89 @@ export interface NotificationServiceContextType {
   cancelAllNotifications: () => Promise<void>;
 }
 
-const NotificationServiceContext = createContext<NotificationServiceContextType | null>(null);
+const NotificationServiceContext =
+  createContext<NotificationServiceContextType | null>(null);
 
 export interface NotificationServiceProviderProps {
   children: ReactNode;
 }
 
-export const NotificationServiceProvider: FC<NotificationServiceProviderProps> = ({
-  children,
-}) => {
+export const NotificationServiceProvider: FC<
+  NotificationServiceProviderProps
+> = ({ children }) => {
   const notificationService = useMemo(
     () => NotificationService.getInstance(),
     []
   );
 
-  const contextValue: NotificationServiceContextType = useMemo(() => ({
-    // Progress notifications
-    notifyDownloadStart: (filename: string) => notificationService.notifyDownloadStart(filename),
-    notifyDownloadProgress: (filename: string, progress: number, speed?: string) =>
-      notificationService.notifyDownloadProgress(filename, progress, speed),
-    notifyDownloadComplete: (filename: string) => notificationService.notifyDownloadComplete(filename),
+  const contextValue: NotificationServiceContextType = useMemo(
+    () => ({
+      // Progress notifications
+      notifyDownloadStart: (filename: string) =>
+        notificationService.notifyDownloadStart(filename),
+      notifyDownloadProgress: (
+        filename: string,
+        progress: number,
+        speed?: string
+      ) =>
+        notificationService.notifyDownloadProgress(filename, progress, speed),
+      notifyDownloadComplete: (filename: string) =>
+        notificationService.notifyDownloadComplete(filename),
 
-    notifyTaskStart: (taskName: string) => notificationService.notifyTaskStart(taskName),
-    notifyTaskProgress: (taskName: string, progress: number) => notificationService.notifyTaskProgress(taskName, progress),
-    notifyTaskComplete: (taskName: string, success = true) => notificationService.notifyTaskComplete(taskName, success),
+      notifyTaskStart: (taskName: string) =>
+        notificationService.notifyTaskStart(taskName),
+      notifyTaskProgress: (taskName: string, progress: number) =>
+        notificationService.notifyTaskProgress(taskName, progress),
+      notifyTaskComplete: (taskName: string, success = true) =>
+        notificationService.notifyTaskComplete(taskName, success),
 
-    // Indeterminate progress
-    notifyIndeterminateProgress: async (id: string, title: string, message: string, type = NotificationType.TASK_PROGRESS) => {
-      await notificationService.showProgressNotification(id, title, { progress: -1, message }, type);
-    },
+      // Indeterminate progress
+      notifyIndeterminateProgress: async (
+        id: string,
+        title: string,
+        message: string,
+        type = NotificationType.TASK_PROGRESS
+      ) => {
+        await notificationService.showProgressNotification(
+          id,
+          title,
+          { progress: -1, message },
+          type
+        );
+      },
 
-    // Medical notifications
-    notifyPatientAdded: (patientName: string) => notificationService.notifyPatientAdded(patientName),
-    notifyMedicalAlert: (patientName: string, alertType: string) => notificationService.notifyMedicalAlert(patientName, alertType),
-    notifyEvaluationComplete: (patientName: string, evaluationType: string) =>
-      notificationService.notifyEvaluationComplete(patientName, evaluationType),
+      // Medical notifications
+      notifyPatientAdded: (patientName: string) =>
+        notificationService.notifyPatientAdded(patientName),
+      notifyMedicalAlert: (patientName: string, alertType: string) =>
+        notificationService.notifyMedicalAlert(patientName, alertType),
+      notifyEvaluationComplete: (patientName: string, evaluationType: string) =>
+        notificationService.notifyEvaluationComplete(
+          patientName,
+          evaluationType
+        ),
 
-    // System notifications
-    notifyUpdateAvailable: (version: string) => notificationService.notifyUpdateAvailable(version),
-    notifyDataSync: (status, details) => notificationService.notifyDataSync(status, details),
-    notifyBackupComplete: (success = true) => notificationService.notifyBackupComplete(success),
+      // System notifications
+      notifyUpdateAvailable: (version: string) =>
+        notificationService.notifyUpdateAvailable(version),
+      notifyDataSync: (status, details) =>
+        notificationService.notifyDataSync(status, details),
+      notifyBackupComplete: (success = true) =>
+        notificationService.notifyBackupComplete(success),
 
-    // Generic methods
-    showProgressNotification: (id, title, data, type) => notificationService.showProgressNotification(id, title, data, type),
-    showSystemNotification: (data) => notificationService.showSystemNotification(data),
+      // Generic methods
+      showProgressNotification: (id, title, data, type) =>
+        notificationService.showProgressNotification(id, title, data, type),
+      showSystemNotification: data =>
+        notificationService.showSystemNotification(data),
 
-    // Management
-    cancelNotification: (id) => notificationService.cancelNotification(id),
-    cancelAllNotifications: () => notificationService.cancelAllNotifications(),
-  }), [notificationService]);
+      // Management
+      cancelNotification: id => notificationService.cancelNotification(id),
+      cancelAllNotifications: () =>
+        notificationService.cancelAllNotifications(),
+    }),
+    [notificationService]
+  );
 
   return (
     <NotificationServiceContext.Provider value={contextValue}>
@@ -104,7 +158,7 @@ export function useNotificationService() {
   const context = useContext(NotificationServiceContext);
   if (!context) {
     throw new Error(
-      "useNotificationService doit être utilisé dans un NotificationServiceProvider"
+      'useNotificationService doit être utilisé dans un NotificationServiceProvider'
     );
   }
   return context;
@@ -112,7 +166,11 @@ export function useNotificationService() {
 
 // Hooks spécialisés pour faciliter l'usage
 export function useDownloadNotifications() {
-  const { notifyDownloadStart, notifyDownloadProgress, notifyDownloadComplete } = useNotificationService();
+  const {
+    notifyDownloadStart,
+    notifyDownloadProgress,
+    notifyDownloadComplete,
+  } = useNotificationService();
 
   return {
     startDownload: notifyDownloadStart,
@@ -122,7 +180,8 @@ export function useDownloadNotifications() {
 }
 
 export function useTaskNotifications() {
-  const { notifyTaskStart, notifyTaskProgress, notifyTaskComplete } = useNotificationService();
+  const { notifyTaskStart, notifyTaskProgress, notifyTaskComplete } =
+    useNotificationService();
 
   return {
     startTask: notifyTaskStart,
@@ -132,7 +191,8 @@ export function useTaskNotifications() {
 }
 
 export function useMedicalNotifications() {
-  const { notifyPatientAdded, notifyMedicalAlert, notifyEvaluationComplete } = useNotificationService();
+  const { notifyPatientAdded, notifyMedicalAlert, notifyEvaluationComplete } =
+    useNotificationService();
 
   return {
     patientAdded: notifyPatientAdded,
@@ -142,7 +202,8 @@ export function useMedicalNotifications() {
 }
 
 export function useSystemNotifications() {
-  const { notifyUpdateAvailable, notifyDataSync, notifyBackupComplete } = useNotificationService();
+  const { notifyUpdateAvailable, notifyDataSync, notifyBackupComplete } =
+    useNotificationService();
 
   return {
     updateAvailable: notifyUpdateAvailable,
@@ -153,7 +214,11 @@ export function useSystemNotifications() {
 
 // Hooks avancés avec callbacks pour une utilisation simplifiée
 export function useDownloadWithProgress() {
-  const { showProgressNotification, showSystemNotification, cancelNotification } = useNotificationService();
+  const {
+    showProgressNotification,
+    showSystemNotification,
+    cancelNotification,
+  } = useNotificationService();
 
   const startDownload = async (
     filename: string,
@@ -166,7 +231,7 @@ export function useDownloadWithProgress() {
     await showProgressNotification(
       notificationId,
       `Téléchargement: ${filename}`,
-      { progress: 0, message: "Démarrage du téléchargement..." },
+      { progress: 0, message: 'Démarrage du téléchargement...' },
       NotificationType.DOWNLOAD_PROGRESS
     );
 
@@ -189,7 +254,10 @@ export function useDownloadWithProgress() {
         await showProgressNotification(
           notificationId,
           `Téléchargement: ${filename}`,
-          { progress: 100, message: successMessage || "Téléchargement terminé !" },
+          {
+            progress: 100,
+            message: successMessage || 'Téléchargement terminé !',
+          },
           NotificationType.DOWNLOAD_PROGRESS
         );
 
@@ -202,7 +270,7 @@ export function useDownloadWithProgress() {
       // Fonction pour annuler
       cancel: async () => {
         await cancelNotification(notificationId);
-      }
+      },
     };
   };
 
@@ -210,7 +278,11 @@ export function useDownloadWithProgress() {
 }
 
 export function useIndeterminateLoader() {
-  const { showProgressNotification, showSystemNotification, cancelNotification } = useNotificationService();
+  const {
+    showProgressNotification,
+    showSystemNotification,
+    cancelNotification,
+  } = useNotificationService();
 
   const startIndeterminate = async (
     id: string,
@@ -233,7 +305,7 @@ export function useIndeterminateLoader() {
         // Créer notification de succès
         await showSystemNotification({
           title: successTitle || `${title} terminée`,
-          message: successMessage || "Opération réalisée avec succès",
+          message: successMessage || 'Opération réalisée avec succès',
           type,
         });
 
@@ -261,7 +333,7 @@ export function useIndeterminateLoader() {
       // Fonction pour annuler
       cancel: async () => {
         await cancelNotification(id);
-      }
+      },
     };
   };
 
@@ -269,7 +341,11 @@ export function useIndeterminateLoader() {
 }
 
 export function useTaskWithProgress() {
-  const { showProgressNotification, showSystemNotification, cancelNotification } = useNotificationService();
+  const {
+    showProgressNotification,
+    showSystemNotification,
+    cancelNotification,
+  } = useNotificationService();
 
   const startTask = async (
     taskName: string,
@@ -282,7 +358,7 @@ export function useTaskWithProgress() {
     await showProgressNotification(
       notificationId,
       `Tâche: ${taskName}`,
-      { progress: 0, message: "Démarrage de la tâche..." },
+      { progress: 0, message: 'Démarrage de la tâche...' },
       NotificationType.TASK_PROGRESS
     );
 
@@ -301,11 +377,15 @@ export function useTaskWithProgress() {
       // Fonction pour terminer
       complete: async (success = true, finalMessage?: string) => {
         await showSystemNotification({
-          title: success ? "Tâche terminée" : "Erreur de tâche",
-          message: finalMessage || (success
-            ? `${taskName} s'est terminé avec succès`
-            : `Erreur lors de l'exécution de ${taskName}`),
-          type: success ? NotificationType.TASK_PROGRESS : NotificationType.ERROR_ALERT,
+          title: success ? 'Tâche terminée' : 'Erreur de tâche',
+          message:
+            finalMessage ||
+            (success
+              ? `${taskName} s'est terminé avec succès`
+              : `Erreur lors de l'exécution de ${taskName}`),
+          type: success
+            ? NotificationType.TASK_PROGRESS
+            : NotificationType.ERROR_ALERT,
         });
 
         // Cacher la notification de progression
@@ -317,7 +397,7 @@ export function useTaskWithProgress() {
       // Fonction pour annuler
       cancel: async () => {
         await cancelNotification(notificationId);
-      }
+      },
     };
   };
 

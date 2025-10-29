@@ -6,8 +6,8 @@ import {
   handleError,
   Result,
   ValueObject,
-} from "@shared";
-import { NutritionalAssessmentResult } from "../entities";
+} from '@shared';
+import { NutritionalAssessmentResult } from '../entities';
 
 export interface IDiagnosticModification {
   prevResult: NutritionalAssessmentResult;
@@ -29,7 +29,7 @@ export class DiagnosticModification extends ValueObject<IDiagnosticModification>
     }
     if (Guard.isEmpty(props.reason).succeeded)
       throw new EmptyStringError(
-        "The reason why you modify a diagnostic must be provide."
+        'The reason why you modify a diagnostic must be provide.'
       );
   }
   static create(

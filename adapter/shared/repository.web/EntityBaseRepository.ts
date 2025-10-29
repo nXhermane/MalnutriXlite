@@ -6,8 +6,8 @@ import {
   InfrastructureMapper,
   IEventBus,
   Repository,
-} from "@shared";
-import { IndexedDBConnection } from "./IndexedDBConnection";
+} from '@shared';
+import { IndexedDBConnection } from './IndexedDBConnection';
 
 export abstract class EntityBaseRepositoryWeb<
   DomainEntity extends Entity<EntityPropsBaseType>,
@@ -27,7 +27,7 @@ export abstract class EntityBaseRepositoryWeb<
     protected readonly eventBus: IEventBus | null = null
   ) {}
   protected async getObjectStore(
-    mode: IDBTransactionMode = "readonly"
+    mode: IDBTransactionMode = 'readonly'
   ): Promise<IDBObjectStore> {
     const db = await this.dbConnection.open();
     const transaction = db.transaction(this.storeName, mode);
@@ -38,20 +38,20 @@ export abstract class EntityBaseRepositoryWeb<
     try {
       const store = await this.getObjectStore();
       return new Promise((resolve, reject) => {
-        const idRequest = store.index("id").get(id.toString());
+        const idRequest = store.index('id').get(id.toString());
 
         idRequest.onsuccess = event => {
           const result = (event.target as IDBRequest).result;
           if (!result) {
-            reject(new Error("Entity Not found"));
+            reject(new Error('Entity Not found'));
             return;
           }
           resolve(this.mapper.toDomain(result as PersistenceModel));
         };
 
         idRequest.onerror = event => {
-          console.error("Error fetching by ID:", event);
-          reject(new Error("Failed to fetch entity"));
+          console.error('Error fetching by ID:', event);
+          reject(new Error('Failed to fetch entity'));
         };
       });
     } catch (error) {
@@ -61,7 +61,7 @@ export abstract class EntityBaseRepositoryWeb<
   }
   async save(entity: DomainEntity): Promise<void> {
     try {
-      const store = await this.getObjectStore("readwrite");
+      const store = await this.getObjectStore('readwrite');
       const data = this.mapper.toPersistence(entity);
       await store.put(data);
 
@@ -76,12 +76,12 @@ export abstract class EntityBaseRepositoryWeb<
         );
       }
     } catch (error) {
-      console.error("Save error:", error);
+      console.error('Save error:', error);
     }
   }
   async delete(id: AggregateID): Promise<void> {
     try {
-      const store = await this.getObjectStore("readwrite");
+      const store = await this.getObjectStore('readwrite');
       store.delete(id);
     } catch (error) {
       console.log(error);
@@ -106,8 +106,8 @@ export abstract class EntityBaseRepositoryWeb<
         };
 
         getAllRequest.onerror = event => {
-          console.error("Error fetching all entities:", event);
-          reject(new Error("Failed to fetch entities"));
+          console.error('Error fetching all entities:', event);
+          reject(new Error('Failed to fetch entities'));
         };
       });
     } catch (error) {

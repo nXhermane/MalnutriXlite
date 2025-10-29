@@ -1,2 +1,2 @@
-export * from "./ClinicalSignReferenceInfraMapper";
-export * from "./NutritionalRiskFactorInfraMapper";
+export * from './ClinicalSignReferenceInfraMapper';
+export * from './NutritionalRiskFactorInfraMapper';

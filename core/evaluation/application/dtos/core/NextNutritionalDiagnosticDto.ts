@@ -1,7 +1,7 @@
-import { AggregateID } from "@shared";
-import { NextNutritionalAssessmentResultDto } from "./NextNutritionalAssessmentResultDto";
-import { NextDiagnosticModificationDto } from "./NextDiagnosticModificationDto";
-import { NoteDto } from "./NoteDto";
+import { AggregateID } from '@shared';
+import { NextNutritionalAssessmentResultDto } from './NextNutritionalAssessmentResultDto';
+import { NextDiagnosticModificationDto } from './NextDiagnosticModificationDto';
+import { NoteDto } from './NoteDto';
 
 export interface NextNutritionalDiagnosticDto {
   id: AggregateID;

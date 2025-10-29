@@ -5,14 +5,14 @@ import {
   formatError,
   handleError,
   Result,
-} from "@shared";
+} from '@shared';
 import {
   IRecommendedMilkPerWeightRange,
   Milk,
   MilkSuggestionResult,
   RecommendedMilkPerDay,
-} from "../models";
-import { ITherapeuticMilkAdvisorService, MilkSuggestionInput } from "../ports";
+} from '../models';
+import { ITherapeuticMilkAdvisorService, MilkSuggestionInput } from '../ports';
 
 export class TherapeuticMilkAdvisorService
   implements ITherapeuticMilkAdvisorService
@@ -23,7 +23,7 @@ export class TherapeuticMilkAdvisorService
   ): Result<MilkSuggestionResult> {
     try {
       const milk = this.getMilkByCondition(input, milks);
-      if (milk.isFailure) return Result.fail("Milk is not found.");
+      if (milk.isFailure) return Result.fail('Milk is not found.');
       const milkSuggestedResult = this.getMilkSuggestionResult(input, milk.val);
       if (milkSuggestedResult.isFailure)
         return Result.fail(
@@ -55,7 +55,7 @@ export class TherapeuticMilkAdvisorService
         );
         if (conditionRes === ConditionResult.True) return Result.ok(milk);
       }
-      return Result.fail("Appropriate milk not found.");
+      return Result.fail('Appropriate milk not found.');
     } catch (e) {
       return handleError(e);
     }
@@ -79,7 +79,7 @@ export class TherapeuticMilkAdvisorService
         volumeContext as never
       ) as number;
       const recommendedRange = this.getRange(input, milk.getRanges());
-      if (!recommendedRange) return Result.fail("The weight range not found.");
+      if (!recommendedRange) return Result.fail('The weight range not found.');
       const feedingFrequencies = Object.keys(
         recommendedRange.recommendedQuantityPerMilkRecommendationPerDay
       );

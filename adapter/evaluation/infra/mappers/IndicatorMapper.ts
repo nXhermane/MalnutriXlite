@@ -1,10 +1,10 @@
-import { CreateIndicatorProps, Indicator } from "@/core/evaluation";
+import { CreateIndicatorProps, Indicator } from '@/core/evaluation';
 import {
   formatError,
   InfraMapToDomainError,
   InfrastructureMapper,
-} from "@shared";
-import { IndicatorPersistenceDto } from "../dtos";
+} from '@shared';
+import { IndicatorPersistenceDto } from '../dtos';
 
 export class IndicatorInfraMapper
   implements InfrastructureMapper<Indicator, IndicatorPersistenceDto>

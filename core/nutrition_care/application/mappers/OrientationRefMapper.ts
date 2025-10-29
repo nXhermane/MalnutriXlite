@@ -1,6 +1,6 @@
-import { ApplicationMapper } from "@shared";
-import { OrientationReference } from "../../domain";
-import { OrientationRefDto } from "../dtos";
+import { ApplicationMapper } from '@shared';
+import { OrientationReference } from '../../domain';
+import { OrientationRefDto } from '../dtos';
 
 export class OrientationRefMapper
   implements ApplicationMapper<OrientationReference, OrientationRefDto>

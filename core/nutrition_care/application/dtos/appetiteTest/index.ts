@@ -1,1 +1,1 @@
-export * from "./AppetiteTestReferenceDto";
+export * from './AppetiteTestReferenceDto';

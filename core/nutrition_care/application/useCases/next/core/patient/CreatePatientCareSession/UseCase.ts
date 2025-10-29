@@ -1,7 +1,7 @@
-import { handleError, left, Result, right, UseCase } from "@shared";
-import { CreatePatientCareSessionRequest } from "./Request";
-import { CreatePatientCareSessionResponse } from "./Response";
-import { NextCore } from "@/core/nutrition_care/domain";
+import { handleError, left, Result, right, UseCase } from '@shared';
+import { CreatePatientCareSessionRequest } from './Request';
+import { CreatePatientCareSessionResponse } from './Response';
+import { NextCore } from '@/core/nutrition_care/domain';
 
 export class CreatePatientCareSessionUseCase
   implements

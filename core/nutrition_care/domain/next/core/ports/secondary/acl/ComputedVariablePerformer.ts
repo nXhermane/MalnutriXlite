@@ -1,4 +1,4 @@
-import { Result, SystemCode } from "@/core/shared";
+import { Result, SystemCode } from '@/core/shared';
 
 export interface IComputedVariablePerformerACL {
   computeVariables(

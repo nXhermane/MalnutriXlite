@@ -1,18 +1,12 @@
-import {
-  handleError,
-  left,
-  Result,
-  right,
-  UseCase,
-} from "@shared";
-import { DeleteUserRequest } from "./Request";
-import { DeleteUserResponse } from "./Response";
-import { IUserRepository } from "../../../../domain";
+import { handleError, left, Result, right, UseCase } from '@shared';
+import { DeleteUserRequest } from './Request';
+import { DeleteUserResponse } from './Response';
+import { IUserRepository } from '../../../../domain';
 
-export class DeleteUserUseCase implements UseCase<DeleteUserRequest, DeleteUserResponse> {
-  constructor(
-    private readonly userRepository: IUserRepository
-  ) {}
+export class DeleteUserUseCase
+  implements UseCase<DeleteUserRequest, DeleteUserResponse>
+{
+  constructor(private readonly userRepository: IUserRepository) {}
 
   async execute(request: DeleteUserRequest): Promise<DeleteUserResponse> {
     try {

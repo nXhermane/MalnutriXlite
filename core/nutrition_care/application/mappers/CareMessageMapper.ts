@@ -1,6 +1,6 @@
-import { ApplicationMapper } from "@/core/shared";
-import { MessageDto } from "../dtos/next/core";
-import { NextCore } from "../../domain";
+import { ApplicationMapper } from '@/core/shared';
+import { MessageDto } from '../dtos/next/core';
+import { NextCore } from '../../domain';
 
 export class MessageMapper
   implements ApplicationMapper<NextCore.Message, MessageDto>

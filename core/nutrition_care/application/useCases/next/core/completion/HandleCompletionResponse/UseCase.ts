@@ -1,7 +1,7 @@
-import { handleError, left, Result, right, UseCase } from "@shared";
-import { HandleCompletionResponseRequest } from "./Request";
-import { HandleCompletionResponseResponse } from "./Response";
-import { NextCore } from "@/core/nutrition_care/domain";
+import { handleError, left, Result, right, UseCase } from '@shared';
+import { HandleCompletionResponseRequest } from './Request';
+import { HandleCompletionResponseResponse } from './Response';
+import { NextCore } from '@/core/nutrition_care/domain';
 
 export class HandleCompletionResponseUseCase
   implements
@@ -30,7 +30,7 @@ export class HandleCompletionResponseUseCase
           sessionId: request.sessionId,
           messageId: request.messageId,
           success: result.success,
-          message: result.message || "Response handled successfully",
+          message: result.message || 'Response handled successfully',
         })
       );
     } catch (e: unknown) {

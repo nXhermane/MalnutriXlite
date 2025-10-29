@@ -1,4 +1,4 @@
-import { AggregateID } from "@/core/shared";
+import { AggregateID } from '@/core/shared';
 
 export interface GenerateInitialPatientOrientationRequest {
   patientId: AggregateID;

@@ -1,10 +1,10 @@
-import { Medicine } from "@core/nutrition_care";
+import { Medicine } from '@core/nutrition_care';
 import {
   formatError,
   InfraMapToDomainError,
   InfrastructureMapper,
-} from "@shared";
-import { MedicinePersistenceDto } from "../dtos";
+} from '@shared';
+import { MedicinePersistenceDto } from '../dtos';
 
 export class MedicineInfraMapper
   implements InfrastructureMapper<Medicine, MedicinePersistenceDto>

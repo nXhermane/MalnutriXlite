@@ -3,13 +3,13 @@ import {
   DAY_IN_MONTHS,
   DAY_IN_YEARS,
   GrowthRefChartAndTableCodes,
-} from "@/core/evaluation";
+} from '@/core/evaluation';
 import {
   CHART_UI_DATA,
   DisplayMode,
   LengthHeightMode,
-} from "@/src/constants/ui";
-import { useEffect, useMemo, useState } from "react";
+} from '@/src/constants/ui';
+import { useEffect, useMemo, useState } from 'react';
 
 export interface ChartDataXAxisPropsAgeBased {
   ageInDay: number;
@@ -46,8 +46,8 @@ export function useGrowthChartDataGenerator(
   const [lenHeiInterval, setLenHeiInterval] = useState<number>(10);
   const [dayInterval, setDayInterval] = useState<number>();
   const [displayedXAxisRange, setDisplayedXAxisRange] = useState<
-    [ChartDataXAxisProps, ChartDataXAxisProps] | "all"
-  >("all");
+    [ChartDataXAxisProps, ChartDataXAxisProps] | 'all'
+  >('all');
   useEffect(() => {
     if (code) {
       const chart_ui_data = CHART_UI_DATA[code as keyof typeof CHART_UI_DATA];
@@ -56,9 +56,9 @@ export function useGrowthChartDataGenerator(
     }
   }, [code]);
   useEffect(() => {
-    if (displayMode === "months") {
+    if (displayMode === 'months') {
       setDayInterval(30);
-    } else if (displayMode === "years") {
+    } else if (displayMode === 'years') {
       setDayInterval(90);
     }
   }, [displayMode]);
@@ -74,7 +74,7 @@ export function useGrowthChartDataGenerator(
         for (let index = 0; index <= chartData.length - 1; index++) {
           const { curvePoints, value } = chartData[index];
 
-          if (displayedXAxisRange === "all") {
+          if (displayedXAxisRange === 'all') {
             processedData.push({
               lenhei: value,
               ...curvePoints,
@@ -109,12 +109,12 @@ export function useGrowthChartDataGenerator(
           for (let index = 0; index <= chartData.length - 1; index++) {
             const { curvePoints, value } = chartData[index];
             const ageInDays =
-              chartUiData.defaultDisplayMode === "years"
+              chartUiData.defaultDisplayMode === 'years'
                 ? value * DAY_IN_MONTHS
                 : value;
             const ageInMonths = ageInDays / DAY_IN_MONTHS;
             const ageInYears = ageInDays / DAY_IN_YEARS;
-            if (displayedXAxisRange === "all") {
+            if (displayedXAxisRange === 'all') {
               if (index % dayInterval || index === chartData.length - 1) {
                 processedData.push({
                   ageInDay: ageInDays,

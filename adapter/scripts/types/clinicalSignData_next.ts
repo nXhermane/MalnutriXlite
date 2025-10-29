@@ -1,4 +1,4 @@
-import { DATA_FIELD_CODE_TYPE } from "@/core/constants";
+import { DATA_FIELD_CODE_TYPE } from '@/core/constants';
 
 export interface Next_ClinicalSignData {
   code: DATA_FIELD_CODE_TYPE;

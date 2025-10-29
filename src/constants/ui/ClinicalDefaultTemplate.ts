@@ -1,4 +1,4 @@
-import { DATA_POINTS, OBSERVATIONS, VITAL_SIGNS } from "@/core/constants";
+import { DATA_POINTS, OBSERVATIONS, VITAL_SIGNS } from '@/core/constants';
 
 /**
  * Template par défaut des champs cliniques pour l'évaluation nutritionnelle
@@ -7,22 +7,22 @@ import { DATA_POINTS, OBSERVATIONS, VITAL_SIGNS } from "@/core/constants";
 export const CLINICAL_DEFAULT_TEMPLATE = [
   // Signes digestifs (diarrhée, vomissements)
   DATA_POINTS.LIQUID_STOOL_COUNT, // Nombre de selles liquides par jour
-  DATA_POINTS.VOMITING_COUNT,     // Nombre de vomissements
+  DATA_POINTS.VOMITING_COUNT, // Nombre de vomissements
 
   // Signes d'œdème (marqueur de kwashiorkor)
-  OBSERVATIONS.EDEMA_PRESENCE,    // Présence d'œdèmes
+  OBSERVATIONS.EDEMA_PRESENCE, // Présence d'œdèmes
 
   // Signes cutanés (carences en vitamines/protéines)
-  OBSERVATIONS.SKIN_CHANGES,      // Altérations cutanées
+  OBSERVATIONS.SKIN_CHANGES, // Altérations cutanées
 
   // Signes capillaires (carences en protéines/zinc)
-  OBSERVATIONS.HAIR_CHANGES,      // Altérations capillaires
+  OBSERVATIONS.HAIR_CHANGES, // Altérations capillaires
 
   // État général (signe de gravité)
-  DATA_POINTS.GENERAL_CONDITION,  // État général altéré
+  DATA_POINTS.GENERAL_CONDITION, // État général altéré
 
   // Température (fièvre/infection)
-  VITAL_SIGNS.TEMPERATURE,        // Température corporelle
+  VITAL_SIGNS.TEMPERATURE, // Température corporelle
 ] as const;
 
 /**

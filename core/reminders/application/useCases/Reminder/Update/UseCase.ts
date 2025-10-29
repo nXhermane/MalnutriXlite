@@ -6,15 +6,15 @@ import {
   Result,
   right,
   UseCase,
-} from "@shared";
-import { UpdateReminderRequest } from "./Request";
-import { UpdateReminderResponse } from "./Response";
+} from '@shared';
+import { UpdateReminderRequest } from './Request';
+import { UpdateReminderResponse } from './Response';
 import {
   Reminder,
   ReminderAction,
   ReminderRepository,
   ReminderTrigger,
-} from "./../../../../domain";
+} from './../../../../domain';
 
 export class UpdateReminderUseCase
   implements UseCase<UpdateReminderRequest, UpdateReminderResponse>
@@ -37,7 +37,7 @@ export class UpdateReminderUseCase
 
   private updateReminder(
     reminder: Reminder,
-    data: UpdateReminderRequest["data"]
+    data: UpdateReminderRequest['data']
   ): Result<void> {
     try {
       if (data.title) reminder.updateTitle(data.title);

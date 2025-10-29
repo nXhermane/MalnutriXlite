@@ -4,11 +4,11 @@ import {
   GenerateUniqueId,
   handleError,
   Result,
-} from "@shared";
-import { GrowthIndicatorValue } from "../../anthropometry";
-import { BiologicalAnalysisInterpretation } from "../../biological";
-import { ClinicalNutritionalAnalysisResult } from "../../next/clinical/models";
-import { GlobalDiagnostic, NextNutritionalAssessmentResult } from "../models";
+} from '@shared';
+import { GrowthIndicatorValue } from '../../anthropometry';
+import { BiologicalAnalysisInterpretation } from '../../biological';
+import { ClinicalNutritionalAnalysisResult } from '../../next/clinical/models';
+import { GlobalDiagnostic, NextNutritionalAssessmentResult } from '../models';
 
 export interface CreateNextNutritionalAssessmentResultProps
   extends EntityPropsBaseType {
@@ -20,7 +20,10 @@ export interface CreateNextNutritionalAssessmentResultProps
 
 export class NextNutritionalAssessmentResultFactory
   implements
-    Factory<CreateNextNutritionalAssessmentResultProps, NextNutritionalAssessmentResult>
+    Factory<
+      CreateNextNutritionalAssessmentResultProps,
+      NextNutritionalAssessmentResult
+    >
 {
   constructor(private readonly idGenerator: GenerateUniqueId) {}
   async create(
@@ -34,15 +37,16 @@ export class NextNutritionalAssessmentResultFactory
         biologicalInterpretation,
       } = props;
       const uniqueId = this.idGenerator.generate();
-      const nextNutritionalAssessmentResult = new NextNutritionalAssessmentResult({
-        id: uniqueId.toString(),
-        props: {
-          globalDiagnostics,
-          growthIndicatorValues,
-          clinicalAnalysis,
-          biologicalInterpretation,
-        },
-      });
+      const nextNutritionalAssessmentResult =
+        new NextNutritionalAssessmentResult({
+          id: uniqueId.toString(),
+          props: {
+            globalDiagnostics,
+            growthIndicatorValues,
+            clinicalAnalysis,
+            biologicalInterpretation,
+          },
+        });
 
       return Result.ok(nextNutritionalAssessmentResult);
     } catch (e: unknown) {

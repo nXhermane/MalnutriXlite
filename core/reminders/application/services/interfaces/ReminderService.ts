@@ -1,11 +1,11 @@
-import { AggregateID, AppServiceResponse, Message } from "@shared";
+import { AggregateID, AppServiceResponse, Message } from '@shared';
 import {
   CreateReminderRequest,
   DeleteReminderRequest,
   GetReminderRequest,
   UpdateReminderRequest,
-} from "../../useCases";
-import { ReminderDto } from "../../dtos";
+} from '../../useCases';
+import { ReminderDto } from '../../dtos';
 
 export interface IReminderAppService {
   create(

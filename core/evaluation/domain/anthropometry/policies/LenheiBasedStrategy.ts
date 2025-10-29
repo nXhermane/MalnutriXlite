@@ -1,4 +1,4 @@
-import { ArgumentInvalidException } from "@shared";
+import { ArgumentInvalidException } from '@shared';
 import {
   GrowthReferenceChart,
   GrowthReferenceTable,
@@ -8,12 +8,12 @@ import {
   MIN_LENHEI,
   MIN_WEIGHT,
   ZScoreComputingStrategyType,
-} from "../models";
-import { IAnthroComputingHelper } from "./interfaces/AnthroComputingHelper";
+} from '../models';
+import { IAnthroComputingHelper } from './interfaces/AnthroComputingHelper';
 import {
   AbstractZScoreComputingStrategy,
   ZScoreComputingData,
-} from "./interfaces/ZScoreComputingStrategy";
+} from './interfaces/ZScoreComputingStrategy';
 
 export class LenheiBasedStrategy extends AbstractZScoreComputingStrategy {
   standard: GrowthStandard = GrowthStandard.OMS;

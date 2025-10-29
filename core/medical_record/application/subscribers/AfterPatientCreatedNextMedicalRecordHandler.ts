@@ -4,15 +4,15 @@ import {
   EventHandler,
   EventHandlerExecutionFailed,
   UseCase,
-} from "@shared";
-import { PatientCreatedData, PatientCreatedEvent } from "../../../patient";
+} from '@shared';
+import { PatientCreatedData, PatientCreatedEvent } from '../../../patient';
 import {
   CreateMedicalRecordRequest,
   CreateMedicalRecordResponse,
-} from "../next/useCases";
+} from '../next/useCases';
 
 @DomainEventMessage(
-  "After Patient Created Event , On NextMedicalRecord BC Create a new NextMedicalRecord",
+  'After Patient Created Event , On NextMedicalRecord BC Create a new NextMedicalRecord',
   true
 )
 export class AfterPatientCreatedNextMedicalRecordHandler extends EventHandler<
@@ -41,4 +41,7 @@ export class AfterPatientCreatedNextMedicalRecordHandler extends EventHandler<
       );
   }
 }
-bindEventHandler(AfterPatientCreatedNextMedicalRecordHandler, PatientCreatedEvent);
+bindEventHandler(
+  AfterPatientCreatedNextMedicalRecordHandler,
+  PatientCreatedEvent
+);

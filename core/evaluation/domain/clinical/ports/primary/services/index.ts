@@ -1,3 +1,3 @@
-export * from "./ClinicalValidationService";
-export * from "./ClinicalAnalysisService";
-export * from "./ClinicalVariableGeneratorService";
+export * from './ClinicalValidationService';
+export * from './ClinicalAnalysisService';
+export * from './ClinicalVariableGeneratorService';

@@ -3,25 +3,25 @@ import {
   DynamicFormZodSchemaType,
   FormHandler,
   FormSchema,
-} from "@/components/custom";
+} from '@/components/custom';
 import {
   Button,
   ButtonIcon,
   ButtonSpinner,
   ButtonText,
-} from "@/components/ui/button";
-import { HStack } from "@/components/ui/hstack";
-import { BottomSheetScrollView } from "@gorhom/bottom-sheet";
-import { Check, X } from "lucide-react-native";
-import { useEffect, useRef, useState } from "react";
-import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
-import { usePediatricApp } from "@/adapter";
-import { DateManager } from "@/core/shared";
+} from '@/components/ui/button';
+import { HStack } from '@/components/ui/hstack';
+import { BottomSheetScrollView } from '@gorhom/bottom-sheet';
+import { Check, X } from 'lucide-react-native';
+import { useEffect, useRef, useState } from 'react';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
+import { usePediatricApp } from '@/adapter';
+import { DateManager } from '@/core/shared';
 import {
   useAddDataToMedicalRecordModal,
   usePatientDetail,
-} from "@/src/context/pages";
-import { uiBus } from "@/uiBus";
+} from '@/src/context/pages';
+import { uiBus } from '@/uiBus';
 
 export interface AddBiologicalDataToMedicalRecordFormProps {
   schema: FormSchema;
@@ -51,9 +51,9 @@ export const AddBiologicalDataToMedicalRecordForm: React.FC<
           })),
         },
       });
-      if ("data" in result) {
+      if ('data' in result) {
         setIsSuccess(true);
-        uiBus.emit("medical:update");
+        uiBus.emit('medical:update');
       } else {
         const _errorContent = JSON.parse(result.content);
         console.error(_errorContent);
@@ -82,12 +82,12 @@ export const AddBiologicalDataToMedicalRecordForm: React.FC<
       </KeyboardAwareScrollView>
       <HStack className="mb-4 h-fit w-full bg-background-primary px-4 py-4">
         <Button
-          className={`h-v-10 w-full rounded-xl ${false ? "bg-red-500" : "bg-primary-c_light"}`}
+          className={`h-v-10 w-full rounded-xl ${false ? 'bg-red-500' : 'bg-primary-c_light'}`}
           onPress={handleSubmitForm}
         >
           {false && (
             <ButtonSpinner
-              size={"small"}
+              size={'small'}
               className="data-[active=true]:text-primary-c_light"
             />
           )}

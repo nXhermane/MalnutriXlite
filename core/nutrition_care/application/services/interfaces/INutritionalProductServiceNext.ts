@@ -1,11 +1,11 @@
-import { AggregateID, AppServiceResponse, Message } from "@shared";
+import { AggregateID, AppServiceResponse, Message } from '@shared';
 import {
   CreateNutritionalProductRequest,
   EvaluateNutritionalProductRequest,
   GetNutritionalProductDosageRequest,
   GetNutritionalProductRequest,
-} from "../../useCases/next/nutritional_products";
-import { NutritionalProductDosageDto } from "../../dtos/next";
+} from '../../useCases/next/nutritional_products';
+import { NutritionalProductDosageDto } from '../../dtos/next';
 
 export interface INutritionalProductServiceNext {
   create(

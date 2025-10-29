@@ -1,12 +1,12 @@
-import * as React from "react";
-import { useWindowDimensions, BackHandler } from "react-native";
-import { useNavigation } from "@react-navigation/native";
-import { TabView, SceneMap, TabBar } from "react-native-tab-view";
-import { ClinicalEvaluationPanel } from "./ClinicalEvaluationPanel";
-import { ClinicalEvaluationHistory } from "./ClinicalEvaluationHistory";
+import * as React from 'react';
+import { useWindowDimensions, BackHandler } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
+import { TabView, SceneMap, TabBar } from 'react-native-tab-view';
+import { ClinicalEvaluationPanel } from './ClinicalEvaluationPanel';
+import { ClinicalEvaluationHistory } from './ClinicalEvaluationHistory';
 
-import { router } from "expo-router";
-import { TabBarItem } from "@/components/pages/shared/TopTabBarItem";
+import { router } from 'expo-router';
+import { TabBarItem } from '@/components/pages/shared/TopTabBarItem';
 
 const renderScene = SceneMap({
   first: ClinicalEvaluationPanel,
@@ -14,8 +14,8 @@ const renderScene = SceneMap({
 });
 
 const routes = [
-  { key: "first", title: "Évaluation" },
-  { key: "second", title: "Historique" },
+  { key: 'first', title: 'Évaluation' },
+  { key: 'second', title: 'Historique' },
 ];
 
 function ClinicalEvaluationScreenComponent() {
@@ -34,7 +34,7 @@ function ClinicalEvaluationScreenComponent() {
     };
 
     const backHandler = BackHandler.addEventListener(
-      "hardwareBackPress",
+      'hardwareBackPress',
       backAction
     );
 

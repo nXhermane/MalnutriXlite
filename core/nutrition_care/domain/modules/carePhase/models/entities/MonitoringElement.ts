@@ -5,7 +5,7 @@ import {
   DATA_FIELD_CODE_TYPE,
   MONITORING_ELEMENT_CATEGORY,
   MONITORING_VALUE_SOURCE,
-} from "@/core/constants";
+} from '@/core/constants';
 import {
   AggregateID,
   Entity,
@@ -14,9 +14,9 @@ import {
   handleError,
   Result,
   SystemCode,
-} from "@/core/shared";
-import { ValueOf } from "@/utils";
-import { IFrequency, Frequency, Duration, IDuration } from "../valueObjects";
+} from '@/core/shared';
+import { ValueOf } from '@/utils';
+import { IFrequency, Frequency, Duration, IDuration } from '../valueObjects';
 export type MONITORING_CODE_TYPE =
   | AnthroSystemCodes
   | ValueOf<typeof BIOCHEMICAL_REF_CODES>

@@ -1,2 +1,2 @@
-export * from "./NutritionalDiagnostic";
-export * from "./NextNutritionalDiagnostic";
+export * from './NutritionalDiagnostic';
+export * from './NextNutritionalDiagnostic';

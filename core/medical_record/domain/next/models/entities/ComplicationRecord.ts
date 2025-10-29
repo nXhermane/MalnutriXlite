@@ -7,7 +7,7 @@ import {
   handleError,
   Result,
   SystemCode,
-} from "@/core/shared";
+} from '@/core/shared';
 
 export interface IComplicationDataRecord extends EntityPropsBaseType {
   code: SystemCode;

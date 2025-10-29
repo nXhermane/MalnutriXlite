@@ -1,11 +1,11 @@
-import { formatError, handleError, Result } from "@shared";
-import { ValidateResult } from "../../common";
-import { BiochemicalReference, BiologicalTestResult } from "../models";
+import { formatError, handleError, Result } from '@shared';
+import { ValidateResult } from '../../common';
+import { BiochemicalReference, BiologicalTestResult } from '../models';
 import {
   BiochemicalReferenceRepository,
   IBiologicalValidationService,
-} from "../ports";
-import { BIOLOGICAL_SERVICE_ERRORS, handleBiologicalError } from "../errors";
+} from '../ports';
+import { BIOLOGICAL_SERVICE_ERRORS, handleBiologicalError } from '../errors';
 
 export class BiologicalValidationService
   implements IBiologicalValidationService
@@ -89,7 +89,7 @@ export class BiologicalValidationService
     );
     return handleBiologicalError(
       BIOLOGICAL_SERVICE_ERRORS.VALIDATION.INVALID_DATA_UNIT.path,
-      `dataUnit: ${resultUnit} availableUnits: ${availableUnits.join(";")}`
+      `dataUnit: ${resultUnit} availableUnits: ${availableUnits.join(';')}`
     );
   }
 }

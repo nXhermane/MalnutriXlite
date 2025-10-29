@@ -10,10 +10,10 @@ import {
   right,
   UseCase,
   ValueType,
-} from "@shared";
-import { UpdatePatientRequest } from "./Request";
-import { UpdatePatientResponse } from "./Response";
-import { Patient, PatientRepository } from "../../../../domain";
+} from '@shared';
+import { UpdatePatientRequest } from './Request';
+import { UpdatePatientResponse } from './Response';
+import { Patient, PatientRepository } from '../../../../domain';
 
 export class UpdatePatientUseCase
   implements UseCase<UpdatePatientRequest, UpdatePatientResponse>
@@ -32,7 +32,7 @@ export class UpdatePatientUseCase
   }
   private updatePatient(
     patient: Patient,
-    data: UpdatePatientRequest["data"]
+    data: UpdatePatientRequest['data']
   ): Result<ValueType> {
     try {
       if (data.name) {

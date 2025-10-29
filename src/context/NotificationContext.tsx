@@ -7,16 +7,16 @@ import React, {
   useContext,
   useRef,
   useMemo,
-} from "react";
+} from 'react';
 import notifee, {
   EventType,
   Notification,
   NotificationPressAction,
-} from "@notifee/react-native";
-import { Platform } from "react-native";
-import { ReminderNotificationInput } from "@/core/reminders";
-import { NOTIFICATION_CONFIG } from "@/adapter/config/notification/config";
-import ReminderNotificationService from "@/adapter/services/Notification/Notification";
+} from '@notifee/react-native';
+import { Platform } from 'react-native';
+import { ReminderNotificationInput } from '@/core/reminders';
+import { NOTIFICATION_CONFIG } from '@/adapter/config/notification/config';
+import ReminderNotificationService from '@/adapter/services/Notification/Notification';
 
 type Unsubscribe = () => void;
 
@@ -47,7 +47,9 @@ export const NotificationProvider: FC<NotificationProviderProps> = ({
   );
 
   const receivedCallbacks = useRef<((n: Notification) => void)[]>([]);
-  const responseCallbacks = useRef<((r: NotificationPressAction) => void)[]>([]);
+  const responseCallbacks = useRef<((r: NotificationPressAction) => void)[]>(
+    []
+  );
 
   const onNotificationReceived = (
     callback: (notification: Notification) => void
@@ -72,7 +74,7 @@ export const NotificationProvider: FC<NotificationProviderProps> = ({
   };
 
   useEffect(() => {
-    if (Platform.OS !== "web") {
+    if (Platform.OS !== 'web') {
       // Écouter les événements Notifee
       const unsubscribe = notifee.onForegroundEvent(({ type, detail }) => {
         switch (type) {
@@ -123,7 +125,7 @@ export const NotificationProvider: FC<NotificationProviderProps> = ({
     try {
       await reminderNotificationService.scheduleNotification(input);
     } catch (e: unknown) {
-      console.error("Erreur lors de la planification de la notification", e);
+      console.error('Erreur lors de la planification de la notification', e);
     }
   };
 
@@ -153,7 +155,7 @@ export function useNotification() {
   const context = useContext(NotificationContext);
   if (!context) {
     throw new Error(
-      "useNotification doit être utilisé dans un NotificationProvider"
+      'useNotification doit être utilisé dans un NotificationProvider'
     );
   }
   return context;

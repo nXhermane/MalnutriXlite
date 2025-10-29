@@ -1,19 +1,19 @@
 import {
   BottomSheetDragIndicator,
   BottomSheetFlatList,
-} from "@/components/ui/bottomsheet";
-import { VStack } from "@/components/ui/vstack";
-import { Text } from "@/components/ui/text";
-import { BiochemicalReferenceDto } from "@/core/evaluation";
-import { useUI } from "@/src/context";
+} from '@/components/ui/bottomsheet';
+import { VStack } from '@/components/ui/vstack';
+import { Text } from '@/components/ui/text';
+import { BiochemicalReferenceDto } from '@/core/evaluation';
+import { useUI } from '@/src/context';
 import {
   BottomSheetModal,
   BottomSheetModalProvider,
-} from "@gorhom/bottom-sheet";
-import React, { useCallback, useRef } from "react";
-import colors from "tailwindcss/colors";
-import { Pressable } from "@/components/ui/pressable";
-import { HStack } from "@/components/ui/hstack";
+} from '@gorhom/bottom-sheet';
+import React, { useCallback, useRef } from 'react';
+import colors from 'tailwindcss/colors';
+import { Pressable } from '@/components/ui/pressable';
+import { HStack } from '@/components/ui/hstack';
 
 export interface BiologicalInterpretationBiomakerSelectorModalProps {
   selectedBiomarkers: string[];
@@ -38,7 +38,7 @@ export const BiologicalInterpretationBiomakerSelectorModal: React.FC<
           }}
         >
           <HStack
-            className={`w-full rounded-xl bg-background-secondary p-3 ${selectedBiomarkers.includes(item.code as string) ? "border-[1px] border-primary-c_light/50 bg-primary-c_light/10" : ""}`}
+            className={`w-full rounded-xl bg-background-secondary p-3 ${selectedBiomarkers.includes(item.code as string) ? 'border-[1px] border-primary-c_light/50 bg-primary-c_light/10' : ''}`}
           >
             <Text>{item.name}</Text>
           </HStack>
@@ -56,32 +56,30 @@ export const BiologicalInterpretationBiomakerSelectorModal: React.FC<
   }, [isVisible]);
 
   return (
-  
-      <BottomSheetModal
-        onDismiss={() => onClose && onClose()}
-        snapPoints={["60%"]}
-        ref={bottomSheetModalRef}
-        handleIndicatorStyle={{
-          backgroundColor:
-            colorMode === "light" ? colors.gray["300"] : colors.gray["500"],
-        }}
-        handleComponent={props => <BottomSheetDragIndicator {...props} />}
-        backgroundComponent={props => {
-          return (
-            <VStack {...props} className="rounded-2xl bg-background-primary" />
-          );
-        }}
-        enablePanDownToClose={true}
-        enableDynamicSizing={false}
-      >
-        <BottomSheetFlatList
-          data={biomarkers}
-          renderItem={renderItem}
-          keyExtractor={(item:any) => item.code}
-          showsVerticalScrollIndicator={false}
-          contentContainerClassName={"gap-1 pb-v-5"}
-        />
-      </BottomSheetModal>
-    
+    <BottomSheetModal
+      onDismiss={() => onClose && onClose()}
+      snapPoints={['60%']}
+      ref={bottomSheetModalRef}
+      handleIndicatorStyle={{
+        backgroundColor:
+          colorMode === 'light' ? colors.gray['300'] : colors.gray['500'],
+      }}
+      handleComponent={props => <BottomSheetDragIndicator {...props} />}
+      backgroundComponent={props => {
+        return (
+          <VStack {...props} className="rounded-2xl bg-background-primary" />
+        );
+      }}
+      enablePanDownToClose={true}
+      enableDynamicSizing={false}
+    >
+      <BottomSheetFlatList
+        data={biomarkers}
+        renderItem={renderItem}
+        keyExtractor={(item: any) => item.code}
+        showsVerticalScrollIndicator={false}
+        contentContainerClassName={'gap-1 pb-v-5'}
+      />
+    </BottomSheetModal>
   );
 };

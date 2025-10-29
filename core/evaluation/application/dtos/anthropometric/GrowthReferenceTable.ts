@@ -1,6 +1,6 @@
-import { AggregateID } from "@shared";
-import { GrowthStandard } from "../../../domain";
-import { TableDataDto } from "./TableData";
+import { AggregateID } from '@shared';
+import { GrowthStandard } from '../../../domain';
+import { TableDataDto } from './TableData';
 
 export interface GrowthReferenceTableDto {
   id: AggregateID;

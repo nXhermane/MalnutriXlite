@@ -1,11 +1,11 @@
-import { handleError, left, Result, right, UseCase } from "@shared";
-import { SuggestMilkRequest } from "./Request";
-import { SuggestMilkResponse } from "./Response";
+import { handleError, left, Result, right, UseCase } from '@shared';
+import { SuggestMilkRequest } from './Request';
+import { SuggestMilkResponse } from './Response';
 import {
   ITherapeuticMilkAdvisorService,
   MilkRepository,
   MilkSuggestionInput,
-} from "../../../../domain";
+} from '../../../../domain';
 
 export class SuggestMilkUseCase
   implements UseCase<SuggestMilkRequest, SuggestMilkResponse>

@@ -1,5 +1,8 @@
 import { ActionQueue } from '../../../../adapter/shared/sync/ActionQueue';
-import { ActionItem, SyncAction } from '../../../../adapter/shared/sync/syncTypes';
+import {
+  ActionItem,
+  SyncAction,
+} from '../../../../adapter/shared/sync/syncTypes';
 
 // Mock pour QueueStorageSQLite
 const mockQueueStorage = {
@@ -85,7 +88,9 @@ describe('ActionQueue', () => {
 
       const result = await actionQueue.getPendingActions('patient');
 
-      expect(mockQueueStorage.getPendingActions).toHaveBeenCalledWith('patient');
+      expect(mockQueueStorage.getPendingActions).toHaveBeenCalledWith(
+        'patient'
+      );
       expect(result).toEqual(actions);
     });
   });
@@ -191,7 +196,9 @@ describe('ActionQueue', () => {
 
       await actionQueue.markActionProcessed(actionId);
 
-      expect(mockQueueStorage.markActionProcessed).toHaveBeenCalledWith(actionId);
+      expect(mockQueueStorage.markActionProcessed).toHaveBeenCalledWith(
+        actionId
+      );
     });
   });
 });

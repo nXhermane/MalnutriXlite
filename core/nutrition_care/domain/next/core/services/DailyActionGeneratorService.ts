@@ -5,7 +5,7 @@ import {
   handleError,
   Result,
   SystemCode,
-} from "@/core/shared";
+} from '@/core/shared';
 import {
   OnGoingTreatment,
   DailyCareAction,
@@ -13,17 +13,17 @@ import {
   CreateMedicalAction,
   CreateNutritionalAction,
   DailyCareActionType,
-} from "../models";
-import { IDailyActionGeneratorService } from "./interfaces";
+} from '../models';
+import { IDailyActionGeneratorService } from './interfaces';
 import {
   INutritionalProductAdvisorService,
   IMedicationDosageCalculator,
-} from "../../../modules/next";
+} from '../../../modules/next';
 import {
   MEDICINE_CODES,
   MilkType,
   RECOMMENDED_TREATMENT_TYPE,
-} from "@/core/constants";
+} from '@/core/constants';
 
 export class DailyActionGeneratorService
   implements IDailyActionGeneratorService
@@ -114,7 +114,7 @@ export class DailyActionGeneratorService
     try {
       if (recommendation.getType() !== RECOMMENDED_TREATMENT_TYPE.NUTRITIONAL) {
         return Result.fail(
-          "The nutritional action generation failed because the recommended treatment type must be NUTRITIONAL for that."
+          'The nutritional action generation failed because the recommended treatment type must be NUTRITIONAL for that.'
         );
       }
       const nutritionalProductCode = recommendation.unpack()

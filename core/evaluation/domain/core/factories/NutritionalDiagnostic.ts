@@ -7,19 +7,19 @@ import {
   GenerateUniqueId,
   handleError,
   Result,
-} from "@shared";
+} from '@shared';
 import {
   CreatePatientDiagnosticData,
   NutritionalDiagnostic,
   PatientDiagnosticData,
-} from "../models";
-import { IPatientDataValidationService } from "../ports";
-import { CORE_SERVICE_ERRORS, handleDiagnosticCoreError } from "../errors";
+} from '../models';
+import { IPatientDataValidationService } from '../ports';
+import { CORE_SERVICE_ERRORS, handleDiagnosticCoreError } from '../errors';
 export interface CreateNutritionalDiagnosticProps extends EntityPropsBaseType {
   patientId: AggregateID;
   patientDiagnosticData: Omit<
     CreatePatientDiagnosticData,
-    "anthropometricData" | "clinicalSigns" | "biologicalTestResults"
+    'anthropometricData' | 'clinicalSigns' | 'biologicalTestResults'
   >;
 }
 export class NutritionalDiagnosticFactory
@@ -64,7 +64,7 @@ export class NutritionalDiagnosticFactory
     }
   }
   private async createAndValidatePatientData(
-    patientDiagnosticData: CreateNutritionalDiagnosticProps["patientDiagnosticData"]
+    patientDiagnosticData: CreateNutritionalDiagnosticProps['patientDiagnosticData']
   ): Promise<Result<PatientDiagnosticData>> {
     try {
       const patientDiagnosticDataId = this.idGenerator.generate().toString();

@@ -1,6 +1,6 @@
-import { ApplicationMapper } from "@/core/shared";
-import { MilkDto } from "../../../dtos/next/milk";
-import { NextNutritionCare } from "../../../../domain";
+import { ApplicationMapper } from '@/core/shared';
+import { MilkDto } from '../../../dtos/next/milk';
+import { NextNutritionCare } from '../../../../domain';
 
 export class MilkMapper
   implements ApplicationMapper<NextNutritionCare.Milk, MilkDto>

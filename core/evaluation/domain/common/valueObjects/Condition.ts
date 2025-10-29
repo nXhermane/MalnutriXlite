@@ -1,1 +1,1 @@
-export { Condition, type ICondition } from "@shared";
+export { Condition, type ICondition } from '@shared';

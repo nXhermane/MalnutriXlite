@@ -1,9 +1,9 @@
-import { AggregateID } from "@/core/shared";
-import { NextCore } from "@/core/nutrition_care/domain";
-import { CarePhaseDto } from "./CarePhaseDto";
-import { DailyCareRecordDto } from "./DailyCareRecordDto";
-import { MessageDto } from "./Message";
-import { UserResponseSummaryDto } from "./UserResponseSummaryDto";
+import { AggregateID } from '@/core/shared';
+import { NextCore } from '@/core/nutrition_care/domain';
+import { CarePhaseDto } from './CarePhaseDto';
+import { DailyCareRecordDto } from './DailyCareRecordDto';
+import { MessageDto } from './Message';
+import { UserResponseSummaryDto } from './UserResponseSummaryDto';
 
 export interface PatientCareSessionAggregateDto {
   id: AggregateID;

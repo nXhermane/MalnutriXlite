@@ -1,21 +1,21 @@
-import React, { useCallback, useState } from "react";
-import { Alert, ScrollView, Text } from "react-native";
-import { VStack } from "@/components/ui/vstack";
-import { useDispatch, useSelector } from "react-redux";
+import React, { useCallback, useState } from 'react';
+import { Alert, ScrollView, Text } from 'react-native';
+import { VStack } from '@/components/ui/vstack';
+import { useDispatch, useSelector } from 'react-redux';
 import {
   BiologicalInterpretationResultDataType,
   deleteBiologicalInterpretationResult,
-} from "@/src/store/biologicalInterpretationResultStore";
-import { RootState } from "@/src/store";
-import { BiologicalInterpretationHistoryItem } from "./BiologicalInterpretationHistoryItem";
-import { BiologicalAnalysisInterpretationDto } from "@/core/evaluation";
-import { BiologicalInterpretationResultModal } from "../BiologicalInterpretationResultModal";
-import { FadeInCardX } from "@/components/custom/motion";
-import { HStack } from "@/components/ui/hstack";
-import { useToast, useUI } from "@/src/context";
-import { Button, ButtonText } from "@/components/ui/button";
-import { FakeBlur } from "@/components/custom";
-import { useExportBiologicalInterpretationResultToXlsx } from "@/src/hooks/pages/tools/useExportBiologicalInterpretationResultToXlsx";
+} from '@/src/store/biologicalInterpretationResultStore';
+import { RootState } from '@/src/store';
+import { BiologicalInterpretationHistoryItem } from './BiologicalInterpretationHistoryItem';
+import { BiologicalAnalysisInterpretationDto } from '@/core/evaluation';
+import { BiologicalInterpretationResultModal } from '../BiologicalInterpretationResultModal';
+import { FadeInCardX } from '@/components/custom/motion';
+import { HStack } from '@/components/ui/hstack';
+import { useToast, useUI } from '@/src/context';
+import { Button, ButtonText } from '@/components/ui/button';
+import { FakeBlur } from '@/components/custom';
+import { useExportBiologicalInterpretationResultToXlsx } from '@/src/hooks/pages/tools/useExportBiologicalInterpretationResultToXlsx';
 
 export const BiologicalInterpretationHistory = () => {
   const { colorMode } = useUI();
@@ -37,19 +37,19 @@ export const BiologicalInterpretationHistory = () => {
     (results: BiologicalInterpretationResultDataType[]) => {
       Alert.alert(
         "Suppression de l'historique",
-        "Cette action effacera définitivement tous les résultats enregistrés. Voulez-vous continuer ?",
+        'Cette action effacera définitivement tous les résultats enregistrés. Voulez-vous continuer ?',
         [
           {
-            text: "Oui",
+            text: 'Oui',
             onPress() {
               results.forEach(result => deleteResult(result.id));
             },
             isPreferred: true,
-            style: "default",
+            style: 'default',
           },
           {
-            text: "Non",
-            style: "destructive",
+            text: 'Non',
+            style: 'destructive',
             onPress: () => {
               return void 0;
             },
@@ -72,7 +72,8 @@ export const BiologicalInterpretationHistory = () => {
           Aucun résultat sauvegardé pour le moment.
         </Text>
         <Text className="mt-2 text-center font-body text-xs text-typography-primary_light">
-          Effectuez une interprétation et sauvegardez-la pour la voir apparaître ici.
+          Effectuez une interprétation et sauvegardez-la pour la voir apparaître
+          ici.
         </Text>
       </VStack>
     );
@@ -108,9 +109,7 @@ export const BiologicalInterpretationHistory = () => {
       </ScrollView>
 
       <HStack className="absolute bottom-0 w-full overflow-hidden rounded-xl">
-        <FakeBlur
-          className="w-full flex-row gap-3 px-4 py-4"
-        >
+        <FakeBlur className="w-full flex-row gap-3 px-4 py-4">
           <Button
             className={`flex-grow rounded-xl border-red-500`}
             variant="outline"
@@ -128,9 +127,9 @@ export const BiologicalInterpretationHistory = () => {
               const result = await exportHistoryToXlsx(savedResults);
               if (result === null)
                 toast.show(
-                  "Error",
+                  'Error',
                   "Erreur lors de l'exportation",
-                  "Veuillez vérifier si vous êtes connecté à internet et réessayez."
+                  'Veuillez vérifier si vous êtes connecté à internet et réessayez.'
                 );
             }}
           >

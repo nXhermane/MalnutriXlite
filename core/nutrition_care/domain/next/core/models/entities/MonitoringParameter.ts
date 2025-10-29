@@ -7,13 +7,13 @@ import {
   formatError,
   handleError,
   Result,
-} from "@/core/shared";
+} from '@/core/shared';
 import {
   CreateMonitoringParameterElement,
   IMonitoringParameterElement,
   MonitoringParameterElement,
-} from "../valueObjects";
-import { IDuration, IFrequency } from "@/core/nutrition_care/domain/modules";
+} from '../valueObjects';
+import { IDuration, IFrequency } from '@/core/nutrition_care/domain/modules';
 
 export interface IMonitoringParameter extends EntityPropsBaseType {
   startDate: DomainDateTime;

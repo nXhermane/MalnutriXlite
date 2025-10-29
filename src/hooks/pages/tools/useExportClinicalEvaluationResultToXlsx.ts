@@ -1,9 +1,9 @@
-import { useCallback } from "react";
-import { ClinicalEvaluationResultDataType } from "@/src/store/clinicalEvaluationResultStore";
-import { type WorkSheet, utils, write } from "xlsx";
-import { Alert } from "react-native";
-import * as FileSystem from "expo-file-system/legacy";
-import * as Sharing from "expo-sharing";
+import { useCallback } from 'react';
+import { ClinicalEvaluationResultDataType } from '@/src/store/clinicalEvaluationResultStore';
+import { type WorkSheet, utils, write } from 'xlsx';
+import { Alert } from 'react-native';
+import * as FileSystem from 'expo-file-system/legacy';
+import * as Sharing from 'expo-sharing';
 
 export function useExportClinicalEvaluationResultToXlsx() {
   const exportToXlsx = useCallback(
@@ -12,22 +12,22 @@ export function useExportClinicalEvaluationResultToXlsx() {
         // Define headers for clinical evaluation export
         const headers = [
           "Nom de l'évaluation",
-          "Date de création",
-          "Date de naissance",
-          "Sexe",
-          "Champs sélectionnés",
-          "Signes cliniques présents",
-          "Analyses nutritionnelles"
+          'Date de création',
+          'Date de naissance',
+          'Sexe',
+          'Champs sélectionnés',
+          'Signes cliniques présents',
+          'Analyses nutritionnelles',
         ];
 
         const keys = [
-          "evaluation_name",
-          "created_at",
-          "birthday",
-          "sex",
-          "selected_fields_count",
-          "present_signs_count",
-          "analyses_count"
+          'evaluation_name',
+          'created_at',
+          'birthday',
+          'sex',
+          'selected_fields_count',
+          'present_signs_count',
+          'analyses_count',
         ];
 
         const newData = [headers];
@@ -46,7 +46,7 @@ export function useExportClinicalEvaluationResultToXlsx() {
 
         const newWorksheet = utils.aoa_to_sheet(newData as any);
         // Set column widths
-        newWorksheet["!cols"] = [
+        newWorksheet['!cols'] = [
           { wch: 25 }, // Nom de l'évaluation
           { wch: 20 }, // Date de création
           { wch: 20 }, // Date de naissance
@@ -57,14 +57,19 @@ export function useExportClinicalEvaluationResultToXlsx() {
         ];
 
         const newWorkbook = utils.book_new();
-        utils.book_append_sheet(newWorkbook, newWorksheet, "Évaluations Cliniques");
+        utils.book_append_sheet(
+          newWorkbook,
+          newWorksheet,
+          'Évaluations Cliniques'
+        );
         const wbout = write(newWorkbook, {
-          type: "base64",
-          bookType: "xlsx",
+          type: 'base64',
+          bookType: 'xlsx',
         });
 
         const fileUri =
-          FileSystem.cacheDirectory + "donnees_evaluation_clinique.malnutrix.xlsx";
+          FileSystem.cacheDirectory +
+          'donnees_evaluation_clinique.malnutrix.xlsx';
         await FileSystem.writeAsStringAsync(fileUri, wbout, {
           encoding: FileSystem.EncodingType.Base64,
         });
@@ -74,19 +79,19 @@ export function useExportClinicalEvaluationResultToXlsx() {
         if (isAvailable) {
           await Sharing.shareAsync(fileUri, {
             mimeType:
-              "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+              'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
             dialogTitle: "Exporter les données d'évaluation clinique",
-            UTI: "com.microsoft.excel.xlsx",
+            UTI: 'com.microsoft.excel.xlsx',
           });
         } else {
           Alert.alert(
-            "Fichier créé",
+            'Fichier créé',
             `Le fichier a été créé avec succès dans: ${fileUri}`
           );
         }
       } catch (error) {
-        console.error("Erreur lors de la création du fichier:", error);
-        Alert.alert("Erreur", "Impossible de créer le fichier Excel");
+        console.error('Erreur lors de la création du fichier:', error);
+        Alert.alert('Erreur', 'Impossible de créer le fichier Excel');
         return null;
       }
     },

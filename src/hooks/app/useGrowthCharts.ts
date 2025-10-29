@@ -1,9 +1,9 @@
-import { usePediatricApp } from "@/adapter";
+import { usePediatricApp } from '@/adapter';
 import {
-    GetGrowthReferenceChartRequest,
-    GrowthReferenceChartDto,
-} from "@/core/evaluation";
-import { useEffect, useState } from "react";
+  GetGrowthReferenceChartRequest,
+  GrowthReferenceChartDto,
+} from '@/core/evaluation';
+import { useEffect, useState } from 'react';
 
 export function useGrowthCharts(request?: GetGrowthReferenceChartRequest) {
   const {
@@ -19,7 +19,7 @@ export function useGrowthCharts(request?: GetGrowthReferenceChartRequest) {
       setError(null);
       setOnLoading(true);
       const result = await growthChart.get(request ? request : {});
-      if ("data" in result) {
+      if ('data' in result) {
         setGrowthChartList(result.data);
       } else {
         console.error(result.content);

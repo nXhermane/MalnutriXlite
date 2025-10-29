@@ -1,6 +1,6 @@
-import { AppServiceResponse, Message } from "@shared";
-import { GetOnGoingTreatmentRequest } from "../../useCases/next/core/onGoingTreatment";
-import { OnGoingTreatmentDto } from "../../dtos";
+import { AppServiceResponse, Message } from '@shared';
+import { GetOnGoingTreatmentRequest } from '../../useCases/next/core/onGoingTreatment';
+import { OnGoingTreatmentDto } from '../../dtos';
 
 export interface IOnGoingTreatmentService {
   getOnGoingTreatment(

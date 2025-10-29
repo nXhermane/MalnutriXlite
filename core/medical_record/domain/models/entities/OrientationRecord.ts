@@ -1,4 +1,4 @@
-import { CARE_PHASE_CODES } from "@/core/constants";
+import { CARE_PHASE_CODES } from '@/core/constants';
 import {
   AggregateID,
   DomainDateTime,
@@ -8,7 +8,7 @@ import {
   handleError,
   Result,
   SystemCode,
-} from "@/core/shared";
+} from '@/core/shared';
 
 export interface IOrientationRecord extends EntityPropsBaseType {
   code: SystemCode;

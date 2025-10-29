@@ -6,7 +6,7 @@ import {
   Result,
   SystemCode,
   ValueObject,
-} from "@/core/shared";
+} from '@/core/shared';
 
 export type DataFieldResponseValue =
   | boolean

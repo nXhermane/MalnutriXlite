@@ -8,12 +8,12 @@ import {
   ICriterion,
   Result,
   ValueObject,
-} from "@/core/shared";
-import { DosageByWeight, IDosageByWeight } from "./dosageByWeight";
+} from '@/core/shared';
+import { DosageByWeight, IDosageByWeight } from './dosageByWeight';
 import {
   ConditionalDosageFormula,
   CreateConditionalDosageFormula,
-} from "./ConditionalDosageFormula";
+} from './ConditionalDosageFormula';
 
 export interface IDosageScenario {
   applicability: Criterion;
@@ -41,7 +41,7 @@ export class DosageScenario extends ValueObject<IDosageScenario> {
   }
   protected validate(props: Readonly<IDosageScenario>): void {
     if (Guard.isEmpty(props.dosages).succeeded) {
-      throw new ArgumentNotProvidedException("The dosages must be provided. ");
+      throw new ArgumentNotProvidedException('The dosages must be provided. ');
     }
   }
   static create(createProps: CreateDosageScenario): Result<DosageScenario> {

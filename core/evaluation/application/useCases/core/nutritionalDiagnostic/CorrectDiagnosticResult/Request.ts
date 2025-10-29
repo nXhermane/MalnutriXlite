@@ -1,8 +1,8 @@
-import { AggregateID } from "@shared";
+import { AggregateID } from '@shared';
 import {
   CreatePropsDto,
   NutritionalAssessmentResultDto,
-} from "../../../../dtos";
+} from '../../../../dtos';
 
 export type CorrectDiagnosticResultRequest = {
   nutritionalDiagnosticId: AggregateID;

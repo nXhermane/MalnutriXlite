@@ -1,6 +1,6 @@
-import { AnthroSystemCodes, MEDICINE_CODES } from "@/core/constants";
-import { SystemCode, Result } from "@/core/shared";
-import { MedicationDosageResult } from "../../models";
+import { AnthroSystemCodes, MEDICINE_CODES } from '@/core/constants';
+import { SystemCode, Result } from '@/core/shared';
+import { MedicationDosageResult } from '../../models';
 
 export interface MedicationDosageContext {
   [AnthroSystemCodes.WEIGHT]: number;

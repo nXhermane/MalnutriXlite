@@ -1,16 +1,12 @@
-import {
-  handleError,
-  left,
-  Result,
-  right,
-  UseCase,
-} from "@shared";
-import { FindByEmailRequest } from "./Request";
-import { FindByEmailResponse } from "./Response";
-import { IUserRepository } from "../../../../domain";
-import { UserMapper } from "../../../mappers";
+import { handleError, left, Result, right, UseCase } from '@shared';
+import { FindByEmailRequest } from './Request';
+import { FindByEmailResponse } from './Response';
+import { IUserRepository } from '../../../../domain';
+import { UserMapper } from '../../../mappers';
 
-export class FindByEmailUseCase implements UseCase<FindByEmailRequest, FindByEmailResponse> {
+export class FindByEmailUseCase
+  implements UseCase<FindByEmailRequest, FindByEmailResponse>
+{
   constructor(
     private readonly userRepository: IUserRepository,
     private readonly userMapper: UserMapper

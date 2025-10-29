@@ -9,9 +9,9 @@ import {
   Result,
   Sex,
   SystemCode,
-} from "@shared";
-import { ChartData, IChartData } from "../valueObjects";
-import { GrowthStandard } from "../constants";
+} from '@shared';
+import { ChartData, IChartData } from '../valueObjects';
+import { GrowthStandard } from '../constants';
 
 export interface IGrowthReferenceChart extends EntityPropsBaseType {
   code: SystemCode;

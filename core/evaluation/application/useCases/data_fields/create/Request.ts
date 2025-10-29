@@ -1,3 +1,3 @@
-import { CreateDataFieldReference } from "../../../../domain";
+import { CreateDataFieldReference } from '../../../../domain';
 
 export type CreateDataFieldRefRequest = CreateDataFieldReference;

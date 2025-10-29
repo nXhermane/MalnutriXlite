@@ -1,4 +1,4 @@
-import { AggregateID, IAddress, Sex } from "@shared";
+import { AggregateID, IAddress, Sex } from '@shared';
 
 export interface PatientDto {
   id: AggregateID;

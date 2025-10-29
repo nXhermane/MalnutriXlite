@@ -1,13 +1,13 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { AggregateID, AppServiceResponse, Message, UseCase } from "@shared";
-import { IComplicationAppService } from "./interfaces";
+import { AggregateID, AppServiceResponse, Message, UseCase } from '@shared';
+import { IComplicationAppService } from './interfaces';
 import {
   CreateComplicationRequest,
   CreateComplicationResponse,
   GetComplicationRequest,
   GetComplicationResponse,
-} from "../useCases";
-import { ComplicationDto } from "../dtos";
+} from '../useCases';
+import { ComplicationDto } from '../dtos';
 
 export interface ComplicationServiceUseCases {
   createUC: UseCase<CreateComplicationRequest, CreateComplicationResponse>;
@@ -22,7 +22,7 @@ export class ComplicationAppService implements IComplicationAppService {
   ): Promise<AppServiceResponse<{ id: AggregateID }> | Message> {
     const res = await this.ucs.createUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
 
   async get(
@@ -30,6 +30,6 @@ export class ComplicationAppService implements IComplicationAppService {
   ): Promise<AppServiceResponse<ComplicationDto[]> | Message> {
     const res = await this.ucs.getUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
 }

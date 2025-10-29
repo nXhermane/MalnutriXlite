@@ -1,6 +1,6 @@
-import { PatientDto } from "@/core/patient";
-import { Interaction } from "@/src/store";
-import { createContext } from "react";
+import { PatientDto } from '@/core/patient';
+import { Interaction } from '@/src/store';
+import { createContext } from 'react';
 
 export interface PatientDetailContextType {
   patient: PatientDto;

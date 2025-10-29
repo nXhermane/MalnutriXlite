@@ -3,7 +3,11 @@ import { BaseSQLiteSyncPort } from '../../../shared/sync/ports/base/BaseSQLiteSy
 import { nutritional_diagnostics } from '../repository.expo/db';
 import { NutritionalDiagnosticPersistenceDto } from '../dtos/core';
 
-export class NutritionalDiagnosticSyncPortLocal extends BaseSQLiteSyncPort<'nutritional_diagnostic', NutritionalDiagnosticPersistenceDto, typeof nutritional_diagnostics> {
+export class NutritionalDiagnosticSyncPortLocal extends BaseSQLiteSyncPort<
+  'nutritional_diagnostic',
+  NutritionalDiagnosticPersistenceDto,
+  typeof nutritional_diagnostics
+> {
   readonly entityType = 'nutritional_diagnostic' as const;
 
   constructor(expo: SQLiteDatabase) {

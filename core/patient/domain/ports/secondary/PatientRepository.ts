@@ -1,5 +1,5 @@
-import { AggregateID, Repository } from "@shared";
-import { Patient } from "../../models";
+import { AggregateID, Repository } from '@shared';
+import { Patient } from '../../models';
 
 export interface PatientRepository extends Repository<Patient> {
   getAll(): Promise<Patient[]>;

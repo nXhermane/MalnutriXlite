@@ -8,19 +8,22 @@ import {
   InfraMapToDomainError,
   InfrastructureMapper,
   Repository,
-} from "@shared";
-import firestore, { FirebaseFirestoreTypes } from '@react-native-firebase/firestore';
+} from '@shared';
+import firestore, {
+  FirebaseFirestoreTypes,
+} from '@react-native-firebase/firestore';
 import auth from '@react-native-firebase/auth';
 import {
   FirebaseRepositoryException,
   FirebaseNotFoundError,
-} from "./firebase.repository.errors";
+} from './firebase.repository.errors';
 
 export abstract class FirebaseEntityBaseRepository<
   DomainEntity extends Entity<EntityPropsBaseType>,
   PersistenceModel extends object,
   PersistenceRecord extends object = PersistenceModel,
-> implements Repository<DomainEntity> {
+> implements Repository<DomainEntity>
+{
   protected readonly db = firestore();
   protected readonly auth = auth();
 
@@ -58,7 +61,9 @@ export abstract class FirebaseEntityBaseRepository<
    * Obtient la référence d'un document dans la collection utilisateur
    * @param docId ID du document
    */
-  protected getUserDocumentRef(docId: string): FirebaseFirestoreTypes.DocumentReference {
+  protected getUserDocumentRef(
+    docId: string
+  ): FirebaseFirestoreTypes.DocumentReference {
     const collectionRef = this.getUserCollectionRef();
     return collectionRef.doc(docId);
   }

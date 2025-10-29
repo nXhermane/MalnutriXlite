@@ -1,8 +1,8 @@
-import { AggregateID } from "@shared";
+import { AggregateID } from '@shared';
 import {
   CreateClinicalEvent,
   CreateMonitoringEntry,
-} from "../../../../../domain";
+} from '../../../../../domain';
 
 export type AddDataToPatientCareSessionRequest = {
   patientOrPatientCareId: AggregateID;

@@ -12,5 +12,5 @@ export const USER_SPECIALTIES = [
   'Diététicien',
   'Endocrinologue',
   'Gastro-entérologue',
-  'Autre'
+  'Autre',
 ] as const;

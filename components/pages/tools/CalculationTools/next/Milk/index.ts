@@ -1,1 +1,1 @@
-export * from "./MilkList";
+export * from './MilkList';

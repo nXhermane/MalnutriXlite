@@ -1,7 +1,7 @@
-import { TREATMENT_PLAN_IDS } from "@/core/constants";
-import { AggregateID, Result } from "@/core/shared";
-import { ValueOf } from "@/utils";
-import { IRecommendedTreatment } from "../../models";
+import { TREATMENT_PLAN_IDS } from '@/core/constants';
+import { AggregateID, Result } from '@/core/shared';
+import { ValueOf } from '@/utils';
+import { IRecommendedTreatment } from '../../models';
 
 export interface IRecommendedTreatmentService {
   /**

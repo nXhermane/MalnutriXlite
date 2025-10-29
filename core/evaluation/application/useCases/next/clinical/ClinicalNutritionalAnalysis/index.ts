@@ -1,2 +1,2 @@
-export * from "./MakeClinicalEvaluation";
-export * from "./MakeClinicalInterpretation";
+export * from './MakeClinicalEvaluation';
+export * from './MakeClinicalInterpretation';

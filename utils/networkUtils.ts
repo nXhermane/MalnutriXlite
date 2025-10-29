@@ -18,7 +18,10 @@ export const checkNetworkConnectivity = async (): Promise<NetworkState> => {
       isInternetReachable: networkState.isInternetReachable ?? null,
     };
   } catch (error) {
-    console.error('Erreur lors de la vérification de la connectivité réseau:', error);
+    console.error(
+      'Erreur lors de la vérification de la connectivité réseau:',
+      error
+    );
     return {
       isConnected: false,
       type: 'unknown',
@@ -74,11 +77,9 @@ export const isNetworkError = (error: any): boolean => {
   const lowerMessage = errorMessage.toLowerCase();
   const lowerCode = errorCode.toLowerCase();
 
-  const isNetwork = networkErrorPatterns.some(pattern =>
-    lowerMessage.includes(pattern) || lowerCode.includes(pattern)
+  const isNetwork = networkErrorPatterns.some(
+    pattern => lowerMessage.includes(pattern) || lowerCode.includes(pattern)
   );
-
-
 
   return isNetwork;
 };
@@ -117,19 +118,24 @@ export const checkFullNetworkConnectivity = async (): Promise<{
   const networkState = await checkNetworkConnectivity();
   const canReachInternet = await testNetworkConnectivity();
 
-  let message = "";
+  let message = '';
 
   if (!networkState.isConnected) {
-    message = "Aucune connexion réseau détectée. Veuillez vérifier votre connexion Wi-Fi ou données mobiles.";
+    message =
+      'Aucune connexion réseau détectée. Veuillez vérifier votre connexion Wi-Fi ou données mobiles.';
   } else if (!canReachInternet) {
     if (networkState.isInternetReachable === false) {
-      message = "Connexion internet limitée ou indisponible. Veuillez vérifier votre connexion.";
+      message =
+        'Connexion internet limitée ou indisponible. Veuillez vérifier votre connexion.';
     } else if (networkState.type === 'cellular') {
-      message = "Vous utilisez une connexion données mobiles. Assurez-vous d'avoir un signal suffisant.";
+      message =
+        "Vous utilisez une connexion données mobiles. Assurez-vous d'avoir un signal suffisant.";
     } else if (networkState.type === 'wifi') {
-      message = "Problème de connexion Wi-Fi détecté. Essayez de vous reconnecter au réseau Wi-Fi.";
+      message =
+        'Problème de connexion Wi-Fi détecté. Essayez de vous reconnecter au réseau Wi-Fi.';
     } else {
-      message = "Problème de connexion internet détecté. Veuillez vérifier vos paramètres réseau.";
+      message =
+        'Problème de connexion internet détecté. Veuillez vérifier vos paramètres réseau.';
     }
   }
 
@@ -140,12 +146,13 @@ export const checkFullNetworkConnectivity = async (): Promise<{
   };
 };
 
-
-
 /**
  * Obtient un message d'erreur approprié selon l'état du réseau
  */
 export const getNetworkErrorMessage = async (): Promise<string> => {
   const result = await checkFullNetworkConnectivity();
-  return result.message || "Problème de connexion internet détecté. Veuillez vérifier vos paramètres réseau.";
+  return (
+    result.message ||
+    'Problème de connexion internet détecté. Veuillez vérifier vos paramètres réseau.'
+  );
 };

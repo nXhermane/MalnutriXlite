@@ -1,13 +1,13 @@
-import { Heading } from "@/components/ui/heading";
-import { HStack } from "@/components/ui/hstack";
-import { VStack } from "@/components/ui/vstack";
-import { Text } from "@/components/ui/text";
-import { GetMilkRequest, MilkSuggestionResultDto } from "@/core/nutrition_care";
-import { useToast } from "@/src/context";
-import { useMilks } from "@/src/hooks";
-import React, { useEffect, useMemo } from "react";
-import { Divider } from "@/components/ui/divider";
-import { FakeBlur, Loading } from "@/components/custom";
+import { Heading } from '@/components/ui/heading';
+import { HStack } from '@/components/ui/hstack';
+import { VStack } from '@/components/ui/vstack';
+import { Text } from '@/components/ui/text';
+import { GetMilkRequest, MilkSuggestionResultDto } from '@/core/nutrition_care';
+import { useToast } from '@/src/context';
+import { useMilks } from '@/src/hooks';
+import React, { useEffect, useMemo } from 'react';
+import { Divider } from '@/components/ui/divider';
+import { FakeBlur, Loading } from '@/components/custom';
 
 export interface SuggestMilkResultProps {
   result: MilkSuggestionResultDto;
@@ -25,8 +25,8 @@ export const SuggestMilkResult: React.FC<SuggestMilkResultProps> = ({
   useEffect(() => {
     if (error) {
       toast.show(
-        "Error",
-        "Échec de la récupération du lait",
+        'Error',
+        'Échec de la récupération du lait',
         "Impossible d'afficher les informations du lait sélectionné. C'est une erreur technique qui s'est produite. Veuillez réessayer plus tard."
       );
       console.error(error);
@@ -78,7 +78,7 @@ export const SuggestMilkResult: React.FC<SuggestMilkResultProps> = ({
             Fréquence d'alimentation:
           </Text>
           <Text className="font-h4 text-sm font-medium text-typography-primary">
-            {result.feedingFrequencies.join("-")} fois/jour
+            {result.feedingFrequencies.join('-')} fois/jour
           </Text>
         </HStack>
         <Divider className="mb-3 h-[1px] w-full" />

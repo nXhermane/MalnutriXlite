@@ -22,14 +22,14 @@ import {
   ICondition,
   Result,
   SystemCode,
-} from "@shared";
+} from '@shared';
 import {
   CreateNutrientImpact,
   INutrientImpact,
   IRecommendedTest,
   NutrientImpact,
   RecommendedTest,
-} from "../valueObjects";
+} from '../valueObjects';
 
 /**
  * - Exemple de situation
@@ -50,7 +50,7 @@ export interface INutritionalRiskFactor extends EntityPropsBaseType {
 
 export interface CreateNutritionalRiskFactorProps {
   clinicalSignCode: string;
-  associatedNutrients: { nutrient: string; effect: "deficiency" | "excess" }[];
+  associatedNutrients: { nutrient: string; effect: 'deficiency' | 'excess' }[];
   modulatingCondition: ICondition;
   recommendedTests: IRecommendedTest[];
 }

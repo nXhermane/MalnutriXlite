@@ -9,7 +9,6 @@ import { X } from 'lucide-react-native';
 import React, { memo } from 'react';
 import { NutritionalAssessmentResult } from './NutritionalAssessmentResultDisplay';
 
-
 export interface QuickDiagnosticResultModalProps {
   isVisible: boolean;
   onClose: () => void;
@@ -42,7 +41,7 @@ export const QuickDiagnosticResultModal: React.NamedExoticComponent<QuickDiagnos
             {data === null ? (
               <Loading />
             ) : (
-         <NutritionalAssessmentResult data={data} />
+              <NutritionalAssessmentResult data={data} />
             )}
           </VStack>
         </BottomSheetModal>

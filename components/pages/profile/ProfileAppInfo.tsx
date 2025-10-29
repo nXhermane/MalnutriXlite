@@ -1,11 +1,11 @@
-import { Card } from "@/components/ui/card";
-import { Heading } from "@/components/ui/heading";
-import { HStack } from "@/components/ui/hstack";
-import { Text } from "@/components/ui/text";
-import { VStack } from "@/components/ui/vstack";
-import { CORE_CONFIG, version } from "@/adapter/config/core";
-import { AppConstants } from "@/src/constants";
-import React from "react";
+import { Card } from '@/components/ui/card';
+import { Heading } from '@/components/ui/heading';
+import { HStack } from '@/components/ui/hstack';
+import { Text } from '@/components/ui/text';
+import { VStack } from '@/components/ui/vstack';
+import { CORE_CONFIG, version } from '@/adapter/config/core';
+import { AppConstants } from '@/src/constants';
+import React from 'react';
 
 export interface ProfileAppInfoProps {
   lastUpdate?: string;
@@ -13,26 +13,26 @@ export interface ProfileAppInfoProps {
 }
 
 export const ProfileAppInfo: React.FC<ProfileAppInfoProps> = ({
-  lastUpdate = "20/09/2025",
-  license = "Professionnel",
+  lastUpdate = '20/09/2025',
+  license = 'Professionnel',
 }) => {
   const appInfo = [
     {
-      label: "Version",
+      label: 'Version',
       value: version,
     },
     {
-      label: "Dernière mise à jour",
+      label: 'Dernière mise à jour',
       value: lastUpdate,
     },
     {
-      label: "Licence",
+      label: 'Licence',
       value: license,
     },
   ];
 
   return (
-    <Card className="p-4 bg-background-secondary rounded-xl">
+    <Card className="rounded-xl bg-background-secondary p-4">
       <VStack space="sm">
         <Heading size="md" className="text-typography-primary">
           À propos de {AppConstants.app_name}
@@ -41,8 +41,10 @@ export const ProfileAppInfo: React.FC<ProfileAppInfoProps> = ({
         <VStack space="sm">
           {appInfo.map((info, index) => (
             <HStack key={index} className="justify-between">
-              <Text className="text-typography-primary_light">{info.label}</Text>
-              <Text className="text-typography-primary font-medium">
+              <Text className="text-typography-primary_light">
+                {info.label}
+              </Text>
+              <Text className="font-medium text-typography-primary">
                 {info.value}
               </Text>
             </HStack>

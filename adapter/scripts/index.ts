@@ -1,1 +1,1 @@
-export * from "./PediatricSoftwareDataManager";
+export * from './PediatricSoftwareDataManager';

@@ -1,5 +1,5 @@
-import { DomainDateTime, Result } from "@/core/shared";
-import { DailyMonitoringTask, MonitoringParameter } from "../../models";
+import { DomainDateTime, Result } from '@/core/shared';
+import { DailyMonitoringTask, MonitoringParameter } from '../../models';
 
 export interface IDailyTaskGeneratorService {
   /**

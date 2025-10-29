@@ -1,15 +1,15 @@
-import { DynamicFormZodSchemaType, FormSchema } from "@/components/custom";
-import { IField } from "@/components/custom/FormField";
-import { BiochemicalReferenceDto } from "@/core/evaluation";
+import { DynamicFormZodSchemaType, FormSchema } from '@/components/custom';
+import { IField } from '@/components/custom/FormField';
+import { BiochemicalReferenceDto } from '@/core/evaluation';
 import {
   AgeField,
   AgeZodSchema,
   SexField,
   SexZodSchema,
   validateWithSchemaPipeline,
-} from "@/src/constants/ui";
-import { useEffect, useMemo, useState } from "react";
-import { z } from "zod";
+} from '@/src/constants/ui';
+import { useEffect, useMemo, useState } from 'react';
+import { z } from 'zod';
 
 export function useBiologicalInterpretationFormManager(
   bioRefs: BiochemicalReferenceDto[] = [],
@@ -22,12 +22,12 @@ export function useBiologicalInterpretationFormManager(
       ...(withGeneralInfo
         ? [
             {
-              section: "Informations généraux",
+              section: 'Informations généraux',
               fields: [AgeField, SexField],
             },
           ]
         : []),
-      { section: "Marqueurs sélectionnées", fields: fieldList },
+      { section: 'Marqueurs sélectionnées', fields: fieldList },
     ];
   }, [fieldList, withGeneralInfo]);
   const zodValidation = useMemo<DynamicFormZodSchemaType>(() => {
@@ -45,10 +45,9 @@ export function useBiologicalInterpretationFormManager(
       const fields: IField[] = [];
       const zodList: z.ZodTypeAny[] = [];
       for (const findedBiomarker of bioRefs) {
-       
         if (findedBiomarker) {
           const field: IField = {
-            type: "quantity",
+            type: 'quantity',
             default: { unit: findedBiomarker.unit, value: 0 },
             label: findedBiomarker.name,
             name: findedBiomarker.code,
@@ -79,7 +78,7 @@ export function useBiologicalInterpretationFormManager(
       setFieldList(fields);
       setZodSchemaList(zodList);
     }
-  }, [ bioRefs]);
+  }, [bioRefs]);
 
-  return { formSchema, zodValidation};
+  return { formSchema, zodValidation };
 }

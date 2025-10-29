@@ -1,13 +1,13 @@
-import { AppServiceResponse, Message, UseCase } from "@/core/shared";
+import { AppServiceResponse, Message, UseCase } from '@/core/shared';
 import {
   CalculateAllAvailableGrowthIndicatorValueRequest,
   CalculateAllAvailableGrowthIndicatorValueResponse,
   CalculateGrowthIndicatorValueDto,
   CalculateGrowthIndicatorValueRequest,
   CalculateGrowthIndicatorValueResponse,
-} from "../useCases";
-import { IGrowthIndicatorValueAppService } from "./interfaces";
-import { GrowthIndicatorValueDto } from "../dtos";
+} from '../useCases';
+import { IGrowthIndicatorValueAppService } from './interfaces';
+import { GrowthIndicatorValueDto } from '../dtos';
 
 export interface GrowthIndicatorValueAppServiceUseCases {
   calculateIndicator: UseCase<
@@ -29,13 +29,13 @@ export class GrowthIndicatorValueAppService
   ): Promise<AppServiceResponse<CalculateGrowthIndicatorValueDto> | Message> {
     const res = await this.ucs.calculateIndicator.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
   async calculateAllAvailableIndicator(
     req: CalculateAllAvailableGrowthIndicatorValueRequest
   ): Promise<AppServiceResponse<GrowthIndicatorValueDto[]> | Message> {
     const res = await this.ucs.calculateAllAvailableIndicator.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
 }

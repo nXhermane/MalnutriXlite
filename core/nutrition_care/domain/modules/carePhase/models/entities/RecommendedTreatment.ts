@@ -2,7 +2,7 @@ import {
   MEDICINE_CODES,
   RECOMMENDED_TREATMENT_TYPE,
   TREATMENT_PLAN_IDS,
-} from "@/core/constants";
+} from '@/core/constants';
 import {
   AggregateID,
   CreateCriterion,
@@ -14,8 +14,8 @@ import {
   ICriterion,
   Result,
   SystemCode,
-} from "@/core/shared";
-import { MilkType } from "../../../milk";
+} from '@/core/shared';
+import { MilkType } from '../../../milk';
 import {
   CreateTreatmentTrigger,
   Duration,
@@ -24,8 +24,8 @@ import {
   TreatmentTrigger,
   Frequency,
   IFrequency,
-} from "../valueObjects";
-import { ValueOf } from "@/utils";
+} from '../valueObjects';
+import { ValueOf } from '@/utils';
 
 export interface IRecommendedTreatment extends EntityPropsBaseType {
   code: SystemCode<ValueOf<typeof TREATMENT_PLAN_IDS>>;

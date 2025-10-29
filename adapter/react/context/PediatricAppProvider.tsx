@@ -1,30 +1,30 @@
-import { ReminderContext } from "@/adapter/reminders";
+import { ReminderContext } from '@/adapter/reminders';
 import {
   ClinicalSignDataInterpretationACL,
   MeasurementValidationACLImpl,
   NormalizeAnthropomericDataACL,
   NormalizeDataFieldResponseACl,
-} from "@/core/medical_record";
-import { PatientACLImpl } from "@/core/sharedAcl";
-import { IEventBus } from "@shared";
-import { SQLiteDatabase } from "expo-sqlite";
-import React, { ReactNode, useState } from "react";
-import { EvaluationContext } from "../../evaluation";
-import { MedicalRecordAcls, MedicalRecordContext } from "../../medical_record";
-import { NutritionCareContext } from "../../nutrition_care";
-import { PatientContext } from "../../patient";
-import { IndexedDBConnection } from "../../shared";
-import { UnitContext } from "../../units";
-import { UserContext } from "../../user";
+} from '@/core/medical_record';
+import { PatientACLImpl } from '@/core/sharedAcl';
+import { IEventBus } from '@shared';
+import { SQLiteDatabase } from 'expo-sqlite';
+import React, { ReactNode, useState } from 'react';
+import { EvaluationContext } from '../../evaluation';
+import { MedicalRecordAcls, MedicalRecordContext } from '../../medical_record';
+import { NutritionCareContext } from '../../nutrition_care';
+import { PatientContext } from '../../patient';
+import { IndexedDBConnection } from '../../shared';
+import { UnitContext } from '../../units';
+import { UserContext } from '../../user';
 import {
   PediatricAppContext,
   PediatricAppContextType,
-} from "./PediatricAppContext";
+} from './PediatricAppContext';
 import {
   NextMedicalRecordAcls,
   NextMedicalRecordContext,
-} from "@/adapter/medical_record/next";
-import * as NextMedicalRecordAcl from "@/adapter/medical_record/next/acl";
+} from '@/adapter/medical_record/next';
+import * as NextMedicalRecordAcl from '@/adapter/medical_record/next/acl';
 
 interface PediatricAppProviderProps {
   children: ReactNode;

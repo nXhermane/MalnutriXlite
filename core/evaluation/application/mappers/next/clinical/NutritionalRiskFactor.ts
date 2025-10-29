@@ -1,6 +1,6 @@
-import { NextClinicalDomain } from "@/core/evaluation/domain";
-import { ApplicationMapper } from "@/core/shared";
-import { NextClinicalDtos } from "../../../dtos";
+import { NextClinicalDomain } from '@/core/evaluation/domain';
+import { ApplicationMapper } from '@/core/shared';
+import { NextClinicalDtos } from '../../../dtos';
 
 export class NutritionalRiskFactorMapper
   implements

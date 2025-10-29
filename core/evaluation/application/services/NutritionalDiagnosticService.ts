@@ -1,4 +1,4 @@
-import { AggregateID, AppServiceResponse, Message, UseCase } from "@shared";
+import { AggregateID, AppServiceResponse, Message, UseCase } from '@shared';
 import {
   AddNoteToNutritionalDiagnosticRequest,
   AddNoteToNutritionalDiagnosticResponse,
@@ -24,14 +24,14 @@ import {
   NextGenerateDiagnosticResultResponse,
   UpdatePatientDiagnosticDataRequest,
   UpdatePatientDiagnosticDataResponse,
-} from "../useCases";
-import { INutritionalDiagnosticService } from "./interfaces";
+} from '../useCases';
+import { INutritionalDiagnosticService } from './interfaces';
 import {
   NextNutritionalDiagnosticDto,
   NutritionalAssessmentResultDto,
   NutritionalDiagnosticDto,
   PatientDiagnosticDataDto,
-} from "../dtos";
+} from '../dtos';
 
 export interface NutritionalDiagnosticServiceUseCases {
   createUC: UseCase<
@@ -93,83 +93,83 @@ export class NutritionalDiagnosticService
   ): Promise<AppServiceResponse<{ id: AggregateID }> | Message> {
     const res = await this.ucs.createUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
   async get(
     req: GetNutritionalDiagnosticRequest
   ): Promise<AppServiceResponse<NutritionalDiagnosticDto[]> | Message> {
     const res = await this.ucs.getUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
   async addNotes(
     req: AddNoteToNutritionalDiagnosticRequest
   ): Promise<AppServiceResponse<void> | Message> {
     const res = await this.ucs.addNotesUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
   async generateDiagnosticResult(
     req: GenerateDiagnosticResultRequest
   ): Promise<AppServiceResponse<NutritionalAssessmentResultDto> | Message> {
     const res = await this.ucs.generateDiagnosticResultUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
   async updatePatientDiagnosticData(
     req: UpdatePatientDiagnosticDataRequest
   ): Promise<AppServiceResponse<PatientDiagnosticDataDto> | Message> {
     const res = await this.ucs.updatePatientDiagnosticDataUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
   async correctDiagnosticResult(
     req: CorrectDiagnosticResultRequest
   ): Promise<AppServiceResponse<boolean> | Message> {
     const res = await this.ucs.correctDiagnosticResultUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
   async delete(
     req: DeleteNutritionalDiagnosticRequest
   ): Promise<AppServiceResponse<NutritionalDiagnosticDto> | Message> {
     const res = await this.ucs.deleteUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
   async makeIndependanteDiagnostic(
     req: MakeIndependantDiagnosticRequest
   ): Promise<AppServiceResponse<NutritionalAssessmentResultDto> | Message> {
     const res = await this.ucs.makeIndependanteDiagnosticUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
   async makeNextIndependentDiagnostic(
     req: MakeNextIndependentDiagnosticRequest
   ): Promise<AppServiceResponse<NutritionalAssessmentResultDto> | Message> {
     const res = await this.ucs.makeNextIndependentDiagnosticUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
   async nextGenerateDiagnosticResult(
     req: NextGenerateDiagnosticResultRequest
   ): Promise<AppServiceResponse<NutritionalAssessmentResultDto> | Message> {
     const res = await this.ucs.nextGenerateDiagnosticResultUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
   async createNext(
     req: CreateNextNutritionalDiagnosticRequest
   ): Promise<AppServiceResponse<{ id: AggregateID }> | Message> {
     const res = await this.ucs.createNextUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
   async getNext(
     req: GetNextNutritionalDiagnosticRequest
   ): Promise<AppServiceResponse<NextNutritionalDiagnosticDto[]> | Message> {
     const res = await this.ucs.getNextUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
 }

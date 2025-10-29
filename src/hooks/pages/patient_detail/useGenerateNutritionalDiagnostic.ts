@@ -1,13 +1,13 @@
-import { usePediatricApp } from "@/adapter";
+import { usePediatricApp } from '@/adapter';
 import {
-    GLOBAL_DIAGNOSTIC_UI_INDICATOR,
-    PATIENT_STATE,
-} from "@/src/constants/ui";
-import { usePatientDetail } from "@/src/context/pages";
-import { Interaction, recordInteraction } from "@/src/store";
-import { uiBus } from "@/uiBus";
-import { useCallback, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
+  GLOBAL_DIAGNOSTIC_UI_INDICATOR,
+  PATIENT_STATE,
+} from '@/src/constants/ui';
+import { usePatientDetail } from '@/src/context/pages';
+import { Interaction, recordInteraction } from '@/src/store';
+import { uiBus } from '@/uiBus';
+import { useCallback, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 
 export function useGenerateNutritionalDiagnostic() {
   const {
@@ -28,16 +28,16 @@ export function useGenerateNutritionalDiagnostic() {
     const result = await nutritionalDiagnostic.generateDiagnosticResult({
       nutritionalDiagnosticId: patient.id,
     });
-    if ("data" in result) {
+    if ('data' in result) {
       setIsSuccess(true);
-      uiBus.emit("nutritional:diagnostic:update");
+      uiBus.emit('nutritional:diagnostic:update');
       const findedIndex = patientInteractionLists.findIndex(
         interact => interact.patientId === patient.id
       );
       if (findedIndex != -1) {
         const interaction = patientInteractionLists[findedIndex];
         const isAttention = result.data.globalDiagnostics.some(diagnostic =>
-          ["Sévère", "Modérée"].includes(
+          ['Sévère', 'Modérée'].includes(
             GLOBAL_DIAGNOSTIC_UI_INDICATOR[
               diagnostic.code as keyof typeof GLOBAL_DIAGNOSTIC_UI_INDICATOR
             ].label
@@ -47,7 +47,7 @@ export function useGenerateNutritionalDiagnostic() {
           (result.data.globalDiagnostics.length == 0 &&
             result.data.growthIndicatorValues.length != 0) ||
           result.data.globalDiagnostics.every(diagnostic =>
-            ["Normal", "Risque"].includes(
+            ['Normal', 'Risque'].includes(
               GLOBAL_DIAGNOSTIC_UI_INDICATOR[
                 diagnostic.code as keyof typeof GLOBAL_DIAGNOSTIC_UI_INDICATOR
               ].label

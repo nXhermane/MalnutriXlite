@@ -18,12 +18,12 @@ export const PatientHeader: React.NamedExoticComponent = memo(() => {
     <React.Fragment>
       <HStack
         className={
-          'pt-safe h-v-18 dark:elevation-md items-center justify-between bg-background-secondary px-4'
+          'pt-safe dark:elevation-md h-v-18 items-center justify-between bg-background-secondary px-4'
         }
       >
         <Box>
           <Text className="font-h3 text-xl font-semibold text-typography-primary">
-           Mes Patients
+            Mes Patients
           </Text>
         </Box>
         <Box>

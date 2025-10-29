@@ -3,18 +3,18 @@ import {
   NutritionalAssessmentResult,
   NutritionalDiagnostic,
   PatientDiagnosticData,
-} from "@/core/evaluation";
+} from '@/core/evaluation';
 import {
   DomainDate,
   formatError,
   InfraMapToDomainError,
   InfrastructureMapper,
-} from "@shared";
+} from '@shared';
 import {
   NutritionalAssessmentResultPersistenceDto,
   NutritionalDiagnosticPersistenceDto,
   PatientDiagnosticDataPersistenceDto,
-} from "../dtos";
+} from '../dtos';
 
 export class NutritionalDiagnosticInfraMapper
   implements

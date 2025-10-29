@@ -1,11 +1,11 @@
-import * as React from "react";
-import { useWindowDimensions, BackHandler } from "react-native";
-import { useNavigation } from "@react-navigation/native";
-import { TabView, SceneMap, TabBar } from "react-native-tab-view";
-import { AnthropometricCalculatorPanel } from "./AnthropometricCalculatorPanel";
-import { AnthropometricCalculatorHistory } from "./AnthropometricCalculatorHistory";
-import { TabBarItem } from "../../shared";
-import { router } from "expo-router";
+import * as React from 'react';
+import { useWindowDimensions, BackHandler } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
+import { TabView, SceneMap, TabBar } from 'react-native-tab-view';
+import { AnthropometricCalculatorPanel } from './AnthropometricCalculatorPanel';
+import { AnthropometricCalculatorHistory } from './AnthropometricCalculatorHistory';
+import { TabBarItem } from '../../shared';
+import { router } from 'expo-router';
 
 const renderScene = SceneMap({
   first: AnthropometricCalculatorPanel,
@@ -13,8 +13,8 @@ const renderScene = SceneMap({
 });
 
 const routes = [
-  { key: "first", title: "Calcul" },
-  { key: "second", title: "Historique" },
+  { key: 'first', title: 'Calcul' },
+  { key: 'second', title: 'Historique' },
 ];
 
 function AnthropometricCalculatorScreenComponent() {
@@ -33,7 +33,7 @@ function AnthropometricCalculatorScreenComponent() {
     };
 
     const backHandler = BackHandler.addEventListener(
-      "hardwareBackPress",
+      'hardwareBackPress',
       backAction
     );
 

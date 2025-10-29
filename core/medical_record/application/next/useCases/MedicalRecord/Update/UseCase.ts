@@ -7,14 +7,14 @@ import {
   SystemCode,
   UnitCode,
   UseCase,
-} from "@shared";
-import { UpdateMedicalRecordRequest } from "./Request";
-import { UpdateMedicalRecordResponse } from "./Response";
+} from '@shared';
+import { UpdateMedicalRecordRequest } from './Request';
+import { UpdateMedicalRecordResponse } from './Response';
 import {
   DataFieldResponse,
   MedicalRecord,
   MedicalRecordRepository,
-} from "../../../../../domain/next";
+} from '../../../../../domain/next';
 
 export class UpdateMedicalRecordUseCase
   implements UseCase<UpdateMedicalRecordRequest, UpdateMedicalRecordResponse>
@@ -43,7 +43,7 @@ export class UpdateMedicalRecordUseCase
 
   private async updateMedicalRecord(
     medicalRecord: MedicalRecord,
-    data: UpdateMedicalRecordRequest["data"]
+    data: UpdateMedicalRecordRequest['data']
   ): Promise<Result<boolean>> {
     try {
       if (data.anthropometricData) {
@@ -87,7 +87,7 @@ export class UpdateMedicalRecordUseCase
       }
       if (data.dataFieldResponses) {
         const dataFieldRes = data.dataFieldResponses.map(props =>
-          DataFieldResponse.create({...props,code: "test" } as any, props.id)
+          DataFieldResponse.create({ ...props, code: 'test' } as any, props.id)
         );
         const combinedRes = Result.combine(dataFieldRes);
         if (combinedRes.isFailure)

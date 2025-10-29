@@ -1,1 +1,1 @@
-export * from "./UserFactory";
+export * from './UserFactory';

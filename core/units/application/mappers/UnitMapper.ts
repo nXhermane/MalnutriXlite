@@ -1,6 +1,6 @@
-import { ApplicationMapper } from "@shared";
-import { Unit } from "../../domain";
-import { UnitDto } from "../dtos";
+import { ApplicationMapper } from '@shared';
+import { Unit } from '../../domain';
+import { UnitDto } from '../dtos';
 
 export class UnitMapper implements ApplicationMapper<Unit, UnitDto> {
   toResponse(entity: Unit): UnitDto {

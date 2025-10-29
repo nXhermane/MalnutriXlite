@@ -4,8 +4,8 @@ import {
   NegativeValueError,
   Result,
   ValueObject,
-} from "@shared";
-import { MilkType, RecommendedMilkPerDay } from "../constants";
+} from '@shared';
+import { MilkType, RecommendedMilkPerDay } from '../constants';
 
 export interface IMilkSuggestionResult {
   milkType: MilkType;

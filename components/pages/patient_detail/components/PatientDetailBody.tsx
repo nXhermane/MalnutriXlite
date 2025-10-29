@@ -1,11 +1,11 @@
-import React from "react";
-import { SceneMap, TabBar, TabView } from "react-native-tab-view";
-import { PatientDetailOverviews } from "./PatientDetailOverviews";
-import { PatientDetailMedicalRecord } from "./PatientDetailMedialRecord";
-import { PatientDetailDiagnostic } from "./PatientDetailDiagnostic";
-import { PatientDetailTreatment } from "./PatientDetailTreatment";
-import { Dimensions, useWindowDimensions } from "react-native";
-import { TabBarItem } from "../../shared";
+import React from 'react';
+import { SceneMap, TabBar, TabView } from 'react-native-tab-view';
+import { PatientDetailOverviews } from './PatientDetailOverviews';
+import { PatientDetailMedicalRecord } from './PatientDetailMedialRecord';
+import { PatientDetailDiagnostic } from './PatientDetailDiagnostic';
+import { PatientDetailTreatment } from './PatientDetailTreatment';
+import { Dimensions, useWindowDimensions } from 'react-native';
+import { TabBarItem } from '../../shared';
 
 const renderScene = SceneMap({
   overviews: PatientDetailOverviews,
@@ -14,10 +14,10 @@ const renderScene = SceneMap({
   treatment: PatientDetailTreatment,
 });
 const routes = [
-  { key: "overviews", title: "Vue d'ensemble" },
-  { key: "medical_record", title: "Suivi" },
-  { key: "diagnostic", title: "Diagnostic" },
-  { key: "treatment", title: "Traitement" },
+  { key: 'overviews', title: "Vue d'ensemble" },
+  { key: 'medical_record', title: 'Suivi' },
+  { key: 'diagnostic', title: 'Diagnostic' },
+  { key: 'treatment', title: 'Traitement' },
 ];
 export function PatientDetailBody() {
   const layout = useWindowDimensions();
@@ -29,7 +29,7 @@ export function PatientDetailBody() {
       renderScene={renderScene}
       onIndexChange={setIndex}
       lazy={true}
-      initialLayout={{ width: Dimensions.get("window").width }}
+      initialLayout={{ width: Dimensions.get('window').width }}
       renderTabBar={tabBarProps => (
         <TabBar
           {...tabBarProps}

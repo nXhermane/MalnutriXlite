@@ -1,1 +1,1 @@
-export * from "./AfterPatientGlobalVariablePerformedEvent";
+export * from './AfterPatientGlobalVariablePerformedEvent';

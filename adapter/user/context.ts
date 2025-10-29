@@ -1,4 +1,10 @@
-import { IFirebaseAuthAdapter, IStorageService, IUserRepository, User, UserFactory } from "@core/user";
+import {
+  IFirebaseAuthAdapter,
+  IStorageService,
+  IUserRepository,
+  User,
+  UserFactory,
+} from '@core/user';
 import {
   AuthenticateUserRequest,
   AuthenticateUserResponse,
@@ -33,18 +39,23 @@ import {
   UserDto,
   UserMapper,
   UserService,
-} from "@core/user/application";
-import { ApplicationMapper, IEventBus, InfrastructureMapper, UseCase } from "@shared";
-import { SQLiteDatabase } from "expo-sqlite";
-import { GenerateUUID, IndexedDBConnection, isWebEnv } from "../shared";
+} from '@core/user/application';
+import {
+  ApplicationMapper,
+  IEventBus,
+  InfrastructureMapper,
+  UseCase,
+} from '@shared';
+import { SQLiteDatabase } from 'expo-sqlite';
+import { GenerateUUID, IndexedDBConnection, isWebEnv } from '../shared';
 import {
   StorageServiceExpoImpl,
   UserInfraMapper,
   UserPersistenceDto,
   UserRepositoryExpoImpl,
-  users
-} from "./infra";
-import { FirebaseAuthAdapterExpoImpl } from "./infra/services/FirebaseAuthAdapter";
+  users,
+} from './infra';
+import { FirebaseAuthAdapterExpoImpl } from './infra/services/FirebaseAuthAdapter';
 export interface UserAcls {
   // Pour dépendances futures (Patient, MedicalRecord, etc.)
   // patientAcl?: PatientACL;
@@ -56,7 +67,10 @@ export class UserContext {
   private readonly dbConnection: IndexedDBConnection | null = null;
   private readonly expo: SQLiteDatabase | null = null;
   private readonly eventBus: IEventBus;
-  private readonly userInfraMapper: InfrastructureMapper<User, UserPersistenceDto>;
+  private readonly userInfraMapper: InfrastructureMapper<
+    User,
+    UserPersistenceDto
+  >;
   private readonly userRepository: IUserRepository;
   private readonly firebaseAuthAdapter: IFirebaseAuthAdapter;
   private readonly infraService: IStorageService;
@@ -65,16 +79,40 @@ export class UserContext {
   private readonly userAppMapper: ApplicationMapper<User, UserDto>;
 
   // Use Cases
-  private readonly createUseCase: UseCase<CreateUserRequest, CreateUserResponse>;
+  private readonly createUseCase: UseCase<
+    CreateUserRequest,
+    CreateUserResponse
+  >;
   private readonly getUseCase: UseCase<GetUserRequest, GetUserResponse>;
-  private readonly updateUseCase: UseCase<UpdateUserRequest, UpdateUserResponse>;
-  private readonly deleteUseCase: UseCase<DeleteUserRequest, DeleteUserResponse>;
-  private readonly findByEmailUseCase: UseCase<FindByEmailRequest, FindByEmailResponse>;
-  private readonly findByFirebaseIdUseCase: UseCase<FindByFirebaseIdRequest, FindByFirebaseIdResponse>;
-  private readonly authenticateUseCase: UseCase<AuthenticateUserRequest, AuthenticateUserResponse>;
+  private readonly updateUseCase: UseCase<
+    UpdateUserRequest,
+    UpdateUserResponse
+  >;
+  private readonly deleteUseCase: UseCase<
+    DeleteUserRequest,
+    DeleteUserResponse
+  >;
+  private readonly findByEmailUseCase: UseCase<
+    FindByEmailRequest,
+    FindByEmailResponse
+  >;
+  private readonly findByFirebaseIdUseCase: UseCase<
+    FindByFirebaseIdRequest,
+    FindByFirebaseIdResponse
+  >;
+  private readonly authenticateUseCase: UseCase<
+    AuthenticateUserRequest,
+    AuthenticateUserResponse
+  >;
   private readonly existsUseCase: UseCase<ExistsRequest, ExistsResponse>;
-  private readonly getProfileUseCase: UseCase<GetUserProfileRequest, GetUserProfileResponse>;
-  private readonly getPreferencesUseCase: UseCase<GetUserPreferencesRequest, GetUserPreferencesResponse>;
+  private readonly getProfileUseCase: UseCase<
+    GetUserProfileRequest,
+    GetUserProfileResponse
+  >;
+  private readonly getPreferencesUseCase: UseCase<
+    GetUserPreferencesRequest,
+    GetUserPreferencesResponse
+  >;
 
   // ACLs (pour dépendances futures)
   private acls: UserAcls | undefined;
@@ -126,17 +164,28 @@ export class UserContext {
       this.userRepository,
       this.userAppMapper
     );
-    this.updateUseCase = new UpdateUserUseCase(this.userRepository, this.userAppMapper);
+    this.updateUseCase = new UpdateUserUseCase(
+      this.userRepository,
+      this.userAppMapper
+    );
     this.deleteUseCase = new DeleteUserUseCase(this.userRepository);
-    this.findByEmailUseCase = new FindByEmailUseCase(this.userRepository, this.userAppMapper);
-    this.findByFirebaseIdUseCase = new FindByFirebaseIdUseCase(this.userRepository, this.userAppMapper);
+    this.findByEmailUseCase = new FindByEmailUseCase(
+      this.userRepository,
+      this.userAppMapper
+    );
+    this.findByFirebaseIdUseCase = new FindByFirebaseIdUseCase(
+      this.userRepository,
+      this.userAppMapper
+    );
     this.authenticateUseCase = new AuthenticateUserUseCase(
       this.userRepository,
       this.userAppMapper
     );
     this.existsUseCase = new ExistsUseCase(this.userRepository);
     this.getProfileUseCase = new GetUserProfileUseCase(this.userRepository);
-    this.getPreferencesUseCase = new GetUserPreferencesUseCase(this.userRepository);
+    this.getPreferencesUseCase = new GetUserPreferencesUseCase(
+      this.userRepository
+    );
 
     // Services
     this.userService = new UserService({
@@ -170,7 +219,7 @@ export class UserContext {
   // Méthode pour injecter des ACLs après l'initialisation (pour dépendances circulaires)
   setAcls(acls: UserAcls) {
     this.acls = acls;
-    console.log("Set User acls after instantiation without acls");
+    console.log('Set User acls after instantiation without acls');
   }
 
   // Exposition des services

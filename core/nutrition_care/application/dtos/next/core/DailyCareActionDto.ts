@@ -1,5 +1,5 @@
-import { AggregateID } from "@/core/shared";
-import { NextCore } from "@/core/nutrition_care/domain";
+import { AggregateID } from '@/core/shared';
+import { NextCore } from '@/core/nutrition_care/domain';
 
 export interface DailyCareActionDto {
   id: AggregateID;

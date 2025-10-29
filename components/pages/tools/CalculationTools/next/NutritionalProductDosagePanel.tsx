@@ -1,21 +1,21 @@
-import React, { memo, useState, useEffect } from "react";
-import { VStack } from "@/components/ui/vstack";
+import React, { memo, useState, useEffect } from 'react';
+import { VStack } from '@/components/ui/vstack';
 import {
   NutritionalProductDosageFormSchema,
   NutritionalProductDosageFromZodSchema,
-} from "@/src/constants/ui/formSchema/NutritionalProductDosageFormSchema";
-import { NutritionalProductDosageForm } from "./NutritionalProductDosageForm";
-import { FakeBlur, FormButton } from "@/components/custom";
-import { HStack } from "@/components/ui/hstack";
-import { useForm, usePicker } from "@/src/hooks";
-import { usePediatricApp } from "@/adapter";
-import { NutritionalProductDosageResultModal } from "./NutritionalProductDosageResultModal";
-import { NutritionalProductDosageDto } from "@/core/nutrition_care/application/dtos/next";
-import { useDispatch } from "react-redux";
-import { addNutritionalProductDosageResult } from "@/src/store/nutritionalProductDosageResultStore";
-import { NutritionalProductDosageSavingLabelModal } from "./NutritionalProductDosageSavedLabelModal";
-import { CalculationIntroModal } from "./CalculationIntroModal";
-import AsyncStorage from "@react-native-async-storage/async-storage";
+} from '@/src/constants/ui/formSchema/NutritionalProductDosageFormSchema';
+import { NutritionalProductDosageForm } from './NutritionalProductDosageForm';
+import { FakeBlur, FormButton } from '@/components/custom';
+import { HStack } from '@/components/ui/hstack';
+import { useForm, usePicker } from '@/src/hooks';
+import { usePediatricApp } from '@/adapter';
+import { NutritionalProductDosageResultModal } from './NutritionalProductDosageResultModal';
+import { NutritionalProductDosageDto } from '@/core/nutrition_care/application/dtos/next';
+import { useDispatch } from 'react-redux';
+import { addNutritionalProductDosageResult } from '@/src/store/nutritionalProductDosageResultStore';
+import { NutritionalProductDosageSavingLabelModal } from './NutritionalProductDosageSavedLabelModal';
+import { CalculationIntroModal } from './CalculationIntroModal';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export const NutritionalProductDosagePanel = memo(() => {
   const [showResultModal, setShowResultModal] = useState<boolean>(false);
@@ -33,7 +33,9 @@ export const NutritionalProductDosagePanel = memo(() => {
   useEffect(() => {
     const checkIntroModal = async () => {
       try {
-        const dontShow = await AsyncStorage.getItem('nutritional_product_dosage_intro_shown');
+        const dontShow = await AsyncStorage.getItem(
+          'nutritional_product_dosage_intro_shown'
+        );
         if (!dontShow) {
           setShowIntroModal(true);
         }
@@ -48,7 +50,10 @@ export const NutritionalProductDosagePanel = memo(() => {
     setShowIntroModal(false);
     if (dontShowAgain) {
       try {
-        await AsyncStorage.setItem('nutritional_product_dosage_intro_shown', 'true');
+        await AsyncStorage.setItem(
+          'nutritional_product_dosage_intro_shown',
+          'true'
+        );
       } catch (error) {
         console.error('Error saving intro modal preference:', error);
       }
@@ -56,10 +61,10 @@ export const NutritionalProductDosagePanel = memo(() => {
   };
 
   const { formRef, handleSubmit, onError, onSubmit, onSucess } = useForm({
-    submitFn: async (data) => {
+    submitFn: async data => {
       const { birthday, ...context } = data;
       const result = await nextNutritionalProduct.evaluate({ context });
-      if ("data" in result) {
+      if ('data' in result) {
         setShowResultModal(true);
         setDosage(result.data);
       } else {
@@ -71,10 +76,7 @@ export const NutritionalProductDosagePanel = memo(() => {
 
   const handleSaveResult = React.useCallback(async () => {
     const label = await openPicker();
-    if (
-      label &&
-      dosage
-    ) {
+    if (label && dosage) {
       dispatch(
         addNutritionalProductDosageResult({
           name: label.label,
@@ -93,15 +95,11 @@ export const NutritionalProductDosagePanel = memo(() => {
       );
       setShowResultModal(false);
     }
-  }, [
-    openPicker,
-    dosage,
-    addNutritionalProductDosageResult,
-  ]);
+  }, [openPicker, dosage, addNutritionalProductDosageResult]);
 
   return (
     <React.Fragment>
-      <VStack className="flex-1 h-full w-full bg-background-primary pb-14">
+      <VStack className="h-full w-full flex-1 bg-background-primary pb-14">
         <NutritionalProductDosageForm
           formRef={formRef}
           schema={NutritionalProductDosageFormSchema}

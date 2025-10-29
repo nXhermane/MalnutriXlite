@@ -1,5 +1,5 @@
-import { Repository, SystemCode } from "@shared";
-import { AnthropometricMeasure } from "../../../models";
+import { Repository, SystemCode } from '@shared';
+import { AnthropometricMeasure } from '../../../models';
 
 export interface AnthropometricMeasureRepository
   extends Repository<AnthropometricMeasure> {

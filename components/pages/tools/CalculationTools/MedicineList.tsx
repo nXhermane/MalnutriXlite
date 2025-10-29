@@ -2,19 +2,19 @@ import {
   CardPressEffect,
   FadeInCardX,
   FadeInCardY,
-} from "@/components/custom/motion";
-import { HStack } from "@/components/ui/hstack";
-import { VStack } from "@/components/ui/vstack";
-import { Text } from "@/components/ui/text";
-import { MedicineCategory, MedicineDto } from "@/core/nutrition_care";
-import { useToast } from "@/src/context";
-import { useMedicines } from "@/src/hooks";
-import React, { useEffect } from "react";
-import { Badge, BadgeText } from "@/components/ui/badge";
-import { Divider } from "@/components/ui/divider";
-import { HumanDateFormatter } from "@/utils";
-import { FlatList } from "react-native";
-import { Loading } from "@/components/custom";
+} from '@/components/custom/motion';
+import { HStack } from '@/components/ui/hstack';
+import { VStack } from '@/components/ui/vstack';
+import { Text } from '@/components/ui/text';
+import { MedicineCategory, MedicineDto } from '@/core/nutrition_care';
+import { useToast } from '@/src/context';
+import { useMedicines } from '@/src/hooks';
+import React, { useEffect } from 'react';
+import { Badge, BadgeText } from '@/components/ui/badge';
+import { Divider } from '@/components/ui/divider';
+import { HumanDateFormatter } from '@/utils';
+import { FlatList } from 'react-native';
+import { Loading } from '@/components/custom';
 
 export interface MedicineListProps {
   onMedicineChoosed?: (medicine: MedicineDto) => void;
@@ -29,8 +29,8 @@ export const MedicineList: React.FC<MedicineListProps> = ({
   useEffect(() => {
     if (error)
       toast.show(
-        "Error",
-        "Erreur technique",
+        'Error',
+        'Erreur technique',
         "Une erreur technique s'est produite veillez reesayer plutard."
       );
   }, [error]);
@@ -106,12 +106,12 @@ export const MedicineItem: React.FC<MedicineItemProps> = ({
         <Divider className="mb-2 h-[1px]" />
         <HStack className="justify-between">
           <Text
-            className={"font-body text-2xs font-normal text-primary-border/50"}
+            className={'font-body text-2xs font-normal text-primary-border/50'}
           >
             Mise à jour: {updateAtUIText}
           </Text>
           <Text className="font-body text-2xs font-normal text-primary-border/50">
-            {"Catégorie: "}
+            {'Catégorie: '}
             {category}
           </Text>
         </HStack>

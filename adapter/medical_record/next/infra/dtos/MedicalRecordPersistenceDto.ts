@@ -3,15 +3,15 @@ import {
   DataFieldResponseValue,
   TakenAmountInSachet,
   TakenAmountOfPot,
-} from "@core/medical_record";
-import { EntityPersistenceDto } from "../../../../shared";
-import { AggregateID } from "@/core/shared";
+} from '@core/medical_record';
+import { EntityPersistenceDto } from '../../../../shared';
+import { AggregateID } from '@/core/shared';
 import {
   APPETITE_TEST_PRODUCT_TYPE,
   CARE_PHASE_CODES,
   DATA_FIELD_CODE_TYPE,
-} from "@/core/constants";
-import { DataFieldContext } from "@/core/medical_record/domain/next";
+} from '@/core/constants';
+import { DataFieldContext } from '@/core/medical_record/domain/next';
 
 export interface AnthropometricDataPersistenceDto extends EntityPersistenceDto {
   code: string;
@@ -38,7 +38,7 @@ export interface DataFieldResponsePersistenceDto extends EntityPersistenceDto {
   recordAt: string;
   code: DATA_FIELD_CODE_TYPE;
   data: DataFieldResponseValue;
-  context: DataFieldContext
+  context: DataFieldContext;
 }
 
 export interface AppetiteTestRecordPersistenceDto extends EntityPersistenceDto {

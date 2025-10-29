@@ -4,20 +4,23 @@ import {
   CarePhase,
   DailyCareRecord,
   Message,
-} from "@core/nutrition_care/domain/next/core";
+} from '@core/nutrition_care/domain/next/core';
 import {
   AggregateID,
   IEventBus,
   InfraMapToDomainError,
   InfrastructureMapper,
   Repository,
-} from "@shared";
-import { RepositoryException, RepositoryNotFoundError } from "../../../../../shared/repository.expo/expo.repository.errors";
-import { FirebaseEntityBaseRepository } from "../../../../../shared/repository.firebase";
+} from '@shared';
 import {
-    PatientCareSessionAggregatePersistenceDto,
-    PatientCareSessionAggregatePersistenceRecordDto,
-} from "../../../dtos/next/core";
+  RepositoryException,
+  RepositoryNotFoundError,
+} from '../../../../../shared/repository.expo/expo.repository.errors';
+import { FirebaseEntityBaseRepository } from '../../../../../shared/repository.firebase';
+import {
+  PatientCareSessionAggregatePersistenceDto,
+  PatientCareSessionAggregatePersistenceRecordDto,
+} from '../../../dtos/next/core';
 
 export class PatientCareSessionRepositoryFirebase
   extends FirebaseEntityBaseRepository<
@@ -38,24 +41,30 @@ export class PatientCareSessionRepositoryFirebase
     private dailyCareRecordRepository: Repository<DailyCareRecord>,
     private messageRepository: Repository<Message>
   ) {
-    super("patientCareSessionAggregates", mapper, eventBus);
+    super('patientCareSessionAggregates', mapper, eventBus);
   }
 
   async exist(id: AggregateID): Promise<boolean> {
     return this._exist(id);
   }
 
-  async getByIdOrPatientId(patientIdOrId: AggregateID): Promise<PatientCareSession> {
+  async getByIdOrPatientId(
+    patientIdOrId: AggregateID
+  ): Promise<PatientCareSession> {
     try {
       const collectionRef = this.getUserCollectionRef();
 
       // Recherche par ID exact
-      const docSnapshot = await collectionRef.doc(patientIdOrId.toString()).get();
+      const docSnapshot = await collectionRef
+        .doc(patientIdOrId.toString())
+        .get();
 
-      let sessionPersistence: PatientCareSessionAggregatePersistenceDto | null = null;
+      let sessionPersistence: PatientCareSessionAggregatePersistenceDto | null =
+        null;
 
       if (docSnapshot.exists) {
-        sessionPersistence = docSnapshot.data() as PatientCareSessionAggregatePersistenceDto;
+        sessionPersistence =
+          docSnapshot.data() as PatientCareSessionAggregatePersistenceDto;
       } else {
         // Recherche par patientId
         const patientQuery = await collectionRef
@@ -65,12 +74,15 @@ export class PatientCareSessionRepositoryFirebase
 
         if (!patientQuery.empty) {
           const doc = patientQuery.docs[0];
-          sessionPersistence = doc.data() as PatientCareSessionAggregatePersistenceDto;
+          sessionPersistence =
+            doc.data() as PatientCareSessionAggregatePersistenceDto;
         }
       }
 
       if (!sessionPersistence) {
-        throw new RepositoryNotFoundError(`PatientCareSession with id or patient id [${patientIdOrId}] not found.`);
+        throw new RepositoryNotFoundError(
+          `PatientCareSession with id or patient id [${patientIdOrId}] not found.`
+        );
       }
 
       // Reconstruire les entités liées à partir des IDs stockés
@@ -78,7 +90,10 @@ export class PatientCareSessionRepositoryFirebase
 
       return this.mapper.toDomain(recordDto);
     } catch (e: unknown) {
-      if (e instanceof InfraMapToDomainError || e instanceof RepositoryNotFoundError) {
+      if (
+        e instanceof InfraMapToDomainError ||
+        e instanceof RepositoryNotFoundError
+      ) {
         throw e;
       } else {
         throw new RepositoryException(
@@ -110,7 +125,9 @@ export class PatientCareSessionRepositoryFirebase
     );
 
     const currentDailyRecord = sessionPersistence.currentDailyRecord
-      ? await this.dailyCareRecordRepository.getById(sessionPersistence.currentDailyRecord)
+      ? await this.dailyCareRecordRepository.getById(
+          sessionPersistence.currentDailyRecord
+        )
       : null;
 
     const inbox = await Promise.all(

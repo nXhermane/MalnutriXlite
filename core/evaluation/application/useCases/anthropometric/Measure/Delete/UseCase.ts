@@ -5,14 +5,14 @@ import {
   Result,
   right,
   UseCase,
-} from "@shared";
-import { DeleteAnthropometricMeasureRequest } from "./Request";
-import { DeleteAnthropometricMeasureResponse } from "./Response";
+} from '@shared';
+import { DeleteAnthropometricMeasureRequest } from './Request';
+import { DeleteAnthropometricMeasureResponse } from './Response';
 import {
   AnthropometricMeasure,
   AnthropometricMeasureRepository,
-} from "../../../../../domain";
-import { AnthropometricMeasureDto } from "../../../../dtos";
+} from '../../../../../domain';
+import { AnthropometricMeasureDto } from '../../../../dtos';
 
 export class DeleteAnthropometricMeasureUseCase
   implements

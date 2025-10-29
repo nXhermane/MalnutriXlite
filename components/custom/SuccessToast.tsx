@@ -15,7 +15,6 @@ export const SuccessToast: React.FC<SuccessToastProps> = ({
   title,
   desc,
 }) => {
-
   const toast = useToast();
   return (
     <Toast
@@ -27,9 +26,12 @@ export const SuccessToast: React.FC<SuccessToastProps> = ({
         'elevation-sm w-[95%] overflow-hidden rounded-2xl border border-primary-border/5 bg-background-secondary p-4'
       }
     >
-      <Pressable onPress={() => {
-         toast.closeAll()
-      }} className={"absolute top-3 right-3"}>
+      <Pressable
+        onPress={() => {
+          toast.closeAll();
+        }}
+        className={'absolute right-3 top-3'}
+      >
         <Icon as={X} size={'md'} className={''} />
       </Pressable>
       <HStack className="gap-3">

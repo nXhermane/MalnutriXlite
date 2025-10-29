@@ -1,1 +1,1 @@
-export * from "./PatientCareSessionFactory";
+export * from './PatientCareSessionFactory';

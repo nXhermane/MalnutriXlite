@@ -1,4 +1,4 @@
-import { TREATMENT_PLAN_IDS } from "@/core/constants";
+import { TREATMENT_PLAN_IDS } from '@/core/constants';
 import {
   AggregateID,
   ArgumentInvalidException,
@@ -10,19 +10,19 @@ import {
   handleError,
   Result,
   SystemCode,
-} from "@/core/shared";
-import { ValueOf } from "@/utils";
+} from '@/core/shared';
+import { ValueOf } from '@/utils';
 import {
   CreateOnGoingTreatmentRecommendation,
   IOnGoingTreatmentRecommendation,
   OnGoingTreatmentRecommendation,
-} from "../valueObjects";
-import { IDuration, IFrequency } from "@/core/nutrition_care/domain/modules";
+} from '../valueObjects';
+import { IDuration, IFrequency } from '@/core/nutrition_care/domain/modules';
 
 export enum OnGoingTreatmentStatus {
-  ACTIVE = "active",
-  STOPPED = "stopped",
-  COMPLETED = "completed",
+  ACTIVE = 'active',
+  STOPPED = 'stopped',
+  COMPLETED = 'completed',
 }
 export interface IOnGoingTreatment extends EntityPropsBaseType {
   code: SystemCode<ValueOf<typeof TREATMENT_PLAN_IDS>>;
@@ -163,7 +163,7 @@ export class OnGoingTreatment extends Entity<IOnGoingTreatment> {
       this.props.nextActionDate.isBefore(this.props.startDate)
     ) {
       throw new ArgumentInvalidException(
-        "The next action date cannot be before the start date"
+        'The next action date cannot be before the start date'
       );
     }
     if (
@@ -171,7 +171,7 @@ export class OnGoingTreatment extends Entity<IOnGoingTreatment> {
       Guard.isEmpty(this.props.endDate).succeeded
     ) {
       throw new ArgumentInvalidException(
-        "The end date must be provided when the status is completed"
+        'The end date must be provided when the status is completed'
       );
     }
     this._isValid = true;

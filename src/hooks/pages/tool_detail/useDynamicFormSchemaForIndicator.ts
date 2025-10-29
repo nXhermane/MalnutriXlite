@@ -1,11 +1,11 @@
-import { DynamicFormZodSchemaType } from "@/components/custom";
-import { IField } from "@/components/custom/FormField";
-import { AnthroSystemCodes, IndicatorDto } from "@/core/evaluation";
+import { DynamicFormZodSchemaType } from '@/components/custom';
+import { IField } from '@/components/custom/FormField';
+import { AnthroSystemCodes, IndicatorDto } from '@/core/evaluation';
 import {
   getAnthropDataFormSchemaWithCode,
   validateWithSchemaPipeline,
-} from "@/src/constants/ui";
-import { useEffect, useMemo, useState } from "react";
+} from '@/src/constants/ui';
+import { useEffect, useMemo, useState } from 'react';
 
 export type MeasurementFormSchema = {
   fields: IField[];

@@ -3,8 +3,8 @@ import {
   AdministrationRoute,
   IBaseDosage,
   IDosageRange,
-} from "@core/nutrition_care";
-import { EntityPersistenceDto } from "../../../../shared";
+} from '@core/nutrition_care';
+import { EntityPersistenceDto } from '../../../../shared';
 
 export interface MedicinePersistenceDto extends EntityPersistenceDto {
   name: string;

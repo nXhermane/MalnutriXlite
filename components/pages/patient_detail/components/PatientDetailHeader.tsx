@@ -1,14 +1,14 @@
-import { Avatar, AvatarFallbackText } from "@/components/ui/avatar";
-import { Center } from "@/components/ui/center";
-import { Heading } from "@/components/ui/heading";
-import { HStack } from "@/components/ui/hstack";
-import { Icon } from "@/components/ui/icon";
-import { Pressable } from "@/components/ui/pressable";
-import { PATIENT_STATE } from "@/src/constants/ui";
-import { usePatientDetail } from "@/src/context/pages";
-import { router } from "expo-router";
-import { ChevronLeft } from "lucide-react-native";
-import React from "react";
+import { Avatar, AvatarFallbackText } from '@/components/ui/avatar';
+import { Center } from '@/components/ui/center';
+import { Heading } from '@/components/ui/heading';
+import { HStack } from '@/components/ui/hstack';
+import { Icon } from '@/components/ui/icon';
+import { Pressable } from '@/components/ui/pressable';
+import { PATIENT_STATE } from '@/src/constants/ui';
+import { usePatientDetail } from '@/src/context/pages';
+import { router } from 'expo-router';
+import { ChevronLeft } from 'lucide-react-native';
+import React from 'react';
 
 export function PatientDetailHeader() {
   const {
@@ -17,16 +17,16 @@ export function PatientDetailHeader() {
   } = usePatientDetail();
   const statusBackground =
     state == PATIENT_STATE.NEW
-      ? "bg-info-100/40"
+      ? 'bg-info-100/40'
       : state == PATIENT_STATE.ATTENTION
-        ? "bg-warning-100/40"
-        : "bg-success-100/40";
+        ? 'bg-warning-100/40'
+        : 'bg-success-100/40';
   const statusColor =
     state == PATIENT_STATE.NEW
-      ? "text-info-500"
+      ? 'text-info-500'
       : state == PATIENT_STATE.ATTENTION
-        ? "text-warning-500"
-        : "text-success-500";
+        ? 'text-warning-500'
+        : 'text-success-500';
   return (
     <HStack className="pt-safe dark:elevation-md h-v-20 w-full items-center justify-between bg-background-secondary px-4">
       <HStack className="items-center gap-2">

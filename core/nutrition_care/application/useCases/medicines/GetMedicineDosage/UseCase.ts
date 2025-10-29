@@ -1,8 +1,8 @@
-import { handleError, left, Result, right, UseCase } from "@shared";
-import { GetMedicineDosageRequest } from "./Request";
-import { GetMedicineDosageResponse } from "./Response";
-import { IMedicineDosageService, MedicineRepository } from "../../../../domain";
-import { AnthroSystemCodes } from "../../../../../constants";
+import { handleError, left, Result, right, UseCase } from '@shared';
+import { GetMedicineDosageRequest } from './Request';
+import { GetMedicineDosageResponse } from './Response';
+import { IMedicineDosageService, MedicineRepository } from '../../../../domain';
+import { AnthroSystemCodes } from '../../../../../constants';
 
 export class GetMedicineDosageUseCase
   implements UseCase<GetMedicineDosageRequest, GetMedicineDosageResponse>

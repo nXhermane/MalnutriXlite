@@ -1,18 +1,18 @@
-import { Heading } from "@/components/ui/heading";
-import { HStack } from "@/components/ui/hstack";
-import { VStack } from "@/components/ui/vstack";
-import { Text } from "@/components/ui/text";
-import React, { useState } from "react";
-import { Button, ButtonIcon } from "@/components/ui/button";
-import { ArrowLeft, Plus } from "lucide-react-native";
+import { Heading } from '@/components/ui/heading';
+import { HStack } from '@/components/ui/hstack';
+import { VStack } from '@/components/ui/vstack';
+import { Text } from '@/components/ui/text';
+import React, { useState } from 'react';
+import { Button, ButtonIcon } from '@/components/ui/button';
+import { ArrowLeft, Plus } from 'lucide-react-native';
 import {
   useBiochemicalReference,
   useBiologicalInterpretationFormManager,
-} from "@/src/hooks";
-import { Pressable } from "@/components/ui/pressable";
-import { Icon } from "@/components/ui/icon";
-import { AddBiologicalDataToMedicalRecordBioRefSelectorModal } from "./AddBiologicalDataToMedicalRecordBioRefSelectorModal";
-import { AddBiologicalDataToMedicalRecordForm } from "./AddBiologicalDataToMedicalRecordForm";
+} from '@/src/hooks';
+import { Pressable } from '@/components/ui/pressable';
+import { Icon } from '@/components/ui/icon';
+import { AddBiologicalDataToMedicalRecordBioRefSelectorModal } from './AddBiologicalDataToMedicalRecordBioRefSelectorModal';
+import { AddBiologicalDataToMedicalRecordForm } from './AddBiologicalDataToMedicalRecordForm';
 
 export interface AddBiologicalDataToMedicalRecordProps {}
 
@@ -67,7 +67,7 @@ export const AddBiologicalDataToMedicalRecord: React.FC<
               onPress={() => {
                 setShowSelectionModal(true);
               }}
-              className={"flex-row"}
+              className={'flex-row'}
             >
               <Icon as={ArrowLeft} className="h-5 w-5" />
               <Text className="text-typography-primary">Retour</Text>

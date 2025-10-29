@@ -3,30 +3,30 @@ import {
   PdfSourceUrl,
   PdfViewer,
   PdfViewerHeader,
-} from "@/components/pages/pdf_viewer";
-import { VStack } from "@/components/ui/vstack";
-import { useUI } from "@/src/context";
-import { Stack, useLocalSearchParams } from "expo-router";
-import React, { useMemo } from "react";
+} from '@/components/pages/pdf_viewer';
+import { VStack } from '@/components/ui/vstack';
+import { useUI } from '@/src/context';
+import { Stack, useLocalSearchParams } from 'expo-router';
+import React, { useMemo } from 'react';
 
 export default function PdfViewerScreen() {
   const params = useLocalSearchParams<{
     name: string;
     uri_or_url: PdfSourceUri | PdfSourceUrl;
-    forceDownload: "yes" | "no";
+    forceDownload: 'yes' | 'no';
   }>();
   useUI();
   const {
     name,
     uri_or_url,
-    forceDownload = "no",
+    forceDownload = 'no',
   } = useMemo(() => ({ ...params }), [params]);
   return (
     <React.Fragment>
       <Stack.Screen
         options={{
           headerShown: false,
-          animation: "slide_from_bottom",
+          animation: 'slide_from_bottom',
           // presentation: "transparentModal",
         }}
       />
@@ -38,7 +38,7 @@ export default function PdfViewerScreen() {
               ? { url: uri_or_url as PdfSourceUrl }
               : { uri: uri_or_url as PdfSourceUri }
           }
-          forceDownload={forceDownload === "yes"}
+          forceDownload={forceDownload === 'yes'}
         />
       </VStack>
     </React.Fragment>

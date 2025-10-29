@@ -1,18 +1,16 @@
-import {
-  handleError,
-  left,
-  Result,
-  right,
-  UseCase,
-} from "@shared";
-import { GetUserPreferencesRequest } from "./Request";
-import { GetUserPreferencesResponse } from "./Response";
-import { IUserRepository } from "../../../../domain";
+import { handleError, left, Result, right, UseCase } from '@shared';
+import { GetUserPreferencesRequest } from './Request';
+import { GetUserPreferencesResponse } from './Response';
+import { IUserRepository } from '../../../../domain';
 
-export class GetUserPreferencesUseCase implements UseCase<GetUserPreferencesRequest, GetUserPreferencesResponse> {
+export class GetUserPreferencesUseCase
+  implements UseCase<GetUserPreferencesRequest, GetUserPreferencesResponse>
+{
   constructor(private readonly userRepository: IUserRepository) {}
 
-  async execute(request: GetUserPreferencesRequest): Promise<GetUserPreferencesResponse> {
+  async execute(
+    request: GetUserPreferencesRequest
+  ): Promise<GetUserPreferencesResponse> {
     try {
       const user = await this.userRepository.getById(request.userId);
       const preferences = user.getPreferences();

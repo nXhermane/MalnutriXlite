@@ -1,3 +1,3 @@
-export * from "./PatientDetailBody";
-export * from "./PatientDetailHeader";
-export * from "./PatientDetailMedicalRecord";
+export * from './PatientDetailBody';
+export * from './PatientDetailHeader';
+export * from './PatientDetailMedicalRecord';

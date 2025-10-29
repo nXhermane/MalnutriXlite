@@ -6,16 +6,16 @@ import {
   right,
   UseCase,
   ValueType,
-} from "@shared";
-import { UpdateClinicalSignReferenceRequest } from "./Request";
-import { UpdateClinicalSignReferenceResponse } from "./Response";
+} from '@shared';
+import { UpdateClinicalSignReferenceRequest } from './Request';
+import { UpdateClinicalSignReferenceResponse } from './Response';
 import {
   ClinicalSignData,
   ClinicalSignReference,
   ClinicalSignReferenceRepository,
   Condition,
-} from "../../../../../domain";
-import { ClinicalSignReferenceDto } from "../../../../dtos";
+} from '../../../../../domain';
+import { ClinicalSignReferenceDto } from '../../../../dtos';
 
 export class UpdateClinicalSignReferenceUseCase
   implements
@@ -50,7 +50,7 @@ export class UpdateClinicalSignReferenceUseCase
 
   private updateClinicalSignRef(
     clinicalSignRef: ClinicalSignReference,
-    data: UpdateClinicalSignReferenceRequest["data"]
+    data: UpdateClinicalSignReferenceRequest['data']
   ): Result<ValueType> {
     try {
       if (data.description) {

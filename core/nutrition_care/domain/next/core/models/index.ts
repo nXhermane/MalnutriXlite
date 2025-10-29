@@ -1,3 +1,3 @@
-export * from "./aggregate";
-export * from "./entities";
-export * from "./valueObjects";
+export * from './aggregate';
+export * from './entities';
+export * from './valueObjects';

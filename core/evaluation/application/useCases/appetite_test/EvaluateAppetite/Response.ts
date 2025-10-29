@@ -1,5 +1,5 @@
-import { Either, ExceptionBase, Result } from "@shared";
-import { APPETITE_TEST_RESULT_CODES } from "../../../../domain";
+import { Either, ExceptionBase, Result } from '@shared';
+import { APPETITE_TEST_RESULT_CODES } from '../../../../domain';
 export type AppetiteTestResultDto = {
   code: string;
   result: APPETITE_TEST_RESULT_CODES;

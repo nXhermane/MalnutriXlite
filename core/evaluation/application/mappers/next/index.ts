@@ -1,1 +1,1 @@
-export * as NextMappers from "./clinical";
+export * as NextMappers from './clinical';

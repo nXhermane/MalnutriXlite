@@ -45,12 +45,12 @@ export const NETWORK_SETTINGS_URLS = {
     wireless: 'android.settings.WIRELESS_SETTINGS',
     dataUsage: 'android.settings.DATA_USAGE_SETTINGS',
     network: 'android.settings.NETWORK_OPERATOR_SETTINGS',
-    general: 'android.settings.SETTINGS'
+    general: 'android.settings.SETTINGS',
   },
   ios: {
     wifi: 'app-settings:', // iOS ouvre les paramètres de l'app
-    general: 'app-settings:'
-  }
+    general: 'app-settings:',
+  },
 } as const;
 
 /**
@@ -66,7 +66,9 @@ export const openNetworkSettingsRobust = async (): Promise<void> => {
     // await OpenSettings.openWiFiSettings();
     // return;
   } catch (error) {
-    console.log('react-native-open-settings non disponible, utilisation de Linking');
+    console.log(
+      'react-native-open-settings non disponible, utilisation de Linking'
+    );
   }
 
   // Méthode 2: URLs spécifiques selon la plateforme
@@ -76,7 +78,7 @@ export const openNetworkSettingsRobust = async (): Promise<void> => {
       NETWORK_SETTINGS_URLS.android.wireless,
       NETWORK_SETTINGS_URLS.android.dataUsage,
       NETWORK_SETTINGS_URLS.android.network,
-      NETWORK_SETTINGS_URLS.android.general
+      NETWORK_SETTINGS_URLS.android.general,
     ];
 
     for (const url of androidUrls) {
@@ -95,6 +97,6 @@ export const openNetworkSettingsRobust = async (): Promise<void> => {
     await Linking.openSettings();
     console.log('Paramètres généraux ouverts');
   } catch (error) {
-    console.error('Impossible d\'ouvrir les paramètres:', error);
+    console.error("Impossible d'ouvrir les paramètres:", error);
   }
 };

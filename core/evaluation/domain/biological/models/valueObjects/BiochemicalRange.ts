@@ -5,8 +5,8 @@ import {
   NegativeValueError,
   Result,
   ValueObject,
-} from "@shared";
-import { Condition, ICondition } from "../../../common";
+} from '@shared';
+import { Condition, ICondition } from '../../../common';
 
 export interface IBiochemicalRange {
   condition: Condition;

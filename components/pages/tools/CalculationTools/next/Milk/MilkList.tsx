@@ -1,21 +1,21 @@
-import { Loading } from "@/components/custom";
+import { Loading } from '@/components/custom';
 import {
   CardPressEffect,
   FadeInCardX,
   FadeInCardY,
-} from "@/components/custom/motion";
-import { HStack } from "@/components/ui/hstack";
-import { VStack } from "@/components/ui/vstack";
-import { Text } from "@/components/ui/text";
-import { useToast } from "@/src/context";
-import { NextHooks } from "@/src/hooks";
-import React, { memo, useEffect } from "react";
-import { FlatList } from "@/components/ui/flat-list";
-import { Badge, BadgeText } from "@/components/ui/badge";
-import { Divider } from "@/components/ui/divider";
-import { Heading, Notebook } from "lucide-react-native";
-import { Box } from "@/components/ui/box";
-import { Icon } from "@/components/ui/icon";
+} from '@/components/custom/motion';
+import { HStack } from '@/components/ui/hstack';
+import { VStack } from '@/components/ui/vstack';
+import { Text } from '@/components/ui/text';
+import { useToast } from '@/src/context';
+import { NextHooks } from '@/src/hooks';
+import React, { memo, useEffect } from 'react';
+import { FlatList } from '@/components/ui/flat-list';
+import { Badge, BadgeText } from '@/components/ui/badge';
+import { Divider } from '@/components/ui/divider';
+import { Heading, Notebook } from 'lucide-react-native';
+import { Box } from '@/components/ui/box';
+import { Icon } from '@/components/ui/icon';
 
 export const MilkList = memo(() => {
   const { data, error, isError, isLoading, refetch } = NextHooks.useMilks();
@@ -23,19 +23,19 @@ export const MilkList = memo(() => {
 
   useEffect(() => {
     if (error) {
-      toast.show("Error", "Erreur lors du chargement de donnée", error.message);
+      toast.show('Error', 'Erreur lors du chargement de donnée', error.message);
     }
   }, [error]);
   if (isLoading)
     <Loading
       onReload={refetch}
-      state={isLoading ? "loading" : isError ? "error" : "empty"}
+      state={isLoading ? 'loading' : isError ? 'error' : 'empty'}
       reloadText="Relancer"
     />;
 
   return (
     <React.Fragment>
-      <VStack className="bg-background-primary p-4 h-full">
+      <VStack className="h-full bg-background-primary p-4">
         <FlatList
           contentContainerClassName="pb-8"
           initialNumToRender={10}
@@ -43,7 +43,7 @@ export const MilkList = memo(() => {
           windowSize={5}
           removeClippedSubviews
           data={data}
-          keyExtractor={(item) => item.code}
+          keyExtractor={item => item.code}
           showsVerticalScrollIndicator={false}
           renderItem={({ item, index }) => (
             <FadeInCardY key={item.code} delayNumber={index * 0.75}>
@@ -87,8 +87,8 @@ export const MilkItem = memo<MilkItemProps>(
             </Badge>
           </HStack>
           <Divider className="mb-2 h-[1px]" />
-          <VStack className=" overflow-hidden rounded-xl border-l-2 border-info-500 bg-background-secondary px-2 py-4">
-            <HStack className="mb-3 items-center gap-2 ">
+          <VStack className="overflow-hidden rounded-xl border-l-2 border-info-500 bg-background-secondary px-2 py-4">
+            <HStack className="mb-3 items-center gap-2">
               <Icon as={Notebook} className="h-3 w-3 text-info-500" />
               <Text className="font-h4 text-base font-medium text-info-500">
                 Infos
@@ -100,7 +100,7 @@ export const MilkItem = memo<MilkItemProps>(
                   <Box className="h-1 w-1 rounded-full bg-primary-c_light" />
                   <Text
                     key={index}
-                    className="font-body text-sm text-typography-primary w-[100%]"
+                    className="w-[100%] font-body text-sm text-typography-primary"
                   >
                     {item}
                   </Text>

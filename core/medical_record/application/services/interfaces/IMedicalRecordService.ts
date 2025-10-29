@@ -1,4 +1,4 @@
-import { AggregateID, AppServiceResponse, Message } from "@shared";
+import { AggregateID, AppServiceResponse, Message } from '@shared';
 import {
   CreateMedicalRecordRequest,
   GetMedicalRecordRequest,
@@ -10,9 +10,9 @@ import {
   GetLatestValuesUntilDateRequest,
   GetLatestValuesUntilDateResponse,
   GetLastestValuesUnitlDateDto,
-} from "../../useCases";
-import { MedicalRecordDto } from "../../dtos";
-import { CreateAnthropometricRecord } from "./../../../domain";
+} from '../../useCases';
+import { MedicalRecordDto } from '../../dtos';
+import { CreateAnthropometricRecord } from './../../../domain';
 
 export interface IMedicalRecordService {
   create(

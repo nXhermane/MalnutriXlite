@@ -5,12 +5,12 @@ import {
   Result,
   right,
   UseCase,
-} from "@/core/shared";
-import { GetPatientCareSessionRequest } from "./Request";
-import { GetPatientCareSessionResponse } from "./Response";
-import { PatientCareSessionRepository } from "@/core/nutrition_care/domain/next/core/ports/secondary/repositories";
-import { NextCore } from "@/core/nutrition_care/domain";
-import { NextCoreDtos } from "@/core/nutrition_care/application/dtos";
+} from '@/core/shared';
+import { GetPatientCareSessionRequest } from './Request';
+import { GetPatientCareSessionResponse } from './Response';
+import { PatientCareSessionRepository } from '@/core/nutrition_care/domain/next/core/ports/secondary/repositories';
+import { NextCore } from '@/core/nutrition_care/domain';
+import { NextCoreDtos } from '@/core/nutrition_care/application/dtos';
 
 export class GetPatientCareSessionUseCase
   implements

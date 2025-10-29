@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { AggregateID, AppServiceResponse, Message, UseCase } from "@shared";
-import { IMedicineServiceNext } from "../../interfaces";
+import { AggregateID, AppServiceResponse, Message, UseCase } from '@shared';
+import { IMedicineServiceNext } from '../../interfaces';
 import {
   CreateMedicineRequest,
   CreateMedicineResponse,
@@ -8,7 +8,7 @@ import {
   GetMedicineResponse,
   GetMedicineDosageRequest,
   GetMedicineDosageResponse,
-} from "../../../useCases/next/medicines";
+} from '../../../useCases/next/medicines';
 
 export interface MedicineServiceUseCases {
   createMedicineUC: UseCase<CreateMedicineRequest, CreateMedicineResponse>;
@@ -27,7 +27,7 @@ export class MedicineService implements IMedicineServiceNext {
   ): Promise<AppServiceResponse<{ id: AggregateID }> | Message> {
     const res = await this.ucs.createMedicineUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
 
   async get(
@@ -35,7 +35,7 @@ export class MedicineService implements IMedicineServiceNext {
   ): Promise<AppServiceResponse<any[]> | Message> {
     const res = await this.ucs.getMedicineUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
 
   async getDosage(
@@ -43,6 +43,6 @@ export class MedicineService implements IMedicineServiceNext {
   ): Promise<AppServiceResponse<any> | Message> {
     const res = await this.ucs.getMedicineDosageUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
 }

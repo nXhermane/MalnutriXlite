@@ -29,54 +29,53 @@ export const AnthropometricCalculatorResultModal: React.FC<
   const [isSaved, setIsSaved] = useState<boolean>(false);
 
   return (
-  
-      <BottomSheetModal
-        isVisible={isVisible}
-        onClose={() => {
-          if (onSave && !isSaved) {
-            Alert.alert(
-              'Attention!',
-              'Voulez vous sauvegarder le resultat du calcul ? Sinon vous les perdrez.',
-              [
-                {
-                  text: 'Oui',
-                  onPress: async () => {
-                    onSave();
-                  },
-                  isPreferred: true,
+    <BottomSheetModal
+      isVisible={isVisible}
+      onClose={() => {
+        if (onSave && !isSaved) {
+          Alert.alert(
+            'Attention!',
+            'Voulez vous sauvegarder le resultat du calcul ? Sinon vous les perdrez.',
+            [
+              {
+                text: 'Oui',
+                onPress: async () => {
+                  onSave();
                 },
-                {
-                  text: 'Non',
-                  onPress: () => {
-                    onClose();
-                  },
+                isPreferred: true,
+              },
+              {
+                text: 'Non',
+                onPress: () => {
+                  onClose();
                 },
-              ]
-            );
-          } else onClose();
-        }}
-        snapPoints={['60%', '85%']}
-        customComponentOnHandler={
-          onSave && (
-            <Button
-              className="absolute -top-4 right-4 rounded-full bg-primary-c_light p-3"
-              onPress={() => {
-                onSave();
-                setIsSaved(true);
-              }}
-            >
-              <ButtonIcon as={Save} className="text-white" />
-            </Button>
-          )
-        }
-      >
-        <BottomSheetScrollView showsVerticalScrollIndicator={false}>
-          {results && (
-            <FadeInCardX delayNumber={3}>
-              <AnthropometricCalculatorResult title={title} results={results} />
-            </FadeInCardX>
-          )}
-        </BottomSheetScrollView>
-      </BottomSheetModal>
+              },
+            ]
+          );
+        } else onClose();
+      }}
+      snapPoints={['60%', '85%']}
+      customComponentOnHandler={
+        onSave && (
+          <Button
+            className="absolute -top-4 right-4 rounded-full bg-primary-c_light p-3"
+            onPress={() => {
+              onSave();
+              setIsSaved(true);
+            }}
+          >
+            <ButtonIcon as={Save} className="text-white" />
+          </Button>
+        )
+      }
+    >
+      <BottomSheetScrollView showsVerticalScrollIndicator={false}>
+        {results && (
+          <FadeInCardX delayNumber={3}>
+            <AnthropometricCalculatorResult title={title} results={results} />
+          </FadeInCardX>
+        )}
+      </BottomSheetScrollView>
+    </BottomSheetModal>
   );
 };

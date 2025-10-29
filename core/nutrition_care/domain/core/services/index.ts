@@ -1,2 +1,2 @@
-export * from "./PatientDailyJournalGenerator";
-export * from "./OrientPatientService";
+export * from './PatientDailyJournalGenerator';
+export * from './OrientPatientService';

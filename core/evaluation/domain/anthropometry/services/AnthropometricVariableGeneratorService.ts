@@ -1,15 +1,15 @@
-import { formatError, handleError, Result } from "@shared";
-import { EvaluationContext, UnitAcl } from "../../common";
-import { AnthropometricVariableObject } from "../common";
+import { formatError, handleError, Result } from '@shared';
+import { EvaluationContext, UnitAcl } from '../../common';
+import { AnthropometricVariableObject } from '../common';
 import {
   AnthropEntry,
   AnthropometricData,
   AnthroSystemCodes,
   DAY_IN_TWO_YEARS,
   GrowthIndicatorValue,
-} from "../models";
-import { IAnthropometricVariableGeneratorService } from "../ports/primary/services/AnthropometricVariableGeneratorService";
-import { AnthropometricMeasureRepository } from "../ports";
+} from '../models';
+import { IAnthropometricVariableGeneratorService } from '../ports/primary/services/AnthropometricVariableGeneratorService';
+import { AnthropometricMeasureRepository } from '../ports';
 
 export class AnthropometricVariableGeneratorService
   implements IAnthropometricVariableGeneratorService

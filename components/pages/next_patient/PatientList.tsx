@@ -14,10 +14,7 @@ import { Loading } from '@/components/custom';
 import { usePatients } from '@/src/hooks/app/next';
 import { uiBus } from '@/uiBus';
 import { PatientDto } from '@/core/patient';
-import {
-  FlashList,
-  ListRenderItemInfo,
-} from '@shopify/flash-list';
+import { FlashList, ListRenderItemInfo } from '@shopify/flash-list';
 
 export const PatientList: React.NamedExoticComponent = memo(() => {
   const { setLoading, setPatients } = usePatientsPageActions();

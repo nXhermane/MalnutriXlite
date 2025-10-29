@@ -109,7 +109,7 @@ export const SyncButton: React.FC<SyncButtonProps> = ({
           <Progress value={progress} className="w-full">
             <ProgressFilledTrack />
           </Progress>
-          <HStack className="justify-between items-center">
+          <HStack className="items-center justify-between">
             <Text size="sm" className="text-muted-foreground">
               {progress.toFixed(0)}%
             </Text>
@@ -124,44 +124,58 @@ export const SyncButton: React.FC<SyncButtonProps> = ({
 
       {/* Message de statut */}
       {message && (
-        <Text size="sm" className="text-center text-muted-foreground">
+        <Text size="sm" className="text-muted-foreground text-center">
           {message}
         </Text>
       )}
 
       {/* Dernière synchronisation */}
       {showLastSync && lastSyncTime && !isSyncing && (
-        <Text size="xs" className="text-center text-muted-foreground">
+        <Text size="xs" className="text-muted-foreground text-center">
           Last sync: {lastSyncTime.toLocaleTimeString()}
         </Text>
       )}
 
       {/* Résumé des erreurs */}
       {lastSyncResult && !lastSyncResult.success && !isSyncing && (
-        <VStack space="xs" className="bg-red-50 dark:bg-red-900/20 p-3 rounded-lg">
+        <VStack
+          space="xs"
+          className="rounded-lg bg-red-50 p-3 dark:bg-red-900/20"
+        >
           <HStack space="xs" className="items-center">
             <XCircle size={16} color="#ef4444" />
-            <Text size="sm" className="text-red-600 dark:text-red-400 font-medium">
+            <Text
+              size="sm"
+              className="font-medium text-red-600 dark:text-red-400"
+            >
               Sync Failed
             </Text>
           </HStack>
           <Text size="xs" className="text-red-600 dark:text-red-400">
-            {lastSyncResult.details.filter(d => d.status === 'error').length} errors occurred
+            {lastSyncResult.details.filter(d => d.status === 'error').length}{' '}
+            errors occurred
           </Text>
         </VStack>
       )}
 
       {/* Résumé de succès */}
       {lastSyncResult?.success && !isSyncing && (
-        <VStack space="xs" className="bg-green-50 dark:bg-green-900/20 p-3 rounded-lg">
+        <VStack
+          space="xs"
+          className="rounded-lg bg-green-50 p-3 dark:bg-green-900/20"
+        >
           <HStack space="xs" className="items-center">
             <CheckCircle size={16} color="#22c55e" />
-            <Text size="sm" className="text-green-600 dark:text-green-400 font-medium">
+            <Text
+              size="sm"
+              className="font-medium text-green-600 dark:text-green-400"
+            >
               Sync Complete
             </Text>
           </HStack>
           <Text size="xs" className="text-green-600 dark:text-green-400">
-            {lastSyncResult.details.filter(d => d.status === 'success').length} entities synchronized
+            {lastSyncResult.details.filter(d => d.status === 'success').length}{' '}
+            entities synchronized
           </Text>
         </VStack>
       )}

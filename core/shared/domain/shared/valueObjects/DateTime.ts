@@ -1,12 +1,12 @@
-import { Guard, Result } from "../../../core";
-import { ValueObject } from "../../common";
-import { Time } from "./Time";
-import { DomainDate } from "./Date";
+import { Guard, Result } from '../../../core';
+import { ValueObject } from '../../common';
+import { Time } from './Time';
+import { DomainDate } from './Date';
 import {
   ArgumentNotProvidedException,
   InvalidArgumentFormatError,
   handleError,
-} from "../../../exceptions";
+} from '../../../exceptions';
 
 export interface IDateTime {
   date: string;
@@ -16,7 +16,7 @@ export interface IDateTime {
 export class DateTime extends ValueObject<IDateTime> {
   protected validate(props: Readonly<IDateTime>): void {
     if (Guard.isEmpty(props.date).succeeded) {
-      throw new ArgumentNotProvidedException("La date ne peut pas être vide.");
+      throw new ArgumentNotProvidedException('La date ne peut pas être vide.');
     }
     if (Guard.isEmpty(props.time).succeeded) {
       throw new ArgumentNotProvidedException("L'heure ne peut pas être vide.");
@@ -64,10 +64,10 @@ export class DateTime extends ValueObject<IDateTime> {
 
   static fromDate(date: Date): DateTime {
     const yyyy = date.getFullYear();
-    const mm = String(date.getMonth() + 1).padStart(2, "0");
-    const dd = String(date.getDate()).padStart(2, "0");
-    const hh = String(date.getHours()).padStart(2, "0");
-    const min = String(date.getMinutes()).padStart(2, "0");
+    const mm = String(date.getMonth() + 1).padStart(2, '0');
+    const dd = String(date.getDate()).padStart(2, '0');
+    const hh = String(date.getHours()).padStart(2, '0');
+    const min = String(date.getMinutes()).padStart(2, '0');
 
     return new DateTime({ date: `${yyyy}-${mm}-${dd}`, time: `${hh}:${min}` });
   }

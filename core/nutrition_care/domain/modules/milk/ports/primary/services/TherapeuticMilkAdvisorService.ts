@@ -1,14 +1,14 @@
-import { Result } from "@shared";
+import { Result } from '@shared';
 import {
   AnthroSystemCodes,
   CLINICAL_SIGNS,
   COMPLICATION_CODES,
-} from "../../../../../../../constants";
+} from '../../../../../../../constants';
 import {
   APPETITE_TEST_CODES,
   APPETITE_TEST_RESULT_CODES,
-} from "../../../../appetiteTest";
-import { Milk, MilkSuggestionResult } from "../../../models";
+} from '../../../../appetiteTest';
+import { Milk, MilkSuggestionResult } from '../../../models';
 
 export type MilkSuggestionInput = {
   [AnthroSystemCodes.AGE_IN_MONTH]: number;

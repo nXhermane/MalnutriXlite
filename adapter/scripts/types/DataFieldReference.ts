@@ -1,10 +1,10 @@
-import { FieldDataType } from "@/core/constants";
+import { FieldDataType } from '@/core/constants';
 
 export enum DataFieldCategory {
-  OBSERVATION = "observation_data_field",
-  VITAL_SIGN = "vital_sign_data_field",
-  QUESTION = "question_data_field",
-  DATA_POINTS = "data_points_data_field",
+  OBSERVATION = 'observation_data_field',
+  VITAL_SIGN = 'vital_sign_data_field',
+  QUESTION = 'question_data_field',
+  DATA_POINTS = 'data_points_data_field',
 }
 export interface DataFieldReference {
   code: string;

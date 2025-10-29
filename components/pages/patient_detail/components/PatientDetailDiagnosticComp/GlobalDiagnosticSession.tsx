@@ -1,29 +1,29 @@
-import React, { useMemo } from "react";
-import { PatientDetailMedicalRecordSession } from "../PatientDetailMedicalRecord";
+import React, { useMemo } from 'react';
+import { PatientDetailMedicalRecordSession } from '../PatientDetailMedicalRecord';
 import {
   GetDiagnosticRuleRequest,
   GlobalDiagnosticDto,
   NutritionalDiagnosticDto,
-} from "@/core/evaluation";
-import { EmptyDiagnostic } from "./EmptyDiagnostic";
-import { CardPressEffect, FadeInCardX } from "@/components/custom/motion";
-import { Text } from "@/components/ui/text";
-import { useDiagnosticRules } from "@/src/hooks";
-import { Loading } from "@/components/custom";
-import { VStack } from "@/components/ui/vstack";
-import { Heading } from "@/components/ui/heading";
-import { Badge, BadgeText } from "@/components/ui/badge";
-import { GLOBAL_DIAGNOSTIC_UI_INDICATOR } from "@/src/constants/ui";
-import { HStack } from "@/components/ui/hstack";
-import { Divider } from "@/components/ui/divider";
+} from '@/core/evaluation';
+import { EmptyDiagnostic } from './EmptyDiagnostic';
+import { CardPressEffect, FadeInCardX } from '@/components/custom/motion';
+import { Text } from '@/components/ui/text';
+import { useDiagnosticRules } from '@/src/hooks';
+import { Loading } from '@/components/custom';
+import { VStack } from '@/components/ui/vstack';
+import { Heading } from '@/components/ui/heading';
+import { Badge, BadgeText } from '@/components/ui/badge';
+import { GLOBAL_DIAGNOSTIC_UI_INDICATOR } from '@/src/constants/ui';
+import { HStack } from '@/components/ui/hstack';
+import { Divider } from '@/components/ui/divider';
 import {
   Accordion,
   AccordionContent,
   AccordionHeader,
   AccordionItem,
   AccordionTrigger,
-} from "@/components/ui/accordion";
-import { Center } from "@/components/ui/center";
+} from '@/components/ui/accordion';
+import { Center } from '@/components/ui/center';
 
 export interface GlobalDiagnosticSessionProps {
   nutritionalDiagnosticDto: NutritionalDiagnosticDto;
@@ -39,7 +39,7 @@ export const GlobalDiagnosticSession: React.FC<
         return (
           <HStack>
             <Text className="font-body text-2xs font-normal text-typography-primary_light">
-              {result?.globalDiagnostics.length} diagnostic{"s"}
+              {result?.globalDiagnostics.length} diagnostic{'s'}
             </Text>
           </HStack>
         );

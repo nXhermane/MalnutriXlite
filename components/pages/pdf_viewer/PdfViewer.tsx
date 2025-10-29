@@ -1,20 +1,20 @@
-import { useToast, useUI } from "@/src/context";
-import { useDownloadHelpers } from "@/utils/downloadHelpers";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import React from "react";
-import { Center } from "../../ui/center";
-import { Text } from "../../ui/text";
-import { Fab, FabIcon } from "../../ui/fab";
-import * as FileSystem from "expo-file-system/legacy";
-import * as IntentLauncher from "expo-intent-launcher";
-import { ExternalLink } from "lucide-react-native";
-import { VStack } from "../../ui/vstack";
-import { Progress, ProgressFilledTrack } from "../../ui/progress";
-import Pdf from "react-native-pdf";
-import { Linking } from "react-native";
-import { Loading } from "@/components/custom";
-import { Button, ButtonText } from "@/components/ui/button";
-import { HStack } from "@/components/ui/hstack";
+import { useToast, useUI } from '@/src/context';
+import { useDownloadHelpers } from '@/utils/downloadHelpers';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import React from 'react';
+import { Center } from '../../ui/center';
+import { Text } from '../../ui/text';
+import { Fab, FabIcon } from '../../ui/fab';
+import * as FileSystem from 'expo-file-system/legacy';
+import * as IntentLauncher from 'expo-intent-launcher';
+import { ExternalLink } from 'lucide-react-native';
+import { VStack } from '../../ui/vstack';
+import { Progress, ProgressFilledTrack } from '../../ui/progress';
+import Pdf from 'react-native-pdf';
+import { Linking } from 'react-native';
+import { Loading } from '@/components/custom';
+import { Button, ButtonText } from '@/components/ui/button';
+import { HStack } from '@/components/ui/hstack';
 
 const PdfCurrentPageStorageKey = (uri: string) => `${uri}_current_page`;
 export type PdfSourceUri = `file:///${string}.pdf`;
@@ -26,7 +26,7 @@ export interface PdfViewerProps {
 
 function PdfViewerComponent({ source, forceDownload }: PdfViewerProps) {
   const [isDownload, setIsDownload] = React.useState<boolean>(false);
-  const [uri, setUri] = React.useState<string>("");
+  const [uri, setUri] = React.useState<string>('');
   const { colorMode } = useUI();
   const [initialPage, setInitialPage] = React.useState<number>(0);
   const [readProgress, setReadProgress] = React.useState<number>(0);
@@ -44,9 +44,9 @@ function PdfViewerComponent({ source, forceDownload }: PdfViewerProps) {
     // Pour les fichiers du cache, être plus permissif
     if (!isFromCache && !(info.exists || (info as any).size > 0)) {
       toast.show(
-        "Error",
-        "Fichier invalide",
-        "Le fichier semble vide ou corrompu."
+        'Error',
+        'Fichier invalide',
+        'Le fichier semble vide ou corrompu.'
       );
       return;
     }
@@ -54,8 +54,8 @@ function PdfViewerComponent({ source, forceDownload }: PdfViewerProps) {
     // Pour les fichiers du cache, vérifier au minimum que le fichier existe
     if (isFromCache && !info.exists) {
       toast.show(
-        "Error",
-        "Fichier cache indisponible",
+        'Error',
+        'Fichier cache indisponible',
         "La version en cache n'est plus disponible."
       );
       return;
@@ -76,7 +76,7 @@ function PdfViewerComponent({ source, forceDownload }: PdfViewerProps) {
   };
 
   const checkCachedVersion = async (url: string): Promise<boolean> => {
-    const fileName = url.split("/").pop()?.split("?")[0] || "document.pdf";
+    const fileName = url.split('/').pop()?.split('?')[0] || 'document.pdf';
     const cachedUri = `${FileSystem.documentDirectory}${fileName}`;
     const info = await FileSystem.getInfoAsync(cachedUri);
     return info.exists && info.size > 0;
@@ -85,7 +85,7 @@ function PdfViewerComponent({ source, forceDownload }: PdfViewerProps) {
   React.useEffect(() => {
     const loadFileAsync = async () => {
       if (!isDownload) {
-        if ("uri" in source) {
+        if ('uri' in source) {
           onUri(source.uri);
           return;
         } else {
@@ -107,9 +107,9 @@ function PdfViewerComponent({ source, forceDownload }: PdfViewerProps) {
             // Garder seulement un toast pour les erreurs spécifiques au composant
             if (hasCachedVersion) {
               toast.show(
-                "Info",
-                "Version en cache disponible",
-                "Une version précédente est disponible hors ligne."
+                'Info',
+                'Version en cache disponible',
+                'Une version précédente est disponible hors ligne.'
               );
             }
           }
@@ -140,25 +140,25 @@ function PdfViewerComponent({ source, forceDownload }: PdfViewerProps) {
       return (
         <Center className="flex-1 bg-background-primary px-6">
           <VStack space="lg" className="items-center">
-            <Text className="text-xl font-semibold text-typography-primary text-center">
+            <Text className="text-center text-xl font-semibold text-typography-primary">
               Échec du téléchargement
             </Text>
-            <Text className="text-sm text-typography-primary_light text-center mb-4">
+            <Text className="mb-4 text-center text-sm text-typography-primary_light">
               {cachedVersionAvailable
-                ? "Impossible de télécharger la dernière version. Une version précédente est disponible."
-                : "Impossible de télécharger le document. Vérifiez votre connexion internet."}
+                ? 'Impossible de télécharger la dernière version. Une version précédente est disponible.'
+                : 'Impossible de télécharger le document. Vérifiez votre connexion internet.'}
             </Text>
 
             <VStack space="md" className="w-full">
-              {cachedVersionAvailable && "url" in source && (
+              {cachedVersionAvailable && 'url' in source && (
                 <HStack>
                   <Button
-                    className="h-v-10 w-full rounded-xl data-[active=true]:bg-white bg-primary-c_light"
+                    className="h-v-10 w-full rounded-xl bg-primary-c_light data-[active=true]:bg-white"
                     onPress={async () => {
                       // Ouvrir la version en cache
                       const fileName =
-                        source.url.split("/").pop()?.split("?")[0] ||
-                        "document.pdf";
+                        source.url.split('/').pop()?.split('?')[0] ||
+                        'document.pdf';
                       const cachedUri = `${FileSystem.documentDirectory}${fileName}`;
                       await onUri(cachedUri, true); // Marquer comme venant du cache
                     }}
@@ -170,10 +170,10 @@ function PdfViewerComponent({ source, forceDownload }: PdfViewerProps) {
                 </HStack>
               )}
 
-              {"url" in source && (
+              {'url' in source && (
                 <HStack>
                   <Button
-                    className="h-v-10 w-full rounded-xl data-[active=true]:bg-white bg-secondary-c"
+                    className="h-v-10 w-full rounded-xl bg-secondary-c data-[active=true]:bg-white"
                     onPress={async () => {
                       // Réessayer le téléchargement
                       setDownloadError(false);
@@ -237,10 +237,10 @@ function PdfViewerComponent({ source, forceDownload }: PdfViewerProps) {
         onPress={async () => {
           const contentUri = await FileSystem.getContentUriAsync(uri);
           await IntentLauncher.startActivityAsync(
-            "android.intent.action.VIEW",
+            'android.intent.action.VIEW',
             {
               data: contentUri,
-              type: "application/pdf",
+              type: 'application/pdf',
               flags: 1,
             }
           );
@@ -266,27 +266,27 @@ function PdfViewerComponent({ source, forceDownload }: PdfViewerProps) {
           trustAllCerts={true}
           source={{ uri }}
           onLoadComplete={(numberOfPages, filePath, size, tableContent) => {
-            console.log("Table content", tableContent);
+            console.log('Table content', tableContent);
             // console.log(`Number of pages: ${numberOfPages}`);
           }}
           onPageChanged={(page, numberOfPages) => {
             currentPageNumber.current = page;
             setReadProgress((page / numberOfPages) * 100);
           }}
-          onError={(error) => {
+          onError={error => {
             console.error(error);
             toast.show(
-              "Error",
-              "Erreur technique",
+              'Error',
+              'Erreur technique',
               "Une erreur s'est producte lors du chargement du document."
             );
           }}
-          onPressLink={(uri) => {
+          onPressLink={uri => {
             Linking.openURL(uri);
           }}
           style={{
             flex: 1,
-            backgroundColor: colorMode === "light" ? "#f9f9f9" : "#121212",
+            backgroundColor: colorMode === 'light' ? '#f9f9f9' : '#121212',
             height: 200,
           }}
           page={initialPage}

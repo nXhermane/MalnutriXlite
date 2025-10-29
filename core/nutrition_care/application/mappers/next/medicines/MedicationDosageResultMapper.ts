@@ -1,6 +1,6 @@
-import { ApplicationMapper } from "@/core/shared";
-import { MedicationDosageResult } from "../../../../domain/modules/next/medicines/models/valueObjects";
-import { MedicationDosageResultDto } from "../../../dtos/next/medicines/MedicationDosageResultDto";
+import { ApplicationMapper } from '@/core/shared';
+import { MedicationDosageResult } from '../../../../domain/modules/next/medicines/models/valueObjects';
+import { MedicationDosageResultDto } from '../../../dtos/next/medicines/MedicationDosageResultDto';
 
 export class MedicationDosageResultMapper
   implements

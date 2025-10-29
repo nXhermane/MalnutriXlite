@@ -5,21 +5,24 @@ import {
   PatientCareSessionRepository,
   PatientCurrentState,
   PatientCurrentStateRepository,
-} from "@core/nutrition_care";
+} from '@core/nutrition_care';
 import {
   AggregateID,
   EventHandlerExecutionFailed,
   IEventBus,
   InfraMapToDomainError,
   InfrastructureMapper,
-} from "@shared";
-import { RepositoryException, RepositoryNotFoundError } from "../../../../shared/repository.expo/expo.repository.errors";
-import { FirebaseEntityBaseRepository } from "../../../../shared/repository.firebase";
+} from '@shared';
+import {
+  RepositoryException,
+  RepositoryNotFoundError,
+} from '../../../../shared/repository.expo/expo.repository.errors';
+import { FirebaseEntityBaseRepository } from '../../../../shared/repository.firebase';
 import {
   DailyJournalPersistenceDto,
   PatientCareSessionPersistenceDto,
   PatientCurrentStatePersistenceDto,
-} from "../../dtos";
+} from '../../dtos';
 
 export interface PatientCareSessionRepoParams {
   currentStateRepo: PatientCurrentStateRepository;
@@ -44,12 +47,15 @@ export class PatientCareSessionRepositoryFirebase
   implements PatientCareSessionRepository
 {
   constructor(
-    mapper: InfrastructureMapper<PatientCareSession, PatientCareSessionPersistenceDto>,
+    mapper: InfrastructureMapper<
+      PatientCareSession,
+      PatientCareSessionPersistenceDto
+    >,
     eventBus: IEventBus | null = null,
     private repos: PatientCareSessionRepoParams,
     private mappers: PatientCareSessionMapperParams
   ) {
-    super("patientCareSessions", mapper, eventBus);
+    super('patientCareSessions', mapper, eventBus);
   }
 
   override async save(entity: PatientCareSession): Promise<void> {
@@ -60,11 +66,15 @@ export class PatientCareSessionRepositoryFirebase
       // Save all daily journals including current journal
       const allJournals = [
         ...entity.getProps().dailyJournals,
-        ...(entity.getCurrentJournal() ? [entity.getCurrentJournal() as DailyCareJournal] : []),
+        ...(entity.getCurrentJournal()
+          ? [entity.getCurrentJournal() as DailyCareJournal]
+          : []),
       ];
 
       await Promise.all(
-        allJournals.map(dailyJournal => this.repos.dailyJournalRepo.save(dailyJournal))
+        allJournals.map(dailyJournal =>
+          this.repos.dailyJournalRepo.save(dailyJournal)
+        )
       );
 
       // Then save the main entity
@@ -80,19 +90,23 @@ export class PatientCareSessionRepositoryFirebase
   }
 
   override async getById(id: AggregateID): Promise<PatientCareSession> {
-    throw new Error("Not Usable");
+    throw new Error('Not Usable');
   }
 
   override async getAll(): Promise<PatientCareSession[]> {
-    throw new Error("Not Usable");
+    throw new Error('Not Usable');
   }
 
-  async getByIdOrPatientId(sessionIdOrPatientId: AggregateID): Promise<PatientCareSession> {
+  async getByIdOrPatientId(
+    sessionIdOrPatientId: AggregateID
+  ): Promise<PatientCareSession> {
     try {
       const collectionRef = this.getUserCollectionRef();
 
       // Recherche par ID exact
-      const docSnapshot = await collectionRef.doc(sessionIdOrPatientId.toString()).get();
+      const docSnapshot = await collectionRef
+        .doc(sessionIdOrPatientId.toString())
+        .get();
 
       let entityRecord: PatientCareSessionPersistenceDto | null = null;
 
@@ -112,7 +126,9 @@ export class PatientCareSessionRepositoryFirebase
       }
 
       if (!entityRecord) {
-        throw new RepositoryNotFoundError(`Entity with id [${sessionIdOrPatientId}] not found.`);
+        throw new RepositoryNotFoundError(
+          `Entity with id [${sessionIdOrPatientId}] not found.`
+        );
       }
 
       const entityPersistenceType = await this.toDomain({
@@ -124,7 +140,10 @@ export class PatientCareSessionRepositoryFirebase
 
       return this.mapper.toDomain(entityPersistenceType);
     } catch (e: unknown) {
-      if (e instanceof InfraMapToDomainError || e instanceof RepositoryNotFoundError) {
+      if (
+        e instanceof InfraMapToDomainError ||
+        e instanceof RepositoryNotFoundError
+      ) {
         throw e;
       } else {
         throw new RepositoryException(
@@ -146,10 +165,14 @@ export class PatientCareSessionRepositoryFirebase
       currentState: string;
     }
   ): Promise<PatientCareSessionPersistenceDto> {
-    const currentState = await this.repos.currentStateRepo.getById(record.currentState);
+    const currentState = await this.repos.currentStateRepo.getById(
+      record.currentState
+    );
 
     const dailyJournals = await Promise.all(
-      record.dailyJournals.map(value => this.repos.dailyJournalRepo.getById(value.id))
+      record.dailyJournals.map(value =>
+        this.repos.dailyJournalRepo.getById(value.id)
+      )
     );
 
     const currentDailyJournal = record.currentDailyJournal
@@ -163,7 +186,9 @@ export class PatientCareSessionRepositoryFirebase
         this.mappers.dailyJournalMapper.toPersistence(dailyJournal)
       ),
       currentDailyJournal: currentDailyJournal
-        ? this.mappers.dailyJournalMapper.toPersistence(currentDailyJournal as DailyCareJournal)
+        ? this.mappers.dailyJournalMapper.toPersistence(
+            currentDailyJournal as DailyCareJournal
+          )
         : undefined,
     };
   }

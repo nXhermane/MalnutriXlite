@@ -1,6 +1,6 @@
-import { EntityPersistenceDto } from "../../../../shared";
-import { NutritionalAssessmentResultPersistenceDto } from "./NutritionalAssessmentResultDto";
-import { PatientDiagnosticDataPersistenceDto } from "./PatientDiagnosticDataDto";
+import { EntityPersistenceDto } from '../../../../shared';
+import { NutritionalAssessmentResultPersistenceDto } from './NutritionalAssessmentResultDto';
+import { PatientDiagnosticDataPersistenceDto } from './PatientDiagnosticDataDto';
 
 export interface NutritionalDiagnosticPersistenceDto
   extends EntityPersistenceDto {

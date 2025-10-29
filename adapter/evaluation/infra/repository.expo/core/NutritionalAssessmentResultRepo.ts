@@ -1,10 +1,10 @@
 import {
   NutritionalAssessmentResult,
   NutritionalAssessmentResultRepository,
-} from "@/core/evaluation";
-import { EntityBaseRepositoryExpo } from "../../../../shared";
-import { NutritionalAssessmentResultPersistenceDto } from "../..";
-import { nutritional_assessment_results } from "../db";
+} from '@/core/evaluation';
+import { EntityBaseRepositoryExpo } from '../../../../shared';
+import { NutritionalAssessmentResultPersistenceDto } from '../..';
+import { nutritional_assessment_results } from '../db';
 
 export class NutritionalAssessmentResultRepositoryExpoImpl
   extends EntityBaseRepositoryExpo<

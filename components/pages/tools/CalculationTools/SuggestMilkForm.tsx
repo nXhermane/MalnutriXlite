@@ -1,8 +1,8 @@
-import React from "react";
+import React from 'react';
 import {
   PatientMeasurementForm,
   PatientMeasurementFormProps,
-} from "../../chart_detail";
+} from '../../chart_detail';
 
 export interface SuggestMilkFormProps extends PatientMeasurementFormProps {}
 

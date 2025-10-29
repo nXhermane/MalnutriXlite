@@ -5,10 +5,10 @@ import {
   Result,
   right,
   UseCase,
-} from "@shared";
-import { CreateMilkRequest } from "./Request";
-import { CreateMilkResponse } from "./Response";
-import { Milk, MilkRepository } from "../../../../domain";
+} from '@shared';
+import { CreateMilkRequest } from './Request';
+import { CreateMilkResponse } from './Response';
+import { Milk, MilkRepository } from '../../../../domain';
 
 export class CreateMilkUseCase
   implements UseCase<CreateMilkRequest, CreateMilkResponse>

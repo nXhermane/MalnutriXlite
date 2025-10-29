@@ -1,10 +1,10 @@
-import { DomainDateTime } from "@/core/shared";
-import { DURATION_TYPE, FREQUENCY_TYPE } from "@/core/constants";
-import { IDuration, IFrequency } from "@/core/nutrition_care/domain/modules";
+import { DomainDateTime } from '@/core/shared';
+import { DURATION_TYPE, FREQUENCY_TYPE } from '@/core/constants';
+import { IDuration, IFrequency } from '@/core/nutrition_care/domain/modules';
 import {
   IDateCalculatorService,
   NextDateCalculationResult,
-} from "./interfaces";
+} from './interfaces';
 
 export class DateCalculatorService implements IDateCalculatorService {
   calculateNextDate(

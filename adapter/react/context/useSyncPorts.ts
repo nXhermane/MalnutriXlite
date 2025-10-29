@@ -1,5 +1,5 @@
-import { useContext } from "react";
-import { PediatricAppContext } from "./PediatricAppContext";
+import { useContext } from 'react';
+import { PediatricAppContext } from './PediatricAppContext';
 
 /**
  * Hook pour accéder aux ports de synchronisation
@@ -8,7 +8,7 @@ import { PediatricAppContext } from "./PediatricAppContext";
 export const useSyncPorts = () => {
   const context = useContext(PediatricAppContext);
   if (!context) {
-    throw new Error("useSyncPorts must be used within a PediatricAppProvider");
+    throw new Error('useSyncPorts must be used within a PediatricAppProvider');
   }
   return context.syncPorts;
 };

@@ -1,5 +1,5 @@
-import { DataFieldCategory, FieldDataType } from "@/core/constants";
-import { AggregateID } from "@/core/shared";
+import { DataFieldCategory, FieldDataType } from '@/core/constants';
+import { AggregateID } from '@/core/shared';
 
 export interface DataFieldReferencePersistenceDto {
   id: AggregateID;

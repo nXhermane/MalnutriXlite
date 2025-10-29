@@ -16,9 +16,9 @@ import {
   Result,
   SystemCode,
   ValueObject,
-} from "@shared";
-import { NutrientImpact } from "./NutrientImpact";
-import { IRecommendedTest, RecommendedTest } from "./RecommendedTest";
+} from '@shared';
+import { NutrientImpact } from './NutrientImpact';
+import { IRecommendedTest, RecommendedTest } from './RecommendedTest';
 
 export interface IClinicalNutritionalAnalysisResult {
   clinicalSign: SystemCode;
@@ -27,7 +27,7 @@ export interface IClinicalNutritionalAnalysisResult {
 }
 export interface CreateClinicalNutritionalAnalysisResultProps {
   clinicalSign: string;
-  suspectedNutrients: { nutrient: string; effect: "deficiency" | "excess" }[];
+  suspectedNutrients: { nutrient: string; effect: 'deficiency' | 'excess' }[];
   recommendedTests: IRecommendedTest[];
 }
 export class ClinicalNutritionalAnalysisResult extends ValueObject<IClinicalNutritionalAnalysisResult> {

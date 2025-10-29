@@ -4,15 +4,15 @@ import {
   Result,
   SystemCode,
   ValueObject,
-} from "@shared";
+} from '@shared';
 
 export interface INutrientImpact {
   nutrient: SystemCode;
-  effect: "deficiency" | "excess";
+  effect: 'deficiency' | 'excess';
 }
 export interface CreateNutrientImpact {
   nutrient: string;
-  effect: "deficiency" | "excess";
+  effect: 'deficiency' | 'excess';
 }
 export class NutrientImpact extends ValueObject<INutrientImpact> {
   getNutient(): string {

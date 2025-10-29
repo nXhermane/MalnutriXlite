@@ -1,4 +1,4 @@
-import { Patient } from "@core/patient";
+import { Patient } from '@core/patient';
 import {
   Address,
   Birthday,
@@ -10,8 +10,8 @@ import {
   InfraMapToDomainError,
   InfrastructureMapper,
   Result,
-} from "@core/shared";
-import { PatientPersistenceDto } from "./../dtos";
+} from '@core/shared';
+import { PatientPersistenceDto } from './../dtos';
 
 export class PatientInfraMapper
   implements InfrastructureMapper<Patient, PatientPersistenceDto>
@@ -32,8 +32,8 @@ export class PatientInfraMapper
   }
   toDomain(record: PatientPersistenceDto): Patient {
     const fullnameRes = FullName.create(record.name);
-    const motherRes = FullName.create(record?.parents?.mother || "mother");
-    const fatherRes = FullName.create(record?.parents?.father || "father");
+    const motherRes = FullName.create(record?.parents?.mother || 'mother');
+    const fatherRes = FullName.create(record?.parents?.father || 'father');
     const contactRes = Contact.create({
       email: record.contact.email,
       phoneNumber: record.contact.tel,

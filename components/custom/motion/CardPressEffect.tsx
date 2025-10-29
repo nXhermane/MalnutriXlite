@@ -1,17 +1,19 @@
-import { Pressable } from "@/components/ui/pressable";
-import { MotiView } from "moti";
-import React, { useState } from "react";
-import { TouchableNativeFeedback, PressableProps } from "react-native";
+import { Pressable } from '@/components/ui/pressable';
+import { MotiView } from 'moti';
+import React, { useState } from 'react';
+import { TouchableNativeFeedback, PressableProps } from 'react-native';
 
 export interface CardPressEffectProps extends PressableProps {
   scaled?: boolean;
-  translate?: "x" | "y";
-  children?: React.ReactNode | ((props: { hovered: boolean; pressed: boolean }) => React.ReactNode);
+  translate?: 'x' | 'y';
+  children?:
+    | React.ReactNode
+    | ((props: { hovered: boolean; pressed: boolean }) => React.ReactNode);
 }
 
 export const CardPressEffect: React.FC<CardPressEffectProps> = ({
   scaled = false,
-  translate = "y",
+  translate = 'y',
   children,
   onPressIn,
   onPressOut,
@@ -25,16 +27,16 @@ export const CardPressEffect: React.FC<CardPressEffectProps> = ({
         ...(scaled && {
           scale: 1,
         }),
-        ...(translate === "x" && { translateX: 0 }),
-        ...(translate === "y" && { translateY: 0 }),
+        ...(translate === 'x' && { translateX: 0 }),
+        ...(translate === 'y' && { translateY: 0 }),
       }}
       animate={{
         ...(scaled && { scale: pressed ? 1.02 : 1 }),
-        ...(translate === "x" && { translateX: pressed ? 5 : 0 }),
-        ...(translate === "y" && { translateY: pressed ? -4 : 0 }),
+        ...(translate === 'x' && { translateX: pressed ? 5 : 0 }),
+        ...(translate === 'y' && { translateY: pressed ? -4 : 0 }),
       }}
       transition={{
-        type: "timing",
+        type: 'timing',
         delay: 300,
       }}
     >
@@ -49,7 +51,7 @@ export const CardPressEffect: React.FC<CardPressEffectProps> = ({
         }}
         {...props}
       >
-        {typeof children === "function"
+        {typeof children === 'function'
           ? children({ hovered: false, pressed: false })
           : children}
       </Pressable>

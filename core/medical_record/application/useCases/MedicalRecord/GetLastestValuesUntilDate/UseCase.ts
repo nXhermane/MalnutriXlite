@@ -8,13 +8,13 @@ import {
   Result,
   right,
   UseCase,
-} from "@/core/shared";
-import { AnthroSystemCodes, DATA_FIELD_CODE_TYPE } from "@/core/constants";
-import { GetLatestValuesUntilDateRequest } from "./Request";
+} from '@/core/shared';
+import { AnthroSystemCodes, DATA_FIELD_CODE_TYPE } from '@/core/constants';
+import { GetLatestValuesUntilDateRequest } from './Request';
 import {
   GetLastestValuesUnitlDateDto,
   GetLatestValuesUntilDateResponse,
-} from "./Response";
+} from './Response';
 import {
   AnthropometricRecord,
   CreateAnthropometricRecord,
@@ -30,11 +30,11 @@ import {
   MedicalRecord,
   MedicalRecordRepository,
   IAppetiteTestRecord,
-} from "@/core/medical_record/domain";
+} from '@/core/medical_record/domain';
 import {
   AppetiteTestResultDto,
   IAppetiteTestAppService,
-} from "@/core/evaluation";
+} from '@/core/evaluation';
 
 export class GetLatestValuesUntilDateUseCase
   implements
@@ -204,12 +204,12 @@ export class GetLatestValuesUntilDateUseCase
         await this.evaluateAppetiteTestService.evaluateAppetite({
           givenProductType: appetiteTest.productType,
           takenAmount:
-            "fraction" in appetiteTest.amount
+            'fraction' in appetiteTest.amount
               ? { takenFraction: appetiteTest.amount.fraction }
               : { takenQuantity: appetiteTest.amount.quantity },
           patientWeight: patientWeight.value,
         });
-      if ("content" in appetiteTestEvaluationRes) {
+      if ('content' in appetiteTestEvaluationRes) {
         const { content } = appetiteTestEvaluationRes;
         return Result.fail(JSON.parse(content));
       }

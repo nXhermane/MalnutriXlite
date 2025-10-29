@@ -4,7 +4,6 @@ import { VStack } from '@/components/ui/vstack';
 import React from 'react';
 
 export default function Index() {
-
   return (
     <React.Fragment>
       <VStack className="h-full w-full flex-1 bg-red-500">

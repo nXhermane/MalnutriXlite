@@ -1,24 +1,24 @@
-import { FadeInCardY } from "@/components/custom/motion";
-import { BottomSheetDragIndicator } from "@/components/ui/bottomsheet";
-import { VStack } from "@/components/ui/vstack";
-import { useUI } from "@/src/context";
+import { FadeInCardY } from '@/components/custom/motion';
+import { BottomSheetDragIndicator } from '@/components/ui/bottomsheet';
+import { VStack } from '@/components/ui/vstack';
+import { useUI } from '@/src/context';
 import {
   BottomSheetBackdrop,
   BottomSheetModal,
   BottomSheetScrollView,
-} from "@gorhom/bottom-sheet";
-import React, { useState, useRef } from "react";
-import colors from "tailwindcss/colors";
-import { Button, ButtonIcon } from "@/components/ui/button";
-import { Save } from "lucide-react-native";
-import { Alert } from "react-native";
-import { GlobalDiagnosticResultCard } from "./NextGlobalResult";
-import { AnthropometricCalculatorResult } from "../AnthropometricCalculatorResult";
-import { BiologicalInterpretationResults } from "../BiologicalInterpretationResults";
-import { ClinicalEvaluationResult } from "../ClinicalEvaluationResult";
-import { ScrollView } from "react-native";
-import { Heading } from "@/components/ui/heading";
-import { Text } from "@/components/ui/text";
+} from '@gorhom/bottom-sheet';
+import React, { useState, useRef } from 'react';
+import colors from 'tailwindcss/colors';
+import { Button, ButtonIcon } from '@/components/ui/button';
+import { Save } from 'lucide-react-native';
+import { Alert } from 'react-native';
+import { GlobalDiagnosticResultCard } from './NextGlobalResult';
+import { AnthropometricCalculatorResult } from '../AnthropometricCalculatorResult';
+import { BiologicalInterpretationResults } from '../BiologicalInterpretationResults';
+import { ClinicalEvaluationResult } from '../ClinicalEvaluationResult';
+import { ScrollView } from 'react-native';
+import { Heading } from '@/components/ui/heading';
+import { Text } from '@/components/ui/text';
 
 interface NextGlobalDiagnosticResultModalProps {
   title?: string;
@@ -47,18 +47,18 @@ export const NextGlobalDiagnosticResultModal: React.FC<
       onDismiss={() => {
         if (onSave && !isSaved) {
           Alert.alert(
-            "Attention!",
-            "Voulez vous sauvegarder le résultat du diagnostic ? Sinon vous les perdrez.",
+            'Attention!',
+            'Voulez vous sauvegarder le résultat du diagnostic ? Sinon vous les perdrez.',
             [
               {
-                text: "Oui",
+                text: 'Oui',
                 onPress: async () => {
                   onSave();
                 },
                 isPreferred: true,
               },
               {
-                text: "Non",
+                text: 'Non',
                 onPress: () => {
                   onClose();
                 },
@@ -67,14 +67,14 @@ export const NextGlobalDiagnosticResultModal: React.FC<
           );
         } else onClose();
       }}
-      snapPoints={["50%", "70%", "85%"]}
+      snapPoints={['50%', '70%', '85%']}
       ref={bottomSheetModalRef}
       handleIndicatorStyle={{
         backgroundColor:
-          colorMode === "light" ? colors.gray["300"] : colors.gray["500"],
+          colorMode === 'light' ? colors.gray['300'] : colors.gray['500'],
       }}
-      handleComponent={(props) => <BottomSheetDragIndicator {...props} />}
-      backgroundComponent={(props) => {
+      handleComponent={props => <BottomSheetDragIndicator {...props} />}
+      backgroundComponent={props => {
         return (
           <VStack
             {...props}
@@ -82,7 +82,7 @@ export const NextGlobalDiagnosticResultModal: React.FC<
           ></VStack>
         );
       }}
-      backdropComponent={(props) => (
+      backdropComponent={props => (
         <BottomSheetBackdrop
           {...props}
           opacity={0.5}
@@ -103,7 +103,7 @@ export const NextGlobalDiagnosticResultModal: React.FC<
                 <VStack className="pt-8">
                   <VStack className="px-4 pb-4">
                     <Heading className="font-h4 text-lg font-medium text-typography-primary">
-                      {title || "Diagnostic Nutritionnel"}
+                      {title || 'Diagnostic Nutritionnel'}
                     </Heading>
                     <Text className="font-body text-xs font-normal text-typography-primary_light">
                       Analyse complète anthropométrique, clinique et biologique

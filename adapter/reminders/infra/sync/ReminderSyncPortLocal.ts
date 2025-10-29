@@ -3,10 +3,15 @@ import { BaseSQLiteSyncPort } from '../../../shared/sync/ports/base/BaseSQLiteSy
 import { ReminderPersistenceDto } from '../dtos';
 import { reminders } from '../repository.expo/db';
 
-export class ReminderSyncPortLocal extends BaseSQLiteSyncPort<'reminder', ReminderPersistenceDto, typeof reminders> {
+export class ReminderSyncPortLocal extends BaseSQLiteSyncPort<
+  'reminder',
+  ReminderPersistenceDto,
+  typeof reminders
+> {
   readonly entityType = 'reminder' as const;
 
-  constructor(expo: SQLiteDatabase) { // SQLiteDatabase
+  constructor(expo: SQLiteDatabase) {
+    // SQLiteDatabase
     super(expo, reminders);
   }
 }

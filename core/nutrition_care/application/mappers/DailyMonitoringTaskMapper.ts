@@ -1,6 +1,6 @@
-import { ApplicationMapper } from "@/core/shared";
-import { DailyMonitoringTaskDto } from "../dtos";
-import { DailyMonitoringTask } from "../../domain/next/core/models/entities";
+import { ApplicationMapper } from '@/core/shared';
+import { DailyMonitoringTaskDto } from '../dtos';
+import { DailyMonitoringTask } from '../../domain/next/core/models/entities';
 
 export class DailyMonitoringTaskMapper
   implements ApplicationMapper<DailyMonitoringTask, DailyMonitoringTaskDto>

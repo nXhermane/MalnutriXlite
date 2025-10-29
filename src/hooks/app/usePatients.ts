@@ -1,6 +1,6 @@
-import { usePediatricApp } from "@/adapter";
-import { GetPatientRequest, PatientDto } from "@/core/patient";
-import { useEffect, useState } from "react";
+import { usePediatricApp } from '@/adapter';
+import { GetPatientRequest, PatientDto } from '@/core/patient';
+import { useEffect, useState } from 'react';
 
 export function usePatients(req?: GetPatientRequest) {
   const { patientService } = usePediatricApp();
@@ -12,7 +12,7 @@ export function usePatients(req?: GetPatientRequest) {
       setError(null);
       setOnLoading(true);
       const result = await patientService.get(req ? req : {});
-      if ("data" in result) setPatientList(result.data);
+      if ('data' in result) setPatientList(result.data);
       else {
         console.error(JSON.parse(result.content));
         setError(JSON.parse(result.content));

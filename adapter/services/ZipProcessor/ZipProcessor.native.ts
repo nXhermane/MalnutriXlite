@@ -1,18 +1,23 @@
-import { IZipProcessor } from "./IZipProcessor";
-import * as FileSystem from "expo-file-system/legacy";
-import { unzip } from "react-native-zip-archive";
+import { IZipProcessor } from './IZipProcessor';
+import * as FileSystem from 'expo-file-system/legacy';
+import { unzip } from 'react-native-zip-archive';
 import {
   IZipProcessorObserver,
   ZipProgressEvent,
-} from "./ZipProcessorObserver";
-import { DownloadManager, DownloadObserver, DownloadConfig, DownloadProgress } from "../../../src/services/DownloadManager";
+} from './ZipProcessorObserver';
+import {
+  DownloadManager,
+  DownloadObserver,
+  DownloadConfig,
+  DownloadProgress,
+} from '../../../src/services/DownloadManager';
 
 class NativeZipProcessor implements IZipProcessor {
   constructor(
     private allowedExtensions: string[] = [],
     private observer?: IZipProcessorObserver
   ) {
-    console.log("NativeZipProcessor initialized with:", this.allowedExtensions);
+    console.log('NativeZipProcessor initialized with:', this.allowedExtensions);
   }
 
   async load(zipUrl: string): Promise<Map<string, string>> {
@@ -22,17 +27,17 @@ class NativeZipProcessor implements IZipProcessor {
 
     // Phase weights for better progress calculation
     const PHASE_WEIGHTS = {
-      download: 0.6,    // 60% of total progress
-      extract: 0.2,     // 20% of total progress
-      read: 0.2,        // 20% of total progress
+      download: 0.6, // 60% of total progress
+      extract: 0.2, // 20% of total progress
+      read: 0.2, // 20% of total progress
     };
 
     let totalProgress = 0;
 
     // Create download observer to bridge DownloadManager events to ZipProcessor observer
     const downloadObserver: DownloadObserver = {
-      onDownloadStart: (config) => {
-        this.emit({ type: "start", message: "Début du téléchargement" });
+      onDownloadStart: config => {
+        this.emit({ type: 'start', message: 'Début du téléchargement' });
       },
       onDownloadProgress: (config, progress) => {
         // Download progress contributes to 60% of total
@@ -40,23 +45,26 @@ class NativeZipProcessor implements IZipProcessor {
         const overallProgress = downloadContribution;
 
         this.emit({
-          type: "download",
+          type: 'download',
           message: `Téléchargement: ${Math.round(progress.progress * 100)}%`,
-          progress: overallProgress
+          progress: overallProgress,
         });
       },
       onDownloadComplete: (config, result) => {
         totalProgress = PHASE_WEIGHTS.download; // 60% completed
         this.emit({
-          type: "download",
-          message: "Téléchargement terminé",
+          type: 'download',
+          message: 'Téléchargement terminé',
           filePath: result.uri,
-          progress: totalProgress
+          progress: totalProgress,
         });
       },
       onDownloadError: (config, error) => {
-        this.emit({ type: "error", message: `Erreur de téléchargement: ${error.message}` });
-      }
+        this.emit({
+          type: 'error',
+          message: `Erreur de téléchargement: ${error.message}`,
+        });
+      },
     };
 
     const downloadManager = DownloadManager.getInstance();
@@ -72,9 +80,9 @@ class NativeZipProcessor implements IZipProcessor {
 
     // Extract the ZIP file with progress
     this.emit({
-      type: "extract",
+      type: 'extract',
       message: "Début de l'extraction",
-      progress: totalProgress
+      progress: totalProgress,
     });
 
     // Simulate extraction progress (react-native-zip-archive doesn't provide progress)
@@ -85,9 +93,9 @@ class NativeZipProcessor implements IZipProcessor {
       totalProgress = PHASE_WEIGHTS.download + extractionProgress;
 
       this.emit({
-        type: "extract",
+        type: 'extract',
         message: `Extraction: ${Math.round((i / extractionSteps) * 100)}%`,
-        progress: totalProgress
+        progress: totalProgress,
       });
     }
 
@@ -95,34 +103,40 @@ class NativeZipProcessor implements IZipProcessor {
 
     totalProgress = PHASE_WEIGHTS.download + PHASE_WEIGHTS.extract; // 80% completed
     this.emit({
-      type: "extract",
-      message: "Extraction terminée",
+      type: 'extract',
+      message: 'Extraction terminée',
       filePath: destPath,
-      progress: totalProgress
+      progress: totalProgress,
     });
 
     // Read all files from the extracted directory with progress
     this.emit({
-      type: "read",
-      message: "Début de la lecture des fichiers",
-      progress: totalProgress
+      type: 'read',
+      message: 'Début de la lecture des fichiers',
+      progress: totalProgress,
     });
 
     const map = new Map<string, string>();
-    await this.readAllWithProgress(destPath, map, destPath, PHASE_WEIGHTS, totalProgress);
+    await this.readAllWithProgress(
+      destPath,
+      map,
+      destPath,
+      PHASE_WEIGHTS,
+      totalProgress
+    );
 
     totalProgress = 1.0; // 100% completed
     this.emit({
-      type: "done",
-      message: "Lecture terminée",
-      progress: totalProgress
+      type: 'done',
+      message: 'Lecture terminée',
+      progress: totalProgress,
     });
 
     // Cleanup: remove the ZIP file
     try {
       await FileSystem.deleteAsync(zipPath, { idempotent: true });
     } catch (error) {
-      console.warn("Failed to cleanup ZIP file:", error);
+      console.warn('Failed to cleanup ZIP file:', error);
     }
 
     return map;
@@ -134,17 +148,17 @@ class NativeZipProcessor implements IZipProcessor {
 
     // Phase weights for processing only (no download)
     const PHASE_WEIGHTS = {
-      extract: 0.5,     // 50% of total progress
-      read: 0.5,        // 50% of total progress
+      extract: 0.5, // 50% of total progress
+      read: 0.5, // 50% of total progress
     };
 
     let totalProgress = 0;
 
     // Extract the ZIP file with progress
     this.emit({
-      type: "extract",
+      type: 'extract',
       message: "Début de l'extraction",
-      progress: totalProgress
+      progress: totalProgress,
     });
 
     // Simulate extraction progress
@@ -155,9 +169,9 @@ class NativeZipProcessor implements IZipProcessor {
       totalProgress = extractionProgress;
 
       this.emit({
-        type: "extract",
+        type: 'extract',
         message: `Extraction: ${Math.round((i / extractionSteps) * 100)}%`,
-        progress: totalProgress
+        progress: totalProgress,
       });
     }
 
@@ -165,34 +179,40 @@ class NativeZipProcessor implements IZipProcessor {
 
     totalProgress = PHASE_WEIGHTS.extract; // 50% completed
     this.emit({
-      type: "extract",
-      message: "Extraction terminée",
+      type: 'extract',
+      message: 'Extraction terminée',
       filePath: destPath,
-      progress: totalProgress
+      progress: totalProgress,
     });
 
     // Read all files from the extracted directory with progress
     this.emit({
-      type: "read",
-      message: "Début de la lecture des fichiers",
-      progress: totalProgress
+      type: 'read',
+      message: 'Début de la lecture des fichiers',
+      progress: totalProgress,
     });
 
     const map = new Map<string, string>();
-    await this.readAllWithProgress(destPath, map, destPath, PHASE_WEIGHTS, totalProgress);
+    await this.readAllWithProgress(
+      destPath,
+      map,
+      destPath,
+      PHASE_WEIGHTS,
+      totalProgress
+    );
 
     totalProgress = 1.0; // 100% completed
     this.emit({
-      type: "done",
-      message: "Lecture terminée",
-      progress: totalProgress
+      type: 'done',
+      message: 'Lecture terminée',
+      progress: totalProgress,
     });
 
     // Cleanup: remove the ZIP file
     try {
       await FileSystem.deleteAsync(zipPath, { idempotent: true });
     } catch (error) {
-      console.warn("Failed to cleanup ZIP file:", error);
+      console.warn('Failed to cleanup ZIP file:', error);
     }
 
     return map;
@@ -202,8 +222,8 @@ class NativeZipProcessor implements IZipProcessor {
     try {
       const urlObj = new URL(url);
       const pathname = urlObj.pathname;
-      let filename = pathname.substring(pathname.lastIndexOf("/") + 1);
-      filename = filename.split("?")[0];
+      let filename = pathname.substring(pathname.lastIndexOf('/') + 1);
+      filename = filename.split('?')[0];
       return filename || `download_${Date.now()}.zip`;
     } catch {
       return `download_${Date.now()}.zip`;
@@ -232,13 +252,14 @@ class NativeZipProcessor implements IZipProcessor {
 
       // Update progress for reading phase
       const readProgress = ((i + 1) / allowedFiles.length) * phaseWeights.read;
-      const currentTotalProgress = phaseWeights.download + phaseWeights.extract + readProgress;
+      const currentTotalProgress =
+        phaseWeights.download + phaseWeights.extract + readProgress;
 
       this.emit({
-        type: "read",
+        type: 'read',
         filePath: relativePath,
         message: `Lecture: ${i + 1}/${allowedFiles.length} fichiers`,
-        progress: currentTotalProgress
+        progress: currentTotalProgress,
       });
     }
   }
@@ -255,7 +276,7 @@ class NativeZipProcessor implements IZipProcessor {
       if (info.isDirectory) {
         await this.collectAllowedFiles(`${fullPath}/`, allowedFiles, root);
       } else if (this.isAllowed(file)) {
-        const relativePath = fullPath.replace(root, "");
+        const relativePath = fullPath.replace(root, '');
         allowedFiles.push(relativePath);
       }
     }
@@ -274,10 +295,10 @@ class NativeZipProcessor implements IZipProcessor {
         await this.readAll(`${fullPath}/`, map, root);
       } else if (this.isAllowed(file)) {
         const content = await FileSystem.readAsStringAsync(fullPath);
-        const relativePath = fullPath.replace(root, "");
+        const relativePath = fullPath.replace(root, '');
         map.set(relativePath, content);
         this.emit({
-          type: "read",
+          type: 'read',
           filePath: relativePath,
           message: `Lecture de ${relativePath}`,
         });

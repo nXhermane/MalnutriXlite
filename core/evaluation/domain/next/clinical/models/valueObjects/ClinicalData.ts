@@ -1,5 +1,5 @@
-import { DATA_FIELD_CODE_TYPE } from "@/core/constants";
-import { DataFieldResponseValue } from "./../../../../data_fields";
+import { DATA_FIELD_CODE_TYPE } from '@/core/constants';
+import { DataFieldResponseValue } from './../../../../data_fields';
 import {
   ArgumentNotProvidedException,
   formatError,
@@ -8,7 +8,7 @@ import {
   Result,
   SystemCode,
   ValueObject,
-} from "@/core/shared";
+} from '@/core/shared';
 
 export interface IClinicalData {
   code: SystemCode;

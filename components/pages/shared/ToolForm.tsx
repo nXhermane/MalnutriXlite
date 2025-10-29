@@ -4,12 +4,12 @@ import {
   FormHandler,
   FormSchema,
   Loading,
-} from "@/components/custom";
-import { Text } from "@/components/ui/text";
-import { HStack } from "@/components/ui/hstack";
-import { VStack } from "@/components/ui/vstack";
-import React, { memo, Ref } from "react";
-import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
+} from '@/components/custom';
+import { Text } from '@/components/ui/text';
+import { HStack } from '@/components/ui/hstack';
+import { VStack } from '@/components/ui/vstack';
+import React, { memo, Ref } from 'react';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 
 export interface ToolFormProps {
   schema?: FormSchema;
@@ -25,8 +25,8 @@ export const ToolForm: React.NamedExoticComponent<ToolFormProps> =
       <React.Fragment>
         <VStack className="m-4 rounded-xl bg-background-primary">
           {title && (
-            <HStack className="items-center justify-between w-full">
-              <Text className="font-h4 text-base font-medium text-center w-full text-typography-primary">
+            <HStack className="w-full items-center justify-between">
+              <Text className="w-full text-center font-h4 text-base font-medium text-typography-primary">
                 {title}
               </Text>
             </HStack>

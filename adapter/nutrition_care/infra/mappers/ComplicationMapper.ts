@@ -1,10 +1,10 @@
-import { Complication } from "@core/nutrition_care";
+import { Complication } from '@core/nutrition_care';
 import {
   formatError,
   InfraMapToDomainError,
   InfrastructureMapper,
-} from "@shared";
-import { ComplicationPersistenceDto } from "../dtos";
+} from '@shared';
+import { ComplicationPersistenceDto } from '../dtos';
 
 export class ComplicationInfraMapper
   implements InfrastructureMapper<Complication, ComplicationPersistenceDto>

@@ -5,13 +5,13 @@ import {
   Result,
   right,
   UseCase,
-} from "@shared";
-import { CreateOrientationRefRequest } from "./Request";
-import { CreateOrientationRefResponse } from "./Response";
+} from '@shared';
+import { CreateOrientationRefRequest } from './Request';
+import { CreateOrientationRefResponse } from './Response';
 import {
   OrientationReference,
   OrientationReferenceRepository,
-} from "../../../../domain";
+} from '../../../../domain';
 
 export class CreateOrientationRefUseCase
   implements UseCase<CreateOrientationRefRequest, CreateOrientationRefResponse>

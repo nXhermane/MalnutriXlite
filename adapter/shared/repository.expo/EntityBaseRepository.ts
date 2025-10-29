@@ -8,20 +8,20 @@ import {
   InfraMapToDomainError,
   InfrastructureMapper,
   Repository,
-} from "@shared";
-import { SQLiteDatabase } from "expo-sqlite";
+} from '@shared';
+import { SQLiteDatabase } from 'expo-sqlite';
 import {
   SQLiteColumn,
   SQLiteTable,
   SQLiteTransaction,
-} from "drizzle-orm/sqlite-core";
-import { drizzle, ExpoSQLiteDatabase } from "drizzle-orm/expo-sqlite";
-import { eq } from "drizzle-orm";
+} from 'drizzle-orm/sqlite-core';
+import { drizzle, ExpoSQLiteDatabase } from 'drizzle-orm/expo-sqlite';
+import { eq } from 'drizzle-orm';
 import {
   RepositoryException,
   RepositoryNotFoundError,
-} from "./expo.repository.errors";
-import { ActionQueue } from "../sync/ActionQueue";
+} from './expo.repository.errors';
+import { ActionQueue } from '../sync/ActionQueue';
 
 export interface BaseTableFields {
   id: SQLiteColumn;
@@ -83,7 +83,10 @@ export abstract class EntityBaseRepositoryExpo<
           );
         } catch (actionQueueError) {
           // Log l'erreur mais ne bloque pas l'opération CRUD
-          console.warn(`[ActionQueue] Failed to record action for ${this.entityType}:`, actionQueueError);
+          console.warn(
+            `[ActionQueue] Failed to record action for ${this.entityType}:`,
+            actionQueueError
+          );
         }
       }
 
@@ -182,7 +185,10 @@ export abstract class EntityBaseRepositoryExpo<
           );
         } catch (actionQueueError) {
           // Log l'erreur mais ne bloque pas l'opération CRUD
-          console.warn(`[ActionQueue] Failed to record DELETE action for ${this.entityType}:`, actionQueueError);
+          console.warn(
+            `[ActionQueue] Failed to record DELETE action for ${this.entityType}:`,
+            actionQueueError
+          );
         }
       }
 

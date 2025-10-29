@@ -1,5 +1,5 @@
-import { AggregateID, AppServiceResponse, Message, UseCase } from "@shared";
-import { IMedicalRecordService } from "./interfaces";
+import { AggregateID, AppServiceResponse, Message, UseCase } from '@shared';
+import { IMedicalRecordService } from './interfaces';
 import {
   AddDataToMedicalRecordRequest,
   AddDataToMedicalRecordResponse,
@@ -16,20 +16,35 @@ import {
   GetNormalizedAnthropometricDataResponse,
   UpdateMedicalRecordRequest,
   UpdateMedicalRecordResponse,
-} from "../useCases/MedicalRecord";
-import { MedicalRecordDto } from "../dtos/MedicalRecordDto";
-import { CreateAnthropometricRecord } from "../../../domain/next";
-import { GetLatestValuesUntilDateDto, GetLatestValuesUntilDateResponse } from "../useCases/MedicalRecord/GetLatestValuesUntilDate/Response";
+} from '../useCases/MedicalRecord';
+import { MedicalRecordDto } from '../dtos/MedicalRecordDto';
+import { CreateAnthropometricRecord } from '../../../domain/next';
+import {
+  GetLatestValuesUntilDateDto,
+  GetLatestValuesUntilDateResponse,
+} from '../useCases/MedicalRecord/GetLatestValuesUntilDate/Response';
 
 export interface MedicalRecordServiceUseCases {
   createUC: UseCase<CreateMedicalRecordRequest, CreateMedicalRecordResponse>;
   getUC: UseCase<GetMedicalRecordRequest, GetMedicalRecordResponse>;
   updateUC: UseCase<UpdateMedicalRecordRequest, UpdateMedicalRecordResponse>;
   deleteUC: UseCase<DeleteMedicalRecordRequest, DeleteMedicalRecordResponse>;
-  deleteDataUC: UseCase<DeleteDataFromNextMedicalRecordRequest, DeleteDataFromNextMedicalRecordResponse>;
-  addDataUC: UseCase<AddDataToMedicalRecordRequest, AddDataToMedicalRecordResponse>;
-  getNormalizeAnthropDataUC: UseCase<GetNormalizedAnthropometricDataRequest, GetNormalizedAnthropometricDataResponse>;
-  getLatestValuesUntilDate: UseCase<GetLatestValuesUntilDateRequest, GetLatestValuesUntilDateResponse>;
+  deleteDataUC: UseCase<
+    DeleteDataFromNextMedicalRecordRequest,
+    DeleteDataFromNextMedicalRecordResponse
+  >;
+  addDataUC: UseCase<
+    AddDataToMedicalRecordRequest,
+    AddDataToMedicalRecordResponse
+  >;
+  getNormalizeAnthropDataUC: UseCase<
+    GetNormalizedAnthropometricDataRequest,
+    GetNormalizedAnthropometricDataResponse
+  >;
+  getLatestValuesUntilDate: UseCase<
+    GetLatestValuesUntilDateRequest,
+    GetLatestValuesUntilDateResponse
+  >;
 }
 
 export class MedicalRecordService implements IMedicalRecordService {
@@ -40,7 +55,7 @@ export class MedicalRecordService implements IMedicalRecordService {
   ): Promise<AppServiceResponse<{ id: AggregateID }> | Message> {
     const res = await this.ucs.createUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
 
   async get(
@@ -48,7 +63,7 @@ export class MedicalRecordService implements IMedicalRecordService {
   ): Promise<AppServiceResponse<MedicalRecordDto> | Message> {
     const res = await this.ucs.getUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
 
   async update(
@@ -56,7 +71,7 @@ export class MedicalRecordService implements IMedicalRecordService {
   ): Promise<AppServiceResponse<void> | Message> {
     const res = await this.ucs.updateUC.execute(req);
     if (res.isRight()) return { data: void 0 };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
 
   async delete(
@@ -64,7 +79,7 @@ export class MedicalRecordService implements IMedicalRecordService {
   ): Promise<AppServiceResponse<void> | Message> {
     const res = await this.ucs.deleteUC.execute(req);
     if (res.isRight()) return { data: void 0 };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
 
   async deleteData(
@@ -72,7 +87,7 @@ export class MedicalRecordService implements IMedicalRecordService {
   ): Promise<AppServiceResponse<void> | Message> {
     const res = await this.ucs.deleteDataUC.execute(req);
     if (res.isRight()) return { data: void 0 };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
 
   async addData(
@@ -80,7 +95,7 @@ export class MedicalRecordService implements IMedicalRecordService {
   ): Promise<AppServiceResponse<void> | Message> {
     const res = await this.ucs.addDataUC.execute(req);
     if (res.isRight()) return { data: void 0 };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
 
   async getNormalizeAnthropometricData(
@@ -96,7 +111,7 @@ export class MedicalRecordService implements IMedicalRecordService {
   > {
     const res = await this.ucs.getNormalizeAnthropDataUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
 
   async getLatestValuesUntilDate(
@@ -104,6 +119,6 @@ export class MedicalRecordService implements IMedicalRecordService {
   ): Promise<AppServiceResponse<GetLatestValuesUntilDateDto> | Message> {
     const res = await this.ucs.getLatestValuesUntilDate.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
 }

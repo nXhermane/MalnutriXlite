@@ -79,11 +79,14 @@ export function useSync(): UseSyncReturn {
     } catch (error) {
       const errorResult: SyncResult = {
         success: false,
-        details: [{
-          entity: 'all',
-          status: 'error',
-          error: error instanceof Error ? error.message : 'Unknown sync error'
-        }]
+        details: [
+          {
+            entity: 'all',
+            status: 'error',
+            error:
+              error instanceof Error ? error.message : 'Unknown sync error',
+          },
+        ],
       };
       setLastSyncResult(errorResult);
       throw error;
@@ -91,28 +94,34 @@ export function useSync(): UseSyncReturn {
   }, [orchestrator]);
 
   // Synchronisation d'une entité spécifique
-  const syncEntity = useCallback(async (entityType: string): Promise<SyncResult> => {
-    if (!orchestrator) {
-      throw new Error('Sync orchestrator not initialized');
-    }
+  const syncEntity = useCallback(
+    async (entityType: string): Promise<SyncResult> => {
+      if (!orchestrator) {
+        throw new Error('Sync orchestrator not initialized');
+      }
 
-    try {
-      const result = await orchestrator.syncEntity(entityType);
-      setLastSyncResult(result);
-      return result;
-    } catch (error) {
-      const errorResult: SyncResult = {
-        success: false,
-        details: [{
-          entity: entityType,
-          status: 'error',
-          error: error instanceof Error ? error.message : 'Unknown sync error'
-        }]
-      };
-      setLastSyncResult(errorResult);
-      throw error;
-    }
-  }, [orchestrator]);
+      try {
+        const result = await orchestrator.syncEntity(entityType);
+        setLastSyncResult(result);
+        return result;
+      } catch (error) {
+        const errorResult: SyncResult = {
+          success: false,
+          details: [
+            {
+              entity: entityType,
+              status: 'error',
+              error:
+                error instanceof Error ? error.message : 'Unknown sync error',
+            },
+          ],
+        };
+        setLastSyncResult(errorResult);
+        throw error;
+      }
+    },
+    [orchestrator]
+  );
 
   // Annulation de la synchronisation
   const abort = useCallback(() => {

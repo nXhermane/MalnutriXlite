@@ -3,17 +3,17 @@ import {
   NextNutritionalDiagnostic,
   NextDiagnosticModification,
   Note,
-} from "@/core/evaluation";
+} from '@/core/evaluation';
 import {
   DomainDateTime,
   formatError,
   InfraMapToDomainError,
   InfrastructureMapper,
-} from "@shared";
+} from '@shared';
 import {
   NextNutritionalAssessmentResultPersistenceDto,
   NextNutritionalDiagnosticPersistenceDto,
-} from "../dtos";
+} from '../dtos';
 
 export class NextNutritionalDiagnosticInfraMapper
   implements
@@ -59,7 +59,9 @@ export class NextNutritionalDiagnosticInfraMapper
       }),
     };
   }
-  toDomain(record: NextNutritionalDiagnosticPersistenceDto): NextNutritionalDiagnostic {
+  toDomain(
+    record: NextNutritionalDiagnosticPersistenceDto
+  ): NextNutritionalDiagnostic {
     try {
       const nextNutritionalDiagnostic = new NextNutritionalDiagnostic({
         id: record.id,
@@ -68,13 +70,14 @@ export class NextNutritionalDiagnosticInfraMapper
         props: {
           atInit: record.atInit,
           date: new DomainDateTime(record.date),
-          notes: record.notes.map(note =>
-            Note.createWithDates({
-              id: note.id,
-              content: note.content,
-              createdAt: new DomainDateTime(note.createdAt),
-              updatedAt: new DomainDateTime(note.updatedAt),
-            }).val
+          notes: record.notes.map(
+            note =>
+              Note.createWithDates({
+                id: note.id,
+                content: note.content,
+                createdAt: new DomainDateTime(note.createdAt),
+                updatedAt: new DomainDateTime(note.updatedAt),
+              }).val
           ),
           result: record.result
             ? this.nextNutriAssessmentMapper.toDomain(record.result)

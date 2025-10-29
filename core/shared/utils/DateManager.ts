@@ -1,6 +1,6 @@
 export class DateManager {
   private static fixDateNumberToString(value: number): string {
-    return value.toString().padStart(2, "0");
+    return value.toString().padStart(2, '0');
   }
 
   public static now(): number {
@@ -10,17 +10,17 @@ export class DateManager {
     return new Date();
   }
   public static formatTime(date: Date) {
-    return `${date.getHours().toString().padStart(2, "0")}:${date
+    return `${date.getHours().toString().padStart(2, '0')}:${date
       .getMinutes()
       .toString()
-      .padStart(2, "0")}`;
+      .padStart(2, '0')}`;
   }
   public static formatDate(date: Date): string {
     return (
       date.getFullYear() +
-      "-" +
+      '-' +
       this.fixDateNumberToString(date.getMonth() + 1) +
-      "-" +
+      '-' +
       this.fixDateNumberToString(date.getDate())
     );
   }
@@ -34,15 +34,15 @@ export class DateManager {
 
     const timestampFormat =
       year +
-      "-" +
+      '-' +
       month +
-      "-" +
+      '-' +
       day +
-      " " +
+      ' ' +
       hours +
-      ":" +
+      ':' +
       minutes +
-      ":" +
+      ':' +
       seconds;
     return timestampFormat;
   }
@@ -56,15 +56,15 @@ export class DateManager {
 
     const datetimeFormat =
       year +
-      "-" +
+      '-' +
       month +
-      "-" +
+      '-' +
       day +
-      " " +
+      ' ' +
       hours +
-      ":" +
+      ':' +
       minutes +
-      ":" +
+      ':' +
       seconds;
     return datetimeFormat;
   }

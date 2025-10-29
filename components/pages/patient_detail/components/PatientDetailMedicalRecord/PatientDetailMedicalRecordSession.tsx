@@ -1,10 +1,10 @@
 import {
   SessionHeader,
   SessionHeaderProps,
-} from "@/components/pages/home/shared/SessionHeader";
-import { HStack } from "@/components/ui/hstack";
-import { VStack } from "@/components/ui/vstack";
-import React, { PropsWithChildren } from "react";
+} from '@/components/pages/home/shared/SessionHeader';
+import { HStack } from '@/components/ui/hstack';
+import { VStack } from '@/components/ui/vstack';
+import React, { PropsWithChildren } from 'react';
 
 export interface PatientDetailMedicalRecordSessionProps
   extends PropsWithChildren,

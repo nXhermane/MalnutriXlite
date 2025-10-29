@@ -1,6 +1,6 @@
-import { BaseEntityProps, Result } from "@/core/shared";
-import { CarePhase, OnGoingTreatment } from "../../../models";
-import { IRecommendedTreatment } from "@/core/nutrition_care/domain/modules";
+import { BaseEntityProps, Result } from '@/core/shared';
+import { CarePhase, OnGoingTreatment } from '../../../models';
+import { IRecommendedTreatment } from '@/core/nutrition_care/domain/modules';
 
 export interface TreatmentTransitionResult {
   newTreatments: OnGoingTreatment[];

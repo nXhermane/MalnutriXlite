@@ -1,4 +1,4 @@
-import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 export type UI_STATE = {
   refreshPatientList: boolean;
 };
@@ -8,19 +8,19 @@ export const initialState: UI_STATE = {
 };
 
 export interface UI_STATE_ACTION {
-  type: "PATIENT_ADDED" | "PATIENT_REFRESHED" | "PATIENT_DELETED";
+  type: 'PATIENT_ADDED' | 'PATIENT_REFRESHED' | 'PATIENT_DELETED';
 }
 export const uiSlice = createSlice({
-  name: "ui_state",
+  name: 'ui_state',
   initialState,
   reducers: {
     recordUiState(state, action: PayloadAction<UI_STATE_ACTION>) {
       switch (action.payload.type) {
-        case "PATIENT_ADDED":
+        case 'PATIENT_ADDED':
           return { ...state, refreshPatientList: true };
-        case "PATIENT_DELETED":
+        case 'PATIENT_DELETED':
           return { ...state, refreshPatientList: true };
-        case "PATIENT_REFRESHED":
+        case 'PATIENT_REFRESHED':
           return { ...state, refreshPatientList: false };
         default:
           return state;

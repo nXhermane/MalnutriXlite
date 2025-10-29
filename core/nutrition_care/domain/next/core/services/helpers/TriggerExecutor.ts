@@ -4,16 +4,16 @@ import {
   Result,
   handleError,
   GenerateUniqueId,
-} from "@/core/shared";
-import { TREATMENT_TRIGGER_ACTION, TREATMENT_PLAN_IDS } from "@/core/constants";
+} from '@/core/shared';
+import { TREATMENT_TRIGGER_ACTION, TREATMENT_PLAN_IDS } from '@/core/constants';
 import {
   IRecommendedTreatment,
   IRecommendedTreatmentService,
-} from "../../../../modules";
-import { OnGoingTreatment, OnGoingTreatmentStatus } from "../../models";
-import { CarePhase } from "../../models/entities/CarePhase";
-import { ValueOf } from "@/utils";
-import { ITriggerExecutor, TriggerExecutionResult } from "./interfaces";
+} from '../../../../modules';
+import { OnGoingTreatment, OnGoingTreatmentStatus } from '../../models';
+import { CarePhase } from '../../models/entities/CarePhase';
+import { ValueOf } from '@/utils';
+import { ITriggerExecutor, TriggerExecutionResult } from './interfaces';
 
 export class TriggerExecutor implements ITriggerExecutor {
   constructor(
@@ -170,7 +170,7 @@ export class TriggerExecutor implements ITriggerExecutor {
                 targetTreatment,
                 recommendedTreatment,
                 carePhase,
-                "onStart"
+                'onStart'
               );
             } else {
               console.log(
@@ -196,7 +196,7 @@ export class TriggerExecutor implements ITriggerExecutor {
               newTreatmentRes.val,
               recommendedTreatment,
               carePhase,
-              "onStart"
+              'onStart'
             );
           }
           break;
@@ -210,7 +210,7 @@ export class TriggerExecutor implements ITriggerExecutor {
                 targetTreatment,
                 recommendedTreatment,
                 carePhase,
-                "onEnd"
+                'onEnd'
               );
 
               targetTreatment.stopTreatment();
@@ -248,11 +248,11 @@ export class TriggerExecutor implements ITriggerExecutor {
     treatment: OnGoingTreatment,
     recommendedTreatment: IRecommendedTreatment & { id: AggregateID },
     carePhase: CarePhase,
-    triggerType: "onStart" | "onEnd"
+    triggerType: 'onStart' | 'onEnd'
   ): Promise<void> {
     try {
       const triggers =
-        triggerType === "onStart"
+        triggerType === 'onStart'
           ? recommendedTreatment.triggers.onStart
           : recommendedTreatment.triggers.onEnd;
 

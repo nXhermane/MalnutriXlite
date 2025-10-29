@@ -1,5 +1,5 @@
-import { UnitType } from "@core/units";
-import { EntityPersistenceDto } from "../../../shared";
+import { UnitType } from '@core/units';
+import { EntityPersistenceDto } from '../../../shared';
 
 export interface UnitPersistenceDto extends EntityPersistenceDto {
   name: string;

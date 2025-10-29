@@ -1,4 +1,4 @@
-import { AggregateID, DomainEvent, DomainEventMessage } from "@shared";
+import { AggregateID, DomainEvent, DomainEventMessage } from '@shared';
 
 export interface LastBiologicalValueChangedEventData {
   patientId: AggregateID;
@@ -9,5 +9,5 @@ export interface LastBiologicalValueChangedEventData {
   };
 }
 
-@DomainEventMessage("The biological value added to medical record.", true)
+@DomainEventMessage('The biological value added to medical record.', true)
 export class LastBiologicalValueChangedEvent extends DomainEvent<LastBiologicalValueChangedEventData> {}

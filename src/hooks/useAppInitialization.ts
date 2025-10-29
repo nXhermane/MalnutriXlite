@@ -1,12 +1,14 @@
-import { useCallback, useEffect } from "react";
-import * as SplashScreen from "expo-splash-screen";
-import { useFonts, type FontFamily } from "./useFonts";
+import { useCallback, useEffect } from 'react';
+import * as SplashScreen from 'expo-splash-screen';
+import { useFonts, type FontFamily } from './useFonts';
 
 interface UseAppInitializationOptions {
   fontFamily?: FontFamily;
 }
 
-export const useAppInitialization = (options: UseAppInitializationOptions = {}) => {
+export const useAppInitialization = (
+  options: UseAppInitializationOptions = {}
+) => {
   const { fontFamily = 'lato' } = options;
 
   // Charger la police sélectionnée avec les noms standard

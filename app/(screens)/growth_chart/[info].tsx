@@ -1,15 +1,15 @@
-import { FakeBlur, Loading } from "@/components/custom";
-import { GrowthReferenceChart } from "@/components/pages/chart_detail";
-import { GrowthChartScreenHeader } from "@/components/pages/growth_chart";
+import { FakeBlur, Loading } from '@/components/custom';
+import { GrowthReferenceChart } from '@/components/pages/chart_detail';
+import { GrowthChartScreenHeader } from '@/components/pages/growth_chart';
 import {
   GetGrowthReferenceChartRequest,
   GrowthIndicatorValueDto,
-} from "@/core/evaluation";
-import { useToast } from "@/src/context";
-import { useGrowthCharts } from "@/src/hooks";
-import { Stack, useLocalSearchParams } from "expo-router";
-import React, { useEffect, useMemo } from "react";
-import { ScrollView } from "react-native";
+} from '@/core/evaluation';
+import { useToast } from '@/src/context';
+import { useGrowthCharts } from '@/src/hooks';
+import { Stack, useLocalSearchParams } from 'expo-router';
+import React, { useEffect, useMemo } from 'react';
+import { ScrollView } from 'react-native';
 
 const GrowthChart = () => {
   const { info } = useLocalSearchParams();
@@ -31,8 +31,8 @@ const GrowthChart = () => {
   useEffect(() => {
     if (error) {
       toast.show(
-        "Error",
-        "Erreur de chargement de la courbe de reference.",
+        'Error',
+        'Erreur de chargement de la courbe de reference.',
         `Une Erreur technique s'est produite. Veillez ressayer. ${error}`
       );
     }
@@ -44,8 +44,8 @@ const GrowthChart = () => {
       <Stack.Screen
         options={{
           headerShown: false,
-          animation: "slide_from_bottom",
-          presentation: "transparentModal",
+          animation: 'slide_from_bottom',
+          presentation: 'transparentModal',
         }}
       />
       <FakeBlur
@@ -54,14 +54,14 @@ const GrowthChart = () => {
         // tint={colorMode}
         // intensity={colorMode === "light" ? 50 : 90}
       >
-        <GrowthChartScreenHeader name={growthCharts[0]?.name || ""} />
+        <GrowthChartScreenHeader name={growthCharts[0]?.name || ''} />
         <ScrollView
           showsVerticalScrollIndicator={false}
           contentContainerClassName="pb-8"
         >
           <GrowthReferenceChart
             chartData={growthCharts[0]?.data || []}
-            chartName={""}
+            chartName={''}
             code={growthIndicatorValue.reference.source}
             singlePlotteData={{
               xAxis: growthIndicatorValue.computedValue[0],

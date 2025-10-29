@@ -1,6 +1,6 @@
-import { handleError, left, Result, right, UseCase } from "@/core/shared";
-import { MakeClinicalAnalysisRequest } from "./Request";
-import { MakeClinicalAnalysisResponse } from "./Response";
+import { handleError, left, Result, right, UseCase } from '@/core/shared';
+import { MakeClinicalAnalysisRequest } from './Request';
+import { MakeClinicalAnalysisResponse } from './Response';
 import {
   AnthroSystemCodes,
   ClinicalData,
@@ -8,8 +8,8 @@ import {
   EvaluationContext,
   IClinicalAnalysisService,
   IClinicalValidationService,
-} from "../../../../../domain";
-import { ClinicalNutritionalAnalysisResultDto } from "@/core/evaluation/application/dtos";
+} from '../../../../../domain';
+import { ClinicalNutritionalAnalysisResultDto } from '@/core/evaluation/application/dtos';
 
 export class MakeClinicalAnalysisUseCase
   implements UseCase<MakeClinicalAnalysisRequest, MakeClinicalAnalysisResponse>

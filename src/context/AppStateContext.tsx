@@ -1,24 +1,24 @@
-import AsyncStorage from "@react-native-async-storage/async-storage";
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import React, {
   createContext,
   ReactNode,
   useContext,
   useEffect,
   useReducer,
-} from "react";
-import { Provider as ReduxProvider } from "react-redux";
-import { PERSISTOR, STORE } from "../store";
-import { PersistGate } from "redux-persist/integration/react";
-const APP_STATE_KEY = "app_state";
+} from 'react';
+import { Provider as ReduxProvider } from 'react-redux';
+import { PERSISTOR, STORE } from '../store';
+import { PersistGate } from 'redux-persist/integration/react';
+const APP_STATE_KEY = 'app_state';
 
 // Définition des types d'actions
 const ACTION_TYPES = {
-  SET_ERROR: "SET_ERROR",
-  CLEAR_ERROR: "CLEAR_ERROR",
-  SET_LOADING: "SET_LOADING",
-  SET_USER: "SET_USER",
-  RESET_STATE: "RESET_STATE",
-  HYDRATE_STATE: "HYDRATE_STATE",
+  SET_ERROR: 'SET_ERROR',
+  CLEAR_ERROR: 'CLEAR_ERROR',
+  SET_LOADING: 'SET_LOADING',
+  SET_USER: 'SET_USER',
+  RESET_STATE: 'RESET_STATE',
+  HYDRATE_STATE: 'HYDRATE_STATE',
 };
 
 const initialState = {
@@ -80,7 +80,7 @@ export const AppStateProvider: React.FC<AppStateProviderProps> = ({
           });
         }
       } catch (error) {
-        console.error("Failed to load state:", error);
+        console.error('Failed to load state:', error);
       }
     };
 
@@ -93,7 +93,7 @@ export const AppStateProvider: React.FC<AppStateProviderProps> = ({
       try {
         await AsyncStorage.setItem(APP_STATE_KEY, JSON.stringify(state));
       } catch (error) {
-        console.error("Failed to save state:", error);
+        console.error('Failed to save state:', error);
       }
     };
 
@@ -106,7 +106,7 @@ export const AppStateProvider: React.FC<AppStateProviderProps> = ({
   };
 
   const clearError = () => {
-    dispatch({ type: ACTION_TYPES.CLEAR_ERROR, payload: "" });
+    dispatch({ type: ACTION_TYPES.CLEAR_ERROR, payload: '' });
   };
 
   const setLoading = (isLoading: boolean) => {

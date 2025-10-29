@@ -1,4 +1,4 @@
-import * as FileSystem from "expo-file-system/legacy";
+import * as FileSystem from 'expo-file-system/legacy';
 
 async function waitForFileToExist(
   uri: string,
@@ -23,19 +23,19 @@ const extractFileNameFromUrl = (url: string): string => {
     const urlObj = new URL(url);
     // Prend la partie après le dernier slash
     const pathname = urlObj.pathname;
-    let filename = pathname.substring(pathname.lastIndexOf("/") + 1);
+    let filename = pathname.substring(pathname.lastIndexOf('/') + 1);
 
     // Optionnel : nettoyage pour enlever query params ou autres si présents
-    filename = filename.split("?")[0];
+    filename = filename.split('?')[0];
 
     // Si l'URL ne contient pas de nom de fichier, générer un fallback
     if (!filename) {
-      filename = "downloaded_file";
+      filename = 'downloaded_file';
     }
     return filename;
   } catch {
     // En cas d'URL invalide, fallback
-    return "downloaded_file";
+    return 'downloaded_file';
   }
 };
 
@@ -83,11 +83,11 @@ export const downloadAndCacheFile = async (
     const downloadResult = await downloadResumable.downloadAsync(); //await FileSystem.downloadAsync(fileUrl, fileUri, {});
 
     if (!downloadResult || !downloadResult.uri) {
-      throw new Error("Erreur de téléchargement");
+      throw new Error('Erreur de téléchargement');
     }
     return downloadResult.uri;
   } catch (error) {
-    console.error("Erreur lors du téléchargement :", error);
+    console.error('Erreur lors du téléchargement :', error);
     return null;
   }
 };

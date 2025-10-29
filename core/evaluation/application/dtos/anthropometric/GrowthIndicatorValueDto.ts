@@ -3,7 +3,7 @@ import {
   GrowthRefChartAndTableCodes,
   GrowthStandard,
   StandardShape,
-} from "../../../domain";
+} from '../../../domain';
 
 export interface GrowthIndicatorValueDto {
   code: string;

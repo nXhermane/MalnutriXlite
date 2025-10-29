@@ -1,6 +1,13 @@
-import { AggregateRoot, DomainDateTime, EntityPropsBaseType, Result, handleError, ArgumentNotProvidedException } from "@shared";
-import { Email, FullName } from "@shared";
-import { UserProfile, UserPreferences } from "../entities";
+import {
+  AggregateRoot,
+  DomainDateTime,
+  EntityPropsBaseType,
+  Result,
+  handleError,
+  ArgumentNotProvidedException,
+} from '@shared';
+import { Email, FullName } from '@shared';
+import { UserProfile, UserPreferences } from '../entities';
 
 export interface IUser extends EntityPropsBaseType {
   // Données Firebase Auth (base)

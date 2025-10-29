@@ -1,6 +1,6 @@
-import { Repository, SystemCode } from "@/core/shared";
-import { NutritionalProduct } from "../../../models";
-import { NUTRITIONAL_PRODUCT_CODE } from "@/core/constants";
+import { Repository, SystemCode } from '@/core/shared';
+import { NutritionalProduct } from '../../../models';
+import { NUTRITIONAL_PRODUCT_CODE } from '@/core/constants';
 export interface NutritionalProductRepository
   extends Repository<NutritionalProduct> {
   getAll(): Promise<NutritionalProduct[]>;

@@ -1,13 +1,13 @@
-import { HStack } from "@/components/ui/hstack";
-import { Icon } from "@/components/ui/icon";
-import { icons } from "lucide-react-native";
-import { Text } from "@/components/ui/text";
-import { IndicatorUIType } from "@/src/constants/ui";
+import { HStack } from '@/components/ui/hstack';
+import { Icon } from '@/components/ui/icon';
+import { icons } from 'lucide-react-native';
+import { Text } from '@/components/ui/text';
+import { IndicatorUIType } from '@/src/constants/ui';
 
 export interface ChartCardBadgeProps {
   icon: keyof typeof icons;
   label: string;
-  color: IndicatorUIType["color"];
+  color: IndicatorUIType['color'];
 }
 export const ChartCardBadge: React.FC<ChartCardBadgeProps> = ({
   icon,

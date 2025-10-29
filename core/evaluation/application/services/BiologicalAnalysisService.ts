@@ -1,10 +1,10 @@
-import { AppServiceResponse, Message, UseCase } from "@/core/shared";
+import { AppServiceResponse, Message, UseCase } from '@/core/shared';
 import {
   MakeBiologicalInterpretationRequest,
   MakeBiologicalInterpretationResponse,
-} from "../useCases";
-import { IBiologicalAnalysisAppService } from "./interfaces";
-import { BiologicalAnalysisInterpretationDto } from "../dtos";
+} from '../useCases';
+import { IBiologicalAnalysisAppService } from './interfaces';
+import { BiologicalAnalysisInterpretationDto } from '../dtos';
 
 export interface BiologicalAnalysisAppServiceUseCases {
   makeInterpretation: UseCase<
@@ -25,6 +25,6 @@ export class BiologicalAnalysisAppService
   > {
     const res = await this.ucs.makeInterpretation.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
 }

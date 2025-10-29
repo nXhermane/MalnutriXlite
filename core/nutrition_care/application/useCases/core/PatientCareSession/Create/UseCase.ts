@@ -7,9 +7,9 @@ import {
   right,
   SystemCode,
   UseCase,
-} from "@shared";
-import { CreatePatientCareSessionRequest } from "./Request";
-import { CreatePatientCareSessionResponse } from "./Response";
+} from '@shared';
+import { CreatePatientCareSessionRequest } from './Request';
+import { CreatePatientCareSessionResponse } from './Response';
 import {
   APPETITE_TEST_CODES,
   APPETITE_TEST_RESULT_CODES,
@@ -18,7 +18,7 @@ import {
   NutritionCarePatientACL,
   PatientCareSession,
   PatientCareSessionRepository,
-} from "../../../../../domain";
+} from '../../../../../domain';
 
 export class CreatePatientCareSessionUseCase
   implements
@@ -41,7 +41,7 @@ export class CreatePatientCareSessionUseCase
       const patientExist = await this.patientExist(request.patientId);
       if (!patientExist) {
         return left(
-          Result.fail("PatientCareSession must be created for valid patient.")
+          Result.fail('PatientCareSession must be created for valid patient.')
         );
       }
       // Create Patient Care Session

@@ -1,8 +1,8 @@
-import { Result } from "@shared";
+import { Result } from '@shared';
 import {
   BiochemicalRangeStatus,
   BiologicalAnalysisInterpretation,
-} from "../../../models";
+} from '../../../models';
 export type RangeStatusLiteral = `${BiochemicalRangeStatus}`;
 export type BiologicalVariableObject = { [key: string]: RangeStatusLiteral };
 export interface IBiologicalVariableGeneratorService {

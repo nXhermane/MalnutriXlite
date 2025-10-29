@@ -1,1 +1,1 @@
-export * from "./UserInfraMapper";
+export * from './UserInfraMapper';

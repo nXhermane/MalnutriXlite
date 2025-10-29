@@ -5,14 +5,14 @@ import {
   Result,
   right,
   UseCase,
-} from "@shared";
-import { DeleteBiochemicalReferenceRequest } from "./Request";
-import { DeleteBiochemicalReferenceResponse } from "./Response";
+} from '@shared';
+import { DeleteBiochemicalReferenceRequest } from './Request';
+import { DeleteBiochemicalReferenceResponse } from './Response';
 import {
   BiochemicalReference,
   BiochemicalReferenceRepository,
-} from "../../../../../domain";
-import { BiochemicalReferenceDto } from "../../../../dtos";
+} from '../../../../../domain';
+import { BiochemicalReferenceDto } from '../../../../dtos';
 
 export class DeleteBiochemicalReferenceUseCase
   implements

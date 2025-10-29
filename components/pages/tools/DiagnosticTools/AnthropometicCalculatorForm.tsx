@@ -1,15 +1,15 @@
-import React, { Ref } from "react";
-import { VStack } from "@/components/ui/vstack";
-import { HStack } from "@/components/ui/hstack";
-import { Heading } from "@/components/ui/heading";
-import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
+import React, { Ref } from 'react';
+import { VStack } from '@/components/ui/vstack';
+import { HStack } from '@/components/ui/hstack';
+import { Heading } from '@/components/ui/heading';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import {
   DynamicFormGenerator,
   DynamicFormZodSchemaType,
   FormHandler,
   FormSchema,
-} from "@/components/custom/DynamicFormGenerator";
-import { Loading } from "@/components/custom/Loading";
+} from '@/components/custom/DynamicFormGenerator';
+import { Loading } from '@/components/custom/Loading';
 
 export interface AnthropometricCalculatorFormProps {
   schema?: FormSchema;

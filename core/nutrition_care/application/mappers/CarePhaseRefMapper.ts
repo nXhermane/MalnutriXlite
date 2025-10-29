@@ -1,6 +1,6 @@
-import { ApplicationMapper } from "@/core/shared";
-import { CarePhaseDto } from "../dtos";
-import { CarePhaseReference } from "../../domain/modules/carePhase";
+import { ApplicationMapper } from '@/core/shared';
+import { CarePhaseDto } from '../dtos';
+import { CarePhaseReference } from '../../domain/modules/carePhase';
 
 export class CarePhaseRefMapper
   implements

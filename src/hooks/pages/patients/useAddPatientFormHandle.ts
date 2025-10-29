@@ -1,9 +1,9 @@
-import { usePediatricApp } from "@/adapter";
-import { AggregateID } from "@/core/shared";
-import { emptyToUndefined } from "@/utils";
-import { useState } from "react";
-import { useForm } from "../../utils";
-import { uiBus } from "@/uiBus";
+import { usePediatricApp } from '@/adapter';
+import { AggregateID } from '@/core/shared';
+import { emptyToUndefined } from '@/utils';
+import { useState } from 'react';
+import { useForm } from '../../utils';
+import { uiBus } from '@/uiBus';
 
 export function useAddPatientFormHandle() {
   const [addedPatientInfo, setAddedPatientInfo] = useState<{
@@ -13,7 +13,7 @@ export function useAddPatientFormHandle() {
 
   const { patientService } = usePediatricApp();
   const formProps = useForm({
-    submitFn: async (data) => {
+    submitFn: async data => {
       const createPatientData = {
         name: data.fullName,
         gender: data.gender,
@@ -34,8 +34,8 @@ export function useAddPatientFormHandle() {
         },
       };
       const result = await patientService.create({ data: createPatientData });
-      if ("data" in result) {
-         uiBus.emit("patient:list:update");
+      if ('data' in result) {
+        uiBus.emit('patient:list:update');
         setAddedPatientInfo({
           id: result.data.id,
           fullname: createPatientData.name,
@@ -43,8 +43,8 @@ export function useAddPatientFormHandle() {
       } else {
         throw new Error(JSON.parse(result.content));
       }
-    }
-  })
+    },
+  });
   return {
     ...formProps,
     addedPatientInfo,

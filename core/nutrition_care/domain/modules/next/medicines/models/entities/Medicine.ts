@@ -2,7 +2,7 @@ import {
   AdministrationRoute,
   MEDICINE_CODES,
   MedicineCategory,
-} from "@/core/constants";
+} from '@/core/constants';
 import {
   AggregateID,
   ArgumentNotProvidedException,
@@ -14,8 +14,8 @@ import {
   handleError,
   Result,
   SystemCode,
-} from "@/core/shared";
-import { CreateDosageCase, DosageCase, IDosageCase } from "../valueObjects";
+} from '@/core/shared';
+import { CreateDosageCase, DosageCase, IDosageCase } from '../valueObjects';
 
 export interface IMedicine extends EntityPropsBaseType {
   code: SystemCode<MEDICINE_CODES>;
@@ -74,12 +74,12 @@ export class Medicine extends Entity<IMedicine> {
     }
     if (Guard.isEmpty(this.props.administrationRoutes).succeeded) {
       throw new ArgumentNotProvidedException(
-        "The administitration routes must be provide for medicine."
+        'The administitration routes must be provide for medicine.'
       );
     }
     if (Guard.isEmpty(this.props.dosageCases).succeeded) {
       throw new ArgumentNotProvidedException(
-        "The dosage cases must be provided for medicine. Please provide dosage case for medicine."
+        'The dosage cases must be provided for medicine. Please provide dosage case for medicine.'
       );
     }
     this._isValid = true;

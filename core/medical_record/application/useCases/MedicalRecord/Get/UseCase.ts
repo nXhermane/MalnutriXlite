@@ -5,14 +5,14 @@ import {
   Result,
   right,
   UseCase,
-} from "@shared";
-import { GetMedicalRecordRequest } from "./Request";
-import { GetMedicalRecordResponse } from "./Response";
+} from '@shared';
+import { GetMedicalRecordRequest } from './Request';
+import { GetMedicalRecordResponse } from './Response';
 import {
   MedicalRecord,
   MedicalRecordRepository,
-} from "@core/medical_record/domain";
-import { MedicalRecordDto } from "@core/medical_record/application/dtos";
+} from '@core/medical_record/domain';
+import { MedicalRecordDto } from '@core/medical_record/application/dtos';
 
 export class GetMedicalRecordUseCase
   implements UseCase<GetMedicalRecordRequest, GetMedicalRecordResponse>

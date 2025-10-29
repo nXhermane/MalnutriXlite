@@ -1,9 +1,9 @@
-import { usePediatricApp } from "@/adapter";
+import { usePediatricApp } from '@/adapter';
 import {
-    ClinicalSignReferenceDto,
-    GetClinicalSignReferenceRequest,
-} from "@/core/evaluation";
-import { useEffect, useState } from "react";
+  ClinicalSignReferenceDto,
+  GetClinicalSignReferenceRequest,
+} from '@/core/evaluation';
+import { useEffect, useState } from 'react';
 
 export function useClinicalReference(req?: GetClinicalSignReferenceRequest) {
   const {
@@ -19,7 +19,7 @@ export function useClinicalReference(req?: GetClinicalSignReferenceRequest) {
       setError(null);
       setOnLoading(true);
       const result = await clinicalSign.get(req ? req : {});
-      if ("data" in result) setClinicalSignRefList(result.data);
+      if ('data' in result) setClinicalSignRefList(result.data);
       else {
         console.error(JSON.parse(result.content));
         setError(JSON.parse(result.content));

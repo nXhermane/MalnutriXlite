@@ -1,7 +1,7 @@
-import { EntityPersistenceDto } from "@/adapter/shared";
-import { DailyCareRecordStatus } from "@/core/nutrition_care/domain/next/core/models/entities";
-import { AggregateID } from "@/core/shared";
-import { NextCore } from "@/core/nutrition_care";
+import { EntityPersistenceDto } from '@/adapter/shared';
+import { DailyCareRecordStatus } from '@/core/nutrition_care/domain/next/core/models/entities';
+import { AggregateID } from '@/core/shared';
+import { NextCore } from '@/core/nutrition_care';
 
 export interface DailyCareRecordPersistenceDto extends EntityPersistenceDto {
   date: string;

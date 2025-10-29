@@ -7,15 +7,22 @@ Le `SyncOrchestrator` coordonne la synchronisation de toutes les entités de l'a
 ## Utilisation de base
 
 ```typescript
-import { SyncOrchestrator, SyncService, SyncProgressEvent } from '@adapter/shared/sync';
+import {
+  SyncOrchestrator,
+  SyncService,
+  SyncProgressEvent,
+} from '@adapter/shared/sync';
 
 // Créer le service de synchronisation
 const syncService = new SyncService(actionQueue);
 
 // Créer l'orchestrateur avec callback de progression
-const orchestrator = new SyncOrchestrator(syncService, (event: SyncProgressEvent) => {
-  console.log(`Progress: ${event.data.progress}% - ${event.data.message}`);
-});
+const orchestrator = new SyncOrchestrator(
+  syncService,
+  (event: SyncProgressEvent) => {
+    console.log(`Progress: ${event.data.progress}% - ${event.data.message}`);
+  }
+);
 
 // Lancer la synchronisation complète
 const result = await orchestrator.syncAll();
@@ -37,15 +44,22 @@ const result = await orchestrator.syncAll();
 
 ```typescript
 interface SyncProgressEvent {
-  type: 'started' | 'entity_started' | 'entity_completed' | 'entity_failed' | 'completed' | 'failed' | 'aborted';
+  type:
+    | 'started'
+    | 'entity_started'
+    | 'entity_completed'
+    | 'entity_failed'
+    | 'completed'
+    | 'failed'
+    | 'aborted';
   timestamp: Date;
   data: {
-    totalEntities: number;        // Nombre total d'entités à synchroniser
-    completedEntities: number;    // Nombre d'entités terminées
-    currentEntity?: string;       // Entité en cours (optionnel)
-    progress: number;             // Pourcentage d'avancement (0-100)
-    message?: string;             // Message descriptif
-    error?: string;               // Message d'erreur (si applicable)
+    totalEntities: number; // Nombre total d'entités à synchroniser
+    completedEntities: number; // Nombre d'entités terminées
+    currentEntity?: string; // Entité en cours (optionnel)
+    progress: number; // Pourcentage d'avancement (0-100)
+    message?: string; // Message descriptif
+    error?: string; // Message d'erreur (si applicable)
     estimatedTimeRemaining?: number; // Temps restant estimé en secondes
   };
 }
@@ -108,7 +122,7 @@ export function useSync() {
     isSyncing: orchestrator.isSyncInProgress(),
     progress,
     currentEntity,
-    message
+    message,
   };
 }
 ```
@@ -158,3 +172,4 @@ orchestrator.abort();
 ```typescript
 // Synchroniser seulement les patients
 const result = await orchestrator.syncEntity('patient');
+```

@@ -1,8 +1,8 @@
-import { Patient, PatientRepository } from "@core/patient";
-import { EntityBaseRepositoryExpo } from "../../../shared";
-import { PatientPersistenceDto } from "../dtos";
-import { patients } from "./db";
-import { AggregateID } from "@shared";
+import { Patient, PatientRepository } from '@core/patient';
+import { EntityBaseRepositoryExpo } from '../../../shared';
+import { PatientPersistenceDto } from '../dtos';
+import { patients } from './db';
+import { AggregateID } from '@shared';
 
 export class PatientRepositoryExpoImpl
   extends EntityBaseRepositoryExpo<

@@ -1,10 +1,10 @@
-import { NextNutritionCare } from "@/core/nutrition_care";
+import { NextNutritionCare } from '@/core/nutrition_care';
 import {
   formatError,
   InfraMapToDomainError,
   InfrastructureMapper,
-} from "@/core/shared";
-import { MilkPersistenceDto } from "../../../dtos/next/nutritional_product";
+} from '@/core/shared';
+import { MilkPersistenceDto } from '../../../dtos/next/nutritional_product';
 
 export class MilkInfraMapper
   implements InfrastructureMapper<NextNutritionCare.Milk, MilkPersistenceDto>

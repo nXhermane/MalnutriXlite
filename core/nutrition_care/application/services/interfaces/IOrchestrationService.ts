@@ -1,9 +1,9 @@
-import { AggregateID, AppServiceResponse, Message } from "@shared";
+import { AggregateID, AppServiceResponse, Message } from '@shared';
 import {
   GenerateDailyCarePlanRequest,
   StartContinuousOrchestrationRequest,
   SynchronizePatientStateRequest,
-} from "../../useCases/next/core/orchestration";
+} from '../../useCases/next/core/orchestration';
 
 export interface IOrchestrationService {
   generateDailyCarePlan(req: GenerateDailyCarePlanRequest): Promise<

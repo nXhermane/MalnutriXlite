@@ -1,10 +1,10 @@
-import { NextClinicalDomain } from "@/core/evaluation";
+import { NextClinicalDomain } from '@/core/evaluation';
 import {
   formatError,
   InfraMapToDomainError,
   InfrastructureMapper,
-} from "@/core/shared";
-import { NextClinicalInfraDtos } from "../../../dtos";
+} from '@/core/shared';
+import { NextClinicalInfraDtos } from '../../../dtos';
 
 export class ClinicalSignReferenceInfraMapper
   implements

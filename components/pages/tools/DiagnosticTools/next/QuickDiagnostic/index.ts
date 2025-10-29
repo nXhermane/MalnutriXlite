@@ -1,1 +1,1 @@
-export * from "./QuickDiagnosticModal";
+export * from './QuickDiagnosticModal';

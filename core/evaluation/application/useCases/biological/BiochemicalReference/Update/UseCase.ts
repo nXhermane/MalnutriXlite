@@ -7,15 +7,15 @@ import {
   UnitCode,
   UseCase,
   ValueType,
-} from "@shared";
-import { UpdateBiochemicalReferenceRequest } from "./Request";
-import { UpdateBiochemicalReferenceResponse } from "./Response";
+} from '@shared';
+import { UpdateBiochemicalReferenceRequest } from './Request';
+import { UpdateBiochemicalReferenceResponse } from './Response';
 import {
   BiochemicalRange,
   BiochemicalReference,
   BiochemicalReferenceRepository,
-} from "../../../../../domain";
-import { BiochemicalReferenceDto } from "../../../../dtos";
+} from '../../../../../domain';
+import { BiochemicalReferenceDto } from '../../../../dtos';
 
 export class UpdateBiochemicalReferenceUseCase
   implements
@@ -49,7 +49,7 @@ export class UpdateBiochemicalReferenceUseCase
   }
   private updateBiochemicalRef(
     biochemicalRef: BiochemicalReference,
-    data: UpdateBiochemicalReferenceRequest["data"]
+    data: UpdateBiochemicalReferenceRequest['data']
   ): Result<ValueType> {
     try {
       if (data.name) {

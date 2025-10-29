@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { AggregateID, AppServiceResponse, Message, UseCase } from "@shared";
-import { IOrchestrationService } from "../../interfaces";
+import { AggregateID, AppServiceResponse, Message, UseCase } from '@shared';
+import { IOrchestrationService } from '../../interfaces';
 import {
   GenerateDailyCarePlanRequest,
   GenerateDailyCarePlanResponse,
@@ -8,7 +8,7 @@ import {
   StartContinuousOrchestrationResponse,
   SynchronizePatientStateRequest,
   SynchronizePatientStateResponse,
-} from "../../../useCases/next/core/orchestration";
+} from '../../../useCases/next/core/orchestration';
 
 export interface OrchestrationServiceUseCases {
   generateDailyCarePlanUC: UseCase<
@@ -39,7 +39,7 @@ export class OrchestrationService implements IOrchestrationService {
   > {
     const res = await this.ucs.generateDailyCarePlanUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
 
   async startContinuousOrchestration(
@@ -54,7 +54,7 @@ export class OrchestrationService implements IOrchestrationService {
   > {
     const res = await this.ucs.startContinuousOrchestrationUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
 
   async synchronizePatientState(req: SynchronizePatientStateRequest): Promise<
@@ -67,6 +67,6 @@ export class OrchestrationService implements IOrchestrationService {
   > {
     const res = await this.ucs.synchronizePatientStateUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
 }

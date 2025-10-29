@@ -1,4 +1,4 @@
-import { CLINICAL_SIGNS } from "@/core/constants";
+import { CLINICAL_SIGNS } from '@/core/constants';
 import {
   AggregateID,
   ArgumentOutOfRangeException,
@@ -9,7 +9,7 @@ import {
   handleError,
   Result,
   SystemCode,
-} from "@/core/shared";
+} from '@/core/shared';
 
 export interface IClinicalSignDataRecord extends EntityPropsBaseType {
   code: SystemCode;
@@ -33,7 +33,7 @@ export class ClinicalSingDataRecord extends Entity<IClinicalSignDataRecord> {
       !Object.values(CLINICAL_SIGNS).includes(this.props.code.unpack() as any)
     ) {
       throw new ArgumentOutOfRangeException(
-        "The clinical Sign is not supported."
+        'The clinical Sign is not supported.'
       );
     }
   }

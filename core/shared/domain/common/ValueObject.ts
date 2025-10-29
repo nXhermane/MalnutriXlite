@@ -1,6 +1,6 @@
-import { Guard } from "./../../core";
+import { Guard } from './../../core';
 
-import { ArgumentNotProvidedException } from "./../../exceptions";
+import { ArgumentNotProvidedException } from './../../exceptions';
 /**
  * Domain Primitive is an object that contains only a single value
  */
@@ -64,7 +64,7 @@ export abstract class ValueObject<T> {
   private isDomainPrimitive(
     obj: unknown
   ): obj is DomainPrimitive<T & (Primitives | Date)> {
-    if (Object.prototype.hasOwnProperty.call(obj, "_value")) {
+    if (Object.prototype.hasOwnProperty.call(obj, '_value')) {
       return true;
     }
     return false;

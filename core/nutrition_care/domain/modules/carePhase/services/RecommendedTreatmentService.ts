@@ -1,8 +1,8 @@
-import { TREATMENT_PLAN_IDS, MilkType, MEDICINE_CODES } from "@/core/constants";
-import { SystemCode, AggregateID, Result } from "@/core/shared";
-import { ValueOf } from "@/utils";
-import { IRecommendedTreatment } from "../models";
-import { IRecommendedTreatmentService } from "../ports";
+import { TREATMENT_PLAN_IDS, MilkType, MEDICINE_CODES } from '@/core/constants';
+import { SystemCode, AggregateID, Result } from '@/core/shared';
+import { ValueOf } from '@/utils';
+import { IRecommendedTreatment } from '../models';
+import { IRecommendedTreatmentService } from '../ports';
 
 export class RecommendedTreatmentService
   implements IRecommendedTreatmentService

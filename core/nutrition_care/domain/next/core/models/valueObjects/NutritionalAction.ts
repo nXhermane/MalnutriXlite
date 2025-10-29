@@ -1,15 +1,15 @@
 import {
   FeedingFrequenciePerDay,
   NUTRITIONAL_PRODUCT_CODE,
-} from "@/core/constants";
-import { NextNutritionCare } from "./../../../../modules";
+} from '@/core/constants';
+import { NextNutritionCare } from './../../../../modules';
 import {
   formatError,
   handleError,
   Result,
   SystemCode,
   ValueObject,
-} from "@/core/shared";
+} from '@/core/shared';
 
 export interface INutritionalAction {
   productType: SystemCode<NUTRITIONAL_PRODUCT_CODE>;

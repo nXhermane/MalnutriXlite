@@ -1,6 +1,6 @@
-import * as FileSystem from "expo-file-system/legacy";
-import { Alert } from "react-native";
-import XLSX from "xlsx";
+import * as FileSystem from 'expo-file-system/legacy';
+import { Alert } from 'react-native';
+import XLSX from 'xlsx';
 export async function loadXlsxTemplate(templateUri: string) {
   try {
     const templateData = await FileSystem.readAsStringAsync(templateUri, {
@@ -15,11 +15,11 @@ export async function loadXlsxTemplate(templateUri: string) {
     }
 
     // Lire avec XLSX
-    const workbook = XLSX.read(bytes, { type: "array" });
+    const workbook = XLSX.read(bytes, { type: 'array' });
     return workbook;
   } catch (error) {
-    console.error("Erreur lors du chargement du template:", error);
-    Alert.alert("Erreur", "Impossible de charger le template Excel");
+    console.error('Erreur lors du chargement du template:', error);
+    Alert.alert('Erreur', 'Impossible de charger le template Excel');
     return null;
   }
 }

@@ -1,4 +1,4 @@
-import { DATA_FIELD_CODE_TYPE } from "@/core/constants";
+import { DATA_FIELD_CODE_TYPE } from '@/core/constants';
 import {
   AggregateID,
   ArgumentNotProvidedException,
@@ -10,8 +10,8 @@ import {
   handleError,
   Result,
   SystemCode,
-} from "@/core/shared";
-import { DataFieldContext } from "../types";
+} from '@/core/shared';
+import { DataFieldContext } from '../types';
 
 export type DataFieldResponseValue =
   | boolean

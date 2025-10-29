@@ -1,4 +1,4 @@
-import { CARE_PHASE_CODES } from "@/core/constants";
+import { CARE_PHASE_CODES } from '@/core/constants';
 import {
   CreateCriterion,
   Criterion,
@@ -9,7 +9,7 @@ import {
   handleError,
   Result,
   SystemCode,
-} from "@/core/shared";
+} from '@/core/shared';
 import {
   CarePhaseReference,
   CreateFollowUpAction,
@@ -18,13 +18,13 @@ import {
   FollowUpAction,
   MonitoringElement,
   RecommendedTreatment,
-} from "../models";
+} from '../models';
 
 export interface CreateCarePhaseReference extends EntityPropsBaseType {
   code: CARE_PHASE_CODES;
   name: string;
   description: string;
-  nextPhase?: CARE_PHASE_CODES ;
+  nextPhase?: CARE_PHASE_CODES;
   prevPhase?: CARE_PHASE_CODES;
   applicabilyConditions: CreateCriterion[];
   failureCriteria: CreateCriterion[];
@@ -35,15 +35,20 @@ export interface CreateCarePhaseReference extends EntityPropsBaseType {
 }
 
 export class CarePhaseReferenceFactory
-  implements Factory<CreateCarePhaseReference, CarePhaseReference> {
-  constructor(private readonly idGenerator: GenerateUniqueId) { }
+  implements Factory<CreateCarePhaseReference, CarePhaseReference>
+{
+  constructor(private readonly idGenerator: GenerateUniqueId) {}
   async create(
     props: CreateCarePhaseReference
   ): Promise<Result<CarePhaseReference>> {
     try {
       const codeRes = SystemCode.create(props.code);
-      const nextPhaseRes = props.nextPhase ? SystemCode.create(props.nextPhase) : Result.ok(null);
-      const prevPhaseRes = props.prevPhase ? SystemCode.create(props.prevPhase) : Result.ok(null);
+      const nextPhaseRes = props.nextPhase
+        ? SystemCode.create(props.nextPhase)
+        : Result.ok(null);
+      const prevPhaseRes = props.prevPhase
+        ? SystemCode.create(props.prevPhase)
+        : Result.ok(null);
       const applicationConditionsRes = props.applicabilyConditions.map(
         criteriaProps => Criterion.create(criteriaProps)
       );

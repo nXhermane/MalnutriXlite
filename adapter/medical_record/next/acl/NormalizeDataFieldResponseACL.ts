@@ -1,7 +1,11 @@
-import { DATA_FIELD_CODE_TYPE } from "@/core/constants";
-import { handleError, Result } from "@/core/shared";
-import { INormalizeDataAppService } from "@/core/evaluation";
-import { DataFieldResponse, DataFieldResponseValue, INormalizeDataFieldResponseAcl } from "@/core/medical_record/domain/next";
+import { DATA_FIELD_CODE_TYPE } from '@/core/constants';
+import { handleError, Result } from '@/core/shared';
+import { INormalizeDataAppService } from '@/core/evaluation';
+import {
+  DataFieldResponse,
+  DataFieldResponseValue,
+  INormalizeDataFieldResponseAcl,
+} from '@/core/medical_record/domain/next';
 
 export class NormalizeDataFieldResponseACL
   implements INormalizeDataFieldResponseAcl
@@ -23,7 +27,7 @@ export class NormalizeDataFieldResponseACL
         await this.normalizeDataService.normalizeAndFillDefault({
           data: request,
         });
-      if ("data" in normalizationResult) {
+      if ('data' in normalizationResult) {
         const normalizedFields = normalizationResult.data;
         return Result.ok(
           Object.entries(normalizedFields).map(([code, value]) => ({

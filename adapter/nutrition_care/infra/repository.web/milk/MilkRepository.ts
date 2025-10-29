@@ -1,19 +1,19 @@
-import { Milk, MilkRepository, MilkType } from "@core/nutrition_care";
-import { SystemCode } from "@shared";
-import { EntityBaseRepositoryWeb } from "../../../../shared";
-import { MilkPersistenceDto } from "../../dtos";
+import { Milk, MilkRepository, MilkType } from '@core/nutrition_care';
+import { SystemCode } from '@shared';
+import { EntityBaseRepositoryWeb } from '../../../../shared';
+import { MilkPersistenceDto } from '../../dtos';
 
 export class MilkRepositoryWebImpl
   extends EntityBaseRepositoryWeb<Milk, MilkPersistenceDto>
   implements MilkRepository
 {
-  protected storeName = "milks";
+  protected storeName = 'milks';
 
   async getByType(type: MilkType): Promise<Milk> {
     try {
       const store = await this.getObjectStore();
       return new Promise((resolve, reject) => {
-        const request = store.index("type").get(type);
+        const request = store.index('type').get(type);
 
         request.onsuccess = event => {
           const result = (event.target as IDBRequest).result;
@@ -25,8 +25,8 @@ export class MilkRepositoryWebImpl
         };
 
         request.onerror = event => {
-          console.error("Error fetching milk by type:", event);
-          reject(new Error("Failed to fetch milk"));
+          console.error('Error fetching milk by type:', event);
+          reject(new Error('Failed to fetch milk'));
         };
       });
     } catch (error) {
@@ -38,7 +38,7 @@ export class MilkRepositoryWebImpl
     try {
       const store = await this.getObjectStore();
       return new Promise((resolve, reject) => {
-        const request = store.index("code").count(code.unpack());
+        const request = store.index('code').count(code.unpack());
 
         request.onsuccess = event => {
           const count = (event.target as IDBRequest).result;
@@ -46,8 +46,8 @@ export class MilkRepositoryWebImpl
         };
 
         request.onerror = event => {
-          console.error("Error checking existence:", event);
-          reject(new Error("Failed to check milk existence"));
+          console.error('Error checking existence:', event);
+          reject(new Error('Failed to check milk existence'));
         };
       });
     } catch (error) {

@@ -1,10 +1,10 @@
 import {
   DailyCareAction,
   DailyCareActionRepository,
-} from "@core/nutrition_care/domain/next/core";
-import { AggregateID, IEventBus, InfrastructureMapper } from "@shared";
-import { FirebaseEntityBaseRepository } from "../../../../../shared/repository.firebase";
-import { DailyCareActionPersistenceDto } from "../../../dtos/next/core";
+} from '@core/nutrition_care/domain/next/core';
+import { AggregateID, IEventBus, InfrastructureMapper } from '@shared';
+import { FirebaseEntityBaseRepository } from '../../../../../shared/repository.firebase';
+import { DailyCareActionPersistenceDto } from '../../../dtos/next/core';
 
 export class DailyCareActionRepositoryFirebase
   extends FirebaseEntityBaseRepository<
@@ -14,10 +14,13 @@ export class DailyCareActionRepositoryFirebase
   implements DailyCareActionRepository
 {
   constructor(
-    mapper: InfrastructureMapper<DailyCareAction, DailyCareActionPersistenceDto>,
+    mapper: InfrastructureMapper<
+      DailyCareAction,
+      DailyCareActionPersistenceDto
+    >,
     eventBus: IEventBus | null = null
   ) {
-    super("dailyCareActions", mapper, eventBus);
+    super('dailyCareActions', mapper, eventBus);
   }
 
   // Expose protected methods as public to satisfy interface

@@ -1,11 +1,11 @@
-import { AggregateID, AppServiceResponse, Message } from "@shared";
+import { AggregateID, AppServiceResponse, Message } from '@shared';
 import {
   CreateAppetiteTestRequest,
   GetAppetiteTestRequest,
   EvaluateAppetiteRequest,
   AppetiteTestResultDto,
-} from "../../useCases";
-import { AppetiteTestRefDto } from "../../dtos";
+} from '../../useCases';
+import { AppetiteTestRefDto } from '../../dtos';
 
 export interface IAppetiteTestAppService {
   create(

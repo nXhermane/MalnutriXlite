@@ -5,17 +5,17 @@ import {
   Result,
   right,
   UseCase,
-} from "@/core/shared";
-import { MakeClinicalSignDataInterpretationRequest } from "./Request";
-import { MakeClinicalSignDataInterpretationResponse } from "./Response";
+} from '@/core/shared';
+import { MakeClinicalSignDataInterpretationRequest } from './Request';
+import { MakeClinicalSignDataInterpretationResponse } from './Response';
 import {
   EvaluationContext,
   NutritionalDiagnosticRepository,
-} from "../../../../../domain";
+} from '../../../../../domain';
 import {
   MakeClinicalAnalysisRequest,
   MakeClinicalAnalysisResponse,
-} from "../../../clinical";
+} from '../../../clinical';
 
 export class MakeClinicalSignDataInterpretationUseCase
   implements

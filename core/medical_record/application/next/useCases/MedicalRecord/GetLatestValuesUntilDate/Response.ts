@@ -1,7 +1,11 @@
-import { Either, ExceptionBase, Result } from "@shared";
-import { CreateAnthropometricRecordDto, CreateBiologicalValueRecordDto, CreateDataFieldResponseDto, CreateComplicationDataRecordDto } from "../../../dtos/MedicalRecordDto";
-import { APPETITE_TEST_RESULT_CODES } from "@/core/evaluation";
-
+import { Either, ExceptionBase, Result } from '@shared';
+import {
+  CreateAnthropometricRecordDto,
+  CreateBiologicalValueRecordDto,
+  CreateDataFieldResponseDto,
+  CreateComplicationDataRecordDto,
+} from '../../../dtos/MedicalRecordDto';
+import { APPETITE_TEST_RESULT_CODES } from '@/core/evaluation';
 
 export type GetLatestValuesUntilDateResponse = Either<
   ExceptionBase | unknown,
@@ -16,5 +20,5 @@ export type GetLatestValuesUntilDateDto = {
   appetiteTest?: {
     code: string;
     result: APPETITE_TEST_RESULT_CODES;
-};
+  };
 };

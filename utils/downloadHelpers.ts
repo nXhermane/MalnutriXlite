@@ -1,5 +1,9 @@
 import * as FileSystem from 'expo-file-system/legacy';
-import { useDownloadManager, DownloadConfig, DownloadObserver } from '../src/services/DownloadManager';
+import {
+  useDownloadManager,
+  DownloadConfig,
+  DownloadObserver,
+} from '../src/services/DownloadManager';
 
 /**
  * Extrait un nom de fichier valide à partir d'une URL.
@@ -11,19 +15,19 @@ export const extractFileNameFromUrl = (url: string): string => {
     const urlObj = new URL(url);
     // Prend la partie après le dernier slash
     const pathname = urlObj.pathname;
-    let filename = pathname.substring(pathname.lastIndexOf("/") + 1);
+    let filename = pathname.substring(pathname.lastIndexOf('/') + 1);
 
     // Optionnel : nettoyage pour enlever query params ou autres si présents
-    filename = filename.split("?")[0];
+    filename = filename.split('?')[0];
 
     // Si l'URL ne contient pas de nom de fichier, générer un fallback
     if (!filename) {
-      filename = "downloaded_file";
+      filename = 'downloaded_file';
     }
     return filename;
   } catch {
     // En cas d'URL invalide, fallback
-    return "downloaded_file";
+    return 'downloaded_file';
   }
 };
 
@@ -69,7 +73,7 @@ export const useDownloadHelpers = () => {
       const progressObserver: DownloadObserver = {
         onDownloadProgress: (config, progress) => {
           progressCallback?.(progress.progress);
-        }
+        },
       };
 
       // Configuration du téléchargement
@@ -80,7 +84,9 @@ export const useDownloadHelpers = () => {
       };
 
       // Télécharger avec DownloadManager
-      const result = await downloadManager.download(downloadConfig, [progressObserver]);
+      const result = await downloadManager.download(downloadConfig, [
+        progressObserver,
+      ]);
 
       // Si c'était un forceDownload et que ça a réussi, remplacer l'ancien fichier
       if (forceDownload && result.uri !== fileUri) {
@@ -94,7 +100,7 @@ export const useDownloadHelpers = () => {
 
       return result.uri;
     } catch (error) {
-      console.error("Erreur lors du téléchargement avec cache :", error);
+      console.error('Erreur lors du téléchargement avec cache :', error);
       return null;
     }
   };
@@ -127,7 +133,7 @@ export const useDownloadHelpers = () => {
 
       return content;
     } catch (error) {
-      console.error("Erreur lors du téléchargement temporaire :", error);
+      console.error('Erreur lors du téléchargement temporaire :', error);
       return null;
     }
   };

@@ -8,9 +8,9 @@ import {
   handleError,
   Result,
   SystemCode,
-} from "@shared";
-import { GrowthStandard } from "../constants";
-import { ITableData, TableData } from "../valueObjects";
+} from '@shared';
+import { GrowthStandard } from '../constants';
+import { ITableData, TableData } from '../valueObjects';
 
 /**
  * @interface IGrowthReferenceTable

@@ -34,7 +34,14 @@ export type SyncAction = 'push' | 'pull' | 'full_sync';
 
 // Événements de progression de synchronisation
 export interface SyncProgressEvent {
-  type: 'started' | 'entity_started' | 'entity_completed' | 'entity_failed' | 'completed' | 'failed' | 'aborted';
+  type:
+    | 'started'
+    | 'entity_started'
+    | 'entity_completed'
+    | 'entity_failed'
+    | 'completed'
+    | 'failed'
+    | 'aborted';
   timestamp: Date;
   data: {
     totalEntities: number;

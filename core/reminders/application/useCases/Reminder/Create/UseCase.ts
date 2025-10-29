@@ -5,14 +5,14 @@ import {
   Result,
   right,
   UseCase,
-} from "@shared";
-import { CreateReminderRequest } from "./Request";
-import { CreateReminderResponse } from "./Response";
+} from '@shared';
+import { CreateReminderRequest } from './Request';
+import { CreateReminderResponse } from './Response';
 import {
   CreateReminderProps,
   Reminder,
   ReminderRepository,
-} from "../../../../domain";
+} from '../../../../domain';
 
 export class CreateReminderUseCase
   implements UseCase<CreateReminderRequest, CreateReminderResponse>

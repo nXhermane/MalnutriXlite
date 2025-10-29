@@ -1,4 +1,4 @@
-import { IndexedDBConnection } from "@/adapter";
+import { IndexedDBConnection } from '@/adapter';
 
 import React, {
   createContext,
@@ -6,8 +6,8 @@ import React, {
   useContext,
   useEffect,
   useState,
-} from "react";
-import DataBaseEngine from "@services/DatabaseEngine/engine";
+} from 'react';
+import DataBaseEngine from '@services/DatabaseEngine/engine';
 export interface DatabaseContextType {
   db: any | IndexedDBConnection | null;
   dbOpened: boolean;
@@ -40,7 +40,7 @@ export const DatabaseProvider: React.FC<DatabaseProviderProps> = ({
         }
       } catch (e: unknown) {
         console.error(
-          "Error in Db Initialization",
+          'Error in Db Initialization',
           `[${DatabaseProvider.name}]:`,
           e
         );
@@ -69,7 +69,7 @@ export const DatabaseProvider: React.FC<DatabaseProviderProps> = ({
 export const useDatabase = () => {
   const context = useContext(DatabaseContext);
   if (!context) {
-    throw new Error("useDatabase must be used within a DatabaseProvider");
+    throw new Error('useDatabase must be used within a DatabaseProvider');
   }
   return context;
 };

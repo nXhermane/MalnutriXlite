@@ -6,11 +6,11 @@ import {
   right,
   SystemCode,
   UseCase,
-} from "@shared";
-import { GetMedicineDosageRequest } from "./Request";
-import { GetMedicineDosageResponse } from "./Response";
-import { NextNutritionCare } from "@/core/nutrition_care/domain";
-import { NextMedicinesDto } from "@/core/nutrition_care/application/dtos";
+} from '@shared';
+import { GetMedicineDosageRequest } from './Request';
+import { GetMedicineDosageResponse } from './Response';
+import { NextNutritionCare } from '@/core/nutrition_care/domain';
+import { NextMedicinesDto } from '@/core/nutrition_care/application/dtos';
 
 export class GetMedicineDosageUseCase
   implements UseCase<GetMedicineDosageRequest, GetMedicineDosageResponse>

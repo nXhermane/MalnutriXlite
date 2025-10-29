@@ -1,7 +1,7 @@
-import { CARE_PHASE_CODES } from "@/core/constants";
-import { AggregateID, DomainDateTime, Result, SystemCode } from "@/core/shared";
-import { CarePhase } from "../../models";
-import { CarePhaseDecision } from "@/core/nutrition_care/domain/modules";
+import { CARE_PHASE_CODES } from '@/core/constants';
+import { AggregateID, DomainDateTime, Result, SystemCode } from '@/core/shared';
+import { CarePhase } from '../../models';
+import { CarePhaseDecision } from '@/core/nutrition_care/domain/modules';
 
 export type PhaseEvaluationResult =
   | {

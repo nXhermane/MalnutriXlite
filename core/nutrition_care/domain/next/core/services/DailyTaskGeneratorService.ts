@@ -4,19 +4,19 @@ import {
   MonitoringParameter,
   MonitoringParameterElement,
   MonitoringTaskCategory,
-} from "../models";
+} from '../models';
 import {
   DomainDateTime,
   formatError,
   GenerateUniqueId,
   Result,
-} from "@/core/shared";
-import { IDailyTaskGeneratorService } from "./interfaces";
-import { handleError } from "@/core/shared";
+} from '@/core/shared';
+import { IDailyTaskGeneratorService } from './interfaces';
+import { handleError } from '@/core/shared';
 import {
   MONITORING_ELEMENT_CATEGORY,
   MONITORING_VALUE_SOURCE,
-} from "@/core/constants";
+} from '@/core/constants';
 
 export class DailyTaskGeneratorService implements IDailyTaskGeneratorService {
   constructor(private readonly idGenerator: GenerateUniqueId) {}
@@ -91,7 +91,7 @@ export class DailyTaskGeneratorService implements IDailyTaskGeneratorService {
         }
         default:
           return Result.fail(
-            "The monitoring type or categories is not supported."
+            'The monitoring type or categories is not supported.'
           );
       }
     } catch (e) {

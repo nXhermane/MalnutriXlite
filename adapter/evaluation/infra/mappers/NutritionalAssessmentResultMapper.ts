@@ -1,13 +1,13 @@
 import {
   CreateNutritionalAssessmentResult,
   NutritionalAssessmentResult,
-} from "@/core/evaluation";
+} from '@/core/evaluation';
 import {
   formatError,
   InfraMapToDomainError,
   InfrastructureMapper,
-} from "@shared";
-import { NutritionalAssessmentResultPersistenceDto } from "../dtos";
+} from '@shared';
+import { NutritionalAssessmentResultPersistenceDto } from '../dtos';
 
 export class NutritionalAssessmentResultInfraMapper
   implements

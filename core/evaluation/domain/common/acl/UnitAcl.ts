@@ -1,4 +1,4 @@
-import { Result, UnitCode } from "@shared";
+import { Result, UnitCode } from '@shared';
 
 export interface UnitAcl {
   convertTo(

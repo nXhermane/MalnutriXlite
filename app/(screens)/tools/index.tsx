@@ -1,9 +1,9 @@
-import { ToolList, ToolsScreenHeader } from "@/components/pages/tools";
-import { Box } from "@/components/ui/box";
+import { ToolList, ToolsScreenHeader } from '@/components/pages/tools';
+import { Box } from '@/components/ui/box';
 
 const ToolsScreen = () => {
   return (
-    <Box className={"flex-1 bg-background-primary"}>
+    <Box className={'flex-1 bg-background-primary'}>
       <ToolsScreenHeader />
       <ToolList />
     </Box>

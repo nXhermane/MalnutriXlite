@@ -62,7 +62,9 @@ export default class NotificationService {
   private async ensureChannelCreated() {
     if (!this.channelCreated) {
       try {
-        await notifee.createChannel(NOTIFICATION_CONFIG.CHANNEL.REMINDER_CHANNEL);
+        await notifee.createChannel(
+          NOTIFICATION_CONFIG.CHANNEL.REMINDER_CHANNEL
+        );
         this.channelCreated = true;
       } catch (error) {
         this.channelCreated = true; // Might already exist
@@ -80,10 +82,16 @@ export default class NotificationService {
     await this.ensureChannelCreated();
 
     // Pour les progressions indéterminées (chargement sans pourcentage)
-    const isIndeterminate = data.progress < 0 || data.progress === undefined || data.progress === null;
+    const isIndeterminate =
+      data.progress < 0 ||
+      data.progress === undefined ||
+      data.progress === null;
 
-    const progress = isIndeterminate ? 0 : Math.max(0, Math.min(100, data.progress));
-    const message = data.message || this.getProgressMessage(type, progress, data);
+    const progress = isIndeterminate
+      ? 0
+      : Math.max(0, Math.min(100, data.progress));
+    const message =
+      data.message || this.getProgressMessage(type, progress, data);
 
     // Style personnalisé selon le type
     const style = this.getProgressStyle(type);
@@ -96,14 +104,16 @@ export default class NotificationService {
         channelId: NOTIFICATION_CONFIG.CHANNEL.REMINDER_CHANNEL.id,
         importance: AndroidImportance.LOW,
         visibility: AndroidVisibility.PUBLIC,
-        progress: isIndeterminate ? {
-          max: 100,
-          current: 0,
-          indeterminate: true,
-        } : {
-          max: 100,
-          current: progress,
-        },
+        progress: isIndeterminate
+          ? {
+              max: 100,
+              current: 0,
+              indeterminate: true,
+            }
+          : {
+              max: 100,
+              current: progress,
+            },
         smallIcon: style.smallIcon,
         largeIcon: style.largeIcon,
         color: style.color,
@@ -165,7 +175,11 @@ export default class NotificationService {
     });
   }
 
-  async notifyDownloadProgress(filename: string, progress: number, speed?: string): Promise<void> {
+  async notifyDownloadProgress(
+    filename: string,
+    progress: number,
+    speed?: string
+  ): Promise<void> {
     const message = speed ? `${progress}% - ${speed}` : `${progress}%`;
     await this.showProgressNotification(
       `download_${filename}`,
@@ -206,7 +220,9 @@ export default class NotificationService {
       message: success
         ? `${taskName} s'est terminé avec succès`
         : `Erreur lors de l'exécution de ${taskName}`,
-      type: success ? NotificationType.TASK_PROGRESS : NotificationType.ERROR_ALERT,
+      type: success
+        ? NotificationType.TASK_PROGRESS
+        : NotificationType.ERROR_ALERT,
     });
   }
 
@@ -224,7 +240,10 @@ export default class NotificationService {
     });
   }
 
-  async notifyMedicalAlert(patientName: string, alertType: string): Promise<void> {
+  async notifyMedicalAlert(
+    patientName: string,
+    alertType: string
+  ): Promise<void> {
     await this.showSystemNotification({
       title: 'Alerte médicale',
       message: `Alerte ${alertType} pour le patient ${patientName}`,
@@ -238,7 +257,10 @@ export default class NotificationService {
     });
   }
 
-  async notifyEvaluationComplete(patientName: string, evaluationType: string): Promise<void> {
+  async notifyEvaluationComplete(
+    patientName: string,
+    evaluationType: string
+  ): Promise<void> {
     await this.showSystemNotification({
       title: 'Évaluation terminée',
       message: `Évaluation ${evaluationType} complétée pour ${patientName}`,
@@ -270,7 +292,10 @@ export default class NotificationService {
     });
   }
 
-  async notifyDataSync(status: 'started' | 'completed' | 'error', details?: string): Promise<void> {
+  async notifyDataSync(
+    status: 'started' | 'completed' | 'error',
+    details?: string
+  ): Promise<void> {
     const messages = {
       started: 'Synchronisation des données en cours...',
       completed: 'Synchronisation terminée avec succès',
@@ -280,7 +305,10 @@ export default class NotificationService {
     await this.showSystemNotification({
       title: 'Synchronisation',
       message: messages[status],
-      type: status === 'error' ? NotificationType.ERROR_ALERT : NotificationType.DATA_SYNC,
+      type:
+        status === 'error'
+          ? NotificationType.ERROR_ALERT
+          : NotificationType.DATA_SYNC,
     });
   }
 
@@ -290,12 +318,18 @@ export default class NotificationService {
       message: success
         ? 'Vos données ont été sauvegardées avec succès'
         : 'Erreur lors de la sauvegarde des données',
-      type: success ? NotificationType.BACKUP_COMPLETE : NotificationType.ERROR_ALERT,
+      type: success
+        ? NotificationType.BACKUP_COMPLETE
+        : NotificationType.ERROR_ALERT,
     });
   }
 
   // Utility methods
-  private getProgressMessage(type: NotificationType, progress: number, data: ProgressNotificationData): string {
+  private getProgressMessage(
+    type: NotificationType,
+    progress: number,
+    data: ProgressNotificationData
+  ): string {
     switch (type) {
       case NotificationType.DOWNLOAD_PROGRESS:
         return `${progress}% - ${data.current || 0}MB / ${data.total || 0}MB`;
@@ -306,7 +340,11 @@ export default class NotificationService {
     }
   }
 
-  private getProgressStyle(type: NotificationType): { smallIcon: string; largeIcon: string; color?: string } {
+  private getProgressStyle(type: NotificationType): {
+    smallIcon: string;
+    largeIcon: string;
+    color?: string;
+  } {
     switch (type) {
       case NotificationType.DOWNLOAD_PROGRESS:
         return {

@@ -1,12 +1,12 @@
 import {
   AnthroSystemCodes,
   GrowthRefChartAndTableCodes,
-} from "@/core/constants";
+} from '@/core/constants';
 import {
   AnthropometricVariableObject,
   GrowthIndicatorValueDto,
-} from "@/core/evaluation";
-import { createSlice, PayloadAction, nanoid } from "@reduxjs/toolkit";
+} from '@/core/evaluation';
+import { createSlice, PayloadAction, nanoid } from '@reduxjs/toolkit';
 export type ChartMeasurement = {
   data: Partial<
     {
@@ -37,8 +37,8 @@ export type ChartMeasurementSerie = {
 type AddMeasureToSerieReducerData = {
   chartCode: GrowthRefChartAndTableCodes;
   serieId: string;
-  measurement: ChartMeasurement["data"];
-  results: ChartMeasurement["results"];
+  measurement: ChartMeasurement['data'];
+  results: ChartMeasurement['results'];
 };
 type DeleteMeasureFromSerieReducerData = {
   chartCode: GrowthRefChartAndTableCodes;
@@ -70,7 +70,7 @@ const initialState: IChartToolStore = {
 };
 
 export const chartToolStore = createSlice({
-  name: "ChartToolState",
+  name: 'ChartToolState',
   initialState,
   reducers: {
     addMeasureToSerie(

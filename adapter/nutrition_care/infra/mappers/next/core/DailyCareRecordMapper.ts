@@ -1,14 +1,14 @@
-import { InfrastructureMapper } from "@/core/shared";
+import { InfrastructureMapper } from '@/core/shared';
 import {
   DailyCareRecord,
   CreateDailyCareRecord,
   DailyCareActionType,
-} from "@/core/nutrition_care/domain/next/core/models/entities";
+} from '@/core/nutrition_care/domain/next/core/models/entities';
 import {
   DailyCareRecordPersistenceDto,
   DailyCareRecordPersistenceRecordDto,
-} from "../../../dtos/next/core";
-import { NextCore } from "@/core/nutrition_care";
+} from '../../../dtos/next/core';
+import { NextCore } from '@/core/nutrition_care';
 
 export class DailyCareRecordInfraMapper
   implements

@@ -5,16 +5,16 @@ import {
   Result,
   right,
   UseCase,
-} from "@shared";
-import { AddDataToPatientCareSessionRequest } from "./Request";
-import { AddDataToPatientCareSessionResponse } from "./Response";
+} from '@shared';
+import { AddDataToPatientCareSessionRequest } from './Request';
+import { AddDataToPatientCareSessionResponse } from './Response';
 import {
   ClinicalEvent,
   IPatientDailyJournalGenerator,
   MonitoringEntry,
   PatientCareSession,
   PatientCareSessionRepository,
-} from "../../../../../domain";
+} from '../../../../../domain';
 
 export class AddDataToPatientCareSessionUseCase
   implements
@@ -81,7 +81,7 @@ export class AddDataToPatientCareSessionUseCase
     }
   }
   private createMonitoringValues(
-    monitoringValues: AddDataToPatientCareSessionRequest["monitoringValues"]
+    monitoringValues: AddDataToPatientCareSessionRequest['monitoringValues']
   ): Result<MonitoringEntry[]> {
     const monitoringValuesRes = monitoringValues.map(MonitoringEntry.create);
     const combinedRes = Result.combine(monitoringValuesRes);
@@ -92,7 +92,7 @@ export class AddDataToPatientCareSessionUseCase
     return Result.ok(monitoringValuesRes.map(res => res.val));
   }
   private createClinicalEvents(
-    clinicalEvents: AddDataToPatientCareSessionRequest["clinicalEvents"]
+    clinicalEvents: AddDataToPatientCareSessionRequest['clinicalEvents']
   ): Result<ClinicalEvent[]> {
     const clinicalEventsRes = clinicalEvents.map(ClinicalEvent.create);
     const combinedRes = Result.combine(clinicalEventsRes);

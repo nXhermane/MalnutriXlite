@@ -1,10 +1,10 @@
-import { BiologicalTestResultDto } from "../../../../dtos";
+import { BiologicalTestResultDto } from '../../../../dtos';
 import {
   AnthroSystemCodes,
   CreateAnthropometricData,
   EvaluationContext,
-} from "../../../../../domain";
-import { Sex } from "@shared";
+} from '../../../../../domain';
+import { Sex } from '@shared';
 
 export type MakeIndependantDiagnosticRequest = {
   anthropometric: CreateAnthropometricData;

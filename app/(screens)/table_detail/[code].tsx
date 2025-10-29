@@ -1,19 +1,19 @@
-import { Loading } from "@/components/custom";
-import { ChartDetailHeader } from "@/components/pages/chart_detail";
+import { Loading } from '@/components/custom';
+import { ChartDetailHeader } from '@/components/pages/chart_detail';
 import {
   GrwothReferenceTable,
   PatientMeasurementPanel,
-} from "@/components/pages/table_detail";
+} from '@/components/pages/table_detail';
 import {
   GetGrowthReferenceTableRequest,
   GetIndicatorRequest,
-} from "@/core/evaluation";
-import { TABLE_UI_DATA } from "@/src/constants/ui";
-import { useToast } from "@/src/context";
-import { useGrowthIndicators, useGrowthTables } from "@/src/hooks";
-import { Stack, useLocalSearchParams } from "expo-router";
-import React, { useEffect, useMemo } from "react";
-import { ScrollView } from "react-native";
+} from '@/core/evaluation';
+import { TABLE_UI_DATA } from '@/src/constants/ui';
+import { useToast } from '@/src/context';
+import { useGrowthIndicators, useGrowthTables } from '@/src/hooks';
+import { Stack, useLocalSearchParams } from 'expo-router';
+import React, { useEffect, useMemo } from 'react';
+import { ScrollView } from 'react-native';
 
 export default function TableDetailScreen() {
   const params = useLocalSearchParams<{
@@ -45,9 +45,9 @@ export default function TableDetailScreen() {
   useEffect(() => {
     if (error || indicatorError) {
       toast.show(
-        "Error",
-        "Erreur de chargement",
-        "Erreur lors du chargement des table de croissance. Veillez reessayer!"
+        'Error',
+        'Erreur de chargement',
+        'Erreur lors du chargement des table de croissance. Veillez reessayer!'
       );
     }
   }, [error, indicatorError, toast]);
@@ -58,15 +58,15 @@ export default function TableDetailScreen() {
     <React.Fragment>
       <Stack.Screen
         options={{
-          animation: "slide_from_bottom",
+          animation: 'slide_from_bottom',
           animationDuration: 100,
-          presentation: "modal",
+          presentation: 'modal',
         }}
       />
       <ChartDetailHeader
         name={
           TABLE_UI_DATA[growthTables[0]?.code as keyof typeof TABLE_UI_DATA]
-            ?.indicator?.label || ""
+            ?.indicator?.label || ''
         }
       />
       <ScrollView

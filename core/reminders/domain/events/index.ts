@@ -1,3 +1,3 @@
-export * from "./ReminderCreatedEvent";
-export * from "./ReminderDeletedEvent";
-export * from "./ReminderUpdatedEvent";
+export * from './ReminderCreatedEvent';
+export * from './ReminderDeletedEvent';
+export * from './ReminderUpdatedEvent';

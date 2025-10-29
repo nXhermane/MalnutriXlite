@@ -1,11 +1,11 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { AppServiceResponse, Message, UseCase } from "@shared";
-import { IOnGoingTreatmentService } from "../../interfaces";
+import { AppServiceResponse, Message, UseCase } from '@shared';
+import { IOnGoingTreatmentService } from '../../interfaces';
 import {
   GetOnGoingTreatmentRequest,
   GetOnGoingTreatmentResponse,
-} from "../../../useCases/next/core/onGoingTreatment";
-import { OnGoingTreatmentDto } from "../../../dtos";
+} from '../../../useCases/next/core/onGoingTreatment';
+import { OnGoingTreatmentDto } from '../../../dtos';
 
 export interface OnGoingTreatmentServiceUseCases {
   getOnGoingTreatmentUC: UseCase<
@@ -22,6 +22,6 @@ export class OnGoingTreatmentService implements IOnGoingTreatmentService {
   ): Promise<AppServiceResponse<OnGoingTreatmentDto> | Message> {
     const res = await this.ucs.getOnGoingTreatmentUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
 }

@@ -1,1 +1,1 @@
-export * from "./NutritionalProductDosageDto";
+export * from './NutritionalProductDosageDto';

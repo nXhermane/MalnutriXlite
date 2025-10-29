@@ -1,12 +1,12 @@
-import { formatError, handleError, Result } from "@/core/shared";
-import { CarePlanRecommendation, CarePlanAjustement } from "../../../modules";
-import { CarePhase } from "../models";
-import { ICarePlanApplicatorService } from "./interfaces";
+import { formatError, handleError, Result } from '@/core/shared';
+import { CarePlanRecommendation, CarePlanAjustement } from '../../../modules';
+import { CarePhase } from '../models';
+import { ICarePlanApplicatorService } from './interfaces';
 import {
   ITreatmentManager,
   IMonitoringParameterManager,
   ITriggerExecutor,
-} from "./helpers";
+} from './helpers';
 
 export class CarePlanApplicatorService implements ICarePlanApplicatorService {
   constructor(
@@ -77,7 +77,7 @@ export class CarePlanApplicatorService implements ICarePlanApplicatorService {
       // Log des résultats des triggers pour debugging
       if (triggerResult.val.errors.length > 0) {
         console.warn(
-          "Some triggers failed to execute:",
+          'Some triggers failed to execute:',
           triggerResult.val.errors
         );
       }
@@ -132,7 +132,7 @@ export class CarePlanApplicatorService implements ICarePlanApplicatorService {
       // Log des résultats
       if (triggerResult.val.errors.length > 0) {
         console.warn(
-          "Some adjustment triggers failed to execute:",
+          'Some adjustment triggers failed to execute:',
           triggerResult.val.errors
         );
       }

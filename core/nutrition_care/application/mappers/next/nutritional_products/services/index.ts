@@ -1,1 +1,1 @@
-export * from "./NutritionalProductDosageMapper";
+export * from './NutritionalProductDosageMapper';

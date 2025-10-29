@@ -1,5 +1,5 @@
-import { CARE_PHASE_CODES } from "@/core/constants";
-import { Either, ExceptionBase, Result } from "@shared";
+import { CARE_PHASE_CODES } from '@/core/constants';
+import { Either, ExceptionBase, Result } from '@shared';
 
 export interface OrientationResultDto {
   code: string;

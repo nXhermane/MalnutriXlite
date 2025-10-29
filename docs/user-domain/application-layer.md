@@ -7,6 +7,7 @@ Ce document décrit la couche Application du domaine User, qui orchestre les use
 ## 🏗️ Architecture
 
 ### Structure des fichiers
+
 ```
 core/user/application/
 ├── dtos/                    # 5 fichiers - Data Transfer Objects
@@ -41,6 +42,7 @@ core/user/application/
 ```
 
 ### Métriques
+
 - **DTOs** : 5 interfaces (~80 lignes)
 - **Mapper** : 1 classe (~50 lignes)
 - **Use Cases** : 10 classes (~350 lignes)
@@ -50,6 +52,7 @@ core/user/application/
 ## 🎯 Data Transfer Objects (DTOs)
 
 ### UserDto - DTO complet
+
 ```typescript
 interface UserDto {
   id: AggregateID;
@@ -66,6 +69,7 @@ interface UserDto {
 ```
 
 ### CreateUserDto - DTO création
+
 ```typescript
 interface CreateUserDto {
   googleId: string;
@@ -76,6 +80,7 @@ interface CreateUserDto {
 ```
 
 ### UpdateUserDto - DTO mise à jour
+
 ```typescript
 interface UpdateUserDto {
   name?: string;
@@ -104,6 +109,7 @@ interface UpdateUserDto {
 ```
 
 ### AuthenticateUserDto - DTO authentification
+
 ```typescript
 interface AuthenticateUserDto {
   googleId: string;
@@ -114,6 +120,7 @@ interface AuthenticateUserDto {
 ## 🔄 Application Mapper
 
 ### UserMapper - Conversion Domain ↔ DTO
+
 ```typescript
 export class UserMapper implements ApplicationMapper<User, UserDto> {
   toResponse(user: User): UserDto {
@@ -123,17 +130,19 @@ export class UserMapper implements ApplicationMapper<User, UserDto> {
       email: user.getEmail(),
       name: user.getName(),
       avatar: user.getAvatar(),
-      profile: user.getProfile() ? {
-        id: user.getProfile()!.id,
-        specialty: user.getProfile()!.getSpecialty(),
-        institution: user.getProfile()!.getInstitution(),
-        licenseNumber: user.getProfile()!.getLicenseNumber(),
-        certifications: user.getProfile()!.getCertifications(),
-        bio: user.getProfile()!.getBio(),
-        yearsOfExperience: user.getProfile()!.getYearsOfExperience(),
-        createdAt: user.getProfile()!.createdAt.toISOString(),
-        updatedAt: user.getProfile()!.updatedAt.toISOString(),
-      } : undefined,
+      profile: user.getProfile()
+        ? {
+            id: user.getProfile()!.id,
+            specialty: user.getProfile()!.getSpecialty(),
+            institution: user.getProfile()!.getInstitution(),
+            licenseNumber: user.getProfile()!.getLicenseNumber(),
+            certifications: user.getProfile()!.getCertifications(),
+            bio: user.getProfile()!.getBio(),
+            yearsOfExperience: user.getProfile()!.getYearsOfExperience(),
+            createdAt: user.getProfile()!.createdAt.toISOString(),
+            updatedAt: user.getProfile()!.updatedAt.toISOString(),
+          }
+        : undefined,
       preferences: {
         id: user.getPreferences().id,
         language: user.getPreferences().getLanguage(),
@@ -156,9 +165,12 @@ export class UserMapper implements ApplicationMapper<User, UserDto> {
 ## 🎬 Use Cases
 
 ### Pattern commun des Use Cases
+
 ```typescript
 // Request.ts
-export type XxxRequest = { /* données d'entrée */ };
+export type XxxRequest = {
+  /* données d'entrée */
+};
 
 // Response.ts
 export type XxxResponse = Either<ExceptionBase | unknown, Result<T>>;
@@ -181,47 +193,70 @@ export class XxxUseCase implements UseCase<XxxRequest, XxxResponse> {
 ### Liste complète des Use Cases
 
 #### CRUD Operations
+
 1. **CreateUserUseCase** : Création utilisateur Google OAuth
 2. **GetUserUseCase** : Récupération par ID
 3. **UpdateUserUseCase** : Mise à jour complète (nom, avatar, profile, préférences)
 4. **DeleteUserUseCase** : Suppression utilisateur
 
 #### Authentication & Queries
+
 5. **AuthenticateUserUseCase** : Authentification utilisateur existant
 6. **FindByEmailUseCase** : Recherche par email
 7. **FindByGoogleIdUseCase** : Recherche par Google ID
 8. **ExistsUseCase** : Vérification existence email
 
 #### Separate Management
+
 9. **GetUserProfileUseCase** : Récupération profil seul
 10. **GetUserPreferencesUseCase** : Récupération préférences seules
 
 ## 🏭 Application Services
 
 ### IUserService - Interface principale
+
 ```typescript
 interface IUserService {
   // Authentification & création
-  createUser(req: CreateUserRequest): Promise<AppServiceResponse<{ id: AggregateID }> | Message>;
-  authenticateUser(req: AuthenticateUserRequest): Promise<AppServiceResponse<UserDto> | Message>;
+  createUser(
+    req: CreateUserRequest
+  ): Promise<AppServiceResponse<{ id: AggregateID }> | Message>;
+  authenticateUser(
+    req: AuthenticateUserRequest
+  ): Promise<AppServiceResponse<UserDto> | Message>;
 
   // Gestion utilisateur
   getUser(req: GetUserRequest): Promise<AppServiceResponse<UserDto> | Message>;
-  updateUser(req: UpdateUserRequest): Promise<AppServiceResponse<UserDto> | Message>;
-  deleteUser(req: DeleteUserRequest): Promise<AppServiceResponse<boolean> | Message>;
+  updateUser(
+    req: UpdateUserRequest
+  ): Promise<AppServiceResponse<UserDto> | Message>;
+  deleteUser(
+    req: DeleteUserRequest
+  ): Promise<AppServiceResponse<boolean> | Message>;
 
   // Queries
-  findByEmail(req: FindByEmailRequest): Promise<AppServiceResponse<UserDto | null> | Message>;
-  findByGoogleId(req: FindByGoogleIdRequest): Promise<AppServiceResponse<UserDto | null> | Message>;
-  exists(req: ExistsRequest): Promise<AppServiceResponse<{ exists: boolean }> | Message>;
+  findByEmail(
+    req: FindByEmailRequest
+  ): Promise<AppServiceResponse<UserDto | null> | Message>;
+  findByGoogleId(
+    req: FindByGoogleIdRequest
+  ): Promise<AppServiceResponse<UserDto | null> | Message>;
+  exists(
+    req: ExistsRequest
+  ): Promise<AppServiceResponse<{ exists: boolean }> | Message>;
 
   // Gestion séparée
-  getUserProfile(req: GetUserProfileRequest): Promise<AppServiceResponse<UserProfileDto | null> | Message>;
-  getUserPreferences(req: GetUserPreferencesRequest): Promise<AppServiceResponse<UserPreferencesDto> | Message>;
+  getUserProfile(
+    req: GetUserProfileRequest
+  ): Promise<AppServiceResponse<UserProfileDto | null> | Message>;
+  getUserPreferences(
+    req: GetUserPreferencesRequest
+  ): Promise<AppServiceResponse<UserPreferencesDto> | Message>;
 }
 ```
 
 ### UserServiceUseCases - Groupement des Use Cases
+
 ```typescript
 export interface UserServiceUseCases {
   createUC: UseCase<CreateUserRequest, CreateUserResponse>;
@@ -233,19 +268,25 @@ export interface UserServiceUseCases {
   findByGoogleIdUC: UseCase<FindByGoogleIdRequest, FindByGoogleIdResponse>;
   existsUC: UseCase<ExistsRequest, ExistsResponse>;
   getProfileUC: UseCase<GetUserProfileRequest, GetUserProfileResponse>;
-  getPreferencesUC: UseCase<GetUserPreferencesRequest, GetUserPreferencesResponse>;
+  getPreferencesUC: UseCase<
+    GetUserPreferencesRequest,
+    GetUserPreferencesResponse
+  >;
 }
 ```
 
 ### UserService - Orchestrateur principal
+
 ```typescript
 export class UserService implements IUserService {
   constructor(private readonly ucs: UserServiceUseCases) {}
 
-  async createUser(req: CreateUserRequest): Promise<AppServiceResponse<{ id: AggregateID }> | Message> {
+  async createUser(
+    req: CreateUserRequest
+  ): Promise<AppServiceResponse<{ id: AggregateID }> | Message> {
     const res = await this.ucs.createUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
 
   // ... autres méthodes similaires
@@ -255,6 +296,7 @@ export class UserService implements IUserService {
 ## 🔄 Patterns d'utilisation
 
 ### Injection de dépendances
+
 ```typescript
 // Dans un container DI (comme dans Patient)
 const userService = new UserService({
@@ -272,10 +314,11 @@ const userService = new UserService({
 ```
 
 ### Utilisation dans la couche présentation
+
 ```typescript
 // Dans un controller React
 const result = await userService.createUser({
-  data: googleUserInfo
+  data: googleUserInfo,
 });
 
 if (result instanceof Message) {
@@ -291,24 +334,28 @@ if (result instanceof Message) {
 ## 🎯 Fonctionnalités couvertes
 
 ### Authentification complète
+
 - ✅ Création utilisateur Google OAuth
 - ✅ Authentification utilisateur existant
 - ✅ Recherche par Google ID et email
 - ✅ Vérification existence email
 
 ### Gestion utilisateur complète
+
 - ✅ CRUD complet (Create, Read, Update, Delete)
 - ✅ Mise à jour profile professionnel
 - ✅ Gestion des certifications
 - ✅ Configuration des préférences utilisateur
 
 ### Queries avancées
+
 - ✅ Recherche par email
 - ✅ Recherche par Google ID
 - ✅ Vérification existence
 - ✅ Récupération séparée profile/préférences
 
 ### Gestion d'erreurs
+
 - ✅ Either pattern pour les use cases
 - ✅ Result pattern pour les succès
 - ✅ Transformation en AppServiceResponse/Message
@@ -317,9 +364,11 @@ if (result instanceof Message) {
 ## � Gestion d'erreurs spécialisée
 
 ### Exceptions custom utilisées
+
 Le domaine utilise des exceptions spécialisées pour une gestion d'erreurs précise :
 
 - **ArgumentNotProvidedException** : Champs requis vides ou manquants
+
   ```typescript
   // Exemple dans User.ts
   if (!this.props.googleId || this.props.googleId.trim().length === 0) {
@@ -328,10 +377,13 @@ Le domaine utilise des exceptions spécialisées pour une gestion d'erreurs pré
   ```
 
 - **ArgumentInvalidException** : Valeurs invalides ou non autorisées
+
   ```typescript
   // Exemple dans Specialty.ts
   if (!USER_SPECIALTIES.includes(trimmedValue as SpecialtyType)) {
-    throw new ArgumentInvalidException(`Spécialité invalide. Valeurs autorisées: ${USER_SPECIALTIES.join(', ')}`);
+    throw new ArgumentInvalidException(
+      `Spécialité invalide. Valeurs autorisées: ${USER_SPECIALTIES.join(', ')}`
+    );
   }
   ```
 
@@ -339,7 +391,9 @@ Le domaine utilise des exceptions spécialisées pour une gestion d'erreurs pré
   ```typescript
   // Exemple dans UserProfile.ts
   if (this.props.certifications.length > 10) {
-    throw new ArgumentOutOfRangeException("Maximum 10 certifications autorisées");
+    throw new ArgumentOutOfRangeException(
+      'Maximum 10 certifications autorisées'
+    );
   }
   ```
 
@@ -348,10 +402,12 @@ Le domaine utilise des exceptions spécialisées pour une gestion d'erreurs pré
 Le domaine utilise `DomainDateTime` pour toutes les dates, garantissant une gestion temporelle cohérente :
 
 ### Type interne vs externe
+
 - **Type interne** : `DomainDateTime` (Value Object encapsulant une string ISO)
 - **Type externe** : `string` (format ISO via `.toString()`)
 
 ### Utilisation dans le domaine
+
 ```typescript
 // Dans User.ts
 export interface IUser extends EntityPropsBaseType {
@@ -369,10 +425,11 @@ recordLogin(): void {
 ```
 
 ### Création et manipulation
+
 ```typescript
 // Création
 const now = DomainDateTime.now();
-const fromDate = DomainDateTime.create("2025-09-21T12:00:00Z");
+const fromDate = DomainDateTime.create('2025-09-21T12:00:00Z');
 
 // Conversion depuis le domaine vers l'application
 const lastLogin: string = user.getLastLoginAt(); // "2025-09-21T12:00:00.000Z"
@@ -381,11 +438,13 @@ const lastLogin: string = user.getLastLoginAt(); // "2025-09-21T12:00:00.000Z"
 ## �📊 Métriques de performance
 
 ### Complexité cyclomatique
+
 - **Use Cases** : Moyenne 2.5 (très bonne)
 - **Services** : 1.0 (excellente)
 - **Mapper** : 1.0 (excellente)
 
 ### Couverture fonctionnelle
+
 - **Authentification** : 100%
 - **CRUD** : 100%
 - **Queries** : 100%

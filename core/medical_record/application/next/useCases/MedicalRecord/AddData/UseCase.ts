@@ -5,11 +5,11 @@ import {
   Result,
   right,
   UseCase,
-} from "@shared";
-import { AddDataToMedicalRecordRequest } from "./Request";
-import { AddDataToMedicalRecordResponse } from "./Response";
-import { MedicalRecord } from "../../../../../domain/next/models/aggregates";
-import { MedicalRecordRepository } from "../../../../../domain/next/ports/secondary/repositories";
+} from '@shared';
+import { AddDataToMedicalRecordRequest } from './Request';
+import { AddDataToMedicalRecordResponse } from './Response';
+import { MedicalRecord } from '../../../../../domain/next/models/aggregates';
+import { MedicalRecordRepository } from '../../../../../domain/next/ports/secondary/repositories';
 import {
   AnthropometricRecord,
   AppetiteTestRecord,
@@ -17,8 +17,8 @@ import {
   ComplicationDataRecord,
   DataFieldResponse,
   OrientationRecord,
-} from "../../../../../domain/next/models/entities";
-import { MeasurementValidationACL } from "@/core/medical_record/domain/next";
+} from '../../../../../domain/next/models/entities';
+import { MeasurementValidationACL } from '@/core/medical_record/domain/next';
 
 export class AddDataToMedicalRecordUseCase
   implements
@@ -40,7 +40,9 @@ export class AddDataToMedicalRecordUseCase
       );
 
       // Create entities from request data
-      const createdEntities = await this.createEntitiesFromRequest(request.data);
+      const createdEntities = await this.createEntitiesFromRequest(
+        request.data
+      );
 
       // Validate all measurements before adding
       const validationResult = await this.measurementValidation.validate(
@@ -68,7 +70,9 @@ export class AddDataToMedicalRecordUseCase
     }
   }
 
-  private async createEntitiesFromRequest(data: AddDataToMedicalRecordRequest["data"]) {
+  private async createEntitiesFromRequest(
+    data: AddDataToMedicalRecordRequest['data']
+  ) {
     const entities = {
       anthropometricData: [] as AnthropometricRecord[],
       biologicalData: [] as BiologicalValueRecord[],
@@ -91,7 +95,9 @@ export class AddDataToMedicalRecordUseCase
           this.idGenerator.generate().toValue()
         );
         if (result.isFailure) {
-          throw new Error(`Failed to create anthropometric data: ${result.err}`);
+          throw new Error(
+            `Failed to create anthropometric data: ${result.err}`
+          );
         }
         entities.anthropometricData.push(result.val);
       }
@@ -144,7 +150,9 @@ export class AddDataToMedicalRecordUseCase
           this.idGenerator.generate().toValue()
         );
         if (result.isFailure) {
-          throw new Error(`Failed to create data field response: ${result.err}`);
+          throw new Error(
+            `Failed to create data field response: ${result.err}`
+          );
         }
         entities.dataFieldData.push(result.val);
       }
@@ -177,7 +185,11 @@ export class AddDataToMedicalRecordUseCase
     entities.dataFieldData.forEach(entity =>
       medicalRecord.addDataField(entity)
     );
-    entities.appetiteTests.map(entity => medicalRecord.addAppetiteTestRecord(entity));
-    entities.orientationRecords.map(entity => medicalRecord.addOrientationRecord(entity));
+    entities.appetiteTests.map(entity =>
+      medicalRecord.addAppetiteTestRecord(entity)
+    );
+    entities.orientationRecords.map(entity =>
+      medicalRecord.addOrientationRecord(entity)
+    );
   }
 }

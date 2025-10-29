@@ -1,11 +1,11 @@
-import { AggregateID, AppServiceResponse, Message } from "@shared";
+import { AggregateID, AppServiceResponse, Message } from '@shared';
 import {
   CreateIndicatorRequest,
   DeleteIndicatorRequest,
   GetIndicatorRequest,
   UpdateIndicatorRequest,
-} from "../../useCases";
-import { IndicatorDto } from "../../dtos";
+} from '../../useCases';
+import { IndicatorDto } from '../../dtos';
 
 export interface IIndicatorService {
   create(

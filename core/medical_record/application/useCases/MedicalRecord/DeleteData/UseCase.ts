@@ -1,7 +1,7 @@
-import { handleError, left, Result, right, UseCase } from "@/core/shared";
-import { DeleteDataFromMedicalRecordRequest } from "./Request";
-import { DeleteDataFromMedicalRecordResponse } from "./Response";
-import { MedicalRecord, MedicalRecordRepository } from "../../../../domain";
+import { handleError, left, Result, right, UseCase } from '@/core/shared';
+import { DeleteDataFromMedicalRecordRequest } from './Request';
+import { DeleteDataFromMedicalRecordResponse } from './Response';
+import { MedicalRecord, MedicalRecordRepository } from '../../../../domain';
 
 export class DeleteDataFromMedicalRecordUseCase
   implements
@@ -32,7 +32,7 @@ export class DeleteDataFromMedicalRecordUseCase
 
   private deleteDataFromMedicalRecord(
     medicalRecord: MedicalRecord,
-    data: DeleteDataFromMedicalRecordRequest["data"]
+    data: DeleteDataFromMedicalRecordRequest['data']
   ): Result<boolean> {
     try {
       if (data.anthropometricData) {

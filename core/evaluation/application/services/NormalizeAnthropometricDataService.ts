@@ -1,13 +1,13 @@
-import { AppServiceResponse, Message, UseCase } from "@/core/shared";
+import { AppServiceResponse, Message, UseCase } from '@/core/shared';
 import {
   NormalizeAndFillDefaultDataFieldResponseRequest,
   NormalizeAndFillDefaultDataFieldResponseResponse,
   NormalizeAnthropometricDataRequest,
   NormalizeAnthropometricDataResponse,
-} from "../useCases";
-import { INormalizeDataAppService } from "./interfaces";
-import { CreateAnthropometricData } from "../../domain";
-import { DATA_FIELD_CODE_TYPE } from "@/core/constants";
+} from '../useCases';
+import { INormalizeDataAppService } from './interfaces';
+import { CreateAnthropometricData } from '../../domain';
+import { DATA_FIELD_CODE_TYPE } from '@/core/constants';
 
 export interface NormalizeDataAppServiceUseCases {
   normalizeAnthropometricDataUC: UseCase<
@@ -25,12 +25,12 @@ export class NormalizeDataAppService implements INormalizeDataAppService {
   async normalizeAnthropometricData(
     req: NormalizeAnthropometricDataRequest
   ): Promise<
-    | AppServiceResponse<CreateAnthropometricData["anthropometricMeasures"]>
+    | AppServiceResponse<CreateAnthropometricData['anthropometricMeasures']>
     | Message
   > {
     const res = await this.ucs.normalizeAnthropometricDataUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    return new Message("error", JSON.stringify((res.value as any)?.err));
+    return new Message('error', JSON.stringify((res.value as any)?.err));
   }
   async normalizeAndFillDefault(
     req: NormalizeAndFillDefaultDataFieldResponseRequest
@@ -39,6 +39,6 @@ export class NormalizeDataAppService implements INormalizeDataAppService {
   > {
     const res = await this.ucs.normalizeAndFillDefaultUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    return new Message("error", JSON.stringify((res.value as any)?.err));
+    return new Message('error', JSON.stringify((res.value as any)?.err));
   }
 }

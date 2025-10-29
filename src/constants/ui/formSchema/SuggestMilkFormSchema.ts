@@ -1,4 +1,4 @@
-import { FormSchema, SchemaConstraint } from "@/components/custom";
+import { FormSchema, SchemaConstraint } from '@/components/custom';
 import {
   AnthroSystemCodes,
   APPETITE_TEST_CODES,
@@ -7,7 +7,7 @@ import {
   ConditionResult,
   DAY_IN_MONTHS,
   DAY_IN_YEARS,
-} from "@/core/constants";
+} from '@/core/constants';
 import {
   BirthDateField,
   dateZodSchema,
@@ -15,10 +15,10 @@ import {
   EdemaZodSchema,
   WeightField,
   WeightZodSchema,
-} from "./sharedAnthropometricDataForm";
-import { APPETITE_TEST_RESULT_CODES } from "@/core/nutrition_care";
-import z from "zod";
-import { validateWithSchemaPipeline } from "./utils";
+} from './sharedAnthropometricDataForm';
+import { APPETITE_TEST_RESULT_CODES } from '@/core/nutrition_care';
+import z from 'zod';
+import { validateWithSchemaPipeline } from './utils';
 
 export const SuggestMilkFormSchema: FormSchema = [
   {
@@ -26,29 +26,29 @@ export const SuggestMilkFormSchema: FormSchema = [
       BirthDateField,
       WeightField,
       {
-        type: "select",
+        type: 'select',
         name: APPETITE_TEST_CODES.CODE,
         label: "Test d'appétit",
         selectOptions: [
-          { label: "Bon Appétit", value: APPETITE_TEST_RESULT_CODES.GOOD },
-          { label: "Faible Appétit", value: APPETITE_TEST_RESULT_CODES.BAD },
+          { label: 'Bon Appétit', value: APPETITE_TEST_RESULT_CODES.GOOD },
+          { label: 'Faible Appétit', value: APPETITE_TEST_RESULT_CODES.BAD },
         ],
         default: APPETITE_TEST_RESULT_CODES.GOOD,
         isRequire: true,
       },
       {
-        type: "select",
+        type: 'select',
         name: COMPLICATION_CODES.COMPLICATIONS_NUMBER,
-        label: "Nombre de complications",
+        label: 'Nombre de complications',
         selectOptions: [
-          { label: "Aucune", value: 0 },
-          { label: "1 complication", value: 1 },
+          { label: 'Aucune', value: 0 },
+          { label: '1 complication', value: 1 },
           {
-            label: "2 complications",
+            label: '2 complications',
             value: 2,
           },
           {
-            label: "3+ complications",
+            label: '3+ complications',
             value: 3,
           },
         ],
@@ -71,8 +71,8 @@ export const SuggestMilkFormZodSchema = {
       z
         .object({
           birthDate: dateZodSchema(
-            "La date de naissance est invalide.",
-            "birthDate"
+            'La date de naissance est invalide.',
+            'birthDate'
           ),
         })
         .transform(data => {
@@ -98,7 +98,7 @@ export const SuggestMilkFormZodSchema = {
       }),
       z.object({
         [CLINICAL_SIGNS.EDEMA]: EdemaZodSchema.transform(data => {
-          return data === "yes" ? ConditionResult.True : ConditionResult.False;
+          return data === 'yes' ? ConditionResult.True : ConditionResult.False;
         }),
       }),
     ];

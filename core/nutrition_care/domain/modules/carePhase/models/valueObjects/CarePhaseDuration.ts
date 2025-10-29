@@ -1,11 +1,11 @@
-import { CARE_PHASE_DURATION_TYPE } from "@/core/constants";
+import { CARE_PHASE_DURATION_TYPE } from '@/core/constants';
 import {
   Guard,
   handleError,
   NegativeValueError,
   Result,
   ValueObject,
-} from "@/core/shared";
+} from '@/core/shared';
 
 export interface ICarePhaseDuration {
   type: CARE_PHASE_DURATION_TYPE;

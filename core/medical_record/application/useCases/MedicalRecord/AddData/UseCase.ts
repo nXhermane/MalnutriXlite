@@ -6,9 +6,9 @@ import {
   Result,
   right,
   UseCase,
-} from "@shared";
-import { AddDataToMedicalRecordRequest } from "./Request";
-import { AddDataToMedicalRecordResponse } from "./Response";
+} from '@shared';
+import { AddDataToMedicalRecordRequest } from './Request';
+import { AddDataToMedicalRecordResponse } from './Response';
 import {
   AnthropometricRecord,
   AppetiteTestRecord,
@@ -21,7 +21,7 @@ import {
   MedicalRecord,
   MedicalRecordRepository,
   OrientationRecord,
-} from "./../../../../domain";
+} from './../../../../domain';
 
 export class AddDataToMedicalRecordUseCase
   implements
@@ -69,7 +69,7 @@ export class AddDataToMedicalRecordUseCase
   }
   private async addDataToMedicalRecord(
     medicalRecord: MedicalRecord,
-    data: AddDataToMedicalRecordRequest["data"]
+    data: AddDataToMedicalRecordRequest['data']
   ): Promise<Result<boolean>> {
     try {
       if (data.anthropometricData) {

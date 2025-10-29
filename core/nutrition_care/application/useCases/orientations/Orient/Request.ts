@@ -1,3 +1,3 @@
-import { OrientationContext } from "../../../../domain";
+import { OrientationContext } from '../../../../domain';
 
 export type OrientRequest = OrientationContext;

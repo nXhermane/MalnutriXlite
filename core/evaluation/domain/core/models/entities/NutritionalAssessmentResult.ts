@@ -4,20 +4,20 @@ import {
   EntityPropsBaseType,
   handleError,
   Result,
-} from "@shared";
+} from '@shared';
 import {
   GrowthIndicatorValue,
   CreateGrowthIndicatorValueProps,
-} from "../../../anthropometry";
+} from '../../../anthropometry';
 import {
   BiologicalAnalysisInterpretation,
   CreateBiologicalAnalysisInterpretationProps,
-} from "../../../biological";
-import { GlobalDiagnostic } from "../valueObjects";
+} from '../../../biological';
+import { GlobalDiagnostic } from '../valueObjects';
 import {
   ClinicalNutritionalAnalysisResult,
   CreateClinicalNutritionalAnalysisResultProps,
-} from "../../../clinical";
+} from '../../../clinical';
 
 export interface INutritionalAssessmentResult extends EntityPropsBaseType {
   growthIndicatorValues: GrowthIndicatorValue[];

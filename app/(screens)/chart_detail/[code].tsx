@@ -1,27 +1,27 @@
-import { Center } from "@/components/ui/center";
-import { Stack, useLocalSearchParams } from "expo-router";
-import React, { useEffect, useMemo, useState } from "react";
+import { Center } from '@/components/ui/center';
+import { Stack, useLocalSearchParams } from 'expo-router';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   SelectedChartMeasurementSerie,
   useGrowthCharts,
   useGrowthIndicators,
-} from "@/src/hooks";
-import { Spinner } from "@/components/ui/spinner";
-import colors from "tailwindcss/colors";
-import { useToast } from "@/src/context";
-import { VStack } from "@/components/ui/vstack";
+} from '@/src/hooks';
+import { Spinner } from '@/components/ui/spinner';
+import colors from 'tailwindcss/colors';
+import { useToast } from '@/src/context';
+import { VStack } from '@/components/ui/vstack';
 import {
   ChartDetailHeader,
   GrowthReferenceChartBottomSheet,
   PatientMeasurementPanel,
-} from "@/components/pages/chart_detail";
-import { GROWTH_INDICATORS, IndicatorUIType } from "@/src/constants/ui";
+} from '@/components/pages/chart_detail';
+import { GROWTH_INDICATORS, IndicatorUIType } from '@/src/constants/ui';
 import {
   GetGrowthReferenceChartRequest,
   GetIndicatorRequest,
   GrowthRefChartAndTableCodes,
-} from "@/core/evaluation";
-import { ScrollView } from "react-native";
+} from '@/core/evaluation';
+import { ScrollView } from 'react-native';
 
 const ChartDetail = () => {
   const params = useLocalSearchParams<{
@@ -55,9 +55,9 @@ const ChartDetail = () => {
   useEffect(() => {
     if (error || indicatorError) {
       toast.show(
-        "Error",
-        "Erreur de chargement",
-        "Erreur lors du chargement de la courbe de croissance. Veillez reessayer!"
+        'Error',
+        'Erreur de chargement',
+        'Erreur lors du chargement de la courbe de croissance. Veillez reessayer!'
       );
     }
   }, [error, indicatorError, toast]);
@@ -74,7 +74,7 @@ const ChartDetail = () => {
   if (onLoading || indicatorLoading)
     return (
       <Center className="flex-1 bg-background-primary">
-        <Spinner size={"large"} color={colors.blue["600"]} />
+        <Spinner size={'large'} color={colors.blue['600']} />
       </Center>
     );
 
@@ -82,12 +82,12 @@ const ChartDetail = () => {
     <React.Fragment>
       <Stack.Screen
         options={{
-          animation: "slide_from_bottom",
+          animation: 'slide_from_bottom',
           animationDuration: 100,
-          presentation: "modal",
+          presentation: 'modal',
         }}
       />
-      <ChartDetailHeader name={indicatorUiData?.label || ""} />
+      <ChartDetailHeader name={indicatorUiData?.label || ''} />
       <ScrollView
         showsVerticalScrollIndicator={false}
         className="flex-1 bg-background-primary"
@@ -105,7 +105,7 @@ const ChartDetail = () => {
       <GrowthReferenceChartBottomSheet
         chartData={growthCharts[0]?.data || []}
         code={growthCharts[0]?.code as GrowthRefChartAndTableCodes}
-        chartName={growthCharts[0]?.name || ""}
+        chartName={growthCharts[0]?.name || ''}
         selectedSeries={selectedChartMeasurementSeries}
       />
     </React.Fragment>

@@ -1,7 +1,7 @@
-import { handleError, left, Result, right, UseCase } from "@shared";
-import { EvaluateAppetiteRequest } from "./Request";
-import { EvaluateAppetiteResponse } from "./Response";
-import { AppetiteTestData, IAppetiteTestService } from "../../../../domain";
+import { handleError, left, Result, right, UseCase } from '@shared';
+import { EvaluateAppetiteRequest } from './Request';
+import { EvaluateAppetiteResponse } from './Response';
+import { AppetiteTestData, IAppetiteTestService } from '../../../../domain';
 
 export class EvaluateAppetiteUseCase
   implements UseCase<EvaluateAppetiteRequest, EvaluateAppetiteResponse>

@@ -1,6 +1,6 @@
-import { ApplicationMapper } from "@/core/shared";
-import { CarePhase } from "../../domain/next";
-import { CarePhaseDto } from "../dtos/next/core/CarePhaseDto";
+import { ApplicationMapper } from '@/core/shared';
+import { CarePhase } from '../../domain/next';
+import { CarePhaseDto } from '../dtos/next/core/CarePhaseDto';
 
 export class CarePhaseMapper
   implements ApplicationMapper<CarePhase, CarePhaseDto>

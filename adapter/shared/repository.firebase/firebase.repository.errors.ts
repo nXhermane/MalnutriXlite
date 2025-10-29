@@ -3,7 +3,11 @@ export class FirebaseRepositoryException extends Error {
   public readonly originalError: Error;
   public readonly context?: Record<string, any>;
 
-  constructor(message: string, originalError: Error, context?: Record<string, any>) {
+  constructor(
+    message: string,
+    originalError: Error,
+    context?: Record<string, any>
+  ) {
     super(message);
     this.originalError = originalError;
     this.context = context;

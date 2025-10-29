@@ -5,13 +5,13 @@ import {
   Result,
   right,
   UseCase,
-} from "@shared";
-import { CreateAnthropometricMeasureRequest } from "./Request";
-import { CreateAnthropometricMeasureResponse } from "./Response";
+} from '@shared';
+import { CreateAnthropometricMeasureRequest } from './Request';
+import { CreateAnthropometricMeasureResponse } from './Response';
 import {
   AnthropometricMeasure,
   AnthropometricMeasureRepository,
-} from "../../../../../domain";
+} from '../../../../../domain';
 
 export class CreateAnthropometricMeasureUseCase
   implements

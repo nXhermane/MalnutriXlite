@@ -1,1 +1,1 @@
-export * from "./OrientationReferencePersistenceDto";
+export * from './OrientationReferencePersistenceDto';

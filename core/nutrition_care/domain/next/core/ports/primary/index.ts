@@ -1,1 +1,1 @@
-export * from "./IPatientCareOrchestratorPort";
+export * from './IPatientCareOrchestratorPort';

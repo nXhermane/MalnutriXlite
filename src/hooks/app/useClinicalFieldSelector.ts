@@ -1,6 +1,9 @@
 import { useState, useEffect, useCallback } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { CLINICAL_DEFAULT_TEMPLATE, CLINICAL_FIELD_SELECTOR_STORAGE_KEY } from '@/src/constants/ui';
+import {
+  CLINICAL_DEFAULT_TEMPLATE,
+  CLINICAL_FIELD_SELECTOR_STORAGE_KEY,
+} from '@/src/constants/ui';
 
 interface UseClinicalFieldSelectorOptions {
   /**
@@ -23,7 +26,9 @@ interface ClinicalFieldSelectorState {
  * Hook pour gérer la sélection intelligente des champs cliniques
  * avec persistance automatique et template par défaut médical
  */
-export function useClinicalFieldSelector(options: UseClinicalFieldSelectorOptions = {}) {
+export function useClinicalFieldSelector(
+  options: UseClinicalFieldSelectorOptions = {}
+) {
   const {
     defaultTemplate = CLINICAL_DEFAULT_TEMPLATE,
     storageKey = CLINICAL_FIELD_SELECTOR_STORAGE_KEY,
@@ -46,19 +51,24 @@ export function useClinicalFieldSelector(options: UseClinicalFieldSelectorOption
       if (stored) {
         const parsed = JSON.parse(stored);
         // Validation basique des données stockées
-        if (Array.isArray(parsed) && parsed.every(item => typeof item === 'string')) {
+        if (
+          Array.isArray(parsed) &&
+          parsed.every(item => typeof item === 'string')
+        ) {
           setState(prev => ({
             ...prev,
             selectedFields: parsed,
-            isLoading: false
+            isLoading: false,
           }));
         } else {
           // Données corrompues, utiliser le template par défaut
-          console.warn('Données de sélection corrompues, utilisation du template par défaut');
+          console.warn(
+            'Données de sélection corrompues, utilisation du template par défaut'
+          );
           setState(prev => ({
             ...prev,
             selectedFields: [...defaultTemplate],
-            isLoading: false
+            isLoading: false,
           }));
         }
       } else {
@@ -66,7 +76,7 @@ export function useClinicalFieldSelector(options: UseClinicalFieldSelectorOption
         setState(prev => ({
           ...prev,
           selectedFields: [...defaultTemplate],
-          isLoading: false
+          isLoading: false,
         }));
       }
     } catch (error) {
@@ -75,7 +85,7 @@ export function useClinicalFieldSelector(options: UseClinicalFieldSelectorOption
         ...prev,
         selectedFields: [...defaultTemplate],
         isLoading: false,
-        error: 'Erreur de chargement des sélections'
+        error: 'Erreur de chargement des sélections',
       }));
     }
   }, [storageKey, defaultTemplate]);
@@ -83,38 +93,44 @@ export function useClinicalFieldSelector(options: UseClinicalFieldSelectorOption
   /**
    * Sauvegarde les sélections dans AsyncStorage
    */
-  const saveSelections = useCallback(async (selections: string[]) => {
-    try {
-      await AsyncStorage.setItem(storageKey, JSON.stringify(selections));
-    } catch (error) {
-      console.error('Erreur lors de la sauvegarde des sélections:', error);
-      setState(prev => ({
-        ...prev,
-        error: 'Erreur de sauvegarde des sélections'
-      }));
-    }
-  }, [storageKey]);
+  const saveSelections = useCallback(
+    async (selections: string[]) => {
+      try {
+        await AsyncStorage.setItem(storageKey, JSON.stringify(selections));
+      } catch (error) {
+        console.error('Erreur lors de la sauvegarde des sélections:', error);
+        setState(prev => ({
+          ...prev,
+          error: 'Erreur de sauvegarde des sélections',
+        }));
+      }
+    },
+    [storageKey]
+  );
 
   /**
    * Bascule la sélection d'un champ
    */
-  const toggleField = useCallback((fieldCode: string) => {
-    setState(prev => {
-      const isSelected = prev.selectedFields.includes(fieldCode);
-      const newSelections = isSelected
-        ? prev.selectedFields.filter(code => code !== fieldCode)
-        : [...prev.selectedFields, fieldCode];
+  const toggleField = useCallback(
+    (fieldCode: string) => {
+      setState(prev => {
+        const isSelected = prev.selectedFields.includes(fieldCode);
+        const newSelections = isSelected
+          ? prev.selectedFields.filter(code => code !== fieldCode)
+          : [...prev.selectedFields, fieldCode];
 
-      // Sauvegarde automatique (asynchrone)
-      saveSelections(newSelections);
+        // Sauvegarde automatique (asynchrone)
+        saveSelections(newSelections);
 
-      return {
-        ...prev,
-        selectedFields: newSelections,
-        error: null, // Réinitialiser l'erreur
-      };
-    });
-  }, [saveSelections]);
+        return {
+          ...prev,
+          selectedFields: newSelections,
+          error: null, // Réinitialiser l'erreur
+        };
+      });
+    },
+    [saveSelections]
+  );
 
   /**
    * Réinitialise aux sélections par défaut
@@ -144,16 +160,22 @@ export function useClinicalFieldSelector(options: UseClinicalFieldSelectorOption
   /**
    * Vérifie si un champ est sélectionné
    */
-  const isFieldSelected = useCallback((fieldCode: string) => {
-    return state.selectedFields.includes(fieldCode);
-  }, [state.selectedFields]);
+  const isFieldSelected = useCallback(
+    (fieldCode: string) => {
+      return state.selectedFields.includes(fieldCode);
+    },
+    [state.selectedFields]
+  );
 
   /**
    * Vérifie si un champ fait partie du template par défaut
    */
-  const isDefaultField = useCallback((fieldCode: string) => {
-    return defaultTemplate.includes(fieldCode);
-  }, [defaultTemplate]);
+  const isDefaultField = useCallback(
+    (fieldCode: string) => {
+      return defaultTemplate.includes(fieldCode);
+    },
+    [defaultTemplate]
+  );
 
   // Chargement initial
   useEffect(() => {

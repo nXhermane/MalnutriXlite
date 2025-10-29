@@ -55,7 +55,7 @@ const GlobalDiagnosticSessionItem: React.NamedExoticComponent<GlobalDiagnosticSe
               <Center className="rounded-full p-3">
                 <Icon as={icon} className={`${text} `} />
               </Center>
-              <Text className={`${text} font-h4 font-medium `}>{data.name}</Text>
+              <Text className={`${text} font-h4 font-medium`}>{data.name}</Text>
             </HStack>
           )}
         </VStack>

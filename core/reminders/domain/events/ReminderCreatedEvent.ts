@@ -3,8 +3,8 @@ import {
   DomainEvent,
   DomainEventMessage,
   IDateTime,
-} from "@shared";
-import { IReminderAction, SerializedReminderTrigger } from "../models";
+} from '@shared';
+import { IReminderAction, SerializedReminderTrigger } from '../models';
 
 export interface ReminderCreatedEventData {
   id: AggregateID;
@@ -16,5 +16,5 @@ export interface ReminderCreatedEventData {
   actions: IReminderAction[];
 }
 
-@DomainEventMessage("Reminder Created Event", true)
+@DomainEventMessage('Reminder Created Event', true)
 export class ReminderCreatedEvent extends DomainEvent<ReminderCreatedEventData> {}

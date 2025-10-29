@@ -1,8 +1,8 @@
-import { EntityUniqueID } from "./EntityUniqueId";
-import { Guard } from "../../core";
-import { DomainDateTime } from "./../shared/valueObjects/DomainDateTime";
-import { ValueType } from "../../utils/types";
-import { DomainEvent } from "../events";
+import { EntityUniqueID } from './EntityUniqueId';
+import { Guard } from '../../core';
+import { DomainDateTime } from './../shared/valueObjects/DomainDateTime';
+import { ValueType } from '../../utils/types';
+import { DomainEvent } from '../events';
 
 export type AggregateID = string | number;
 
@@ -51,7 +51,7 @@ export abstract class Entity<EntityProps extends EntityPropsBaseType> {
         key: string | symbol,
         newValue: EntityPropsBaseType
       ) => {
-        if (typeof key === "string" && !(key in target)) {
+        if (typeof key === 'string' && !(key in target)) {
           throw new Error(`Property "${key}" does not exist on entity props.`);
         }
         const isSuccess = Reflect.set(target, key, newValue);
@@ -124,10 +124,10 @@ export abstract class Entity<EntityProps extends EntityPropsBaseType> {
   private validateProps(props: EntityProps): void {
     const MAX_PROPS = 50;
     if (Guard.isEmpty(props).succeeded) {
-      throw new Error("Entity props should not be empty");
+      throw new Error('Entity props should not be empty');
     }
-    if (typeof props !== "object") {
-      throw new Error("Entity props should be an object");
+    if (typeof props !== 'object') {
+      throw new Error('Entity props should be an object');
     }
     if (Object.keys(props).length > MAX_PROPS) {
       throw new Error(

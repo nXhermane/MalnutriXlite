@@ -1,6 +1,6 @@
-import { IMonitoringElement } from "@/core/nutrition_care/domain/modules";
-import { BaseEntityProps, Result } from "@/core/shared";
-import { CarePhase, MonitoringParameter } from "../../../models";
+import { IMonitoringElement } from '@/core/nutrition_care/domain/modules';
+import { BaseEntityProps, Result } from '@/core/shared';
+import { CarePhase, MonitoringParameter } from '../../../models';
 
 export interface MonitoringParameterTransitionResult {
   newParameters: MonitoringParameter[];

@@ -4,7 +4,7 @@ import {
   handleError,
   Result,
   ValueObject,
-} from "@shared";
+} from '@shared';
 
 export interface IRecommendedTest {
   testName: string;

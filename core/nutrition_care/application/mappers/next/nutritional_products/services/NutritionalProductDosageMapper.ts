@@ -1,6 +1,6 @@
-import { ApplicationMapper } from "@/core/shared";
-import { NutritionalProductDosageDto } from "../../../../dtos/next/nutritional_products/services";
-import { NextNutritionCare } from "../../../../../domain";
+import { ApplicationMapper } from '@/core/shared';
+import { NutritionalProductDosageDto } from '../../../../dtos/next/nutritional_products/services';
+import { NextNutritionCare } from '../../../../../domain';
 
 export class NutritionalProductDosageMapper
   implements
@@ -30,6 +30,6 @@ export class NutritionalProductDosageMapper
   toDomain(
     dto: NutritionalProductDosageDto
   ): NextNutritionCare.NutritionalProductDosage {
-    throw new Error("Mapping DTO to Domain not implemented yet");
+    throw new Error('Mapping DTO to Domain not implemented yet');
   }
 }

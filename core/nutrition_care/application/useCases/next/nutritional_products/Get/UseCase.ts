@@ -7,11 +7,11 @@ import {
   UseCase,
   SystemCode,
   Guard,
-} from "@shared";
-import { GetNutritionalProductRequest } from "./Request";
-import { GetNutritionalProductResponse } from "./Response";
-import { NutritionalProductDto } from "@/core/nutrition_care/application/dtos/next/nutritional_products";
-import { NextNutritionCare } from "@/core/nutrition_care/domain";
+} from '@shared';
+import { GetNutritionalProductRequest } from './Request';
+import { GetNutritionalProductResponse } from './Response';
+import { NutritionalProductDto } from '@/core/nutrition_care/application/dtos/next/nutritional_products';
+import { NextNutritionCare } from '@/core/nutrition_care/domain';
 
 export class GetNutritionalProductUseCase
   implements
@@ -43,7 +43,7 @@ export class GetNutritionalProductUseCase
         nutritionalProducts.push(...(await this.repo.getAll()));
       }
       if (Guard.isEmpty(nutritionalProducts).succeeded) {
-        return left(Result.fail("The nutritional products not found."));
+        return left(Result.fail('The nutritional products not found.'));
       }
       return right(
         Result.ok(

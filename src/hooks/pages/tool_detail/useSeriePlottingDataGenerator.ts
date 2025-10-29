@@ -1,8 +1,8 @@
-import { GrowthIndicatorRange } from "@/core/constants";
-import { getSerieColor } from "@/src/constants/ui";
-import { useUI } from "@/src/context";
-import { useMemo } from "react";
-import { SelectedChartMeasurementSerie } from "./useMeasurementSeriesManager";
+import { GrowthIndicatorRange } from '@/core/constants';
+import { getSerieColor } from '@/src/constants/ui';
+import { useUI } from '@/src/context';
+import { useMemo } from 'react';
+import { SelectedChartMeasurementSerie } from './useMeasurementSeriesManager';
 
 export type PlottedPointData = {
   xAxis: number;

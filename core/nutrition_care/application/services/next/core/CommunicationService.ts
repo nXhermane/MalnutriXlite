@@ -1,12 +1,12 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { AggregateID, AppServiceResponse, Message, UseCase } from "@shared";
-import { ICommunicationService } from "../../interfaces";
+import { AggregateID, AppServiceResponse, Message, UseCase } from '@shared';
+import { ICommunicationService } from '../../interfaces';
 import {
   GetPendingMessagesRequest,
   GetPendingMessagesResponse,
   SubmitUserResponseRequest,
   SubmitUserResponseResponse,
-} from "../../../useCases/next/core/communication";
+} from '../../../useCases/next/core/communication';
 
 export interface CommunicationServiceUseCases {
   getPendingMessagesUC: UseCase<
@@ -29,7 +29,7 @@ export class CommunicationService implements ICommunicationService {
   > {
     const res = await this.ucs.getPendingMessagesUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
 
   async submitUserResponse(req: SubmitUserResponseRequest): Promise<
@@ -43,6 +43,6 @@ export class CommunicationService implements ICommunicationService {
   > {
     const res = await this.ucs.submitUserResponseUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
 }

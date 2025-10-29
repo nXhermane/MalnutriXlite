@@ -5,12 +5,12 @@ import {
   Result,
   right,
   UseCase,
-} from "@/core/shared";
-import { GetDailyCareRecordRequest } from "./Request";
-import { GetDailyCareRecordResponse } from "./Response";
-import { DailyCareRecordRepository } from "@/core/nutrition_care/domain/next/core/ports/secondary/repositories";
-import { DailyCareRecord } from "@/core/nutrition_care/domain/next";
-import { DailyCareRecordDto } from "@/core/nutrition_care/application/dtos";
+} from '@/core/shared';
+import { GetDailyCareRecordRequest } from './Request';
+import { GetDailyCareRecordResponse } from './Response';
+import { DailyCareRecordRepository } from '@/core/nutrition_care/domain/next/core/ports/secondary/repositories';
+import { DailyCareRecord } from '@/core/nutrition_care/domain/next';
+import { DailyCareRecordDto } from '@/core/nutrition_care/application/dtos';
 
 export class GetDailyCareRecordUseCase
   implements UseCase<GetDailyCareRecordRequest, GetDailyCareRecordResponse>

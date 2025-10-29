@@ -1,7 +1,7 @@
-import { handleError, left, Result, right, UseCase } from "@shared";
-import { SubmitUserResponseRequest } from "./Request";
-import { SubmitUserResponseResponse } from "./Response";
-import { NextCore } from "@/core/nutrition_care/domain";
+import { handleError, left, Result, right, UseCase } from '@shared';
+import { SubmitUserResponseRequest } from './Request';
+import { SubmitUserResponseResponse } from './Response';
+import { NextCore } from '@/core/nutrition_care/domain';
 
 export class SubmitUserResponseUseCase
   implements UseCase<SubmitUserResponseRequest, SubmitUserResponseResponse>
@@ -30,7 +30,7 @@ export class SubmitUserResponseUseCase
           sessionId: request.sessionId,
           messageId: request.messageId,
           success: result.success,
-          message: result.message || "Response submitted successfully",
+          message: result.message || 'Response submitted successfully',
         })
       );
     } catch (e: unknown) {

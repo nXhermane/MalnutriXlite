@@ -1,6 +1,6 @@
-import { usePediatricApp } from "@/adapter";
-import { GetMilkRequest, MilkDto } from "@/core/nutrition_care";
-import { useEffect, useState } from "react";
+import { usePediatricApp } from '@/adapter';
+import { GetMilkRequest, MilkDto } from '@/core/nutrition_care';
+import { useEffect, useState } from 'react';
 
 export function useMilks(req?: GetMilkRequest) {
   const {
@@ -15,7 +15,7 @@ export function useMilks(req?: GetMilkRequest) {
       setError(null);
       setOnLoading(true);
       const result = await milk.get(req ? req : {});
-      if ("data" in result) {
+      if ('data' in result) {
         setMilkList(result.data);
       } else {
         setError(result.content);

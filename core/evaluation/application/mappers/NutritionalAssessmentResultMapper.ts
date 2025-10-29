@@ -1,18 +1,18 @@
-import { ApplicationMapper } from "@shared";
+import { ApplicationMapper } from '@shared';
 import {
   BiologicalAnalysisInterpretation,
   ClinicalNutritionalAnalysisResult,
   GlobalDiagnostic,
   GrowthIndicatorValue,
   NutritionalAssessmentResult,
-} from "../../domain";
+} from '../../domain';
 import {
   BiologicalAnalysisInterpretationDto,
   ClinicalNutritionalAnalysisResultDto,
   GlobalDiagnosticDto,
   GrowthIndicatorValueDto,
   NutritionalAssessmentResultDto,
-} from "../dtos";
+} from '../dtos';
 
 export class NutritionalAssessmentResultMapper
   implements

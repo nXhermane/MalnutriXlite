@@ -3,14 +3,14 @@ import {
   DataFieldResponseValue,
   TakenAmountInSachet,
   TakenAmountOfPot,
-} from "@core/medical_record";
-import { EntityPersistenceDto } from "../../../shared";
-import { AggregateID } from "@/core/shared";
+} from '@core/medical_record';
+import { EntityPersistenceDto } from '../../../shared';
+import { AggregateID } from '@/core/shared';
 import {
   APPETITE_TEST_PRODUCT_TYPE,
   CARE_PHASE_CODES,
   DATA_FIELD_CODE_TYPE,
-} from "@/core/constants";
+} from '@/core/constants';
 
 export interface AnthropometricDataPersistenceDto {
   id: AggregateID;

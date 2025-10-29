@@ -1,10 +1,10 @@
-import { AppServiceResponse, Message } from "@shared";
+import { AppServiceResponse, Message } from '@shared';
 import {
   CalculateAllAvailableGrowthIndicatorValueRequest,
   CalculateGrowthIndicatorValueDto,
   CalculateGrowthIndicatorValueRequest,
-} from "../../useCases";
-import { GrowthIndicatorValueDto } from "../../dtos";
+} from '../../useCases';
+import { GrowthIndicatorValueDto } from '../../dtos';
 
 export interface IGrowthIndicatorValueAppService {
   calculateIndicator(

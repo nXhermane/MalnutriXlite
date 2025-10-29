@@ -3,14 +3,14 @@ import {
   evaluateCondition,
   handleError,
   Result,
-} from "@shared";
+} from '@shared';
 import {
   IOrientationService,
   OrientationContext,
   OrientationResult,
-} from "../ports";
-import { OrientationReference } from "../models";
-import { ORIENTATION_REF_CODES } from "@/core/constants";
+} from '../ports';
+import { OrientationReference } from '../models';
+import { ORIENTATION_REF_CODES } from '@/core/constants';
 export const ORIENTATION_PRIORITY = {
   [ORIENTATION_REF_CODES.ORIENTED_TO_HOME]: 0,
   [ORIENTATION_REF_CODES.ORIENTED_TO_CRENAM]: 1,
@@ -47,12 +47,12 @@ export class OrientationService implements IOrientationService {
       }
       if (orientationResults.length === 0)
         return Result.fail(
-          "The orientation failed. Please check if all needed measure is provided."
+          'The orientation failed. Please check if all needed measure is provided.'
         );
       const orientationResult = this.choseOrientationResult(orientationResults);
       if (orientationResult != null) return Result.ok(orientationResult);
       return Result.fail(
-        "The orientation failed. Please check if the orientation context provide all necessary variables."
+        'The orientation failed. Please check if the orientation context provide all necessary variables.'
       );
     } catch (e) {
       return handleError(e);

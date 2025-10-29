@@ -1,7 +1,7 @@
 import {
   Amount,
   IDosageRange,
-} from "../../../../domain/modules/next/medicines/models/valueObjects";
+} from '../../../../domain/modules/next/medicines/models/valueObjects';
 
 export interface MedicationDosageResultDto {
   dailyDosage: Amount;

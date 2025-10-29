@@ -2,12 +2,12 @@ import {
   formatError,
   InfraMapToDomainError,
   InfrastructureMapper,
-} from "@/core/shared";
-import { CarePhase } from "@/core/nutrition_care/domain/next/core/models/entities";
+} from '@/core/shared';
+import { CarePhase } from '@/core/nutrition_care/domain/next/core/models/entities';
 import {
   CarePhasePersistenceDto,
   CarePhasePersistenceRecordDto,
-} from "../../../dtos/next/core";
+} from '../../../dtos/next/core';
 
 export class CarePhaseInfraMapper
   implements

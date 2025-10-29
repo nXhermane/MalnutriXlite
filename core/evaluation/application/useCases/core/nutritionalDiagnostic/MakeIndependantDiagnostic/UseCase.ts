@@ -5,9 +5,9 @@ import {
   Result,
   right,
   UseCase,
-} from "@/core/shared";
-import { MakeIndependantDiagnosticResponse } from "./Response";
-import { NutritionalAssessmentResultDto } from "../../../../dtos";
+} from '@/core/shared';
+import { MakeIndependantDiagnosticResponse } from './Response';
+import { NutritionalAssessmentResultDto } from '../../../../dtos';
 import {
   AnthropometricData,
   BiologicalTestResult,
@@ -16,8 +16,8 @@ import {
   EvaluationContext,
   INutritionalAssessmentService,
   NutritionalAssessmentResult,
-} from "../../../../../domain";
-import { MakeIndependantDiagnosticRequest } from "./Request";
+} from '../../../../../domain';
+import { MakeIndependantDiagnosticRequest } from './Request';
 
 export class MakeIndependantDiagnosticUseCase
   implements

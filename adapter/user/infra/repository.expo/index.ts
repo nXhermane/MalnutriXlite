@@ -1,2 +1,2 @@
-export * from "./UserRepository";
-export * from "./db";
+export * from './UserRepository';
+export * from './db';

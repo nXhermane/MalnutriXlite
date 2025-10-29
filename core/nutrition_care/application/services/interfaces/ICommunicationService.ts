@@ -1,8 +1,8 @@
-import { AggregateID, AppServiceResponse, Message } from "@shared";
+import { AggregateID, AppServiceResponse, Message } from '@shared';
 import {
   GetPendingMessagesRequest,
   SubmitUserResponseRequest,
-} from "../../useCases/next/core/communication";
+} from '../../useCases/next/core/communication';
 
 export interface ICommunicationService {
   getPendingMessages(

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState } from 'react';
 import {
   FormControl,
   FormControlError,
@@ -8,7 +8,7 @@ import {
   FormControlHelperText,
   FormControlLabel,
   FormControlLabelText,
-} from "../ui/form-control";
+} from '../ui/form-control';
 import {
   AlertCircleIcon,
   CheckIcon,
@@ -18,10 +18,10 @@ import {
   Circle,
   EyeIcon,
   EyeOff,
-} from "lucide-react-native";
-import { Input, InputField, InputIcon, InputSlot } from "../ui/input";
-import { Textarea, TextareaInput } from "../ui/textarea";
-import { Text } from "../ui/text";
+} from 'lucide-react-native';
+import { Input, InputField, InputIcon, InputSlot } from '../ui/input';
+import { Textarea, TextareaInput } from '../ui/textarea';
+import { Text } from '../ui/text';
 import {
   Select,
   SelectBackdrop,
@@ -34,24 +34,24 @@ import {
   SelectPortal,
   SelectScrollView,
   SelectTrigger,
-} from "../ui/select";
+} from '../ui/select';
 import {
   RadioGroup,
   RadioIndicator,
   RadioLabel,
   Radio,
   RadioIcon,
-} from "../ui/radio";
+} from '../ui/radio';
 import {
   Checkbox,
   CheckboxGroup,
   CheckboxIcon,
   CheckboxIndicator,
   CheckboxLabel,
-} from "../ui/checkbox";
-import DateTimePicker from "@react-native-community/datetimepicker";
-import { useUI } from "@/src/context";
-import { HStack } from "../ui/hstack";
+} from '../ui/checkbox';
+import DateTimePicker from '@react-native-community/datetimepicker';
+import { useUI } from '@/src/context';
+import { HStack } from '../ui/hstack';
 
 type CommonFieldProps = {
   label: string;
@@ -63,12 +63,12 @@ type CommonFieldProps = {
 };
 
 type TextField = CommonFieldProps & {
-  type: "text" | "password" | "textarea";
+  type: 'text' | 'password' | 'textarea';
   placeholder?: string;
   default: string;
 };
 type NumberField = CommonFieldProps & {
-  type: "number";
+  type: 'number';
   placeholder?: string;
   default: number;
   minValue?: number;
@@ -76,27 +76,27 @@ type NumberField = CommonFieldProps & {
 };
 
 type SelectField = CommonFieldProps & {
-  type: "select";
+  type: 'select';
   selectOptions: { label: string; value: string }[];
   placeholder?: string;
   default: string;
 };
 
 type RadioField = CommonFieldProps & {
-  type: "radio";
+  type: 'radio';
   radioOptions: { label: string; value: string }[];
   default: string;
 };
 
 type CheckBoxField = CommonFieldProps & {
-  type: "checkbox";
+  type: 'checkbox';
   checkBoxOptions: { label: string; value: string }[];
   default: string[];
 };
 
 type DateField = CommonFieldProps & {
-  type: "date";
-  mode: "date" | "countdown" | "time";
+  type: 'date';
+  mode: 'date' | 'countdown' | 'time';
   default: string;
   placeholder?: string;
   maxDate?: Date;
@@ -104,7 +104,7 @@ type DateField = CommonFieldProps & {
 };
 
 type QuantityField = CommonFieldProps & {
-  type: "quantity";
+  type: 'quantity';
   placeholder?: string;
   maxValue?: number;
   minValue?: number;
@@ -147,53 +147,55 @@ export const FormField = <T,>({
   const [currentQuantityValue, setCurrentQuantityValue] = useState<number>(0);
 
   // État local pour gérer la chaîne de saisie de l'utilisateur
-  const [localTextValue, setLocalTextValue] = useState<string>("");
+  const [localTextValue, setLocalTextValue] = useState<string>('');
 
   // Fonction pour mettre à jour l'état local du texte
   const updateLocalTextValue = (val: T) => {
-    if (field.type === "number") {
+    if (field.type === 'number') {
       // Si la valeur est un nombre, on la formate
-      const initialValue = typeof val === "number" ? formatNumberWithComma(val) : "";
+      const initialValue =
+        typeof val === 'number' ? formatNumberWithComma(val) : '';
       setLocalTextValue(initialValue);
-    }
-    else if (field.type === "quantity") {
+    } else if (field.type === 'quantity') {
       // Gérer les objets {unit, value} et les nombres directs
-      const numericPart = (val && typeof val === 'object' && 'value' in val)
-          ? val.value as number
-          : val as number;
+      const numericPart =
+        val && typeof val === 'object' && 'value' in val
+          ? (val.value as number)
+          : (val as number);
 
-      const initialValue = typeof numericPart === "number"
+      const initialValue =
+        typeof numericPart === 'number'
           ? formatNumberWithComma(numericPart)
-          : "";
+          : '';
       setLocalTextValue(initialValue);
     }
   };
 
   // Fonction utilitaire pour convertir une chaîne avec virgule en nombre
   const parseNumberFromString = (str: string): number => {
-    return Number(str.replace(/,/g, "."));
+    return Number(str.replace(/,/g, '.'));
   };
 
   // Fonction utilitaire pour formater un nombre avec des virgules
   const formatNumberWithComma = (num: number): string => {
-    return num.toString().replace(/\./g, ",");
+    return num.toString().replace(/\./g, ',');
   };
 
   // Fonction pour valider et nettoyer l'entrée numérique
   const validateAndCleanNumberInput = (input: string): string => {
     // Remplace les points par des virgules pour la cohérence
-    let cleaned = input.replace(/\./g, ",");
+    let cleaned = input.replace(/\./g, ',');
 
     // Supprime tous les caractères non numériques sauf la virgule et le signe moins
-    cleaned = cleaned.replace(/[^0-9,-]/g, "");
+    cleaned = cleaned.replace(/[^0-9,-]/g, '');
 
     // S'assure qu'il n'y a qu'une seule virgule
     const commaCount = (cleaned.match(/,/g) || []).length;
     if (commaCount > 1) {
-      const firstCommaIndex = cleaned.indexOf(",");
+      const firstCommaIndex = cleaned.indexOf(',');
       cleaned =
         cleaned.substring(0, firstCommaIndex + 1) +
-        cleaned.substring(firstCommaIndex + 1).replace(/,/g, "");
+        cleaned.substring(firstCommaIndex + 1).replace(/,/g, '');
     }
 
     return cleaned;
@@ -201,16 +203,22 @@ export const FormField = <T,>({
 
   const handleChange = (_value: T) => {
     if (onChange) {
-      if (field.type === "number") {
+      if (field.type === 'number') {
         // Si _value est déjà un nombre (vient de handleNumberChange), ne pas retraiter
-        if (typeof _value === "number") {
+        if (typeof _value === 'number') {
           // Appliquer seulement les contraintes min/max
-          let finalValue:number = _value;
+          let finalValue: number = _value;
           const numberField = field as NumberField;
-          if (numberField.minValue != undefined && finalValue < numberField.minValue) {
+          if (
+            numberField.minValue != undefined &&
+            finalValue < numberField.minValue
+          ) {
             finalValue = numberField.minValue;
           }
-          if (numberField.maxValue != undefined && finalValue > numberField.maxValue) {
+          if (
+            numberField.maxValue != undefined &&
+            finalValue > numberField.maxValue
+          ) {
             finalValue = numberField.maxValue;
           }
           onChange(field.name, finalValue as any);
@@ -219,11 +227,17 @@ export const FormField = <T,>({
           const cleanedValue = validateAndCleanNumberInput(_value as string);
           const numericValue = parseNumberFromString(cleanedValue);
           const numberField = field as NumberField;
-          if (numberField.minValue != undefined && numericValue < numberField.minValue) {
+          if (
+            numberField.minValue != undefined &&
+            numericValue < numberField.minValue
+          ) {
             onChange(field.name, numberField.minValue as any);
             return;
           }
-          if (numberField.maxValue != undefined && numberField.maxValue < numericValue) {
+          if (
+            numberField.maxValue != undefined &&
+            numberField.maxValue < numericValue
+          ) {
             onChange(field.name, numberField.maxValue as any);
             return;
           }
@@ -243,7 +257,7 @@ export const FormField = <T,>({
     prevUnit: string,
     nextUnit: string
   ) => {
-    if (field.type == "quantity") {
+    if (field.type == 'quantity') {
       if (prevUnit != nextUnit) {
         const availableUnits = field.unitOptions;
         const nextUnitInfo = availableUnits.find(val => val.unit === nextUnit);
@@ -294,10 +308,8 @@ export const FormField = <T,>({
 
     // 4. On appelle le gestionnaire de changement du formulaire parent AVEC la valeur numérique
     // Ceci empêche d'envoyer un 'NaN' au store principal si l'entrée est juste "-" ou ","
-    if (!isNaN(numericValue) || cleanedText === "") {
-      handleChange(
-        isNaN(numericValue) ? (0 as T) : (numericValue as T)
-      );
+    if (!isNaN(numericValue) || cleanedText === '') {
+      handleChange(isNaN(numericValue) ? (0 as T) : (numericValue as T));
     }
   };
 
@@ -307,7 +319,7 @@ export const FormField = <T,>({
     setLocalTextValue(cleanedText); // Mettre à jour l'état local
 
     const numericValue = parseNumberFromString(cleanedText);
-    if (!isNaN(numericValue) || cleanedText === "") {
+    if (!isNaN(numericValue) || cleanedText === '') {
       handleQuantityChangeHandle(
         isNaN(numericValue) ? 0 : numericValue,
         currentQuantityUnit.unit,
@@ -322,13 +334,13 @@ export const FormField = <T,>({
   }, [value]); // Dépend de la valeur 'value' provenant du formulaire
 
   useEffect(() => {
-    if (field.type === "date") {
-      if (field.mode === "date") {
+    if (field.type === 'date') {
+      if (field.mode === 'date') {
         setDateValue(new Date((value as string) || field.default));
-      } else if (field.mode === "time") {
+      } else if (field.mode === 'time') {
         const date = new Date();
         const [hours, minutes] = ((value as string) || field.default)
-          .split(":")
+          .split(':')
           .map(Number);
         date.setHours(hours);
         date.setMinutes(minutes);
@@ -338,7 +350,7 @@ export const FormField = <T,>({
     }
   }, [value, field.default]);
 
-  if (field.type === "quantity") {
+  if (field.type === 'quantity') {
     useEffect(() => {
       setCurrentQuantityUnit(field.defaultUnit);
     }, [field?.defaultUnit]);
@@ -360,24 +372,24 @@ export const FormField = <T,>({
 
   const renderForm = () => {
     switch (field.type) {
-      case "quantity": {
+      case 'quantity': {
         return (
           <React.Fragment>
             <Input className="h-v-10 rounded-lg border-[1px] border-primary-border/5 bg-background-secondary data-[focus=true]:border-primary-c">
               <InputField
-                type={"text"}
+                type={'text'}
                 className="font-body text-base font-normal text-typography-primary/80"
                 placeholderClassName={
-                  "text-base font-body text-typography-primary_light"
+                  'text-base font-body text-typography-primary_light'
                 }
                 placeholder={field.placeholder}
-                keyboardType={"numeric"}
+                keyboardType={'numeric'}
                 onChangeText={handleQuantityTextChange}
                 value={localTextValue}
               />
               <InputSlot
                 onPress={() => setVisible(true)}
-                className={"h-[100%] w-20"}
+                className={'h-[100%] w-20'}
               >
                 <Select
                   selectedValue={
@@ -392,32 +404,32 @@ export const FormField = <T,>({
                   }
                   onClose={() => setVisible(false)}
                   className={
-                    "h-[100%] w-[100%] border-[1px] border-primary-border/5"
+                    'h-[100%] w-[100%] border-[1px] border-primary-border/5'
                   }
                 >
-                  <SelectTrigger className={"h-[100%] w-[100%] border-0"}>
+                  <SelectTrigger className={'h-[100%] w-[100%] border-0'}>
                     <HStack
                       className={
-                        "h-[100%] w-[100%] items-center justify-end gap-1 pr-2"
+                        'h-[100%] w-[100%] items-center justify-end gap-1 pr-2'
                       }
                     >
-                      <Text className={"font-light text-sm"}>
+                      <Text className={'font-light text-sm'}>
                         {currentQuantityUnit?.label}
                       </Text>
                       <InputIcon
                         as={visible ? ChevronUp : ChevronDown}
-                        className={"h-4 w-4 text-typography-primary_light"}
+                        className={'h-4 w-4 text-typography-primary_light'}
                       />
                     </HStack>
                   </SelectTrigger>
                   <SelectPortal>
                     <SelectBackdrop />
                     <SelectContent
-                      className={"max-h-[85vh] bg-background-secondary"}
+                      className={'max-h-[85vh] bg-background-secondary'}
                     >
                       <SelectDragIndicatorWrapper>
                         <SelectDragIndicator
-                          className={"h-v-1 w-5 rounded-sm border-0"}
+                          className={'h-v-1 w-5 rounded-sm border-0'}
                         />
                       </SelectDragIndicatorWrapper>
                       <SelectScrollView>
@@ -441,7 +453,7 @@ export const FormField = <T,>({
           </React.Fragment>
         );
       }
-      case "date": {
+      case 'date': {
         return (
           <React.Fragment>
             <Input className="h-v-10 rounded-lg border-[1px] border-primary-border/5 bg-background-secondary data-[focus=true]:border-primary-c">
@@ -453,9 +465,9 @@ export const FormField = <T,>({
               >
                 <InputField
                   className="w-[100%] flex-1"
-                  type={"text"}
+                  type={'text'}
                   placeholderClassName={
-                    "text-base font-body text-typography-primary_light"
+                    'text-base font-body text-typography-primary_light'
                   }
                   placeholder={field.placeholder}
                   value={(value as string) || field.default}
@@ -463,11 +475,11 @@ export const FormField = <T,>({
               </InputSlot>
               <InputSlot
                 onPress={() => setVisible(!visible)}
-                className={"mr-2"}
+                className={'mr-2'}
               >
                 <InputIcon
                   as={visible ? ChevronUp : ChevronDown}
-                  className={"h-5 w-5 text-typography-primary_light"}
+                  className={'h-5 w-5 text-typography-primary_light'}
                 />
               </InputSlot>
             </Input>
@@ -481,11 +493,11 @@ export const FormField = <T,>({
                 onChange={(event, _value) => {
                   if (_value) {
                     const date = new Date(_value);
-                    if (field.mode === "time") {
-                      const time = `${String(date.getHours()).padStart(2, "0")}:${String(date.getMinutes()).padStart(2, "0")}`;
+                    if (field.mode === 'time') {
+                      const time = `${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`;
                       handleChange(time as T);
-                    } else if (field.mode != "countdown") {
-                      handleChange(date.toISOString().split("T")[0] as T);
+                    } else if (field.mode != 'countdown') {
+                      handleChange(date.toISOString().split('T')[0] as T);
                     } else {
                     }
                   }
@@ -496,20 +508,20 @@ export const FormField = <T,>({
           </React.Fragment>
         );
       }
-      case "checkbox": {
+      case 'checkbox': {
         const isVertical =
           field.checkBoxOptions.length > 2 ||
           field.checkBoxOptions.some(opt => opt.label.length > 10);
         return (
           <CheckboxGroup
             value={(value as string[]) || field.default}
-            className={`${isVertical ? "flex flex-col gap-2" : "flex-row gap-5"}`}
+            className={`${isVertical ? 'flex flex-col gap-2' : 'flex-row gap-5'}`}
             onChange={handleChange}
           >
             {field.checkBoxOptions.map((item, index) => (
               <Checkbox key={index} value={item.value}>
                 <CheckboxIndicator
-                  className={"h-4 w-4 border-typography-primary_light"}
+                  className={'h-4 w-4 border-typography-primary_light'}
                 >
                   <CheckboxIcon as={CheckIcon} />
                 </CheckboxIndicator>
@@ -519,26 +531,26 @@ export const FormField = <T,>({
           </CheckboxGroup>
         );
       }
-      case "radio": {
+      case 'radio': {
         const isVertical =
           field.radioOptions.length > 2 ||
           field.radioOptions.some(opt => opt.label.length > 10);
         return (
           <RadioGroup
             value={(value as string) || field.default}
-            className={`pt-3 ${isVertical ? "flex flex-col gap-2" : "flex-row gap-5"}`}
+            className={`pt-3 ${isVertical ? 'flex flex-col gap-2' : 'flex-row gap-5'}`}
             onChange={handleChange}
           >
             {field.radioOptions.map((item, index) => (
               <Radio key={index} value={item.value}>
-                <RadioIndicator className={"h-4 w-4 border-[1px]"}>
+                <RadioIndicator className={'h-4 w-4 border-[1px]'}>
                   <RadioIcon
                     as={Circle}
                     className="bg-primary-c_light text-primary-c_light"
                   />
                 </RadioIndicator>
                 <RadioLabel
-                  className={"font-body text-sm text-typography-primary_light"}
+                  className={'font-body text-sm text-typography-primary_light'}
                 >
                   {item.label}
                 </RadioLabel>
@@ -547,7 +559,7 @@ export const FormField = <T,>({
           </RadioGroup>
         );
       }
-      case "select":
+      case 'select':
         return (
           <Select
             selectedValue={(value as string) || field.default}
@@ -557,7 +569,7 @@ export const FormField = <T,>({
               <SelectInput
                 className="font-body text-base font-normal text-typography-primary/80"
                 placeholderClassName={
-                  "text-base font-body text-typography-primary_light"
+                  'text-base font-body text-typography-primary_light'
                 }
                 placeholder={field.placeholder}
                 value={
@@ -570,15 +582,15 @@ export const FormField = <T,>({
               />
               <SelectIcon
                 as={ChevronDownIcon}
-                className={"mr-2 h-5 w-5 text-typography-primary_light"}
+                className={'mr-2 h-5 w-5 text-typography-primary_light'}
               />
             </SelectTrigger>
             <SelectPortal>
               <SelectBackdrop />
-              <SelectContent className={"max-h-[85vh] bg-background-secondary"}>
+              <SelectContent className={'max-h-[85vh] bg-background-secondary'}>
                 <SelectDragIndicatorWrapper>
                   <SelectDragIndicator
-                    className={"h-v-1 w-5 rounded-sm border-0"}
+                    className={'h-v-1 w-5 rounded-sm border-0'}
                   />
                 </SelectDragIndicatorWrapper>
                 <SelectScrollView>
@@ -594,64 +606,64 @@ export const FormField = <T,>({
             </SelectPortal>
           </Select>
         );
-      case "textarea":
+      case 'textarea':
         return (
           <Textarea
             className={
-              "h-v-22 rounded-lg border-[1px] border-primary-border/5 bg-background-secondary data-[focus=true]:border-primary-c"
+              'h-v-22 rounded-lg border-[1px] border-primary-border/5 bg-background-secondary data-[focus=true]:border-primary-c'
             }
           >
             <TextareaInput
               className="items-start text-start align-text-top font-body text-base font-normal text-typography-primary/80"
               placeholderClassName={
-                "text-base font-body text-typography-primary_light"
+                'text-base font-body text-typography-primary_light'
               }
               placeholder={field.placeholder}
               value={(value as string) || field.default}
               keyboardType="default"
-              style={{ textAlignVertical: "top" }}
+              style={{ textAlignVertical: 'top' }}
               onChangeText={(text: string) => handleChange(text as T)}
             />
           </Textarea>
         );
-      case "password":
+      case 'password':
         return (
           <Input
             className={
-              "h-v-10 rounded-lg border-[1px] border-primary-border/5 bg-background-secondary data-[focus=true]:border-primary-c"
+              'h-v-10 rounded-lg border-[1px] border-primary-border/5 bg-background-secondary data-[focus=true]:border-primary-c'
             }
           >
             <InputField
-              type={visible ? "text" : field.type}
+              type={visible ? 'text' : field.type}
               className="font-body text-base font-normal text-typography-primary/80"
               placeholderClassName={
-                "text-base font-body text-typography-primary_light"
+                'text-base font-body text-typography-primary_light'
               }
               placeholder={field.placeholder}
               value={(value as string) || field.default}
               onChangeText={(text: string) => handleChange(text as T)}
             />
-            <InputSlot onPress={() => setVisible(!visible)} className={"mr-2"}>
+            <InputSlot onPress={() => setVisible(!visible)} className={'mr-2'}>
               <InputIcon
                 as={visible ? EyeOff : EyeIcon}
-                className={"h-5 w-5 text-typography-primary_light"}
+                className={'h-5 w-5 text-typography-primary_light'}
               />
             </InputSlot>
           </Input>
         );
 
-      case "number":
+      case 'number':
         return (
           <Input
             className={
-              "h-v-10 rounded-lg border-[1px] border-primary-border/5 bg-background-secondary data-[focus=true]:border-primary-c"
+              'h-v-10 rounded-lg border-[1px] border-primary-border/5 bg-background-secondary data-[focus=true]:border-primary-c'
             }
           >
             <InputField
               type="text"
               className="font-body text-base font-normal text-typography-primary/80"
               placeholderClassName={
-                "text-base font-body text-typography-primary_light font-normal"
+                'text-base font-body text-typography-primary_light font-normal'
               }
               placeholder={field.placeholder}
               value={localTextValue}
@@ -665,14 +677,14 @@ export const FormField = <T,>({
         return (
           <Input
             className={
-              "h-v-10 rounded-lg border-[1px] border-primary-border/5 bg-background-secondary data-[focus=true]:border-primary-c"
+              'h-v-10 rounded-lg border-[1px] border-primary-border/5 bg-background-secondary data-[focus=true]:border-primary-c'
             }
           >
             <InputField
               type={field.type}
               className="font-body text-base font-normal text-typography-primary/80"
               placeholderClassName={
-                "text-base font-body text-typography-primary_light font-normal"
+                'text-base font-body text-typography-primary_light font-normal'
               }
               placeholder={field.placeholder}
               value={(value as any) || field.default}
@@ -693,14 +705,14 @@ export const FormField = <T,>({
     <FormControl
       isInvalid={isInvalid}
       isDisabled={field.isDisable}
-      isReadOnly={field.type === "date" ? true : field.isReadOnly}
-      className={"w-full gap-2 py-2"}
+      isReadOnly={field.type === 'date' ? true : field.isReadOnly}
+      className={'w-full gap-2 py-2'}
     >
       <FormControlLabel className="m-0">
         <FormControlLabelText
-          className={"font-body text-xs font-normal text-typography-primary"}
+          className={'font-body text-xs font-normal text-typography-primary'}
         >
-          {field.label}{" "}
+          {field.label}{' '}
           {field.isRequire && <Text className="text-red-400">*</Text>}
         </FormControlLabelText>
       </FormControlLabel>
@@ -716,7 +728,7 @@ export const FormField = <T,>({
       )}
       <FormControlError>
         <FormControlErrorIcon as={AlertCircleIcon} />
-        <FormControlErrorText className={"font-body text-2xs font-normal"}>
+        <FormControlErrorText className={'font-body text-2xs font-normal'}>
           {error}
         </FormControlErrorText>
       </FormControlError>

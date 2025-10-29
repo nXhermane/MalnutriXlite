@@ -5,13 +5,13 @@ import {
   DATA_FIELD_CODE_TYPE,
   MONITORING_ELEMENT_CATEGORY,
   MONITORING_VALUE_SOURCE,
-} from "@/core/constants";
+} from '@/core/constants';
 import {
   Duration,
   Frequency,
   IDuration,
   IFrequency,
-} from "@/core/nutrition_care/domain/modules";
+} from '@/core/nutrition_care/domain/modules';
 import {
   AggregateID,
   formatError,
@@ -21,8 +21,8 @@ import {
   Result,
   SystemCode,
   ValueObject,
-} from "@/core/shared";
-import { ValueOf } from "@/utils";
+} from '@/core/shared';
+import { ValueOf } from '@/utils';
 
 export interface IMonitoringParameterElement {
   id: AggregateID;
@@ -76,7 +76,7 @@ export class MonitoringParameterElement extends ValueObject<IMonitoringParameter
   protected validate(props: Readonly<IMonitoringParameterElement>): void {
     if (Guard.isEmpty(props.id).succeeded) {
       throw new InvalidReference(
-        "MonitoringParameterElement ID cannot be empty"
+        'MonitoringParameterElement ID cannot be empty'
       );
     }
   }

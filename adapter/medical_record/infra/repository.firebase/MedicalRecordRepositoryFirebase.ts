@@ -1,7 +1,7 @@
-import { MedicalRecord, MedicalRecordRepository } from "@core/medical_record";
-import { AggregateID, IEventBus, InfrastructureMapper } from "@shared";
-import { FirebaseEntityBaseRepository } from "../../../shared/repository.firebase";
-import { MedicalRecordPersistenceDto } from "../dtos";
+import { MedicalRecord, MedicalRecordRepository } from '@core/medical_record';
+import { AggregateID, IEventBus, InfrastructureMapper } from '@shared';
+import { FirebaseEntityBaseRepository } from '../../../shared/repository.firebase';
+import { MedicalRecordPersistenceDto } from '../dtos';
 import firestore from '@react-native-firebase/firestore';
 
 export class MedicalRecordRepositoryFirebase
@@ -15,7 +15,7 @@ export class MedicalRecordRepositoryFirebase
     mapper: InfrastructureMapper<MedicalRecord, MedicalRecordPersistenceDto>,
     eventBus: IEventBus | null = null
   ) {
-    super("medicalRecords", mapper, eventBus);
+    super('medicalRecords', mapper, eventBus);
   }
 
   async getByPatientIdOrID(patientIdOrId: AggregateID): Promise<MedicalRecord> {
@@ -37,15 +37,21 @@ export class MedicalRecordRepositoryFirebase
       }
 
       if (querySnapshot.empty) {
-        throw new Error(`MedicalRecord with id or patient id [${patientIdOrId}] not found.`);
+        throw new Error(
+          `MedicalRecord with id or patient id [${patientIdOrId}] not found.`
+        );
       }
 
       const doc = querySnapshot.docs[0];
-      const entity = this.mapper.toDomain(doc.data() as MedicalRecordPersistenceDto);
+      const entity = this.mapper.toDomain(
+        doc.data() as MedicalRecordPersistenceDto
+      );
       return entity;
     } catch (e: unknown) {
       console.error(e);
-      throw new Error(`Repository getting by patient ID or ID internal error: ${e}`);
+      throw new Error(
+        `Repository getting by patient ID or ID internal error: ${e}`
+      );
     }
   }
 

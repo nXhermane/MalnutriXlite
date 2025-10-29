@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { AggregateID, AppServiceResponse, Message, UseCase } from "@shared";
-import { IMedicineAppService } from "./interfaces";
+import { AggregateID, AppServiceResponse, Message, UseCase } from '@shared';
+import { IMedicineAppService } from './interfaces';
 import {
   CreateMedicineRequest,
   CreateMedicineResponse,
@@ -8,8 +8,8 @@ import {
   GetMedicineResponse,
   GetMedicineDosageRequest,
   GetMedicineDosageResponse,
-} from "../useCases";
-import { MedicineDto, MedicineDosageResultDto } from "../dtos";
+} from '../useCases';
+import { MedicineDto, MedicineDosageResultDto } from '../dtos';
 
 export interface MedicineServiceUseCases {
   createUC: UseCase<CreateMedicineRequest, CreateMedicineResponse>;
@@ -25,7 +25,7 @@ export class MedicineAppService implements IMedicineAppService {
   ): Promise<AppServiceResponse<{ id: AggregateID }> | Message> {
     const res = await this.ucs.createUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
 
   async get(
@@ -33,7 +33,7 @@ export class MedicineAppService implements IMedicineAppService {
   ): Promise<AppServiceResponse<MedicineDto[]> | Message> {
     const res = await this.ucs.getUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
 
   async getDosage(
@@ -41,6 +41,6 @@ export class MedicineAppService implements IMedicineAppService {
   ): Promise<AppServiceResponse<MedicineDosageResultDto> | Message> {
     const res = await this.ucs.getDosageUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
 }

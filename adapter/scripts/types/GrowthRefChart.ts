@@ -1,10 +1,10 @@
-import { GrowthStandard } from "@/core/constants";
-import { IChartData } from "./ChartData";
+import { GrowthStandard } from '@/core/constants';
+import { IChartData } from './ChartData';
 
 export interface GrowthReferenceChartProps {
   code: string;
   name: string;
-  sex: "M" | "F";
+  sex: 'M' | 'F';
   standard: GrowthStandard;
   data: IChartData[];
 }

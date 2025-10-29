@@ -1,23 +1,23 @@
-import { Heading } from "@/components/ui/heading";
-import { HStack } from "@/components/ui/hstack";
-import { VStack } from "@/components/ui/vstack";
-import { Text } from "@/components/ui/text";
-import { MedicineDosageResultDto, MedicineDto } from "@/core/nutrition_care";
-import { BlurView } from "expo-blur";
-import React from "react";
-import { Divider } from "@/components/ui/divider";
-import { Icon } from "@/components/ui/icon";
-import { Lightbulb, TriangleAlert, Zap } from "lucide-react-native";
-import { Box } from "@/components/ui/box";
-import { Guard } from "@/core/shared";
-import { FakeBlur } from "@/components/custom";
+import { Heading } from '@/components/ui/heading';
+import { HStack } from '@/components/ui/hstack';
+import { VStack } from '@/components/ui/vstack';
+import { Text } from '@/components/ui/text';
+import { MedicineDosageResultDto, MedicineDto } from '@/core/nutrition_care';
+import { BlurView } from 'expo-blur';
+import React from 'react';
+import { Divider } from '@/components/ui/divider';
+import { Icon } from '@/components/ui/icon';
+import { Lightbulb, TriangleAlert, Zap } from 'lucide-react-native';
+import { Box } from '@/components/ui/box';
+import { Guard } from '@/core/shared';
+import { FakeBlur } from '@/components/custom';
 
 export interface MedicineDosageResultProps {
   result: MedicineDosageResultDto;
   name: string;
-  warnings: MedicineDto["warnings"];
-  interactions: MedicineDto["interactions"];
-  notes: MedicineDto["notes"];
+  warnings: MedicineDto['warnings'];
+  interactions: MedicineDto['interactions'];
+  notes: MedicineDto['notes'];
 }
 
 export const MedicineDosageResult: React.FC<MedicineDosageResultProps> = ({
@@ -55,7 +55,7 @@ export const MedicineDosageResult: React.FC<MedicineDosageResultProps> = ({
             Dosage quotidien:
           </Text>
           <Text className="font-h4 text-sm font-medium text-typography-primary">
-            {"value" in result.dailyDosage
+            {'value' in result.dailyDosage
               ? `${result.dailyDosage.value} ${result.dailyDosage.unit}`
               : `${result.dailyDosage.minValue}-${result.dailyDosage.maxValue} ${result.dailyDosage.unit}`}
           </Text>
@@ -67,7 +67,7 @@ export const MedicineDosageResult: React.FC<MedicineDosageResultProps> = ({
           </Text>
           <Text className="font-h4 text-sm font-medium text-typography-primary">
             {result.dailyDosageFrequency}
-            {" fois/jour"}
+            {' fois/jour'}
           </Text>
         </HStack>
         <Divider className="mb-3 h-[1px] w-full" />
@@ -78,7 +78,7 @@ export const MedicineDosageResult: React.FC<MedicineDosageResultProps> = ({
           <Text className="font-h4 text-sm font-medium text-typography-primary">
             {result.administrationRoutes
               .map(item => item.toUpperCase())
-              .join(",")}
+              .join(',')}
           </Text>
         </HStack>
         <Divider className="mb-3 h-[1px] w-full" />
@@ -105,7 +105,7 @@ export const MedicineDosageResult: React.FC<MedicineDosageResultProps> = ({
                 key={index}
                 className="font-body text-sm text-typography-primary"
               >
-                <Box className="h-1 w-1 rounded-full bg-primary-c_light" />{" "}
+                <Box className="h-1 w-1 rounded-full bg-primary-c_light" />{' '}
                 {item}
               </Text>
             ))}
@@ -126,7 +126,7 @@ export const MedicineDosageResult: React.FC<MedicineDosageResultProps> = ({
                 key={index}
                 className="font-body text-sm text-typography-primary"
               >
-                <Box className="h-1 w-1 rounded-full bg-primary-c_light" />{" "}
+                <Box className="h-1 w-1 rounded-full bg-primary-c_light" />{' '}
                 {item}
               </Text>
             ))}
@@ -147,7 +147,7 @@ export const MedicineDosageResult: React.FC<MedicineDosageResultProps> = ({
                 key={index}
                 className="font-body text-sm text-typography-primary"
               >
-                <Box className="h-1 w-1 rounded-full bg-primary-c_light" />{" "}
+                <Box className="h-1 w-1 rounded-full bg-primary-c_light" />{' '}
                 {item}
               </Text>
             ))}

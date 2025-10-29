@@ -12,20 +12,20 @@
  * - Cross-references with clinical sign definitions
  */
 
-import { formatError, handleError, Result } from "@shared";
-import { ValidateResult } from "../../common";
+import { formatError, handleError, Result } from '@shared';
+import { ValidateResult } from '../../common';
 import {
   ClinicalData,
   ClinicalSign,
   ClinicalSignReference,
   IClinicalSignReference,
-} from "../models";
+} from '../models';
 import {
   ClinicalSignReferenceRepository,
   IClinicalValidationService,
-} from "../ports";
-import { CLINICAL_ERRORS, handleClinicalError } from "../errors";
-import { ClinicalDataType } from "@/core/constants";
+} from '../ports';
+import { CLINICAL_ERRORS, handleClinicalError } from '../errors';
+import { ClinicalDataType } from '@/core/constants';
 
 export class ClinicalValidationService implements IClinicalValidationService {
   constructor(
@@ -154,17 +154,17 @@ export class ClinicalValidationService implements IClinicalValidationService {
 
         switch (dataType) {
           case ClinicalDataType.BOOL:
-            validationResult = typeof signDataValue === "boolean";
+            validationResult = typeof signDataValue === 'boolean';
             break;
           case ClinicalDataType.INT:
-            validationResult = typeof signDataValue === "number";
+            validationResult = typeof signDataValue === 'number';
             break;
           case ClinicalDataType.STR:
-            validationResult = typeof signDataValue === "string";
+            validationResult = typeof signDataValue === 'string';
             break;
           case ClinicalDataType.RANGE:
             {
-              const isNumber = typeof signDataValue === "number";
+              const isNumber = typeof signDataValue === 'number';
               const inRange =
                 (dataTypeRange as [number, number])[0] <= signDataValue &&
                 (dataTypeRange as [number, number])[1] >= signDataValue;
@@ -181,22 +181,22 @@ export class ClinicalValidationService implements IClinicalValidationService {
             break;
           case ClinicalDataType.QUANTITY: {
             const isQuantityValue =
-              typeof signDataValue === "object" &&
-              "value" in signDataValue &&
-              "unit" in signDataValue;
+              typeof signDataValue === 'object' &&
+              'value' in signDataValue &&
+              'unit' in signDataValue;
             const haveValidUnit = dataTypeQuantity?.available
               .map(unit => unit.unpack())
               .includes(signDataValue?.unit);
             validationResult = isQuantityValue && !!haveValidUnit;
           }
           default: {
-            throw new Error("This data type is not supported.");
+            throw new Error('This data type is not supported.');
           }
         }
         if (!validationResult) {
           return handleClinicalError(
             CLINICAL_ERRORS.VALIDATION.INVALID_DATA_TYPE.path,
-            `Type : ${dataType} , Value: ${signDataValue} ${dataTypeRange && "Range : " + dataTypeRange} ${dataTypeEnum && "Enum : " + dataTypeEnum}`
+            `Type : ${dataType} , Value: ${signDataValue} ${dataTypeRange && 'Range : ' + dataTypeRange} ${dataTypeEnum && 'Enum : ' + dataTypeEnum}`
           ) as Result<boolean>;
         }
       }

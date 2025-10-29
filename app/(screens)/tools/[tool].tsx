@@ -1,9 +1,9 @@
-import { Box } from "@/components/ui/box";
-import { Stack, useLocalSearchParams } from "expo-router";
-import { TOOLS_DATA } from "@/src/constants/ui";
-import { Center } from "@/components/ui/center";
-import { SessionEmpty } from "@/components/pages/home/shared/SessionEmpty";
-import React from "react";
+import { Box } from '@/components/ui/box';
+import { Stack, useLocalSearchParams } from 'expo-router';
+import { TOOLS_DATA } from '@/src/constants/ui';
+import { Center } from '@/components/ui/center';
+import { SessionEmpty } from '@/components/pages/home/shared/SessionEmpty';
+import React from 'react';
 import {
   AppetiteTestTool,
   CalculTools,
@@ -12,36 +12,36 @@ import {
   ProtocoleTool,
   TableTools,
   ToolDetailScreenHeader,
-} from "@/components/pages/tools";
-import { AppetiteTestToolNext } from "@/components/pages/tools/CalculationTools/next";
+} from '@/components/pages/tools';
+import { AppetiteTestToolNext } from '@/components/pages/tools/CalculationTools/next';
 
 const Tool = () => {
   const { tool: toolCode } = useLocalSearchParams<{ tool: string }>();
   const tool = TOOLS_DATA.find(t => t.code === toolCode);
 
   const renderTool = (
-    code: (typeof TOOLS_DATA)[number]["code"] | undefined
+    code: (typeof TOOLS_DATA)[number]['code'] | undefined
   ) => {
     switch (code) {
-      case "appetite_test_tools":
+      case 'appetite_test_tools':
         return <AppetiteTestToolNext />;
-      case "chart_tools":
+      case 'chart_tools':
         return <ChartTools />;
-      case "tables_tools":
+      case 'tables_tools':
         return <TableTools />;
-      case "protocols_tools":
+      case 'protocols_tools':
         return <ProtocoleTool />;
-      case "calculs_tools":
+      case 'calculs_tools':
         return <CalculTools />;
-      case "diagnostic_tools":
+      case 'diagnostic_tools':
         return <DiagnosticTools />;
 
       default:
         return (
           <Center className="flex-1">
             <SessionEmpty
-              iconName={"AArrowDown"}
-              message={"The tool you are looking for does not exist."}
+              iconName={'AArrowDown'}
+              message={'The tool you are looking for does not exist.'}
             />
           </Center>
         );
@@ -52,15 +52,17 @@ const Tool = () => {
     <Box className="flex-1 bg-background-secondary">
       <Stack.Screen
         options={{
-          title: tool?.name || "Oops! Tool Not Found",
+          title: tool?.name || 'Oops! Tool Not Found',
           headerShown: false,
-          animation: "slide_from_left",
+          animation: 'slide_from_left',
           animationDuration: 500,
           animationMatchesGesture: true,
         }}
       />
-      {!["diagnostic_tools","calculs_tools"].includes(tool?.code as string) && (
-        <ToolDetailScreenHeader name={tool?.name || "Oops! Tool Not Found"} />
+      {!['diagnostic_tools', 'calculs_tools'].includes(
+        tool?.code as string
+      ) && (
+        <ToolDetailScreenHeader name={tool?.name || 'Oops! Tool Not Found'} />
       )}
 
       {renderTool(tool?.code)}

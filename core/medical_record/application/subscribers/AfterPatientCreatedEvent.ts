@@ -4,15 +4,15 @@ import {
   EventHandler,
   EventHandlerExecutionFailed,
   UseCase,
-} from "@shared";
-import { PatientCreatedData, PatientCreatedEvent } from "../../../patient";
+} from '@shared';
+import { PatientCreatedData, PatientCreatedEvent } from '../../../patient';
 import {
   CreateMedicalRecordRequest,
   CreateMedicalRecordResponse,
-} from "../useCases";
+} from '../useCases';
 
 @DomainEventMessage(
-  "After Patient Created Event , On Medial Record BC Create a new MedicalRecord",
+  'After Patient Created Event , On Medial Record BC Create a new MedicalRecord',
   true
 )
 export class AfterPatientCreatedMedicalHandler extends EventHandler<

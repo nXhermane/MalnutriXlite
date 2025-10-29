@@ -1,11 +1,11 @@
-import { IGoogleAuthAdapter, GoogleUserInfo } from "@core/user";
-import { Result } from "@shared";
+import { IGoogleAuthAdapter, GoogleUserInfo } from '@core/user';
+import { Result } from '@shared';
 import {
   GoogleSignin,
   isErrorWithCode,
   statusCodes,
-} from "@react-native-google-signin/google-signin";
-import { AUTH_CONFIG } from "../../../config/auth";
+} from '@react-native-google-signin/google-signin';
+import { AUTH_CONFIG } from '../../../config/auth';
 
 export class GoogleAuthAdapterExpoImpl implements IGoogleAuthAdapter {
   constructor() {
@@ -24,7 +24,7 @@ export class GoogleAuthAdapterExpoImpl implements IGoogleAuthAdapter {
     try {
       const userInfo = await GoogleSignin.getCurrentUser();
       if (!userInfo) {
-        return Result.fail("No authenticated user");
+        return Result.fail('No authenticated user');
       }
 
       const { user } = userInfo;
@@ -42,7 +42,7 @@ export class GoogleAuthAdapterExpoImpl implements IGoogleAuthAdapter {
       if (isErrorWithCode(error)) {
         switch (error.code) {
           case statusCodes.SIGN_IN_REQUIRED:
-            return Result.fail("User not authenticated");
+            return Result.fail('User not authenticated');
           default:
             return Result.fail(`Google auth error: ${error.message}`);
         }

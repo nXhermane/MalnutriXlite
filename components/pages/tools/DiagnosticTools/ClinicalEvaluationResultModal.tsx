@@ -1,16 +1,16 @@
-import { FadeInCardY } from "@/components/custom/motion";
-import { BottomSheetDragIndicator } from "@/components/ui/bottomsheet";
-import { VStack } from "@/components/ui/vstack";
-import { ClinicalNutritionalAnalysisResultDto } from "@/core/evaluation";
-import { useUI } from "@/src/context";
+import { FadeInCardY } from '@/components/custom/motion';
+import { BottomSheetDragIndicator } from '@/components/ui/bottomsheet';
+import { VStack } from '@/components/ui/vstack';
+import { ClinicalNutritionalAnalysisResultDto } from '@/core/evaluation';
+import { useUI } from '@/src/context';
 import {
   BottomSheetModal,
   BottomSheetModalProvider,
   BottomSheetScrollView,
-} from "@gorhom/bottom-sheet";
-import React, { useRef } from "react";
-import colors from "tailwindcss/colors";
-import { ClinicalEvaluationResult } from "./ClinicalEvaluationResult";
+} from '@gorhom/bottom-sheet';
+import React, { useRef } from 'react';
+import colors from 'tailwindcss/colors';
+import { ClinicalEvaluationResult } from './ClinicalEvaluationResult';
 
 export interface ClinicalEvaluationResultModalProps {
   title?: string;
@@ -37,11 +37,11 @@ export const ClinicalEvaluationResultModal: React.FC<
     <BottomSheetModalProvider>
       <BottomSheetModal
         onDismiss={() => onClose()}
-        snapPoints={["60%"]}
+        snapPoints={['60%']}
         ref={bottomSheetModalRef}
         handleIndicatorStyle={{
           backgroundColor:
-            colorMode === "light" ? colors.gray["300"] : colors.gray["500"],
+            colorMode === 'light' ? colors.gray['300'] : colors.gray['500'],
         }}
         handleComponent={props => <BottomSheetDragIndicator {...props} />}
         backgroundComponent={props => {

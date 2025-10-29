@@ -1,5 +1,5 @@
-import { DomainDateTime, Result } from "@/core/shared";
-import { DailyCareAction, OnGoingTreatment } from "../../models";
+import { DomainDateTime, Result } from '@/core/shared';
+import { DailyCareAction, OnGoingTreatment } from '../../models';
 
 export interface IDailyActionGeneratorService {
   /**

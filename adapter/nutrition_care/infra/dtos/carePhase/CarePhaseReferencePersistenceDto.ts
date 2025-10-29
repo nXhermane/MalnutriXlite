@@ -1,11 +1,11 @@
-import { CARE_PHASE_CODES } from "@/core/constants";
-import { AggregateID, CreateCriterion } from "@/core/shared";
-import { EntityPersistenceDto } from "../../../../shared";
+import { CARE_PHASE_CODES } from '@/core/constants';
+import { AggregateID, CreateCriterion } from '@/core/shared';
+import { EntityPersistenceDto } from '../../../../shared';
 import {
   CreateFollowUpAction,
   MonitoringElement,
   RecommendedTreatment,
-} from "@/core/nutrition_care/domain";
+} from '@/core/nutrition_care/domain';
 
 export interface CarePhaseReferencePersistenceDto extends EntityPersistenceDto {
   code: CARE_PHASE_CODES;

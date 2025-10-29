@@ -1,7 +1,7 @@
-import { AggregateID } from "@shared";
-import { ICondition } from "../../../domain";
-import { NutrientImpactDto } from "./NutrientImpactDto";
-import { RecommendedTestDto } from "../next/clinical/RecommendedTestDto";
+import { AggregateID } from '@shared';
+import { ICondition } from '../../../domain';
+import { NutrientImpactDto } from './NutrientImpactDto';
+import { RecommendedTestDto } from '../next/clinical/RecommendedTestDto';
 
 export interface NutritionalRiskFactorDto {
   id: AggregateID;

@@ -1,10 +1,10 @@
-import { InfrastructureMapper } from "@/core/shared";
+import { InfrastructureMapper } from '@/core/shared';
 import {
   DailyCareAction,
   CreateDailyCareAction,
-} from "@/core/nutrition_care/domain/next/core/models/entities";
-import { DailyCareActionPersistenceDto } from "../../../dtos/next/core";
-import { NutritionalAction } from "@/core/nutrition_care/domain/next";
+} from '@/core/nutrition_care/domain/next/core/models/entities';
+import { DailyCareActionPersistenceDto } from '../../../dtos/next/core';
+import { NutritionalAction } from '@/core/nutrition_care/domain/next';
 
 export class DailyCareActionInfraMapper
   implements
@@ -12,7 +12,7 @@ export class DailyCareActionInfraMapper
 {
   toPersistence(entity: DailyCareAction): DailyCareActionPersistenceDto {
     const { action } = entity.getProps();
-    const createAction: DailyCareActionPersistenceDto["action"] =
+    const createAction: DailyCareActionPersistenceDto['action'] =
       action instanceof NutritionalAction
         ? {
             productType: action.getProductType(),

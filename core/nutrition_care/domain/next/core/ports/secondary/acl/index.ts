@@ -1,2 +1,2 @@
-export * from "./MedicalRecordVariableTransformer";
-export * from "./ComputedVariablePerformer";
+export * from './MedicalRecordVariableTransformer';
+export * from './ComputedVariablePerformer';

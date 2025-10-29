@@ -1,24 +1,24 @@
-import { Loading } from "@/components/custom";
-import { FadeInCardX } from "@/components/custom/motion";
-import { BottomSheetDragIndicator } from "@/components/ui/bottomsheet";
-import { HStack } from "@/components/ui/hstack";
-import { Text } from "@/components/ui/text";
-import { VStack } from "@/components/ui/vstack";
-import { useUI } from "@/src/context";
-import { usePatientDetail } from "@/src/context/pages";
-import { useNutritionalDiagnostic } from "@/src/hooks";
+import { Loading } from '@/components/custom';
+import { FadeInCardX } from '@/components/custom/motion';
+import { BottomSheetDragIndicator } from '@/components/ui/bottomsheet';
+import { HStack } from '@/components/ui/hstack';
+import { Text } from '@/components/ui/text';
+import { VStack } from '@/components/ui/vstack';
+import { useUI } from '@/src/context';
+import { usePatientDetail } from '@/src/context/pages';
+import { useNutritionalDiagnostic } from '@/src/hooks';
 import {
   BottomSheetBackdrop,
   BottomSheetModal,
   BottomSheetScrollView,
-} from "@gorhom/bottom-sheet";
-import React, { useRef } from "react";
-import colors from "tailwindcss/colors";
+} from '@gorhom/bottom-sheet';
+import React, { useRef } from 'react';
+import colors from 'tailwindcss/colors';
 import {
   AnthropometricItemComponent,
   BiologicalItemComponent,
   ClinicalItemComponent,
-} from "../PatientDetailMedicalRecord";
+} from '../PatientDetailMedicalRecord';
 
 export interface ShowPatientDiagnosticDataModalProps {
   isVisible?: boolean;
@@ -46,19 +46,19 @@ export const ShowPatientDiagnosticDataModal: React.FC<
       onDismiss={() => {
         onClose();
       }}
-      snapPoints={["50%"]}
+      snapPoints={['50%']}
       ref={bottomSheetModalRef}
       handleIndicatorStyle={{
         backgroundColor:
-          colorMode === "light" ? colors.gray["300"] : colors.gray["500"],
+          colorMode === 'light' ? colors.gray['300'] : colors.gray['500'],
       }}
       handleComponent={props => <BottomSheetDragIndicator {...props} />}
       backdropComponent={props => (
         <BottomSheetBackdrop
           {...props}
           style={{
-            width: "100%",
-            height: "100%",
+            width: '100%',
+            height: '100%',
           }}
         />
       )}

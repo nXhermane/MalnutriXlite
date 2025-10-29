@@ -1,5 +1,5 @@
-import { Repository, SystemCode } from "@shared";
-import { GrowthReferenceChart } from "../../../models";
+import { Repository, SystemCode } from '@shared';
+import { GrowthReferenceChart } from '../../../models';
 
 export interface GrowthReferenceChartRepository
   extends Repository<GrowthReferenceChart> {

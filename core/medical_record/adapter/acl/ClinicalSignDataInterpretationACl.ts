@@ -1,6 +1,6 @@
-import { AggregateID, Result } from "@/core/shared";
-import { IClinicalSignDataInterpretationACL } from "../../domain";
-import { IMakeClinicalSignDataInterpretationService } from "@/core/evaluation";
+import { AggregateID, Result } from '@/core/shared';
+import { IClinicalSignDataInterpretationACL } from '../../domain';
+import { IMakeClinicalSignDataInterpretationService } from '@/core/evaluation';
 
 export class ClinicalSignDataInterpretationACL
   implements IClinicalSignDataInterpretationACL
@@ -18,7 +18,7 @@ export class ClinicalSignDataInterpretationACL
     };
     const result =
       await this.makeClinicalInterpretationService.interpret(request);
-    if ("data" in result) {
+    if ('data' in result) {
       return Result.ok(result.data);
     } else {
       const _errorContent = JSON.parse(result.content);

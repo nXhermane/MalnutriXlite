@@ -5,13 +5,13 @@ import {
   Result,
   right,
   UseCase,
-} from "@shared";
-import { CreateGrowthReferenceChartRequest } from "./Request";
-import { CreateGrowthReferenceChartResponse } from "./Response";
+} from '@shared';
+import { CreateGrowthReferenceChartRequest } from './Request';
+import { CreateGrowthReferenceChartResponse } from './Response';
 import {
   GrowthReferenceChart,
   GrowthReferenceChartRepository,
-} from "../../../../../domain";
+} from '../../../../../domain';
 
 export class CreateGrowthReferenceChartUseCase
   implements

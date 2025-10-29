@@ -6,7 +6,7 @@ export function useSplashScreen() {
     // Configure l'animation du splash screen
     SplashScreen.setOptions({
       duration: 800, // Durée de l'animation en ms
-      fade: true,    // Animation de fondu
+      fade: true, // Animation de fondu
     });
 
     // Hide splash screen after app is ready

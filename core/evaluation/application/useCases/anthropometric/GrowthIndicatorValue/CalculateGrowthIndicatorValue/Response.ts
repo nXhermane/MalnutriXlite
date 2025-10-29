@@ -1,6 +1,6 @@
-import { GrowthIndicatorValueDto } from "../../../../dtos";
-import { AnthropometricVariableObject } from "../../../../../domain";
-import { Either, ExceptionBase, Result } from "@shared";
+import { GrowthIndicatorValueDto } from '../../../../dtos';
+import { AnthropometricVariableObject } from '../../../../../domain';
+import { Either, ExceptionBase, Result } from '@shared';
 
 export type CalculateGrowthIndicatorValueDto = {
   variables: AnthropometricVariableObject;

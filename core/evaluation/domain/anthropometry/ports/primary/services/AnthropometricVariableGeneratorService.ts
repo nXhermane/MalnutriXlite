@@ -1,7 +1,7 @@
-import { Result } from "@shared";
-import { EvaluationContext } from "../../../../common";
-import { AnthropometricData, GrowthIndicatorValue } from "../../../models";
-import { AnthropometricVariableObject } from "../../../common";
+import { Result } from '@shared';
+import { EvaluationContext } from '../../../../common';
+import { AnthropometricData, GrowthIndicatorValue } from '../../../models';
+import { AnthropometricVariableObject } from '../../../common';
 
 export interface IAnthropometricVariableGeneratorService {
   generate(

@@ -4,18 +4,18 @@ import {
   GenerateUniqueId,
   handleError,
   Result,
-} from "@/core/shared";
-import { IMonitoringElement } from "../../../../modules";
+} from '@/core/shared';
+import { IMonitoringElement } from '../../../../modules';
 import {
   MonitoringParameter,
   CreateMonitoringParameterElement,
   CarePhase,
-} from "../../models";
-import { ITreatmentDateManagementService } from "../interfaces";
+} from '../../models';
+import { ITreatmentDateManagementService } from '../interfaces';
 import {
   IMonitoringParameterManager,
   MonitoringParameterTransitionResult,
-} from "./interfaces";
+} from './interfaces';
 
 export class MonitoringParameterManager implements IMonitoringParameterManager {
   constructor(

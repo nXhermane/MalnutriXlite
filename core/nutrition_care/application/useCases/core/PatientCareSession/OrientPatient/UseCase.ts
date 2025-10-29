@@ -1,26 +1,26 @@
-import { handleError, left, Result, right, SystemCode, UseCase } from "@shared";
-import { OrientPatientRequest } from "./Request";
-import { OrientPatientResponse } from "./Response";
-import { OrientRequest, OrientResponse } from "../../../orientations";
+import { handleError, left, Result, right, SystemCode, UseCase } from '@shared';
+import { OrientPatientRequest } from './Request';
+import { OrientPatientResponse } from './Response';
+import { OrientRequest, OrientResponse } from '../../../orientations';
 import {
   APPETITE_TEST_CODES,
   APPETITE_TEST_RESULT_CODES,
   IPatientDailyJournalGenerator,
   PatientCareSession,
   PatientCareSessionRepository,
-} from "../../../../../domain";
+} from '../../../../../domain';
 import {
   AnthroSystemCodes,
   AnthroSystemDefaultValue,
   CLINICAL_SIGNS,
   COMPLICATION_CODES,
   TREATMENT_HISTORY_VARIABLES_CODES,
-} from "../../../../../../constants";
+} from '../../../../../../constants';
 type PreviousTreatment =
-  | "ORIENTATION_HOME"
-  | "ORIENTATION_CRENAM"
-  | "ORIENTATION_CNT"
-  | "ORIENTATION_CNA";
+  | 'ORIENTATION_HOME'
+  | 'ORIENTATION_CRENAM'
+  | 'ORIENTATION_CNT'
+  | 'ORIENTATION_CNA';
 type PatientOrientationContext = {
   [x: string]: number | APPETITE_TEST_RESULT_CODES | PreviousTreatment;
 };
@@ -45,7 +45,7 @@ export class OrientPatientUseCase
       if (patientCareSession.isNotReady())
         return left(
           Result.fail(
-            "The Patient Care Session is not ready to make orientation."
+            'The Patient Care Session is not ready to make orientation.'
           )
         );
 

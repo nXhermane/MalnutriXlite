@@ -4,11 +4,11 @@ import {
   GenerateUniqueId,
   handleError,
   Result,
-} from "@shared";
-import { GrowthIndicatorValue } from "../../anthropometry";
-import { BiologicalAnalysisInterpretation } from "../../biological";
-import { ClinicalNutritionalAnalysisResult } from "../../clinical";
-import { GlobalDiagnostic, NutritionalAssessmentResult } from "../models";
+} from '@shared';
+import { GrowthIndicatorValue } from '../../anthropometry';
+import { BiologicalAnalysisInterpretation } from '../../biological';
+import { ClinicalNutritionalAnalysisResult } from '../../clinical';
+import { GlobalDiagnostic, NutritionalAssessmentResult } from '../models';
 
 export interface CreateNutritionalAssessmentResultProps
   extends EntityPropsBaseType {

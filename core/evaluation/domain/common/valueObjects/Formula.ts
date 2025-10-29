@@ -1,1 +1,1 @@
-export { Formula, type IFormula } from "@shared";
+export { Formula, type IFormula } from '@shared';

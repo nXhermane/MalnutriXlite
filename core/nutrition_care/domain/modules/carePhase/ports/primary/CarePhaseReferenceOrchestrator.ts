@@ -9,9 +9,9 @@ import {
   COMPLICATION_CODES,
   OBSERVATIONS,
   CARE_PHASE_CODES,
-} from "@/core/constants";
-import { BaseEntityProps, Result, SystemCode } from "@/core/shared";
-import { IMonitoringElement, IRecommendedTreatment } from "../../models";
+} from '@/core/constants';
+import { BaseEntityProps, Result, SystemCode } from '@/core/shared';
+import { IMonitoringElement, IRecommendedTreatment } from '../../models';
 
 export type CarePhaseEvaluationContext = {
   [AnthroSystemCodes.AGE_IN_MONTH]: number;
@@ -40,9 +40,9 @@ export type CarePhaseEvaluationContext = {
   [k in ClinicalSignChangeDay<typeof CLINICAL_SIGNS.EDEMA>]: number;
 };
 export enum CarePhaseDecision {
-  CONTINUE = "continue",
-  TRANSITION_TO_NEXT = "transition_to_next",
-  FAILURE = "failure",
+  CONTINUE = 'continue',
+  TRANSITION_TO_NEXT = 'transition_to_next',
+  FAILURE = 'failure',
 }
 export interface CarePhaseEvaluationStatusResult {
   decision: CarePhaseDecision;

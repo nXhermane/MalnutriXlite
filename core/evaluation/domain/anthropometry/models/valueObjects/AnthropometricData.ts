@@ -7,7 +7,7 @@ import {
   SystemCode,
   UnitCode,
   ValueObject,
-} from "@shared";
+} from '@shared';
 /**
  * @interface IAnthropometricData contain all patient anthropometric data
  * @property weight - The weight in kg

@@ -5,10 +5,10 @@ import {
   Result,
   right,
   UseCase,
-} from "@shared";
-import { CreateUserRequest } from "./Request";
-import { CreateUserResponse } from "./Response";
-import { User, UserFactory, IUserRepository } from "../../../../domain";
+} from '@shared';
+import { CreateUserRequest } from './Request';
+import { CreateUserResponse } from './Response';
+import { User, UserFactory, IUserRepository } from '../../../../domain';
 
 export class CreateUserUseCase
   implements UseCase<CreateUserRequest, CreateUserResponse>

@@ -1,8 +1,8 @@
 import {
   IReminderNotificationService,
   ReminderNotificationInput,
-} from "@/core/reminders";
-import { AggregateID } from "@shared";
+} from '@/core/reminders';
+import { AggregateID } from '@shared';
 
 type TimeoutMap = Map<string, number>;
 
@@ -15,15 +15,15 @@ export default class WebReminderNotificationService
     notification: ReminderNotificationInput
   ): Promise<void> {
     // Vérifier la permission de notification
-    if (Notification.permission === "default") {
+    if (Notification.permission === 'default') {
       await Notification.requestPermission();
     }
-    if (Notification.permission !== "granted") {
-      throw new Error("Notification permission denied.");
+    if (Notification.permission !== 'granted') {
+      throw new Error('Notification permission denied.');
     }
     const trigger = notification.trigger;
     let delayMs = 0;
-    if ("scheduled" in trigger) {
+    if ('scheduled' in trigger) {
       const scheduledDate = new Date(trigger.scheduled);
       delayMs = scheduledDate.getTime() - Date.now();
       if (delayMs < 0) delayMs = 0; // si dans le passé, envoyer tout de suite

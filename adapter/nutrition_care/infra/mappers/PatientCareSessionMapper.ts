@@ -3,19 +3,19 @@ import {
   PatientCareSession,
   PatientCareSessionStatus,
   PatientCurrentState,
-} from "@core/nutrition_care";
+} from '@core/nutrition_care';
 import {
   DomainDate,
   formatError,
   InfraMapToDomainError,
   InfrastructureMapper,
   SystemCode,
-} from "@shared";
+} from '@shared';
 import {
   DailyJournalPersistenceDto,
   PatientCareSessionPersistenceDto,
   PatientCurrentStatePersistenceDto,
-} from "../dtos";
+} from '../dtos';
 
 export class PatientCareSessionInfraMapper
   implements

@@ -1,12 +1,12 @@
-import { ConsecutiveVariable } from "@/core/constants";
-import { AggregateID, DomainDateTime, Result, SystemCode } from "@/core/shared";
+import { ConsecutiveVariable } from '@/core/constants';
+import { AggregateID, DomainDateTime, Result, SystemCode } from '@/core/shared';
 
 export enum ConsecutiveVariableType {
-  ANTHROP = "anthropometic",
-  CLINICAL = "clinical",
-  BIOLOGICAL = "biological",
-  DATA_FIELD = "data_fields",
-  CLINICAL_EVALUATION = "clinical_evaluation",
+  ANTHROP = 'anthropometic',
+  CLINICAL = 'clinical',
+  BIOLOGICAL = 'biological',
+  DATA_FIELD = 'data_fields',
+  CLINICAL_EVALUATION = 'clinical_evaluation',
 }
 export type MedicalRecordVariables = Record<string, number | string>;
 export interface MedicalRecordVariableTransformerAcl {

@@ -10,20 +10,20 @@ import {
   handleError,
   IDateTime,
   Result,
-} from "@shared";
+} from '@shared';
 import {
   CreateReminderTriggerProps,
   IReminderAction,
   IReminderTriggerProps,
   ReminderAction,
   ReminderTrigger,
-} from "../valueObject";
+} from '../valueObject';
 
 import {
   ReminderCreatedEvent,
   ReminderDeletedEvent,
   ReminderUpdatedEvent,
-} from "../../events";
+} from '../../events';
 
 export interface IReminder extends EntityPropsBaseType {
   title: string;
@@ -47,11 +47,11 @@ export class Reminder extends AggregateRoot<IReminder> {
   public validate(): void {
     this._isValid = false;
     if (Guard.isEmpty(this.props.title).succeeded) {
-      throw new ArgumentNotProvidedException("Le titre ne peut pas être vide.");
+      throw new ArgumentNotProvidedException('Le titre ne peut pas être vide.');
     }
     if (Guard.isEmpty(this.props.message).succeeded) {
       throw new ArgumentNotProvidedException(
-        "Le message ne peut pas être vide."
+        'Le message ne peut pas être vide.'
       );
     }
 

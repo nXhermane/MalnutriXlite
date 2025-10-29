@@ -3,31 +3,31 @@ import { AndroidImportance } from '@notifee/react-native';
 export const NOTIFICATION_CONFIG = {
   CHANNEL: {
     REMINDER_CHANNEL: {
-      id: "reminder-channel",
+      id: 'reminder-channel',
       importance: AndroidImportance.HIGH,
-      name: "Reminder Channel",
-      sound: "default",
+      name: 'Reminder Channel',
+      sound: 'default',
       vibration: true,
     },
   },
   CATEGORIES: {
     REMINDER_ACTIONS: {
-      id: "reminder-actions",
+      id: 'reminder-actions',
       actions: [
         {
-          title: "Snooze",
+          title: 'Snooze',
           pressAction: {
-            id: "snooze",
+            id: 'snooze',
           },
         },
         {
-          title: "Done",
+          title: 'Done',
           pressAction: {
-            id: "done",
+            id: 'done',
           },
         },
       ],
     },
-    NO_ACTION: { id: "no-action", actions: [] },
+    NO_ACTION: { id: 'no-action', actions: [] },
   },
 };

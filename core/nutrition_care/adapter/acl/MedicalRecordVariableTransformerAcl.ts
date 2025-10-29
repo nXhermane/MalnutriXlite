@@ -9,26 +9,26 @@ import {
   Birthday,
   ConditionResult,
   formatError,
-} from "@/core/shared";
-import { NextCore } from "../../domain";
-import { IPatientService } from "@/core/patient";
+} from '@/core/shared';
+import { NextCore } from '../../domain';
+import { IPatientService } from '@/core/patient';
 import {
   GetLastestValuesUnitlDateDto,
   IMedicalRecordService,
   MedicalRecordDto,
-} from "@/core/medical_record";
+} from '@/core/medical_record';
 import {
   AnthroSystemCodes,
   DAY_IN_MONTHS,
   GrowthIndicatorValueDto,
   IGrowthIndicatorValueAppService,
   INormalizeDataAppService,
-} from "@/core/evaluation";
+} from '@/core/evaluation';
 import {
   COMPLICATION_CODES,
   ConsecutiveVariable,
   consecutiveVariable,
-} from "@/core/constants";
+} from '@/core/constants';
 export type PatientInfo = {
   [AnthroSystemCodes.SEX]: Sex;
   [AnthroSystemCodes.AGE_IN_DAY]: number;
@@ -233,7 +233,7 @@ export class MedicalRecordVariableTransformerAclImpl
         await this.services.medicalRecordService.get({
           patientOrMedicalRecordId: patientId,
         });
-      if ("content" in medicalRecordDataResponse) {
+      if ('content' in medicalRecordDataResponse) {
         return Result.fail(JSON.parse(medicalRecordDataResponse.content));
       }
       return Result.ok(medicalRecordDataResponse.data);
@@ -286,7 +286,7 @@ export class MedicalRecordVariableTransformerAclImpl
   }
 
   private computeAnthropometricVariables(
-    anthropometic: GetLastestValuesUnitlDateDto["anthropometric"]
+    anthropometic: GetLastestValuesUnitlDateDto['anthropometric']
   ): Result<Record<string, number>> {
     try {
       return Result.ok(
@@ -314,7 +314,7 @@ export class MedicalRecordVariableTransformerAclImpl
     }
   }
   private computeClinicalVariables(
-    clinical: GetLastestValuesUnitlDateDto["clinical"]
+    clinical: GetLastestValuesUnitlDateDto['clinical']
   ): Result<Record<string, number>> {
     try {
       return Result.ok(
@@ -330,7 +330,7 @@ export class MedicalRecordVariableTransformerAclImpl
     }
   }
   private computeAppetiteTestVariables(
-    appetiteTest: GetLastestValuesUnitlDateDto["appetiteTest"]
+    appetiteTest: GetLastestValuesUnitlDateDto['appetiteTest']
   ): Result<Record<string, string>> {
     try {
       return Result.ok({
@@ -341,7 +341,7 @@ export class MedicalRecordVariableTransformerAclImpl
     }
   }
   private computeComplicationVariables(
-    complication: GetLastestValuesUnitlDateDto["complication"]
+    complication: GetLastestValuesUnitlDateDto['complication']
   ): Result<Record<string, number>> {
     try {
       const filtered = complication.filter(item => item.isPresent);
@@ -360,7 +360,7 @@ export class MedicalRecordVariableTransformerAclImpl
   }
   private async computeGrowthIndicatorValues(
     patientInfo: PatientInfo,
-    anthropometricData: GetLastestValuesUnitlDateDto["anthropometric"]
+    anthropometricData: GetLastestValuesUnitlDateDto['anthropometric']
   ): Promise<Result<GrowthIndicatorValueDto[]>> {
     try {
       const growthIndicatorResponse =
@@ -372,7 +372,7 @@ export class MedicalRecordVariableTransformerAclImpl
             },
           }
         );
-      if ("content" in growthIndicatorResponse) {
+      if ('content' in growthIndicatorResponse) {
         return Result.fail(JSON.parse(growthIndicatorResponse.content));
       }
       return Result.ok(growthIndicatorResponse.data);
@@ -390,7 +390,7 @@ export class MedicalRecordVariableTransformerAclImpl
           patientOrMedicalRecordId: patientId,
           datetime: date.toString(),
         });
-      if ("content" in latestValuesResponse) {
+      if ('content' in latestValuesResponse) {
         const _errorContent = JSON.parse(latestValuesResponse.content);
         return Result.fail(_errorContent);
       }
@@ -406,10 +406,10 @@ export class MedicalRecordVariableTransformerAclImpl
       const patientResponse = await this.services.patientService.get({
         id: patientId,
       });
-      if ("data" in patientResponse) {
+      if ('data' in patientResponse) {
         const patient = patientResponse.data[0];
         if (patient === undefined) {
-          return Result.fail("Patient not found");
+          return Result.fail('Patient not found');
         }
         const gender = new Gender(patient.gender as Sex);
         const birthDate = new Birthday(patient.birthday);
@@ -427,7 +427,7 @@ export class MedicalRecordVariableTransformerAclImpl
     }
   }
   private async normalizeAnthropometricDataSequential(
-    sortedData: MedicalRecordDto["anthropometricData"]
+    sortedData: MedicalRecordDto['anthropometricData']
   ): Promise<Result<{ code: string; value: number; unit: string }[]>> {
     try {
       const normalizedResults = [];
@@ -441,7 +441,7 @@ export class MedicalRecordVariableTransformerAclImpl
               anthropometricMeasures: [item],
             });
 
-          if ("content" in normalizeResult) {
+          if ('content' in normalizeResult) {
             console.warn(
               `Failed to normalize item at index ${i}:`,
               normalizeResult.content

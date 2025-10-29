@@ -6,7 +6,7 @@ import {
   handleError,
   Result,
   SystemCode,
-} from "@shared";
+} from '@shared';
 
 export interface IComplication extends EntityPropsBaseType {
   name: string;

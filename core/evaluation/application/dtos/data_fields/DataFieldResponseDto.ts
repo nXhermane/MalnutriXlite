@@ -1,4 +1,4 @@
-import { DataFieldResponseValue } from "../../../domain";
+import { DataFieldResponseValue } from '../../../domain';
 
 export interface DataFieldResponseDto {
   code: string;

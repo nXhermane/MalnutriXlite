@@ -1,4 +1,4 @@
-import { Either, ExceptionBase, Result } from "@/core/shared";
+import { Either, ExceptionBase, Result } from '@/core/shared';
 
 export type ValidateDataFieldResponseResponse = Either<
   ExceptionBase | unknown,

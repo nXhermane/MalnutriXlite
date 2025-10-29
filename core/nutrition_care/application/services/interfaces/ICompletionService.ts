@@ -1,10 +1,10 @@
-import { AggregateID, AppServiceResponse, Message } from "@shared";
+import { AggregateID, AppServiceResponse, Message } from '@shared';
 import {
   CompleteActionRequest,
   CompleteTaskRequest,
   HandleCompletionResponseRequest,
   MarkRecordIncompleteRequest,
-} from "../../useCases/next/core/completion";
+} from '../../useCases/next/core/completion';
 
 export interface ICompletionService {
   completeAction(req: CompleteActionRequest): Promise<

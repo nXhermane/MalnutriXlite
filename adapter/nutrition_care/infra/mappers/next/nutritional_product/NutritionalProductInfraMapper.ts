@@ -1,10 +1,10 @@
-import { NextNutritionCare } from "@/core/nutrition_care";
+import { NextNutritionCare } from '@/core/nutrition_care';
 import {
   formatError,
   InfraMapToDomainError,
   InfrastructureMapper,
-} from "@/core/shared";
-import { NutritionalProductPersistenceDto } from "../../../dtos/next/nutritional_product";
+} from '@/core/shared';
+import { NutritionalProductPersistenceDto } from '../../../dtos/next/nutritional_product';
 
 export class NutritionalProductInfraMapper
   implements

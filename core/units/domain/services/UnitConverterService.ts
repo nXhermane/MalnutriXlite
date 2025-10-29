@@ -1,6 +1,6 @@
-import { Result } from "@shared";
-import { Unit } from "../models";
-import { IUnitConverterService } from "../ports";
+import { Result } from '@shared';
+import { Unit } from '../models';
+import { IUnitConverterService } from '../ports';
 
 export class UnitConverterService implements IUnitConverterService {
   convert(value: number, from: Unit, to: Unit): Result<number> {

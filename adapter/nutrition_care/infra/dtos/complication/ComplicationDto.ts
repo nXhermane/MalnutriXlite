@@ -1,4 +1,4 @@
-import { EntityPersistenceDto } from "../../../../shared";
+import { EntityPersistenceDto } from '../../../../shared';
 
 export interface ComplicationPersistenceDto extends EntityPersistenceDto {
   name: string;

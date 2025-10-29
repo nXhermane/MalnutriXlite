@@ -1,5 +1,5 @@
-import { DateAxis } from "@/utils";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { DateAxis } from '@/utils';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 
 export type TemporalChartPoint = {
   x: number;

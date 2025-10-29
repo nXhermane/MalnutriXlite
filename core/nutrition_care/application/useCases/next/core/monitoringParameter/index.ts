@@ -1,1 +1,1 @@
-export * from "./GetMonitoringParameter";
+export * from './GetMonitoringParameter';

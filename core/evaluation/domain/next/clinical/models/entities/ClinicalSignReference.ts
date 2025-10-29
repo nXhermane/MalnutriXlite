@@ -1,4 +1,4 @@
-import { DATA_FIELD_CODE_TYPE } from "@/core/constants";
+import { DATA_FIELD_CODE_TYPE } from '@/core/constants';
 import {
   AggregateID,
   ArgumentNotProvidedException,
@@ -12,8 +12,8 @@ import {
   ICondition,
   Result,
   SystemCode,
-} from "@/core/shared";
-import { createTextarea } from "@gluestack-ui/textarea";
+} from '@/core/shared';
+import { createTextarea } from '@gluestack-ui/textarea';
 
 export interface IClinicalSignReference extends EntityPropsBaseType {
   name: string;

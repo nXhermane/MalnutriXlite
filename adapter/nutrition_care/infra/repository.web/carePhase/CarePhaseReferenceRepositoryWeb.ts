@@ -1,10 +1,10 @@
-import { SystemCode } from "@shared";
-import { EntityBaseRepositoryWeb } from "@/adapter/shared";
-import { CarePhaseReferencePersistenceDto } from "../../dtos/carePhase/CarePhaseReferencePersistenceDto";
+import { SystemCode } from '@shared';
+import { EntityBaseRepositoryWeb } from '@/adapter/shared';
+import { CarePhaseReferencePersistenceDto } from '../../dtos/carePhase/CarePhaseReferencePersistenceDto';
 import {
   CarePhaseReference,
   CarePhaseReferenceRepository,
-} from "@/core/nutrition_care";
+} from '@/core/nutrition_care';
 
 export class CarePhaseReferenceRepositoryWeb
   extends EntityBaseRepositoryWeb<
@@ -13,13 +13,13 @@ export class CarePhaseReferenceRepositoryWeb
   >
   implements CarePhaseReferenceRepository
 {
-  protected storeName = "care_phase_references";
+  protected storeName = 'care_phase_references';
 
   async getByCode(code: SystemCode): Promise<CarePhaseReference> {
     try {
       const store = await this.getObjectStore();
       return new Promise((resolve, reject) => {
-        const request = store.index("code").get(code.unpack());
+        const request = store.index('code').get(code.unpack());
 
         request.onsuccess = event => {
           const result = (event.target as IDBRequest).result;
@@ -37,8 +37,8 @@ export class CarePhaseReferenceRepositoryWeb
         };
 
         request.onerror = event => {
-          console.error("Error fetching care phase reference by code:", event);
-          reject(new Error("Failed to fetch care phase reference"));
+          console.error('Error fetching care phase reference by code:', event);
+          reject(new Error('Failed to fetch care phase reference'));
         };
       });
     } catch (error) {
@@ -51,7 +51,7 @@ export class CarePhaseReferenceRepositoryWeb
     try {
       const store = await this.getObjectStore();
       return new Promise((resolve, reject) => {
-        const request = store.index("code").count(code.unpack());
+        const request = store.index('code').count(code.unpack());
 
         request.onsuccess = event => {
           const count = (event.target as IDBRequest).result;
@@ -59,8 +59,8 @@ export class CarePhaseReferenceRepositoryWeb
         };
 
         request.onerror = event => {
-          console.error("Error checking existence:", event);
-          reject(new Error("Failed to check care phase reference existence"));
+          console.error('Error checking existence:', event);
+          reject(new Error('Failed to check care phase reference existence'));
         };
       });
     } catch (error) {

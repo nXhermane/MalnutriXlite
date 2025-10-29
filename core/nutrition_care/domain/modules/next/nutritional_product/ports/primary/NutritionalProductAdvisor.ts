@@ -5,9 +5,9 @@ import {
   CLINICAL_SIGNS,
   AdmissionVariable,
   NUTRITIONAL_PRODUCT_CODE,
-} from "@/core/constants";
-import { NutritionalProductDosage } from "../../models";
-import { Result, SystemCode } from "@/core/shared";
+} from '@/core/constants';
+import { NutritionalProductDosage } from '../../models';
+import { Result, SystemCode } from '@/core/shared';
 
 export type NutritionalProductAdvisorContext = {
   [CARE_SESSION.CURRENT_CARE_PHASE]: CARE_PHASE_CODES;

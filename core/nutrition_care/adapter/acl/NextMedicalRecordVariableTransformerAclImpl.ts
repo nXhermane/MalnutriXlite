@@ -9,15 +9,15 @@ import {
   Birthday,
   ConditionResult,
   formatError,
-} from "@/core/shared";
-import { NextCore } from "../../domain";
-import { IPatientService } from "@/core/patient";
+} from '@/core/shared';
+import { NextCore } from '../../domain';
+import { IPatientService } from '@/core/patient';
 import {
   GetLatestValuesUntilDateDto,
   IMedicalRecordService,
   MedicalRecordDto,
-} from "@/core/medical_record/application/next";
-import { DataFieldContext } from "@/core/medical_record/domain/next/models/types";
+} from '@/core/medical_record/application/next';
+import { DataFieldContext } from '@/core/medical_record/domain/next/models/types';
 import {
   AnthroSystemCodes,
   DAY_IN_MONTHS,
@@ -26,13 +26,13 @@ import {
   INormalizeDataAppService,
   EvaluationContext,
   NextClinicalAppServices,
-} from "@/core/evaluation";
+} from '@/core/evaluation';
 import {
   COMPLICATION_CODES,
   ConsecutiveVariable,
   consecutiveVariable,
-} from "@/core/constants";
-import { ClinicalEvaluationResultDto } from "@/core/evaluation/application/dtos/next/clinical";
+} from '@/core/constants';
+import { ClinicalEvaluationResultDto } from '@/core/evaluation/application/dtos/next/clinical';
 
 type PatientInfo = {
   [AnthroSystemCodes.SEX]: Sex;
@@ -49,10 +49,11 @@ export interface NextMedicalRecordVariableTransformerACLServices {
 }
 
 export class NextMedicalRecordVariableTransformerAclImpl
-  implements NextCore.MedicalRecordVariableTransformerAcl {
+  implements NextCore.MedicalRecordVariableTransformerAcl
+{
   constructor(
     private readonly services: NextMedicalRecordVariableTransformerACLServices
-  ) { }
+  ) {}
 
   async getVariableByDate(
     patientId: AggregateID,
@@ -70,7 +71,10 @@ export class NextMedicalRecordVariableTransformerAclImpl
       ]);
       if (combinedRes.isFailure) {
         return Result.fail(
-          formatError(combinedRes, NextMedicalRecordVariableTransformerAclImpl.name)
+          formatError(
+            combinedRes,
+            NextMedicalRecordVariableTransformerAclImpl.name
+          )
         );
       }
       const growthIndicatorRes = await this.computeGrowthIndicatorValues(
@@ -85,14 +89,15 @@ export class NextMedicalRecordVariableTransformerAclImpl
           )
         );
       }
-      const clinicalEvaluationRes = await this.evaluateClinicalSignsFromDataFields(
-        latestMeasurementRes.val.dataFields,
-        {
-          age_in_month: patientInfoRes.val[AnthroSystemCodes.AGE_IN_MONTH],
-          age_in_day: patientInfoRes.val[AnthroSystemCodes.AGE_IN_DAY],
-          sex: patientInfoRes.val[AnthroSystemCodes.SEX],
-        }
-      );
+      const clinicalEvaluationRes =
+        await this.evaluateClinicalSignsFromDataFields(
+          latestMeasurementRes.val.dataFields,
+          {
+            age_in_month: patientInfoRes.val[AnthroSystemCodes.AGE_IN_MONTH],
+            age_in_day: patientInfoRes.val[AnthroSystemCodes.AGE_IN_DAY],
+            sex: patientInfoRes.val[AnthroSystemCodes.SEX],
+          }
+        );
       if (clinicalEvaluationRes.isFailure) {
         return Result.fail(
           formatError(
@@ -144,7 +149,9 @@ export class NextMedicalRecordVariableTransformerAclImpl
   async getLatestDataFieldsUntilDate(
     patientId: AggregateID,
     date: DomainDateTime
-  ): Promise<Result<Omit<GetLatestValuesUntilDateDto["dataFields"][0], "recordAt">[]>> {
+  ): Promise<
+    Result<Omit<GetLatestValuesUntilDateDto['dataFields'][0], 'recordAt'>[]>
+  > {
     try {
       const latestValuesResponse =
         await this.services.medicalRecordService.getLatestValuesUntilDate({
@@ -152,7 +159,7 @@ export class NextMedicalRecordVariableTransformerAclImpl
           date: date,
         });
 
-      if ("content" in latestValuesResponse) {
+      if ('content' in latestValuesResponse) {
         const errorContent = JSON.parse(latestValuesResponse.content);
         return Result.fail(errorContent);
       }
@@ -218,24 +225,28 @@ export class NextMedicalRecordVariableTransformerAclImpl
           return Result.ok(consecutiveVariables);
         }
         case NextCore.ConsecutiveVariableType.CLINICAL: {
-          // TODO: 
-          // BUG: ici on peux trouver de conséquitive variable normalement donc sa va surment genere d'erreur 
+          // TODO:
+          // BUG: ici on peux trouver de conséquitive variable normalement donc sa va surment genere d'erreur
           // Générer les variables consécutives d'évaluation clinique
           if (!patientId) {
-            return Result.fail("Patient ID is required for clinical evaluation");
+            return Result.fail(
+              'Patient ID is required for clinical evaluation'
+            );
           }
           const patientInfoRes = await this.getPatientInfo(patientId);
           if (patientInfoRes.isFailure) {
             return Result.fail(formatError(patientInfoRes));
           }
-          const clinicalEvaluationRes = await this.evaluateClinicalSignsFromDataFields(
-            medicalRecord.dataFieldsResponse,
-            {
-              age_in_month: patientInfoRes.val[AnthroSystemCodes.AGE_IN_MONTH],
-              age_in_day: patientInfoRes.val[AnthroSystemCodes.AGE_IN_DAY],
-              sex: patientInfoRes.val[AnthroSystemCodes.SEX],
-            }
-          );
+          const clinicalEvaluationRes =
+            await this.evaluateClinicalSignsFromDataFields(
+              medicalRecord.dataFieldsResponse,
+              {
+                age_in_month:
+                  patientInfoRes.val[AnthroSystemCodes.AGE_IN_MONTH],
+                age_in_day: patientInfoRes.val[AnthroSystemCodes.AGE_IN_DAY],
+                sex: patientInfoRes.val[AnthroSystemCodes.SEX],
+              }
+            );
           if (clinicalEvaluationRes.isFailure) {
             return Result.fail(formatError(clinicalEvaluationRes));
           }
@@ -243,7 +254,9 @@ export class NextMedicalRecordVariableTransformerAclImpl
             item => item.code === code
           );
           if (filteredArray.length === 0) {
-            return Result.fail(`The consecutive clinical evaluation value of ${code} not found.`);
+            return Result.fail(
+              `The consecutive clinical evaluation value of ${code} not found.`
+            );
           }
           const sortedArray = this.sortClinicalEvaluationValues(filteredArray);
           const consecutiveVariables: Record<
@@ -287,9 +300,9 @@ export class NextMedicalRecordVariableTransformerAclImpl
     }
   }
 
-  private sortValues<T extends { code: string; recordedAt?: string; recordAt?: string }>(
-    array: T[]
-  ): T[] {
+  private sortValues<
+    T extends { code: string; recordedAt?: string; recordAt?: string },
+  >(array: T[]): T[] {
     return array.sort((a, b) => {
       const aDateStr = a.recordedAt || a.recordAt;
       const bDateStr = b.recordedAt || b.recordAt;
@@ -308,7 +321,7 @@ export class NextMedicalRecordVariableTransformerAclImpl
         await this.services.medicalRecordService.get({
           patientIdOrMedicalRecordId: patientId,
         });
-      if ("content" in medicalRecordDataResponse) {
+      if ('content' in medicalRecordDataResponse) {
         return Result.fail(JSON.parse(medicalRecordDataResponse.content));
       }
       return Result.ok(medicalRecordDataResponse.data);
@@ -351,7 +364,10 @@ export class NextMedicalRecordVariableTransformerAclImpl
       ]);
       if (combinedRes.isFailure) {
         return Result.fail(
-          formatError(combinedRes, NextMedicalRecordVariableTransformerAclImpl.name)
+          formatError(
+            combinedRes,
+            NextMedicalRecordVariableTransformerAclImpl.name
+          )
         );
       }
       return Result.ok({
@@ -368,7 +384,7 @@ export class NextMedicalRecordVariableTransformerAclImpl
   }
 
   private computeAnthropometricVariables(
-    anthropometic: GetLatestValuesUntilDateDto["anthropometric"]
+    anthropometic: GetLatestValuesUntilDateDto['anthropometric']
   ): Result<Record<string, number>> {
     try {
       return Result.ok(
@@ -398,7 +414,7 @@ export class NextMedicalRecordVariableTransformerAclImpl
   }
 
   private computeClinicalVariables(
-    complications: GetLatestValuesUntilDateDto["complications"]
+    complications: GetLatestValuesUntilDateDto['complications']
   ): Result<Record<string, number>> {
     try {
       return Result.ok(
@@ -415,7 +431,7 @@ export class NextMedicalRecordVariableTransformerAclImpl
   }
 
   private computeAppetiteTestVariables(
-    appetiteTest: GetLatestValuesUntilDateDto["appetiteTest"]
+    appetiteTest: GetLatestValuesUntilDateDto['appetiteTest']
   ): Result<Record<string, string>> {
     try {
       if (!appetiteTest) {
@@ -430,7 +446,7 @@ export class NextMedicalRecordVariableTransformerAclImpl
   }
 
   private computeComplicationVariables(
-    complication: GetLatestValuesUntilDateDto["complications"]
+    complication: GetLatestValuesUntilDateDto['complications']
   ): Result<Record<string, number>> {
     try {
       const filtered = complication.filter(item => item.isPresent);
@@ -450,7 +466,7 @@ export class NextMedicalRecordVariableTransformerAclImpl
 
   private async computeGrowthIndicatorValues(
     patientInfo: PatientInfo,
-    anthropometricData: GetLatestValuesUntilDateDto["anthropometric"]
+    anthropometricData: GetLatestValuesUntilDateDto['anthropometric']
   ): Promise<Result<GrowthIndicatorValueDto[]>> {
     try {
       const growthIndicatorResponse =
@@ -462,7 +478,7 @@ export class NextMedicalRecordVariableTransformerAclImpl
             },
           }
         );
-      if ("content" in growthIndicatorResponse) {
+      if ('content' in growthIndicatorResponse) {
         return Result.fail(JSON.parse(growthIndicatorResponse.content));
       }
       return Result.ok(growthIndicatorResponse.data);
@@ -481,7 +497,7 @@ export class NextMedicalRecordVariableTransformerAclImpl
           medicalRecordId: patientId,
           date: date,
         });
-      if ("content" in latestValuesResponse) {
+      if ('content' in latestValuesResponse) {
         const _errorContent = JSON.parse(latestValuesResponse.content);
         return Result.fail(_errorContent);
       }
@@ -498,10 +514,10 @@ export class NextMedicalRecordVariableTransformerAclImpl
       const patientResponse = await this.services.patientService.get({
         id: patientId,
       });
-      if ("data" in patientResponse) {
+      if ('data' in patientResponse) {
         const patient = patientResponse.data[0];
         if (patient === undefined) {
-          return Result.fail("Patient not found");
+          return Result.fail('Patient not found');
         }
         const gender = new Gender(patient.gender as Sex);
         const birthDate = new Birthday(patient.birthday);
@@ -520,7 +536,7 @@ export class NextMedicalRecordVariableTransformerAclImpl
   }
 
   private async normalizeAnthropometricDataSequential(
-    sortedData: MedicalRecordDto["anthropometricData"]
+    sortedData: MedicalRecordDto['anthropometricData']
   ): Promise<Result<{ code: string; value: number; unit: string }[]>> {
     try {
       const normalizedResults = [];
@@ -534,7 +550,7 @@ export class NextMedicalRecordVariableTransformerAclImpl
               anthropometricMeasures: [item],
             });
 
-          if ("content" in normalizeResult) {
+          if ('content' in normalizeResult) {
             console.warn(
               `Failed to normalize item at index ${i}:`,
               normalizeResult.content
@@ -564,24 +580,30 @@ export class NextMedicalRecordVariableTransformerAclImpl
   }
 
   async evaluateClinicalSignsFromDataFields(
-    dataFields: Omit<GetLatestValuesUntilDateDto["dataFields"][0], "recordAt">[],
+    dataFields: Omit<
+      GetLatestValuesUntilDateDto['dataFields'][0],
+      'recordAt'
+    >[],
     context: EvaluationContext
   ): Promise<Result<ClinicalEvaluationResultDto[]>> {
     try {
       // Filtrer les data fields avec le contexte 'clinical evaluation'
-      const filteredDataFields = dataFields.filter(df => df.context === DataFieldContext.CLINICAL_EVALUATION).map(({ code, data }) => ({
-        code, value: data
-      }))
+      const filteredDataFields = dataFields
+        .filter(df => df.context === DataFieldContext.CLINICAL_EVALUATION)
+        .map(({ code, data }) => ({
+          code,
+          value: data,
+        }));
 
       // Appeler le service d'évaluation clinique avec les data fields filtrés
-      const evaluationResult = await this.services.clinicalAnalyseService.evaluate({ context, data: filteredDataFields }
-      );
-    
+      const evaluationResult =
+        await this.services.clinicalAnalyseService.evaluate({
+          context,
+          data: filteredDataFields,
+        });
 
-      if ("content" in evaluationResult)  {
-        return Result.fail(
-          JSON.parse(evaluationResult.content)
-        );
+      if ('content' in evaluationResult) {
+        return Result.fail(JSON.parse(evaluationResult.content));
       }
 
       return Result.ok(evaluationResult.data);

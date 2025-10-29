@@ -1,7 +1,7 @@
-import { EntityPersistenceDto } from "@/adapter/shared";
-import { AggregateID } from "@/core/shared";
-import { NextCore } from "@/core/nutrition_care/domain";
-import { UserResponseSummaryPersistenceDto } from "./UserResponseSummaryPersistenceDto";
+import { EntityPersistenceDto } from '@/adapter/shared';
+import { AggregateID } from '@/core/shared';
+import { NextCore } from '@/core/nutrition_care/domain';
+import { UserResponseSummaryPersistenceDto } from './UserResponseSummaryPersistenceDto';
 
 export interface PatientCareSessionAggregatePersistenceDto
   extends EntityPersistenceDto {

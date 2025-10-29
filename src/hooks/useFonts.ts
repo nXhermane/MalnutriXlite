@@ -10,7 +10,6 @@ import {
   Lato_700Bold_Italic,
   Lato_900Black,
   Lato_900Black_Italic,
-
 } from '@expo-google-fonts/lato';
 
 import {
@@ -53,55 +52,55 @@ interface FontConfig {
 
 // Configuration avec les anciens noms de polices pour compatibilité Tailwind
 const FONT_CONFIGS: Record<FontFamily, FontConfig> = {
-  'lato': {
+  lato: {
     // Anciens noms utilisés dans Tailwind
-    'logoName': Roboto_700Bold,
+    logoName: Roboto_700Bold,
 
-    'SemiBold': Lato_700Bold,
-    'Medium': Lato_700Bold,
-    'Regular': Lato_400Regular,
-    'Thin': Lato_100Thin,
-    'ExtraLightItalic': Lato_300Light_Italic,
-    'Light': Lato_300Light,
-    'LightItalic': Lato_300Light_Italic,
-    'Bold': Lato_700Bold,
-    'ExtraBold': Lato_900Black,
-    'ExtraBoldItalic': Lato_900Black_Italic,
-    'Black': Lato_900Black,
-    'BlackItalic': Lato_900Black_Italic,
+    SemiBold: Lato_700Bold,
+    Medium: Lato_700Bold,
+    Regular: Lato_400Regular,
+    Thin: Lato_100Thin,
+    ExtraLightItalic: Lato_300Light_Italic,
+    Light: Lato_300Light,
+    LightItalic: Lato_300Light_Italic,
+    Bold: Lato_700Bold,
+    ExtraBold: Lato_900Black,
+    ExtraBoldItalic: Lato_900Black_Italic,
+    Black: Lato_900Black,
+    BlackItalic: Lato_900Black_Italic,
   },
   'open-sans': {
     // Anciens noms utilisés dans Tailwind\
-    'logoName': Roboto_700Bold,
+    logoName: Roboto_700Bold,
 
-    'SemiBold': OpenSans_600SemiBold,
-    'Medium': OpenSans_500Medium,
-    'Regular': OpenSans_400Regular,
-    'Thin': OpenSans_300Light,
-    'ExtraLightItalic': OpenSans_300Light_Italic,
-    'Light': OpenSans_300Light,
-    'LightItalic': OpenSans_300Light_Italic,
-    'Bold': OpenSans_700Bold,
-    'ExtraBold': OpenSans_800ExtraBold,
-    'ExtraBoldItalic': OpenSans_800ExtraBold_Italic,
-    'Black': OpenSans_800ExtraBold,
-    'BlackItalic': OpenSans_800ExtraBold_Italic,
+    SemiBold: OpenSans_600SemiBold,
+    Medium: OpenSans_500Medium,
+    Regular: OpenSans_400Regular,
+    Thin: OpenSans_300Light,
+    ExtraLightItalic: OpenSans_300Light_Italic,
+    Light: OpenSans_300Light,
+    LightItalic: OpenSans_300Light_Italic,
+    Bold: OpenSans_700Bold,
+    ExtraBold: OpenSans_800ExtraBold,
+    ExtraBoldItalic: OpenSans_800ExtraBold_Italic,
+    Black: OpenSans_800ExtraBold,
+    BlackItalic: OpenSans_800ExtraBold_Italic,
   },
-  'roboto': {
+  roboto: {
     // Anciens noms utilisés dans Tailwind (originaux)
-    'logoName': Roboto_700Bold,
-    'SemiBold': Roboto_600SemiBold,
-    'Medium': Roboto_500Medium,
-    'Regular': Roboto_400Regular,
-    'Thin': Roboto_100Thin,
-    'ExtraLightItalic': Roboto_300Light_Italic,
-    'Light': Roboto_300Light,
-    'LightItalic': Roboto_300Light_Italic,
-    'Bold': Roboto_700Bold,
-    'ExtraBold': Roboto_800ExtraBold,
-    'ExtraBoldItalic': Roboto_700Bold_Italic,
-    'Black': Roboto_900Black,
-    'BlackItalic': Roboto_900Black_Italic,
+    logoName: Roboto_700Bold,
+    SemiBold: Roboto_600SemiBold,
+    Medium: Roboto_500Medium,
+    Regular: Roboto_400Regular,
+    Thin: Roboto_100Thin,
+    ExtraLightItalic: Roboto_300Light_Italic,
+    Light: Roboto_300Light,
+    LightItalic: Roboto_300Light_Italic,
+    Bold: Roboto_700Bold,
+    ExtraBold: Roboto_800ExtraBold,
+    ExtraBoldItalic: Roboto_700Bold_Italic,
+    Black: Roboto_900Black,
+    BlackItalic: Roboto_900Black_Italic,
   },
 };
 
@@ -114,7 +113,9 @@ export function useFonts(fontFamily: FontFamily) {
   const fontConfig = FONT_CONFIGS[fontFamily];
 
   if (!fontConfig) {
-    throw new Error(`Police '${fontFamily}' non supportée. Polices disponibles: ${Object.keys(FONT_CONFIGS).join(', ')}`);
+    throw new Error(
+      `Police '${fontFamily}' non supportée. Polices disponibles: ${Object.keys(FONT_CONFIGS).join(', ')}`
+    );
   }
 
   return useExpoFonts(fontConfig);
@@ -129,7 +130,9 @@ export async function loadFonts(fontFamily: FontFamily): Promise<void> {
   const fontConfig = FONT_CONFIGS[fontFamily];
 
   if (!fontConfig) {
-    throw new Error(`Police '${fontFamily}' non supportée. Polices disponibles: ${Object.keys(FONT_CONFIGS).join(', ')}`);
+    throw new Error(
+      `Police '${fontFamily}' non supportée. Polices disponibles: ${Object.keys(FONT_CONFIGS).join(', ')}`
+    );
   }
 
   const [fontsLoaded] = useExpoFonts(fontConfig);
@@ -154,7 +157,9 @@ export async function loadFonts(fontFamily: FontFamily): Promise<void> {
 /**
  * Liste des polices disponibles
  */
-export const AVAILABLE_FONTS: FontFamily[] = Object.keys(FONT_CONFIGS) as FontFamily[];
+export const AVAILABLE_FONTS: FontFamily[] = Object.keys(
+  FONT_CONFIGS
+) as FontFamily[];
 
 /**
  * Configuration des polices pour référence

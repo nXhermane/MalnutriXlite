@@ -1,4 +1,4 @@
-import { EntityUniqueID } from "./EntityUniqueId";
+import { EntityUniqueID } from './EntityUniqueId';
 
 export interface GenerateUniqueId {
   generate(): EntityUniqueID;

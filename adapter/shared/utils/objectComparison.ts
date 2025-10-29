@@ -17,9 +17,11 @@ function normalizeObject(obj: any): any {
 
   // Pour les objets, créer un nouvel objet avec les clés triées
   const normalized: any = {};
-  Object.keys(obj).sort().forEach(key => {
-    normalized[key] = normalizeObject(obj[key]);
-  });
+  Object.keys(obj)
+    .sort()
+    .forEach(key => {
+      normalized[key] = normalizeObject(obj[key]);
+    });
 
   return normalized;
 }
@@ -29,5 +31,7 @@ function normalizeObject(obj: any): any {
  * Utilise la normalisation pour une comparaison déterministe
  */
 export function objectsEqual(a: any, b: any): boolean {
-  return JSON.stringify(normalizeObject(a)) === JSON.stringify(normalizeObject(b));
+  return (
+    JSON.stringify(normalizeObject(a)) === JSON.stringify(normalizeObject(b))
+  );
 }

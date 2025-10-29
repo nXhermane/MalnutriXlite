@@ -1,5 +1,5 @@
-import { Repository, SystemCode } from "@/core/shared";
-import { DataFieldReference } from "../../../models/entities";
+import { Repository, SystemCode } from '@/core/shared';
+import { DataFieldReference } from '../../../models/entities';
 
 export interface DataFieldReferenceRepository
   extends Repository<DataFieldReference> {

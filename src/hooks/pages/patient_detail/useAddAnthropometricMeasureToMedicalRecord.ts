@@ -1,9 +1,9 @@
-import { usePediatricApp } from "@/adapter";
-import { usePatientDetail } from "@/src/context/pages/patient";
-import { AnthroSystemCodes } from "@/core/constants";
-import { DateManager } from "@/core/shared";
-import { useCallback, useState } from "react";
-import { uiBus } from "@/uiBus";
+import { usePediatricApp } from '@/adapter';
+import { usePatientDetail } from '@/src/context/pages/patient';
+import { AnthroSystemCodes } from '@/core/constants';
+import { DateManager } from '@/core/shared';
+import { useCallback, useState } from 'react';
+import { uiBus } from '@/uiBus';
 
 export function useAddAnthropometricMeasureToMedicalRecord() {
   const { patient } = usePatientDetail();
@@ -40,15 +40,15 @@ export function useAddAnthropometricMeasureToMedicalRecord() {
         data: {
           anthropometricData: anthroData.map(value => ({
             code: value.code,
-            context: "follow_up",
+            context: 'follow_up',
             unit: value.unit,
             value: value.value,
           })),
         },
       });
-      if ("data" in result) {
+      if ('data' in result) {
         setIsSuccess(true);
-        uiBus.emit("medical:update");
+        uiBus.emit('medical:update');
       } else {
         const _errorContent = JSON.parse(result.content);
         console.error(_errorContent);

@@ -1,4 +1,4 @@
-import { AggregateID, Entity, EntityPropsBaseType } from "../domain";
+import { AggregateID, Entity, EntityPropsBaseType } from '../domain';
 
 export interface Repository<DomainEntity extends Entity<EntityPropsBaseType>> {
   getById(id: AggregateID): Promise<DomainEntity>;

@@ -1,20 +1,20 @@
-import { UnitType } from "@core/constants";
-import { Unit, UnitRepository } from "@core/units";
-import { SystemCode, AggregateID, AggregateRoot } from "@shared";
-import { EntityBaseRepositoryWeb } from "../../../shared";
-import { UnitPersistenceDto } from "../dtos";
+import { UnitType } from '@core/constants';
+import { Unit, UnitRepository } from '@core/units';
+import { SystemCode, AggregateID, AggregateRoot } from '@shared';
+import { EntityBaseRepositoryWeb } from '../../../shared';
+import { UnitPersistenceDto } from '../dtos';
 
 export class UnitRepositoryWebImpl
   extends EntityBaseRepositoryWeb<Unit, UnitPersistenceDto>
   implements UnitRepository
 {
-  protected storeName = "units";
+  protected storeName = 'units';
 
   async getByCode(code: SystemCode): Promise<Unit> {
     try {
       const store = await this.getObjectStore();
       return new Promise((resolve, reject) => {
-        const request = store.index("code").get(code.unpack());
+        const request = store.index('code').get(code.unpack());
 
         request.onsuccess = event => {
           const result = (event.target as IDBRequest)
@@ -27,8 +27,8 @@ export class UnitRepositoryWebImpl
         };
 
         request.onerror = event => {
-          console.error("Error fetching by code:", event);
-          reject(new Error("Failed to fetch unit by code"));
+          console.error('Error fetching by code:', event);
+          reject(new Error('Failed to fetch unit by code'));
         };
       });
     } catch (error) {
@@ -41,7 +41,7 @@ export class UnitRepositoryWebImpl
     try {
       const store = await this.getObjectStore();
       return new Promise((resolve, reject) => {
-        const request = store.index("code").count(code.unpack());
+        const request = store.index('code').count(code.unpack());
 
         request.onsuccess = event => {
           const count = (event.target as IDBRequest).result;
@@ -49,8 +49,8 @@ export class UnitRepositoryWebImpl
         };
 
         request.onerror = event => {
-          console.error("Error checking existence:", event);
-          reject(new Error("Failed to check unit existence"));
+          console.error('Error checking existence:', event);
+          reject(new Error('Failed to check unit existence'));
         };
       });
     } catch (error) {
@@ -64,7 +64,7 @@ export class UnitRepositoryWebImpl
       const store = await this.getObjectStore();
       return new Promise((resolve, reject) => {
         const request = type
-          ? store.index("type").getAll(type)
+          ? store.index('type').getAll(type)
           : store.getAll();
 
         request.onsuccess = event => {
@@ -80,8 +80,8 @@ export class UnitRepositoryWebImpl
         };
 
         request.onerror = event => {
-          console.error("Error fetching units:", event);
-          reject(new Error("Failed to fetch units"));
+          console.error('Error fetching units:', event);
+          reject(new Error('Failed to fetch units'));
         };
       });
     } catch (error) {
@@ -93,7 +93,7 @@ export class UnitRepositoryWebImpl
   async remove(unit: Unit): Promise<void> {
     try {
       if (!unit.id) {
-        throw new Error("Cannot remove unit without id");
+        throw new Error('Cannot remove unit without id');
       }
       await this.delete(unit.id as AggregateID);
       if (unit instanceof AggregateRoot) {

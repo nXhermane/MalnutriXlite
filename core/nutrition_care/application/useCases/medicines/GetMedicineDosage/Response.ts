@@ -1,5 +1,5 @@
-import { Either, ExceptionBase, Result } from "@shared";
-import { MedicineDosageResultDto } from "../../../dtos";
+import { Either, ExceptionBase, Result } from '@shared';
+import { MedicineDosageResultDto } from '../../../dtos';
 
 export type GetMedicineDosageResponse = Either<
   ExceptionBase | unknown,

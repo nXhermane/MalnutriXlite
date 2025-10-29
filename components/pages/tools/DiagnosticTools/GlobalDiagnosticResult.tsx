@@ -1,26 +1,26 @@
-import { usePediatricApp } from "@/adapter";
-import { Loading } from "@/components/custom/Loading";
-import { useWizard, useWizardStep } from "@/components/custom/Wizard";
-import { Badge, BadgeText } from "@/components/ui/badge";
-import { Center } from "@/components/ui/center";
-import { Divider } from "@/components/ui/divider";
-import { Heading } from "@/components/ui/heading";
-import { HStack } from "@/components/ui/hstack";
-import { Text } from "@/components/ui/text";
-import { VStack } from "@/components/ui/vstack";
+import { usePediatricApp } from '@/adapter';
+import { Loading } from '@/components/custom/Loading';
+import { useWizard, useWizardStep } from '@/components/custom/Wizard';
+import { Badge, BadgeText } from '@/components/ui/badge';
+import { Center } from '@/components/ui/center';
+import { Divider } from '@/components/ui/divider';
+import { Heading } from '@/components/ui/heading';
+import { HStack } from '@/components/ui/hstack';
+import { Text } from '@/components/ui/text';
+import { VStack } from '@/components/ui/vstack';
 import {
-    GetDiagnosticRuleRequest,
-    GlobalDiagnosticDto,
-    NutritionalAssessmentResultDto,
-} from "@/core/evaluation";
-import { GLOBAL_DIAGNOSTIC_UI_INDICATOR } from "@/src/constants/ui";
-import { useToast } from "@/src/context";
-import { useDiagnosticRules } from "@/src/hooks";
-import React, { useEffect, useMemo, useState } from "react";
-import { ScrollView } from "react-native";
-import { AnthropometricCalculatorResult } from "./AnthropometricCalculatorResult";
-import { BiologicalInterpretationResults } from "./BiologicalInterpretationResults";
-import { ClinicalEvaluationResult } from "./ClinicalEvaluationResult";
+  GetDiagnosticRuleRequest,
+  GlobalDiagnosticDto,
+  NutritionalAssessmentResultDto,
+} from '@/core/evaluation';
+import { GLOBAL_DIAGNOSTIC_UI_INDICATOR } from '@/src/constants/ui';
+import { useToast } from '@/src/context';
+import { useDiagnosticRules } from '@/src/hooks';
+import React, { useEffect, useMemo, useState } from 'react';
+import { ScrollView } from 'react-native';
+import { AnthropometricCalculatorResult } from './AnthropometricCalculatorResult';
+import { BiologicalInterpretationResults } from './BiologicalInterpretationResults';
+import { ClinicalEvaluationResult } from './ClinicalEvaluationResult';
 
 export interface GlobalDiagnosticResultProps {}
 
@@ -53,19 +53,19 @@ export const GlobalDiagnosticResult: React.FC<
           clinical: clinicalData,
           biological: biologicalData,
         });
-        if ("data" in result) {
+        if ('data' in result) {
           setDiagnosticResult(result.data);
         } else {
           setError(JSON.parse(result.content));
           toast.show(
-            "Error",
+            'Error',
             "Erreur lors de l'analyse",
             JSON.parse(result.content)
           );
         }
       } else {
-        console.error("Something wrong!");
-        setError("Something wrongs!");
+        console.error('Something wrong!');
+        setError('Something wrongs!');
       }
     });
     onPrev(e => {});

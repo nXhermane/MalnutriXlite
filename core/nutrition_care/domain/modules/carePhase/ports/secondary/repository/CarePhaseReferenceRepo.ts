@@ -1,5 +1,5 @@
-import { Repository, SystemCode } from "@/core/shared";
-import { CarePhaseReference } from "../../../models";
+import { Repository, SystemCode } from '@/core/shared';
+import { CarePhaseReference } from '../../../models';
 
 export interface CarePhaseReferenceRepository
   extends Repository<CarePhaseReference> {

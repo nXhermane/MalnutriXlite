@@ -1,4 +1,4 @@
-import { CARE_PHASE_CODES } from "@/core/constants";
+import { CARE_PHASE_CODES } from '@/core/constants';
 import {
   SystemCode,
   AggregateID,
@@ -7,18 +7,18 @@ import {
   DomainDateTime,
   handleError,
   formatError,
-} from "@/core/shared";
-import { CarePhase } from "../models";
+} from '@/core/shared';
+import { CarePhase } from '../models';
 import {
   ICarePhaseManagerService,
   ICarePlanApplicatorService,
   ICareSessionVariableGeneratorService,
   PhaseEvaluationResult,
-} from "./interfaces";
+} from './interfaces';
 import {
   CarePhaseDecision,
   ICarePhaseReferenceOrchestrator,
-} from "../../../modules";
+} from '../../../modules';
 
 export class CarePhaseManagerService implements ICarePhaseManagerService {
   constructor(

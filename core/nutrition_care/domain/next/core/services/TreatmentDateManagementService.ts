@@ -1,10 +1,10 @@
-import { DomainDateTime, Result } from "@/core/shared";
-import { OnGoingTreatment, MonitoringParameter } from "../models";
+import { DomainDateTime, Result } from '@/core/shared';
+import { OnGoingTreatment, MonitoringParameter } from '../models';
 import {
   DateUpdateResult,
   ITreatmentDateManagementService,
-} from "./interfaces";
-import { IDateCalculatorService } from "./helpers";
+} from './interfaces';
+import { IDateCalculatorService } from './helpers';
 
 export class TreatmentDateManagementService
   implements ITreatmentDateManagementService

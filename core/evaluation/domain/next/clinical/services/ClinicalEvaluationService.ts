@@ -4,19 +4,19 @@ import {
   formatError,
   handleError,
   Result,
-} from "@/core/shared";
-import { EvaluationContext } from "../../../common";
-import { ClinicalData } from "../models";
+} from '@/core/shared';
+import { EvaluationContext } from '../../../common';
+import { ClinicalData } from '../models';
 import {
   ClinicalEvaluationResult,
   ClinicalSignReferenceRepository,
   IClinicalEvaluationService,
-} from "../ports";
+} from '../ports';
 import {
   DataFieldResponse,
   INormalizeDataFieldResponseService,
-} from "../../../data_fields";
-import { DATA_FIELD_CODE_TYPE } from "@/core/constants";
+} from '../../../data_fields';
+import { DATA_FIELD_CODE_TYPE } from '@/core/constants';
 
 export class ClinicalEvaluationService implements IClinicalEvaluationService {
   constructor(
@@ -70,8 +70,8 @@ export class ClinicalEvaluationService implements IClinicalEvaluationService {
         evaluationRule.value,
         composedVariables
       );
-      if (typeof evaluateCondition == "string") {
-        return Result.fail("Invalide Clinical condition evaluation result.");
+      if (typeof evaluateCondition == 'string') {
+        return Result.fail('Invalide Clinical condition evaluation result.');
       }
       const clinicalSignIsPresent =
         evaluationResult == ConditionResult.True ? true : false;

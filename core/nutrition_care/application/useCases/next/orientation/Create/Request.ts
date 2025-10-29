@@ -1,5 +1,5 @@
-import { CARE_PHASE_CODES } from "@/core/constants";
-import { CreateCriterion } from "@shared";
+import { CARE_PHASE_CODES } from '@/core/constants';
+import { CreateCriterion } from '@shared';
 
 export type CreateOrientationReferenceRequest = {
   name: string;

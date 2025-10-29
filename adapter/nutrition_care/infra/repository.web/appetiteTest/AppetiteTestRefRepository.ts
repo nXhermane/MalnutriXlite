@@ -1,10 +1,10 @@
 import {
   AppetiteTestRef,
   AppetiteTestRefRepository,
-} from "@core/nutrition_care";
-import { SystemCode } from "@shared";
-import { EntityBaseRepositoryWeb } from "../../../../shared";
-import { AppetiteTestReferencePersistenceDto } from "../../dtos";
+} from '@core/nutrition_care';
+import { SystemCode } from '@shared';
+import { EntityBaseRepositoryWeb } from '../../../../shared';
+import { AppetiteTestReferencePersistenceDto } from '../../dtos';
 
 export class AppetiteTestRefRepositoryWebImpl
   extends EntityBaseRepositoryWeb<
@@ -13,13 +13,13 @@ export class AppetiteTestRefRepositoryWebImpl
   >
   implements AppetiteTestRefRepository
 {
-  protected storeName = "appetite_test_refs";
+  protected storeName = 'appetite_test_refs';
 
   async getByCode(code: SystemCode): Promise<AppetiteTestRef> {
     try {
       const store = await this.getObjectStore();
       return new Promise((resolve, reject) => {
-        const request = store.index("code").get(code.unpack());
+        const request = store.index('code').get(code.unpack());
 
         request.onsuccess = event => {
           const result = (event.target as IDBRequest).result;
@@ -35,8 +35,8 @@ export class AppetiteTestRefRepositoryWebImpl
         };
 
         request.onerror = event => {
-          console.error("Error fetching AppetiteTestRef by code:", event);
-          reject(new Error("Failed to fetch AppetiteTestRef"));
+          console.error('Error fetching AppetiteTestRef by code:', event);
+          reject(new Error('Failed to fetch AppetiteTestRef'));
         };
       });
     } catch (error) {
@@ -48,7 +48,7 @@ export class AppetiteTestRefRepositoryWebImpl
     try {
       const store = await this.getObjectStore();
       return new Promise((resolve, reject) => {
-        const request = store.index("code").count(code.unpack());
+        const request = store.index('code').count(code.unpack());
 
         request.onsuccess = event => {
           const count = (event.target as IDBRequest).result;
@@ -56,8 +56,8 @@ export class AppetiteTestRefRepositoryWebImpl
         };
 
         request.onerror = event => {
-          console.error("Error checking existence:", event);
-          reject(new Error("Failed to check appetite test existence"));
+          console.error('Error checking existence:', event);
+          reject(new Error('Failed to check appetite test existence'));
         };
       });
     } catch (error) {

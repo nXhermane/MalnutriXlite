@@ -1,10 +1,10 @@
 import {
   OnGoingTreatment,
   OnGoingTreatmentRepository,
-} from "@core/nutrition_care/domain/next/core";
-import { AggregateID, IEventBus, InfrastructureMapper } from "@shared";
-import { FirebaseEntityBaseRepository } from "../../../../../shared/repository.firebase";
-import { OnGoingTreatmentPersistenceDto } from "../../../dtos/next/core";
+} from '@core/nutrition_care/domain/next/core';
+import { AggregateID, IEventBus, InfrastructureMapper } from '@shared';
+import { FirebaseEntityBaseRepository } from '../../../../../shared/repository.firebase';
+import { OnGoingTreatmentPersistenceDto } from '../../../dtos/next/core';
 
 export class OnGoingTreatmentRepositoryFirebase
   extends FirebaseEntityBaseRepository<
@@ -14,10 +14,13 @@ export class OnGoingTreatmentRepositoryFirebase
   implements OnGoingTreatmentRepository
 {
   constructor(
-    mapper: InfrastructureMapper<OnGoingTreatment, OnGoingTreatmentPersistenceDto>,
+    mapper: InfrastructureMapper<
+      OnGoingTreatment,
+      OnGoingTreatmentPersistenceDto
+    >,
     eventBus: IEventBus | null = null
   ) {
-    super("onGoingTreatments", mapper, eventBus);
+    super('onGoingTreatments', mapper, eventBus);
   }
 
   async exist(id: AggregateID): Promise<boolean> {

@@ -1,4 +1,4 @@
-import { CARE_PHASE_CODES } from "@/core/constants";
+import { CARE_PHASE_CODES } from '@/core/constants';
 import {
   AggregateID,
   ArgumentNotProvidedException,
@@ -13,7 +13,7 @@ import {
   ICriterion,
   Result,
   SystemCode,
-} from "@/core/shared";
+} from '@/core/shared';
 
 export interface IOrientationReference extends EntityPropsBaseType {
   name: string;
@@ -69,7 +69,7 @@ export class OrientationReference extends Entity<IOrientationReference> {
     }
     if (Guard.isEmpty(this.props.criteria).succeeded) {
       throw new ArgumentNotProvidedException(
-        "The orientation reference criteria must be provided."
+        'The orientation reference criteria must be provided.'
       );
     }
     this._isValid = true;

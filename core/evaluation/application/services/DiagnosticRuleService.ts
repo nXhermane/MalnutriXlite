@@ -1,13 +1,13 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { AggregateID, AppServiceResponse, Message, UseCase } from "@shared";
+import { AggregateID, AppServiceResponse, Message, UseCase } from '@shared';
 import {
   CreateDiagnosticRuleRequest,
   CreateDiagnosticRuleResponse,
   GetDiagnosticRuleRequest,
   GetDiagnosticRuleResponse,
-} from "../useCases";
-import { IDiagnosticRuleService } from "./interfaces";
-import { DiagnosticRuleDto } from "../dtos";
+} from '../useCases';
+import { IDiagnosticRuleService } from './interfaces';
+import { DiagnosticRuleDto } from '../dtos';
 
 export interface DiagnosticRuleServiceUseCases {
   createUC: UseCase<CreateDiagnosticRuleRequest, CreateDiagnosticRuleResponse>;
@@ -21,13 +21,13 @@ export class DiagnosticRuleService implements IDiagnosticRuleService {
   ): Promise<AppServiceResponse<{ id: AggregateID }> | Message> {
     const res = await this.ucs.createUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
   async get(
     req: GetDiagnosticRuleRequest
   ): Promise<AppServiceResponse<DiagnosticRuleDto[]> | Message> {
     const res = await this.ucs.getUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
-    else return new Message("error", JSON.stringify((res.value as any)?.err));
+    else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
 }

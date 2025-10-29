@@ -1,4 +1,4 @@
-import { BiochemicalRangeStatus } from "../../../domain";
+import { BiochemicalRangeStatus } from '../../../domain';
 
 export interface BiologicalAnalysisInterpretationDto {
   code: string;

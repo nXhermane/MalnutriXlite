@@ -5,19 +5,17 @@ import {
   Result,
   right,
   UseCase,
-} from "@/core/shared";
-import { MakeClinicalEvaluationRequest } from "./Request";
-import { MakeClinicalEvaluationResponse } from "./Response";
+} from '@/core/shared';
+import { MakeClinicalEvaluationRequest } from './Request';
+import { MakeClinicalEvaluationResponse } from './Response';
 import {
   DataFieldResponse,
   DataFieldResponseValue,
   IDataFieldValidatationService,
   NextClinicalDomain,
-} from "@/core/evaluation/domain";
-import { DataFieldResponseDto } from "@/core/evaluation/application/dtos";
-import {
-  DATA_FIELD_CODE_TYPE,
-} from "@/core/constants";
+} from '@/core/evaluation/domain';
+import { DataFieldResponseDto } from '@/core/evaluation/application/dtos';
+import { DATA_FIELD_CODE_TYPE } from '@/core/constants';
 
 export class MakeClinicalEvaluationUseCase
   implements
@@ -70,7 +68,7 @@ export class MakeClinicalEvaluationUseCase
       if (combinedRes.isFailure) {
         return left(combinedRes);
       }
-  
+
       const evaluationRes = await this.clinicalEvaluationService.evaluate(
         clinicalDataRes.map(res => res.val),
         request.context

@@ -1,10 +1,10 @@
-import { usePediatricApp } from "@/adapter";
+import { usePediatricApp } from '@/adapter';
 import {
   AppetiteTestResultDto,
   EvaluateAppetiteRequest,
-} from "@/core/nutrition_care";
-import { Message } from "@/core/shared";
-import { useCallback, useState } from "react";
+} from '@/core/nutrition_care';
+import { Message } from '@/core/shared';
+import { useCallback, useState } from 'react';
 
 export function useAppetiteTest() {
   const { nutritionCareServices } = usePediatricApp();

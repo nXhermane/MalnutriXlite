@@ -1,6 +1,10 @@
-import { APPETITE_TEST_PRODUCT_TYPE, CARE_PHASE_CODES } from "@/core/constants";
-import { DataFieldContext, TakenAmountInSachet, TakenAmountOfPot } from "@/core/medical_record/domain/next";
-import { AggregateID } from "@shared";
+import { APPETITE_TEST_PRODUCT_TYPE, CARE_PHASE_CODES } from '@/core/constants';
+import {
+  DataFieldContext,
+  TakenAmountInSachet,
+  TakenAmountOfPot,
+} from '@/core/medical_record/domain/next';
+import { AggregateID } from '@shared';
 
 export interface UpdateAnthropometricData {
   id: AggregateID;

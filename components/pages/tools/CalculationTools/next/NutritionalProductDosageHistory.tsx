@@ -1,21 +1,21 @@
-import React, { useCallback, useState } from "react";
-import { Alert, ScrollView, Text } from "react-native";
-import { VStack } from "@/components/ui/vstack";
-import { useDispatch, useSelector } from "react-redux";
+import React, { useCallback, useState } from 'react';
+import { Alert, ScrollView, Text } from 'react-native';
+import { VStack } from '@/components/ui/vstack';
+import { useDispatch, useSelector } from 'react-redux';
 import {
   NutritionalProductDosageResultDataType,
   deleteNutritionalProductDosageResult,
-} from "@/src/store/nutritionalProductDosageResultStore";
-import { RootState } from "@/src/store";
-import { NutritionalProductDosageHistoryItem } from "./NutritionalProductDosageHistoryItem";
-import { NutritionalProductDosageDto } from "@/core/nutrition_care/application/dtos/next";
-import { NutritionalProductDosageResultModal } from "./NutritionalProductDosageResultModal";
-import { FadeInCardX } from "@/components/custom/motion";
-import { HStack } from "@/components/ui/hstack";
-import { useToast, useUI } from "@/src/context";
-import { Button, ButtonText } from "@/components/ui/button";
-import { useExportNutritionalProductDosageResultToXlsx } from "@/src/hooks";
-import { FakeBlur } from "@/components/custom";
+} from '@/src/store/nutritionalProductDosageResultStore';
+import { RootState } from '@/src/store';
+import { NutritionalProductDosageHistoryItem } from './NutritionalProductDosageHistoryItem';
+import { NutritionalProductDosageDto } from '@/core/nutrition_care/application/dtos/next';
+import { NutritionalProductDosageResultModal } from './NutritionalProductDosageResultModal';
+import { FadeInCardX } from '@/components/custom/motion';
+import { HStack } from '@/components/ui/hstack';
+import { useToast, useUI } from '@/src/context';
+import { Button, ButtonText } from '@/components/ui/button';
+import { useExportNutritionalProductDosageResultToXlsx } from '@/src/hooks';
+import { FakeBlur } from '@/components/custom';
 
 export const NutritionalProductDosageHistory = () => {
   const { colorMode } = useUI();
@@ -37,19 +37,19 @@ export const NutritionalProductDosageHistory = () => {
     (results: NutritionalProductDosageResultDataType[]) => {
       Alert.alert(
         "Suppression de l'historique",
-        "Cette action effacera définitivement tous les résultats enregistrés. Voulez-vous continuer ?",
+        'Cette action effacera définitivement tous les résultats enregistrés. Voulez-vous continuer ?',
         [
           {
-            text: "Oui",
+            text: 'Oui',
             onPress() {
               results.forEach(result => deleteResult(result.id));
             },
             isPreferred: true,
-            style: "default",
+            style: 'default',
           },
           {
-            text: "Non",
-            style: "destructive",
+            text: 'Non',
+            style: 'destructive',
             onPress: () => {
               return void 0;
             },
@@ -108,9 +108,7 @@ export const NutritionalProductDosageHistory = () => {
       </ScrollView>
 
       <HStack className="absolute bottom-0 w-full overflow-hidden rounded-xl">
-        <FakeBlur
-          className="w-full flex-row gap-3 px-4 py-4"
-        >
+        <FakeBlur className="w-full flex-row gap-3 px-4 py-4">
           <Button
             className={`flex-grow rounded-xl border-red-500`}
             variant="outline"
@@ -128,9 +126,9 @@ export const NutritionalProductDosageHistory = () => {
               const result = await exportHistoryToXlsx(savedResults);
               if (result === null)
                 toast.show(
-                  "Error",
+                  'Error',
                   "Erreur lors de l'exportation",
-                  "Veuillez vérifier si vous êtes connecté à internet et réessayez."
+                  'Veuillez vérifier si vous êtes connecté à internet et réessayez.'
                 );
             }}
           >

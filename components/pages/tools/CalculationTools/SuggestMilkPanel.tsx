@@ -1,24 +1,24 @@
-import { VStack } from "@/components/ui/vstack";
-import { SuggestMilkForm } from "./SuggestMilkForm";
+import { VStack } from '@/components/ui/vstack';
+import { SuggestMilkForm } from './SuggestMilkForm';
 import {
   SuggestMilkFormSchema,
   SuggestMilkFormZodSchema,
-} from "@/src/constants/ui";
-import { FadeInCardY } from "@/components/custom/motion";
-import { useRef, useState } from "react";
-import { FormHandler } from "@/components/custom";
-import { usePediatricApp } from "@/adapter";
+} from '@/src/constants/ui';
+import { FadeInCardY } from '@/components/custom/motion';
+import { useRef, useState } from 'react';
+import { FormHandler } from '@/components/custom';
+import { usePediatricApp } from '@/adapter';
 import {
   MilkSuggestionResultDto,
   SuggestMilkRequest,
-} from "@/core/nutrition_care";
-import { SuggestMilkResult } from "./SuggestMilkResult";
-import { useToast } from "@/src/context";
-import { ScrollView } from "@/components/ui/scroll-view";
+} from '@/core/nutrition_care';
+import { SuggestMilkResult } from './SuggestMilkResult';
+import { useToast } from '@/src/context';
+import { ScrollView } from '@/components/ui/scroll-view';
 
 export const SuggestMilkPanel = () => {
   const {
-    nutritionCareServices: { milk},
+    nutritionCareServices: { milk },
   } = usePediatricApp();
   const toast = useToast();
   const [suggestionResult, setSuggestionResult] =
@@ -30,19 +30,19 @@ export const SuggestMilkPanel = () => {
     const data = await formRef.current?.submit();
     if (data) {
       const result = await milk.suggestMilk(data as SuggestMilkRequest);
-      if ("data" in result) {
+      if ('data' in result) {
         setSuggestionResult(result.data);
       } else {
-        if (JSON.parse(result.content) === "Milk is not found.") {
+        if (JSON.parse(result.content) === 'Milk is not found.') {
           toast.show(
-            "Info",
-            "Correspondance non trouvée",
+            'Info',
+            'Correspondance non trouvée',
             "Aucun lait adapté à ce profil de patient n'est disponible dans la base de données."
           );
         } else {
           toast.show(
-            "Error",
-            "Erreur technique",
+            'Error',
+            'Erreur technique',
             `Une erreur est survenue lors du calcul.\nDétail : ${JSON.parse(result.content)}`
           );
         }

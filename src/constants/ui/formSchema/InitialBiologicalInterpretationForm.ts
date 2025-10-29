@@ -2,7 +2,7 @@ import {
   BirthDateField,
   BirthDateToTodayZodSchema,
   SexField,
-} from "./sharedAnthropometricDataForm";
+} from './sharedAnthropometricDataForm';
 
 export const InitialBiogicalInterpretationFormFields = [
   BirthDateField,

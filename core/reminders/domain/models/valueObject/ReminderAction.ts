@@ -6,7 +6,7 @@ import {
   handleError,
   Result,
   ValueObject,
-} from "@shared";
+} from '@shared';
 
 export enum ReminderActionType {
   WEIGHT_IN,
@@ -32,7 +32,7 @@ export class ReminderAction extends ValueObject<IReminderAction> {
     }
     if (Guard.isEmpty(props.description).succeeded) {
       throw new EmptyStringError(
-        "You must provide a valid description of reminder action."
+        'You must provide a valid description of reminder action.'
       );
     }
   }

@@ -1,16 +1,16 @@
-import { Result, SystemCode } from "@shared";
+import { Result, SystemCode } from '@shared';
 import {
   CLINICAL_SIGNS,
   AnthroSystemCodes,
   COMPLICATION_CODES,
   TREATMENT_HISTORY_VARIABLES_CODES,
   ORIENTATION_REF_CODES,
-} from "../../../../../../constants";
+} from '../../../../../../constants';
 import {
   APPETITE_TEST_CODES,
   APPETITE_TEST_RESULT_CODES,
-} from "../../../appetiteTest";
-import { OrientationReference } from "../../models";
+} from '../../../appetiteTest';
+import { OrientationReference } from '../../models';
 
 export interface OrientationContext {
   [CLINICAL_SIGNS.EDEMA]: number;
@@ -23,10 +23,10 @@ export interface OrientationContext {
   [AnthroSystemCodes.WEIGHT]: number;
   [AnthroSystemCodes.WFA]: number;
   [TREATMENT_HISTORY_VARIABLES_CODES.PREVIOUS_TREATMENT]:
-    | "ORIENTATION_HOME"
-    | "ORIENTATION_CRENAM"
-    | "ORIENTATION_CNT"
-    | "ORIENTATION_CNA";
+    | 'ORIENTATION_HOME'
+    | 'ORIENTATION_CRENAM'
+    | 'ORIENTATION_CNT'
+    | 'ORIENTATION_CNA';
 }
 
 export interface OrientationResult {

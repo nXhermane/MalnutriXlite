@@ -2,8 +2,8 @@ import {
   APPETITE_TEST_PRODUCT_TYPE,
   APPETITE_TEST_SACHET_FRACTION_PARTITION,
   DATA_FIELD_CODE_TYPE,
-} from "@core/constants";
-import { EntityPersistenceDto } from "../../../../shared";
+} from '@core/constants';
+import { EntityPersistenceDto } from '../../../../shared';
 
 export interface AppetiteTestReferencePersistenceDto
   extends EntityPersistenceDto {

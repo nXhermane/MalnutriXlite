@@ -139,7 +139,7 @@ export const BottomSheetTrigger = ({
   const { handleOpen } = useContext(BottomSheetContext);
   return (
     <Pressable
-      onPress={(e) => {
+      onPress={e => {
         props.onPress && props.onPress(e);
         handleOpen();
       }}
@@ -266,7 +266,7 @@ export const BottomSheetItem = ({
       className={bottomSheetItemStyle({
         className: className,
       })}
-      onPress={(e) => {
+      onPress={e => {
         if (closeOnSelect) {
           handleClose();
         }

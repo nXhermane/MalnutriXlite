@@ -7,11 +7,11 @@ import {
   right,
   SystemCode,
   UseCase,
-} from "@shared";
-import { Medicine, MedicineRepository } from "../../../../domain";
-import { GetMedicineRequest } from "./Request";
-import { GetMedicineResponse } from "./Response";
-import { MedicineDto } from "../../../dtos";
+} from '@shared';
+import { Medicine, MedicineRepository } from '../../../../domain';
+import { GetMedicineRequest } from './Request';
+import { GetMedicineResponse } from './Response';
+import { MedicineDto } from '../../../dtos';
 
 export class GetMedicineUseCase
   implements UseCase<GetMedicineRequest, GetMedicineResponse>
@@ -38,7 +38,7 @@ export class GetMedicineUseCase
       }
 
       if (Guard.isEmpty(medicines).succeeded) {
-        return left(Result.fail("Medicine not found."));
+        return left(Result.fail('Medicine not found.'));
       }
 
       return right(Result.ok(medicines.map(this.mapper.toResponse)));

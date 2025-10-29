@@ -1,5 +1,5 @@
-import { Repository, SystemCode } from "@shared";
-import { BiochemicalReference } from "../../../models";
+import { Repository, SystemCode } from '@shared';
+import { BiochemicalReference } from '../../../models';
 
 export interface BiochemicalReferenceRepository
   extends Repository<BiochemicalReference> {

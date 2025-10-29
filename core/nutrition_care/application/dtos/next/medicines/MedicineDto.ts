@@ -2,9 +2,9 @@ import {
   AdministrationRoute,
   MEDICINE_CODES,
   MedicineCategory,
-} from "@/core/constants";
-import { AggregateID } from "@/core/shared";
-import { IDosageCase } from "../../../../domain/modules/next/medicines/models/valueObjects";
+} from '@/core/constants';
+import { AggregateID } from '@/core/shared';
+import { IDosageCase } from '../../../../domain/modules/next/medicines/models/valueObjects';
 
 export interface MedicineDto {
   id: AggregateID;

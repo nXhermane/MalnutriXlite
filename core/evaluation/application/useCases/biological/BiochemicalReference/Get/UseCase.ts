@@ -6,14 +6,14 @@ import {
   right,
   SystemCode,
   UseCase,
-} from "@shared";
-import { GetBiochemicalReferenceRequest } from "./Request";
-import { GetBiochemicalReferenceResponse } from "./Response";
+} from '@shared';
+import { GetBiochemicalReferenceRequest } from './Request';
+import { GetBiochemicalReferenceResponse } from './Response';
 import {
   BiochemicalReference,
   BiochemicalReferenceRepository,
-} from "../../../../../domain";
-import { BiochemicalReferenceDto } from "../../../../dtos";
+} from '../../../../../domain';
+import { BiochemicalReferenceDto } from '../../../../dtos';
 
 export class GetBiochemicalReferenceUseCase
   implements

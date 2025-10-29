@@ -1,5 +1,5 @@
-import { DATA_FIELD_CODE_TYPE } from "@/core/constants";
-import { AggregateID, ICondition } from "@shared";
+import { DATA_FIELD_CODE_TYPE } from '@/core/constants';
+import { AggregateID, ICondition } from '@shared';
 
 export interface ClinicalSignReferenceDto {
   id: AggregateID;

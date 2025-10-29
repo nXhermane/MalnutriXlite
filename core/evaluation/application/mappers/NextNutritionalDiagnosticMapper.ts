@@ -1,20 +1,19 @@
-import { ApplicationMapper } from "@shared";
+import { ApplicationMapper } from '@shared';
 import {
   NextNutritionalAssessmentResult,
   NextNutritionalDiagnostic,
-} from "../../domain";
-import {
-  NextNutritionalDiagnosticDto,
-} from "../dtos";
-import { NextNutritionalAssessmentResultDto } from "../dtos/core/NextNutritionalAssessmentResultDto";
-import { NextDiagnosticModificationDto } from "../dtos/core/NextDiagnosticModificationDto";
-import { NoteDto } from "../dtos/core/NoteDto";
-import { NextDiagnosticModification } from "../../domain/core/models/valueObjects";
-import { Note } from "../../domain/core/models/valueObjects/Note";
-import { NextNextNutritionalAssessmentResultMapper } from "./NextNextNutritionalAssessmentResultMapper";
+} from '../../domain';
+import { NextNutritionalDiagnosticDto } from '../dtos';
+import { NextNutritionalAssessmentResultDto } from '../dtos/core/NextNutritionalAssessmentResultDto';
+import { NextDiagnosticModificationDto } from '../dtos/core/NextDiagnosticModificationDto';
+import { NoteDto } from '../dtos/core/NoteDto';
+import { NextDiagnosticModification } from '../../domain/core/models/valueObjects';
+import { Note } from '../../domain/core/models/valueObjects/Note';
+import { NextNextNutritionalAssessmentResultMapper } from './NextNextNutritionalAssessmentResultMapper';
 
 export class NextNutritionalDiagnosticMapper
-  implements ApplicationMapper<NextNutritionalDiagnostic, NextNutritionalDiagnosticDto>
+  implements
+    ApplicationMapper<NextNutritionalDiagnostic, NextNutritionalDiagnosticDto>
 {
   constructor(
     private readonly nutritionalAssessmentMapper: NextNextNutritionalAssessmentResultMapper

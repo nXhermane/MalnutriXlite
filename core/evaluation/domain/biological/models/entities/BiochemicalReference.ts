@@ -10,12 +10,12 @@ import {
   Result,
   SystemCode,
   UnitCode,
-} from "@shared";
+} from '@shared';
 import {
   BiochemicalRange,
   CreateBiochemicalRange,
   IBiochemicalRange,
-} from "../valueObjects";
+} from '../valueObjects';
 /**
  * @interface IBiochemicalReference - C'est la référence des données biologiques
  * @property {string} name - C'est le nom de la valeur biologique mésurée. ex: Glycémie , ou Taux d'hemoglobine
@@ -96,13 +96,13 @@ export class BiochemicalReference extends Entity<IBiochemicalReference> {
       );
     if (Guard.isEmpty(this.props.source).succeeded)
       throw new EmptyStringError(
-        "The source of BiochemicalReference must be provide."
+        'The source of BiochemicalReference must be provide.'
       );
     if (this.props.notes.some(note => Guard.isEmpty(note).succeeded))
       throw new EmptyStringError("The note can't be empty when it provide.");
     if (this.props.ranges.length < BiochemicalReference.MIN_RANGE)
       throw new ArgumentOutOfRangeException(
-        "In a biochemicalReference you must provide 1 range of BiochemicalRange."
+        'In a biochemicalReference you must provide 1 range of BiochemicalRange.'
       );
     this._isValid = true;
   }

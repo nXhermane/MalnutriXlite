@@ -1,4 +1,4 @@
-import { createStoreIndexes } from "../../shared/repository.web/db.config";
+import { createStoreIndexes } from '../../shared/repository.web/db.config';
 
 export interface Migration {
   version: number;

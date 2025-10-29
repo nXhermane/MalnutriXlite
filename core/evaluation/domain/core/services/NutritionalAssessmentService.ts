@@ -5,16 +5,16 @@ import {
   formatError,
   handleError,
   Result,
-} from "@shared";
+} from '@shared';
 import {
   NutritionalAssessmentResult,
   GlobalDiagnostic,
   DiagnosticRule,
-} from "../models";
+} from '../models';
 import {
   DiagnosticRuleRepository,
   INutritionalAssessmentService,
-} from "../ports";
+} from '../ports';
 import {
   AnthropometricData,
   AnthropometricVariableObject,
@@ -22,25 +22,25 @@ import {
   GrowthIndicatorValue,
   IAnthropometricVariableGeneratorService,
   IGrowthIndicatorService,
-} from "../../anthropometry";
+} from '../../anthropometry';
 import {
   ClinicalData,
   ClinicalNutritionalAnalysisResult,
   ClinicalVariableObject,
   IClinicalAnalysisService,
   IClinicalVariableGeneratorService,
-} from "../../clinical";
+} from '../../clinical';
 import {
   BiologicalAnalysisInterpretation,
   BiologicalTestResult,
   BiologicalVariableObject,
   IBiologicalInterpretationService,
   IBiologicalVariableGeneratorService,
-} from "../../biological";
-import { EvaluationContext } from "../../common";
-import { CORE_SERVICE_ERRORS, handleDiagnosticCoreError } from "../errors";
-import { CreateNutritionalAssessmentResultProps } from "../factories";
-import { CLINICAL_SIGNS } from "@/core/constants";
+} from '../../biological';
+import { EvaluationContext } from '../../common';
+import { CORE_SERVICE_ERRORS, handleDiagnosticCoreError } from '../errors';
+import { CreateNutritionalAssessmentResultProps } from '../factories';
+import { CLINICAL_SIGNS } from '@/core/constants';
 
 /**
  * Type representing variables used in global diagnostic evaluation

@@ -10,15 +10,15 @@ import {
   Gender,
   Guard,
   InvalidResultError,
-} from "@shared";
+} from '@shared';
 import {
   NutritionalAssessmentResult,
   PatientDiagnosticData,
-} from "../entities";
-import { AnthropometricData } from "../../../anthropometry";
-import { BiologicalTestResult } from "../../../biological";
-import { ClinicalData } from "../../../clinical";
-import { DiagnosticModification } from "../valueObjects";
+} from '../entities';
+import { AnthropometricData } from '../../../anthropometry';
+import { BiologicalTestResult } from '../../../biological';
+import { ClinicalData } from '../../../clinical';
+import { DiagnosticModification } from '../valueObjects';
 
 export interface INutritionalDiagnostic extends EntityPropsBaseType {
   patientId: AggregateID;
@@ -109,7 +109,7 @@ export class NutritionalDiagnostic extends AggregateRoot<INutritionalDiagnostic>
       );
     if (!this.props.atInit && Guard.isEmpty(this.props.result).succeeded)
       throw new ArgumentNotProvidedException(
-        "The result of diagnostic must be provide when atInit equal to false."
+        'The result of diagnostic must be provide when atInit equal to false.'
       );
     if (this.props.notes.some(note => Guard.isEmpty(note).succeeded))
       throw new EmptyStringError("The nutritionist note can't be empty.");

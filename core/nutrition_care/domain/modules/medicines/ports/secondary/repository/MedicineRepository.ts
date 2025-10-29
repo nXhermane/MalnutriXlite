@@ -1,5 +1,5 @@
-import { Repository, SystemCode } from "@shared";
-import { Medicine } from "../../../models";
+import { Repository, SystemCode } from '@shared';
+import { Medicine } from '../../../models';
 
 export interface MedicineRepository extends Repository<Medicine> {
   getByCode(code: SystemCode): Promise<Medicine>;

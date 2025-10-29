@@ -4,7 +4,7 @@ import {
   handleError,
   Result,
   ValueObject,
-} from "@shared";
+} from '@shared';
 
 /**
  * @interface IChartData : C'est la ligne de chaque Courbe de reference dans le fichier excel
@@ -37,7 +37,7 @@ export class ChartData extends ValueObject<IChartData> {
     ];
     if (isNumbers.some(Boolean))
       throw new ArgumentInvalidException(
-        "The value|median|l|s|curvePoints must be a number. Please ensure the property is number."
+        'The value|median|l|s|curvePoints must be a number. Please ensure the property is number.'
       );
   }
   static create(props: IChartData): Result<ChartData> {

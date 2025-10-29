@@ -1,6 +1,6 @@
-import { ProtectedRoute } from "@/components/pages/shared";
-import { Stack } from "expo-router";
-import { View, Text } from "react-native";
+import { ProtectedRoute } from '@/components/pages/shared';
+import { Stack } from 'expo-router';
+import { View, Text } from 'react-native';
 
 const ScreenLayout = () => {
   return (
@@ -8,7 +8,7 @@ const ScreenLayout = () => {
       <Stack
         screenOptions={{
           headerShown: false,
-          animation: "none",
+          animation: 'none',
         }}
       ></Stack>
     </ProtectedRoute>

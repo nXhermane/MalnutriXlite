@@ -1,7 +1,7 @@
-import { ApplicationMapper } from "@shared";
-import { PatientCareSession } from "../../../../domain/next/core/models/aggregate/PatientCareSession";
-import { CarePhase } from "../../../../domain/next/core/models/entities/CarePhase";
-import { DailyCareRecord } from "../../../../domain/next/core/models/entities/DailyCareRecord";
+import { ApplicationMapper } from '@shared';
+import { PatientCareSession } from '../../../../domain/next/core/models/aggregate/PatientCareSession';
+import { CarePhase } from '../../../../domain/next/core/models/entities/CarePhase';
+import { DailyCareRecord } from '../../../../domain/next/core/models/entities/DailyCareRecord';
 import {
   PatientCareSessionDto,
   PatientCareSessionStatusDto,
@@ -9,7 +9,7 @@ import {
   MessageDto,
   CarePhaseDto,
   DailyCareRecordDto,
-} from "../../../dtos/core/PatientCareSessionDto";
+} from '../../../dtos/core/PatientCareSessionDto';
 
 /**
  * Mapper pour les sessions de soin patient
@@ -67,7 +67,7 @@ export class PatientCareSessionMapper
         ? this.dailyCareRecordMapper.toResponse(currentRecord)
         : undefined,
       pendingItems,
-      completionStatus: currentRecord ? currentRecord.getStatus() : "NO_RECORD",
+      completionStatus: currentRecord ? currentRecord.getStatus() : 'NO_RECORD',
       nextActions: this.determineNextActions(entity),
       pendingMessages: entity
         .getPendingMessages()
@@ -85,10 +85,10 @@ export class PatientCareSessionMapper
 
     // Actions en attente
     actions.forEach((action: any) => {
-      if (action.getStatus() !== "completed") {
+      if (action.getStatus() !== 'completed') {
         pendingItems.push({
           id: action.id,
-          type: "action",
+          type: 'action',
           code: action.getTreatmentId(),
           name: this.getActionName(action),
           status: action.getStatus(),
@@ -99,10 +99,10 @@ export class PatientCareSessionMapper
 
     // Tâches en attente
     tasks.forEach((task: any) => {
-      if (task.getStatus() !== "completed") {
+      if (task.getStatus() !== 'completed') {
         pendingItems.push({
           id: task.id,
-          type: "task",
+          type: 'task',
           code: task.getMonitoringId(),
           name: this.getTaskName(task),
           status: task.getStatus(),
@@ -122,18 +122,18 @@ export class PatientCareSessionMapper
     const currentRecord = entity.getCurrentDailyRecord();
 
     if (!currentRecord) {
-      actions.push("GENERATE_DAILY_PLAN");
+      actions.push('GENERATE_DAILY_PLAN');
       return actions;
     }
 
     if (currentRecord.isCompleted && currentRecord.isCompleted()) {
-      actions.push("TRANSITION_PHASE");
+      actions.push('TRANSITION_PHASE');
     } else {
-      actions.push("COMPLETE_DAILY_RECORD");
+      actions.push('COMPLETE_DAILY_RECORD');
     }
 
     if (entity.hasPendingMessages()) {
-      actions.push("HANDLE_USER_RESPONSE");
+      actions.push('HANDLE_USER_RESPONSE');
     }
 
     return actions;
@@ -161,7 +161,7 @@ export class PatientCareSessionMapper
     if (action.getAction && action.getAction().getProductType) {
       return action.getAction().getProductType();
     }
-    return "Action de soin";
+    return 'Action de soin';
   }
 
   /**
@@ -172,6 +172,6 @@ export class PatientCareSessionMapper
     if (task.getTask && task.getTask().getCode) {
       return task.getTask().getCode();
     }
-    return "Tâche de monitoring";
+    return 'Tâche de monitoring';
   }
 }

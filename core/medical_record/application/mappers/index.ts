@@ -1,1 +1,1 @@
-export * from "./MedicalRecordMapper";
+export * from './MedicalRecordMapper';

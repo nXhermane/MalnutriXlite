@@ -1,4 +1,4 @@
-import { BiochemicalRange } from "./BiochemicalRange";
+import { BiochemicalRange } from './BiochemicalRange';
 
 export interface BiochemicalReference {
   name: string;

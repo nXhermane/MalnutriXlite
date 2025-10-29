@@ -1,1 +1,1 @@
-export * from "./medicalRecordRepository";
+export * from './medicalRecordRepository';

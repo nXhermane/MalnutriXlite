@@ -5,29 +5,29 @@ import {
   PatientCareSessionRepository,
   PatientCurrentState,
   PatientCurrentStateRepository,
-} from "@core/nutrition_care";
+} from '@core/nutrition_care';
 import {
   EntityBaseRepositoryExpo,
   RepositoryException,
   RepositoryNotFoundError,
-} from "../../../../shared";
+} from '../../../../shared';
 import {
   DailyJournalPersistenceDto,
   PatientCareSessionPersistenceDto,
   PatientCurrentStatePersistenceDto,
-} from "../../dtos";
-import { patient_care_sessions } from "../db";
+} from '../../dtos';
+import { patient_care_sessions } from '../db';
 import {
   AggregateID,
   EventHandlerExecutionFailed,
   IEventBus,
   InfraMapToDomainError,
   InfrastructureMapper,
-} from "@shared";
-import { SQLiteTransaction } from "drizzle-orm/sqlite-core";
-import { eq, or } from "drizzle-orm";
-import { SQLiteDatabase } from "expo-sqlite";
-import { ActionQueue } from "../../../../shared/sync/ActionQueue";
+} from '@shared';
+import { SQLiteTransaction } from 'drizzle-orm/sqlite-core';
+import { eq, or } from 'drizzle-orm';
+import { SQLiteDatabase } from 'expo-sqlite';
+import { ActionQueue } from '../../../../shared/sync/ActionQueue';
 
 export interface PatientCareSessionRepoParams {
   currentStateRepo: PatientCurrentStateRepository;
@@ -108,11 +108,11 @@ export class PatientCareSessionRepositoryExpoImpl
     }
   }
   override async getById(id: AggregateID): Promise<PatientCareSession> {
-    throw new Error("Not Usable");
+    throw new Error('Not Usable');
   }
 
   override getAll(): Promise<PatientCareSession[]> {
-    throw new Error("Not Usable");
+    throw new Error('Not Usable');
   }
   async getByIdOrPatientId(
     sessionIdOrPatientId: AggregateID

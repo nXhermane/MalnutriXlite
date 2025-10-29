@@ -5,16 +5,15 @@ import {
   Result,
   right,
   UseCase,
-} from "@shared";
-import { CreateMedicalRecordRequest } from "./Request";
-import { CreateMedicalRecordResponse } from "./Response";
-import { MedicalRecord } from "../../../../../domain/next/models/aggregates";
-import { MedicalRecordRepository } from "../../../../../domain/next/ports/secondary/repositories";
-import { MedicalRecordMapper } from "../../../mappers/MedicalRecordMapper";
+} from '@shared';
+import { CreateMedicalRecordRequest } from './Request';
+import { CreateMedicalRecordResponse } from './Response';
+import { MedicalRecord } from '../../../../../domain/next/models/aggregates';
+import { MedicalRecordRepository } from '../../../../../domain/next/ports/secondary/repositories';
+import { MedicalRecordMapper } from '../../../mappers/MedicalRecordMapper';
 
 export class CreateMedicalRecordUseCase
-  implements
-    UseCase<CreateMedicalRecordRequest, CreateMedicalRecordResponse>
+  implements UseCase<CreateMedicalRecordRequest, CreateMedicalRecordResponse>
 {
   constructor(
     private readonly idGenerator: GenerateUniqueId,

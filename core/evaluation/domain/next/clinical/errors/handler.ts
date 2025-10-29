@@ -1,5 +1,5 @@
-import { ErrorPath, getNestedError, Result } from "@shared";
-import { CLINICAL_ERRORS } from "./messages";
+import { ErrorPath, getNestedError, Result } from '@shared';
+import { CLINICAL_ERRORS } from './messages';
 
 export function handleClinicalError<T = any>(
   errorPath: ErrorPath,
@@ -10,7 +10,7 @@ export function handleClinicalError<T = any>(
     return Result.fail<T>(`Unknown error code: ${errorPath}`);
   }
 
-  const errorMessage = `[${error.code}] ${error.message}${details ? ` - ${details}` : ""}`;
+  const errorMessage = `[${error.code}] ${error.message}${details ? ` - ${details}` : ''}`;
 
   return Result.fail<T>(errorMessage);
 }

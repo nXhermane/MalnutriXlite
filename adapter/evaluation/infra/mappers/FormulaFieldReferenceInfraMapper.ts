@@ -1,13 +1,13 @@
 import {
   FormulaFieldReference,
   CreateFormulaFieldReference,
-} from "@/core/evaluation";
+} from '@/core/evaluation';
 import {
   formatError,
   InfraMapToDomainError,
   InfrastructureMapper,
-} from "@/core/shared";
-import { FormulaFieldReferencePersistenceDto } from "../dtos";
+} from '@/core/shared';
+import { FormulaFieldReferencePersistenceDto } from '../dtos';
 
 export class FormulaFieldReferenceInfraMapper
   implements

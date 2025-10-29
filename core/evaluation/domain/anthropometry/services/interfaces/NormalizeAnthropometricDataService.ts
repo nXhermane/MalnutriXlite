@@ -1,5 +1,5 @@
-import { Result } from "@/core/shared";
-import { AnthropometricData } from "../../models";
+import { Result } from '@/core/shared';
+import { AnthropometricData } from '../../models';
 
 export interface INormalizeAnthropometricDataService {
   normalize(

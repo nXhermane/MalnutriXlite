@@ -1,9 +1,9 @@
-import { Result } from "@shared";
-import { EvaluationContext } from "../../../../common";
+import { Result } from '@shared';
+import { EvaluationContext } from '../../../../common';
 import {
   BiologicalAnalysisInterpretation,
   BiologicalTestResult,
-} from "../../../models";
+} from '../../../models';
 
 export interface IBiologicalInterpretationService {
   interpret(

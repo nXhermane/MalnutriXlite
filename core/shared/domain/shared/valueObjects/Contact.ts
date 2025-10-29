@@ -1,8 +1,8 @@
-import { ValueObject } from "./../../common";
-import { Email } from "./Email";
-import { PhoneNumber } from "./PhoneNumber";
-import { Result } from "./../../../core";
-import { handleError } from "./../../../exceptions";
+import { ValueObject } from './../../common';
+import { Email } from './Email';
+import { PhoneNumber } from './PhoneNumber';
+import { Result } from './../../../core';
+import { handleError } from './../../../exceptions';
 export interface ContactProps {
   email: Email;
   phoneNumber: PhoneNumber;

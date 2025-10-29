@@ -1,4 +1,4 @@
-import { GrowthIndicatorRange, ICondition } from "../../../domain";
+import { GrowthIndicatorRange, ICondition } from '../../../domain';
 
 export interface IndicatorInterpreterDto {
   name: string;

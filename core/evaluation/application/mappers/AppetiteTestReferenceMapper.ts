@@ -1,6 +1,6 @@
-import { ApplicationMapper } from "@shared";
-import { AppetiteTestRef } from "../../domain";
-import { AppetiteTestRefDto } from "../dtos";
+import { ApplicationMapper } from '@shared';
+import { AppetiteTestRef } from '../../domain';
+import { AppetiteTestRefDto } from '../dtos';
 
 export class AppetiteTestReferenceMapper
   implements ApplicationMapper<AppetiteTestRef, AppetiteTestRefDto>

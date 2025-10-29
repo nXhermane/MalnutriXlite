@@ -1,1 +1,1 @@
-export * from "./MilkMapper";
+export * from './MilkMapper';

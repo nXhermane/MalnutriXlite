@@ -1,21 +1,20 @@
-import {
-  handleError,
-  left,
-  Result,
-  right,
-  UseCase,
-} from "@shared";
-import { DeleteDataFromNextMedicalRecordRequest } from "./Request";
-import { DeleteDataFromNextMedicalRecordResponse } from "./Response";
-import { MedicalRecordRepository } from "../../../../../domain/next/ports/secondary/repositories";
+import { handleError, left, Result, right, UseCase } from '@shared';
+import { DeleteDataFromNextMedicalRecordRequest } from './Request';
+import { DeleteDataFromNextMedicalRecordResponse } from './Response';
+import { MedicalRecordRepository } from '../../../../../domain/next/ports/secondary/repositories';
 
 export class DeleteDataFromNextMedicalRecordUseCase
   implements
-    UseCase<DeleteDataFromNextMedicalRecordRequest, DeleteDataFromNextMedicalRecordResponse>
+    UseCase<
+      DeleteDataFromNextMedicalRecordRequest,
+      DeleteDataFromNextMedicalRecordResponse
+    >
 {
   constructor(private readonly repository: MedicalRecordRepository) {}
 
-  async execute(request: DeleteDataFromNextMedicalRecordRequest): Promise<DeleteDataFromNextMedicalRecordResponse> {
+  async execute(
+    request: DeleteDataFromNextMedicalRecordRequest
+  ): Promise<DeleteDataFromNextMedicalRecordResponse> {
     try {
       // Récupérer le medical record
       const medicalRecord = await this.repository.getByPatientIdOrID(
@@ -36,7 +35,7 @@ export class DeleteDataFromNextMedicalRecordUseCase
 
   private deleteDataFromMedicalRecord(
     medicalRecord: any, // Type MedicalRecord du domaine next
-    data: DeleteDataFromNextMedicalRecordRequest["data"]
+    data: DeleteDataFromNextMedicalRecordRequest['data']
   ): void {
     if (data.anthropometricData) {
       data.anthropometricData.forEach(id =>
@@ -54,9 +53,7 @@ export class DeleteDataFromNextMedicalRecordUseCase
       );
     }
     if (data.dataFields) {
-      data.dataFields.forEach(id =>
-        medicalRecord.deleteDataFieldResponse(id)
-      );
+      data.dataFields.forEach(id => medicalRecord.deleteDataFieldResponse(id));
     }
     if (data.appetiteTests) {
       data.appetiteTests.forEach(id =>

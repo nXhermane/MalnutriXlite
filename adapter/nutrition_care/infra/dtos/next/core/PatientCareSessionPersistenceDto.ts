@@ -1,1 +1,1 @@
-export { PatientCareSessionAggregatePersistenceDto as PatientCareSessionPersistenceDto } from "./PatientCareSessionAggregatePersistenceDto";
+export { PatientCareSessionAggregatePersistenceDto as PatientCareSessionPersistenceDto } from './PatientCareSessionAggregatePersistenceDto';

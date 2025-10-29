@@ -6,13 +6,13 @@ import {
   Result,
   right,
   UseCase,
-} from "@shared";
-import { CreateDiagnosticRuleRequest } from "./Request";
-import { CreateDiagnosticRuleResponse } from "./Response";
+} from '@shared';
+import { CreateDiagnosticRuleRequest } from './Request';
+import { CreateDiagnosticRuleResponse } from './Response';
 import {
   DiagnosticRule,
   DiagnosticRuleRepository,
-} from "@/core/evaluation/domain";
+} from '@/core/evaluation/domain';
 
 export class CreateDiagnosticRuleUseCase
   implements UseCase<CreateDiagnosticRuleRequest, CreateDiagnosticRuleResponse>

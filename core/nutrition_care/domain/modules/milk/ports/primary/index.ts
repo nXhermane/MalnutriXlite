@@ -1,1 +1,1 @@
-export * from "./services/TherapeuticMilkAdvisorService";
+export * from './services/TherapeuticMilkAdvisorService';

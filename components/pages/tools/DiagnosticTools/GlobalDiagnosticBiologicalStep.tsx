@@ -1,22 +1,22 @@
-import { Loading } from "@/components/custom/Loading";
+import { Loading } from '@/components/custom/Loading';
 import {
   FormHandler,
   DynamicFormGenerator,
-} from "@/components/custom/DynamicFormGenerator";
-import { useWizardStep } from "@/components/custom/Wizard";
-import { Button, ButtonIcon } from "@/components/ui/button";
-import { Heading } from "@/components/ui/heading";
-import { HStack } from "@/components/ui/hstack";
-import { Text } from "@/components/ui/text";
-import { VStack } from "@/components/ui/vstack";
+} from '@/components/custom/DynamicFormGenerator';
+import { useWizardStep } from '@/components/custom/Wizard';
+import { Button, ButtonIcon } from '@/components/ui/button';
+import { Heading } from '@/components/ui/heading';
+import { HStack } from '@/components/ui/hstack';
+import { Text } from '@/components/ui/text';
+import { VStack } from '@/components/ui/vstack';
 import {
   useBiochemicalReference,
   useBiologicalInterpretationFormManager,
-} from "@/src/hooks";
-import { Plus } from "lucide-react-native";
-import React, { useEffect, useRef, useState } from "react";
-import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
-import { BiologicalInterpretationBiomakerSelectorModal } from "./BiologicalInterpretationBiomakerSelectorModal";
+} from '@/src/hooks';
+import { Plus } from 'lucide-react-native';
+import React, { useEffect, useRef, useState } from 'react';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
+import { BiologicalInterpretationBiomakerSelectorModal } from './BiologicalInterpretationBiomakerSelectorModal';
 
 export interface GlobalDiagnosticBiologicalStepProps {}
 
@@ -47,7 +47,7 @@ export const GlobalDiagnosticBiologicalStep: React.FC<
         });
       } else {
         e.preventDefault();
-        setError("Erreur de validation.");
+        setError('Erreur de validation.');
       }
     });
     onPrev(e => {});
@@ -83,7 +83,7 @@ export const GlobalDiagnosticBiologicalStep: React.FC<
             <KeyboardAwareScrollView
               showsVerticalScrollIndicator={false}
               {...(selectedBioMarker.length > 4 && {
-                contentContainerClassName: "pb-16",
+                contentContainerClassName: 'pb-16',
               })}
             >
               <DynamicFormGenerator

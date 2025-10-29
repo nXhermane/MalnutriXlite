@@ -6,8 +6,8 @@ import {
   NegativeValueError,
   Result,
   ValueObject,
-} from "@shared";
-import { RecommendedMilkPerDay } from "../constants";
+} from '@shared';
+import { RecommendedMilkPerDay } from '../constants';
 
 export interface IRecommendedMilkPerWeightRange {
   weightRange: {
@@ -31,7 +31,7 @@ export class RecommendedMilkPerWeightRange extends ValueObject<IRecommendedMilkP
     }
     if (props.weightRange.min > props.weightRange.max) {
       throw new ArgumentOutOfRangeException(
-        "The max limit must be greater than the min limit in a weight range."
+        'The max limit must be greater than the min limit in a weight range.'
       );
     }
     if (
@@ -39,7 +39,7 @@ export class RecommendedMilkPerWeightRange extends ValueObject<IRecommendedMilkP
         .length == 0
     ) {
       throw new ArgumentNotProvidedException(
-        "The weight range must have an recommended quantity."
+        'The weight range must have an recommended quantity.'
       );
     }
   }

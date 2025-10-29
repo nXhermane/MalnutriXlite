@@ -5,9 +5,9 @@ import {
   CLINICAL_SIGNS,
   COMPLICATION_CODES,
   DATA_POINTS,
-} from "@/core/constants";
-import { Result, SystemCode } from "@/core/shared";
-import { ValueOf } from "@/utils";
+} from '@/core/constants';
+import { Result, SystemCode } from '@/core/shared';
+import { ValueOf } from '@/utils';
 
 export interface OrientationResult {
   code: SystemCode;
@@ -24,7 +24,7 @@ export interface OrientationContext {
   [COMPLICATION_CODES.COMPLICATIONS_NUMBER]: number;
   [APPETITE_TEST_CODES.CODE]: Omit<
     ValueOf<typeof APPETITE_TEST_CODES>,
-    "appetite_test_code"
+    'appetite_test_code'
   >;
 }
 

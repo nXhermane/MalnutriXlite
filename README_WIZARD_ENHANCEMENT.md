@@ -86,6 +86,7 @@ function ParentComponent() {
 ### Compatibilité Backward
 
 ✅ **100% compatible** - Toutes les fonctionnalités existantes fonctionnent :
+
 - `useWizard()` ✓
 - `useWizardData()` ✓
 - `useWizardStep()` ✓
@@ -123,19 +124,23 @@ function ParentComponent() {
 ## 🎉 Avantages de cette Solution
 
 ### 🛡️ **Sécurité d'Encapsulation**
+
 - Données accessibles uniquement via API déclarée
 - Pas de brèche dans l'architecture interne
 
 ### 🚀 **Performance**
+
 - Pas de re-renders supplémentaires
 - Optimisations existantes préservées
 - Subscription system efficace
 
 ### 🔄 **Évolutivité**
+
 - Facilement extensible pour ajouter de nouvelles méthodes
 - Compatible avec futures améliorations du Wizard
 
 ### 🎯 **Simplicité d'Usage**
+
 - API intuitive similaire aux autres composants React
 - Documentation complète fournie
 - Exemples pratiques disponibles
@@ -143,13 +148,16 @@ function ParentComponent() {
 ## 🤔 Choix Techniques
 
 ### Pourquoi `forwardRef` ?
+
 1. **Pattern React officiel** pour exposer des méthodes
 2. **Compatible avec TypeScript** avec type safety
 3. **Préserve les propriétés statiques** du composant
 4. **Solution éprouvée** utilisée par de nombreux composants UI
 
 ### Alternative Considérée
+
 **Système de Registre Externes** (approche rejetée) :
+
 - Plus complexe à implémenter
 - Moins previsible dans React
 - Plus difficile à typer
@@ -158,6 +166,7 @@ function ParentComponent() {
 ## 🔮 Futur Possibilities
 
 Cette implémentation ouvre la voie à :
+
 - Exports PDF des données du wizard
 - Synchronisation avec des services externes
 - Persistance des données
@@ -169,6 +178,7 @@ Cette implémentation ouvre la voie à :
 **Aucun changement requis !** Cette amélioration est 100% backward compatible.
 
 Pour bénéficier des nouvelles fonctionnalités :
+
 1. Ajouter `ref={wizardRef}` au composant Wizard
 2. Typer la ref avec `useRef<WizardRef>(null)`
 3. Utiliser `wizardRef.current.getWizardData()` etc.
@@ -178,4 +188,4 @@ Pour bénéficier des nouvelles fonctionnalités :
 
 **Status : ✅ Implémenté et Testé**
 
-*Cette amélioration permet d'accéder aux données du Wizard depuis l'extérieur sans compromettre l'architecture existante.*
+_Cette amélioration permet d'accéder aux données du Wizard depuis l'extérieur sans compromettre l'architecture existante._

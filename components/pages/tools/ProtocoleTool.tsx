@@ -1,23 +1,23 @@
-import React, { useEffect, useState } from "react";
-import { VStack } from "@/components/ui/vstack";
-import { HStack } from "@/components/ui/hstack";
-import { Heading } from "@/components/ui/heading";
-import { Text } from "@/components/ui/text";
-import { View } from "@/components/ui/view";
-import { FlatList, ToastAndroid } from "react-native";
-import { CardPressEffect, FadeInCardY } from "@/components/custom/motion";
-import { Divider } from "@/components/ui/divider";
-import { router } from "expo-router";
-import { useDownloadHelpers } from "@/utils/downloadHelpers";
-import { CORE_CONFIG } from "@/adapter/config/core";
-import * as FileSystem from "expo-file-system/legacy";
-import { Fab, FabIcon } from "@/components/ui/fab";
-import { ArrowDownCircle } from "lucide-react-native";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { useToast } from "@/src/context";
-import { PdfSourceUrl } from "../pdf_viewer";
+import React, { useEffect, useState } from 'react';
+import { VStack } from '@/components/ui/vstack';
+import { HStack } from '@/components/ui/hstack';
+import { Heading } from '@/components/ui/heading';
+import { Text } from '@/components/ui/text';
+import { View } from '@/components/ui/view';
+import { FlatList, ToastAndroid } from 'react-native';
+import { CardPressEffect, FadeInCardY } from '@/components/custom/motion';
+import { Divider } from '@/components/ui/divider';
+import { router } from 'expo-router';
+import { useDownloadHelpers } from '@/utils/downloadHelpers';
+import { CORE_CONFIG } from '@/adapter/config/core';
+import * as FileSystem from 'expo-file-system/legacy';
+import { Fab, FabIcon } from '@/components/ui/fab';
+import { ArrowDownCircle } from 'lucide-react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useToast } from '@/src/context';
+import { PdfSourceUrl } from '../pdf_viewer';
 
-const ProtocoleStoreKey = "protocoles_data";
+const ProtocoleStoreKey = 'protocoles_data';
 export interface ProtocoleToolProps {}
 
 export const ProtocoleTool: React.FC<ProtocoleToolProps> = ({}) => {
@@ -45,7 +45,7 @@ export const ProtocoleTool: React.FC<ProtocoleToolProps> = ({}) => {
     );
     if (fileUri) {
       const readFile = await FileSystem.readAsStringAsync(fileUri, {
-        encoding: "utf8",
+        encoding: 'utf8',
       });
       await AsyncStorage.setItem(ProtocoleStoreKey, readFile);
       loadFormString(readFile);
@@ -54,9 +54,9 @@ export const ProtocoleTool: React.FC<ProtocoleToolProps> = ({}) => {
       // Le DownloadManager gère déjà le toast d'erreur réseau
       // Afficher seulement un toast spécifique au contexte des protocoles
       toast.show(
-        "Error",
-        "Téléchargement des protocoles",
-        "Impossible de récupérer les protocoles. Réessayez plus tard."
+        'Error',
+        'Téléchargement des protocoles',
+        'Impossible de récupérer les protocoles. Réessayez plus tard.'
       );
     }
   };
@@ -83,7 +83,7 @@ export const ProtocoleTool: React.FC<ProtocoleToolProps> = ({}) => {
   useEffect(() => {
     if (newVersionAvailable)
       ToastAndroid.show(
-        "Une nouvelle version du protocole est disponible. Vous pouvez le télécharger en cliquant sur le bouton a droite.",
+        'Une nouvelle version du protocole est disponible. Vous pouvez le télécharger en cliquant sur le bouton a droite.',
         5000
       );
   }, [newVersionAvailable]);
@@ -138,7 +138,7 @@ export const ProtocoleToolCard: React.FC<ProtocoleToolCardProps> = React.memo(
       <CardPressEffect
         onPress={() => {
           router.navigate({
-            pathname: "/(screens)/pdf_viewer/[uri_or_url]",
+            pathname: '/(screens)/pdf_viewer/[uri_or_url]',
             params: {
               uri_or_url: data.url,
               name: data.name,
@@ -147,60 +147,58 @@ export const ProtocoleToolCard: React.FC<ProtocoleToolCardProps> = React.memo(
         }}
         onLongPress={() => {
           router.navigate({
-            pathname: "/(screens)/pdf_viewer/[uri_or_url]",
+            pathname: '/(screens)/pdf_viewer/[uri_or_url]',
             params: {
               uri_or_url: data.url,
               name: data.name,
-              forceDownload: "yes",
+              forceDownload: 'yes',
             },
           });
         }}
       >
         <React.Fragment>
-
-     
-        <VStack className="rounded-xl bg-background-secondary px-3 py-3">
-          <HStack>
-            <Text className="font-h4 text-sm font-medium text-typography-primary">
-              {data.name}
-            </Text>
-          </HStack>
-          <Divider className="my-2 h-[1px] w-full bg-primary-border/5" />
-          <HStack className="justify-between">
+          <VStack className="rounded-xl bg-background-secondary px-3 py-3">
             <HStack>
-              <Text
-                className={
-                  "font-body text-2xs font-normal text-primary-border/50"
-                }
-              >
-                Édition :
-              </Text>
-              <Text
-                className={
-                  "font-body text-2xs font-normal text-primary-border/50"
-                }
-              >
-                {data.edition}
+              <Text className="font-h4 text-sm font-medium text-typography-primary">
+                {data.name}
               </Text>
             </HStack>
-            <HStack>
-              <Text
-                className={
-                  "font-body text-2xs font-normal text-primary-border/50"
-                }
-              >
-                Version:{" "}
-              </Text>
-              <Text
-                className={
-                  "font-body text-2xs font-normal text-primary-border/50"
-                }
-              >
-                {data.version}
-              </Text>
+            <Divider className="my-2 h-[1px] w-full bg-primary-border/5" />
+            <HStack className="justify-between">
+              <HStack>
+                <Text
+                  className={
+                    'font-body text-2xs font-normal text-primary-border/50'
+                  }
+                >
+                  Édition :
+                </Text>
+                <Text
+                  className={
+                    'font-body text-2xs font-normal text-primary-border/50'
+                  }
+                >
+                  {data.edition}
+                </Text>
+              </HStack>
+              <HStack>
+                <Text
+                  className={
+                    'font-body text-2xs font-normal text-primary-border/50'
+                  }
+                >
+                  Version:{' '}
+                </Text>
+                <Text
+                  className={
+                    'font-body text-2xs font-normal text-primary-border/50'
+                  }
+                >
+                  {data.version}
+                </Text>
+              </HStack>
             </HStack>
-          </HStack>
-        </VStack>
+          </VStack>
         </React.Fragment>
       </CardPressEffect>
     );

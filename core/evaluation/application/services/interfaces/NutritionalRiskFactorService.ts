@@ -1,11 +1,11 @@
-import { AggregateID, AppServiceResponse, Message } from "@shared";
+import { AggregateID, AppServiceResponse, Message } from '@shared';
 import {
   CreateNutritionalRiskFactorRequest,
   DeleteNutritionalRiskFactorRequest,
   GetNutritionalRiskFactorRequest,
   UpdateNutritionalRiskFactorRequest,
-} from "../../useCases";
-import { NutritionalRiskFactorDto } from "../../dtos";
+} from '../../useCases';
+import { NutritionalRiskFactorDto } from '../../dtos';
 
 export interface INutritionalRiskFactorService {
   create(

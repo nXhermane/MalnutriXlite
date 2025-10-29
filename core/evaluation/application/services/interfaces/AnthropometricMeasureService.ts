@@ -1,11 +1,11 @@
-import { AggregateID, AppServiceResponse, Message } from "@shared";
+import { AggregateID, AppServiceResponse, Message } from '@shared';
 import {
   CreateAnthropometricMeasureRequest,
   DeleteAnthropometricMeasureRequest,
   GetAnthropometricMeasureRequest,
   UpdateAnthropometricMeasureRequest,
-} from "../../useCases";
-import { AnthropometricMeasureDto } from "../../dtos";
+} from '../../useCases';
+import { AnthropometricMeasureDto } from '../../dtos';
 
 export interface IAnthropometricMeasureService {
   create(

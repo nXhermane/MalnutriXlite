@@ -55,7 +55,12 @@ describe('PatientSyncPortLocal', () => {
       birthday: '2000-01-01',
       parents: { mother: 'Jane Doe', father: 'John Smith' },
       contact: { email: 'john@example.com', tel: '+1234567890' },
-      address: { street: '123 Main St', city: 'Anytown', postalCode: '12345', country: 'US' },
+      address: {
+        street: '123 Main St',
+        city: 'Anytown',
+        postalCode: '12345',
+        country: 'US',
+      },
       registrationDate: '2024-01-01',
     };
 
@@ -64,7 +69,11 @@ describe('PatientSyncPortLocal', () => {
 
   describe('exists', () => {
     it('should return true when patient exists', async () => {
-      mockDrizzleDb.select().from().where().get.mockResolvedValue(mockPatientData);
+      mockDrizzleDb
+        .select()
+        .from()
+        .where()
+        .get.mockResolvedValue(mockPatientData);
 
       const result = await syncPort.exists('patient-1');
 
@@ -83,7 +92,11 @@ describe('PatientSyncPortLocal', () => {
 
   describe('getRawData', () => {
     it('should return patient data when exists', async () => {
-      mockDrizzleDb.select().from().where().get.mockResolvedValue(mockPatientData);
+      mockDrizzleDb
+        .select()
+        .from()
+        .where()
+        .get.mockResolvedValue(mockPatientData);
 
       const result = await syncPort.getRawData('patient-1');
 

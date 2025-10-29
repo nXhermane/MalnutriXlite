@@ -5,10 +5,10 @@ import {
   Result,
   right,
   UseCase,
-} from "@shared";
-import { CreateComplicationRequest } from "./Request";
-import { CreateComplicationResponse } from "./Response";
-import { Complication, ComplicationRepository } from "../../../../domain";
+} from '@shared';
+import { CreateComplicationRequest } from './Request';
+import { CreateComplicationResponse } from './Response';
+import { Complication, ComplicationRepository } from '../../../../domain';
 
 export class CreateComplicationUseCase
   implements UseCase<CreateComplicationRequest, CreateComplicationResponse>
