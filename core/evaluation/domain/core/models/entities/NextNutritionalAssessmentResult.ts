@@ -18,15 +18,16 @@ import {
   ClinicalNutritionalAnalysisResult,
   CreateClinicalNutritionalAnalysisResultProps,
 } from '../../../next/clinical/models';
+import { CreateIDiagnosticResult, DiagnosticResult } from '../../../diagnostic_rule';
 
 export interface INextNutritionalAssessmentResult extends EntityPropsBaseType {
   growthIndicatorValues: GrowthIndicatorValue[];
   clinicalAnalysis: ClinicalNutritionalAnalysisResult[];
   biologicalInterpretation: BiologicalAnalysisInterpretation[];
-  globalDiagnostics: GlobalDiagnostic[];
+  globalDiagnostics: DiagnosticResult[];
 }
 export type CreateNextNutritionalAssessmentResult = {
-  globalDiagnostics: { code: string; criteriaUsed: string[] }[];
+  globalDiagnostics: CreateIDiagnosticResult[]
   growthIndicatorValues: CreateGrowthIndicatorValueProps[];
   clinicalAnalysis: CreateClinicalNutritionalAnalysisResultProps[];
   biologicalInterpretation: CreateBiologicalAnalysisInterpretationProps[];
@@ -42,7 +43,7 @@ export class NextNutritionalAssessmentResult extends Entity<INextNutritionalAsse
   getBiologicalInterpretation(): BiologicalAnalysisInterpretation[] {
     return this.props.biologicalInterpretation;
   }
-  getGlobalDiagnostics(): GlobalDiagnostic[] {
+  getGlobalDiagnostics(): DiagnosticResult[] {
     return this.props.globalDiagnostics;
   }
   changeGlobalDiagnostic(globalDiagnostic: GlobalDiagnostic) {
@@ -136,18 +137,17 @@ export class NextNutritionalAssessmentResult extends Entity<INextNutritionalAsse
   ): Result<NextNutritionalAssessmentResult> {
     try {
       const globalDiagnosticsRes = createProps.globalDiagnostics.map(
-        diagnostic =>
-          GlobalDiagnostic.create(diagnostic.code, diagnostic.criteriaUsed)
+        props => DiagnosticResult.create(props)
       );
       const growthIndicatorValuesRes = createProps.growthIndicatorValues.map(
-        GrowthIndicatorValue.create
+       props =>  GrowthIndicatorValue.create(props)
       );
       const clinicalAnalysisRes = createProps.clinicalAnalysis.map(
-        ClinicalNutritionalAnalysisResult.create
+        props => ClinicalNutritionalAnalysisResult.create(props)
       );
       const biologicalAnalysisInterpretationRes =
         createProps.biologicalInterpretation.map(
-          BiologicalAnalysisInterpretation.create
+          props => BiologicalAnalysisInterpretation.create(props)
         );
       const combinedRes = Result.combine([
         ...globalDiagnosticsRes,

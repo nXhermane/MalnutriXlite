@@ -8,11 +8,12 @@ import {
 import { GrowthIndicatorValue } from '../../anthropometry';
 import { BiologicalAnalysisInterpretation } from '../../biological';
 import { ClinicalNutritionalAnalysisResult } from '../../next/clinical/models';
-import { GlobalDiagnostic, NextNutritionalAssessmentResult } from '../models';
+import { NextNutritionalAssessmentResult } from '../models';
+import { DiagnosticResult } from '../../diagnostic_rule';
 
 export interface CreateNextNutritionalAssessmentResultProps
   extends EntityPropsBaseType {
-  globalDiagnostics: GlobalDiagnostic[];
+  globalDiagnostics: DiagnosticResult[];
   growthIndicatorValues: GrowthIndicatorValue[];
   clinicalAnalysis: ClinicalNutritionalAnalysisResult[];
   biologicalInterpretation: BiologicalAnalysisInterpretation[];

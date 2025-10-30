@@ -8,11 +8,8 @@ import {
 } from '@shared';
 import {
   NextNutritionalAssessmentResult,
-  GlobalDiagnostic,
-  DiagnosticRule,
 } from '../models';
 import {
-  DiagnosticRuleRepository,
   INextNutritionalAssessmentService,
 } from '../ports';
 import {
@@ -43,6 +40,7 @@ import { EvaluationContext } from '../../common';
 import { CORE_SERVICE_ERRORS, handleDiagnosticCoreError } from '../errors';
 import { CreateNextNutritionalAssessmentResultProps } from '../factories';
 import { CLINICAL_SIGNS } from '@/core/constants';
+import { DiagnosticResult, DiagnosticRule, DiagnosticRuleRepository, IDiagnosticEvaluator } from '../../diagnostic_rule';
 
 /**
  * Type representing variables used in global diagnostic evaluation for next clinical
@@ -77,6 +75,7 @@ export class NextNutritionalAssessmentService
     private readonly biologicalService: IBiologicalInterpretationService,
     private readonly biologicalVariableGenerator: IBiologicalVariableGeneratorService,
     private readonly diagnosticRuleRepo: DiagnosticRuleRepository,
+    private readonly diagnosticEvaluatorService: IDiagnosticEvaluator,
     private readonly nextNutritionalAssessmentResultFactory: Factory<
       CreateNextNutritionalAssessmentResultProps,
       NextNutritionalAssessmentResult
@@ -256,7 +255,7 @@ export class NextNutritionalAssessmentService
     growthIndicatorValues: GrowthIndicatorValue[],
     clinicalEvaluationResults: ClinicalEvaluationResult[],
     biologicalInterpretation: BiologicalAnalysisInterpretation[]
-  ): Promise<Result<GlobalDiagnostic[]>> {
+  ): Promise<Result<DiagnosticResult[]>> {
     try {
       const anthropometricVariableRes =
         await this.generateAnthropVariableObject(
@@ -294,7 +293,7 @@ export class NextNutritionalAssessmentService
         clinicalVariable.val,
         biologicalVariable.val
       );
-      console.log(nextGlobalDiagnosticVariable);
+     
       const diagnosticRuleRes = await this.getAllDiagnosticRule();
       if (diagnosticRuleRes.isFailure)
         return handleDiagnosticCoreError(
@@ -302,9 +301,9 @@ export class NextNutritionalAssessmentService
             .path,
           `Detail: ${formatError(diagnosticRuleRes)}`
         );
-      const globalDiagnostics = this.interpretDiagnosticRules(
+      const globalDiagnostics = this.diagnosticEvaluatorService.evaluate(
         diagnosticRuleRes.val,
-        nextGlobalDiagnosticVariable
+        nextGlobalDiagnosticVariable as any
       );
       if (globalDiagnostics.isFailure)
         return Result.fail(
@@ -368,46 +367,6 @@ export class NextNutritionalAssessmentService
     }
   }
 
-  /**
-   * Interprets diagnostic rules using global variables
-   * @param diagnosticRules Array of diagnostic rules to interpret
-   * @param globalVariables Global variables for evaluation
-   * @returns Result containing array of global diagnostics
-   */
-  private interpretDiagnosticRules(
-    diagnosticRules: DiagnosticRule[],
-    globalVariables: NextGlobalDiagnosticVariable
-  ): Result<GlobalDiagnostic[]> {
-    try {
-      const validateDiagnostic = diagnosticRules.filter(diagnosticRule => {
-        return diagnosticRule.getConditions().some(condition => {
-          const conditionEvalutationRes = Result.encapsulate(() => {
-            const res = this.evaluateCondition(
-              condition.value,
-              globalVariables
-            );
-            return res;
-          });
-          if (conditionEvalutationRes.isFailure) return false;
-          return conditionEvalutationRes.val;
-        });
-      });
-      const globalDiagnostics = validateDiagnostic.map(rule =>
-        GlobalDiagnostic.create(
-          rule.getCode(),
-          rule.getConditions().map(condition => condition.value)
-        )
-      );
-      const combinedResult = Result.combine(globalDiagnostics);
-      if (combinedResult.isFailure)
-        return Result.fail(
-          formatError(combinedResult, NextNutritionalAssessmentService.name)
-        );
-      return Result.ok(globalDiagnostics.map(diagnostic => diagnostic.val));
-    } catch (e: unknown) {
-      return handleError(e);
-    }
-  }
 
   /**
    * Evaluates a single condition against global variables
