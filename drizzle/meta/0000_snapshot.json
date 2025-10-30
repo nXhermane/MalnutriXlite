@@ -1,7 +1,7 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "75a04211-9267-44eb-8c28-d5365072b63d",
+  "id": "da5560f4-b3b1-492e-afe6-c25165494dfc",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "tables": {
     "anthropometric_measures": {
@@ -64,7 +64,15 @@
           "autoincrement": false
         }
       },
-      "indexes": {},
+      "indexes": {
+        "anthropometric_measures_anthropometric_measure_code_unique": {
+          "name": "anthropometric_measures_anthropometric_measure_code_unique",
+          "columns": [
+            "anthropometric_measure_code"
+          ],
+          "isUnique": true
+        }
+      },
       "foreignKeys": {},
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
@@ -144,7 +152,15 @@
           "autoincrement": false
         }
       },
-      "indexes": {},
+      "indexes": {
+        "biochemical_references_biochemical_reference_code_unique": {
+          "name": "biochemical_references_biochemical_reference_code_unique",
+          "columns": [
+            "biochemical_reference_code"
+          ],
+          "isUnique": true
+        }
+      },
       "foreignKeys": {},
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
@@ -210,7 +226,15 @@
           "autoincrement": false
         }
       },
-      "indexes": {},
+      "indexes": {
+        "clinical_sign_references_clinical_sign_reference_code_unique": {
+          "name": "clinical_sign_references_clinical_sign_reference_code_unique",
+          "columns": [
+            "clinical_sign_reference_code"
+          ],
+          "isUnique": true
+        }
+      },
       "foreignKeys": {},
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
@@ -304,7 +328,15 @@
           "autoincrement": false
         }
       },
-      "indexes": {},
+      "indexes": {
+        "data_field_references_field_code_unique": {
+          "name": "data_field_references_field_code_unique",
+          "columns": [
+            "field_code"
+          ],
+          "isUnique": true
+        }
+      },
       "foreignKeys": {},
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
@@ -356,7 +388,15 @@
           "autoincrement": false
         }
       },
-      "indexes": {},
+      "indexes": {
+        "diagnostic_rules_diagnostic_rule_code_unique": {
+          "name": "diagnostic_rules_diagnostic_rule_code_unique",
+          "columns": [
+            "diagnostic_rule_code"
+          ],
+          "isUnique": true
+        }
+      },
       "foreignKeys": {},
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
@@ -401,7 +441,15 @@
           "autoincrement": false
         }
       },
-      "indexes": {},
+      "indexes": {
+        "formula_field_references_field_code_unique": {
+          "name": "formula_field_references_field_code_unique",
+          "columns": [
+            "field_code"
+          ],
+          "isUnique": true
+        }
+      },
       "foreignKeys": {},
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
@@ -467,7 +515,15 @@
           "autoincrement": false
         }
       },
-      "indexes": {},
+      "indexes": {
+        "growth_reference_charts_growth_reference_chart_code_unique": {
+          "name": "growth_reference_charts_growth_reference_chart_code_unique",
+          "columns": [
+            "growth_reference_chart_code"
+          ],
+          "isUnique": true
+        }
+      },
       "foreignKeys": {},
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
@@ -526,7 +582,15 @@
           "autoincrement": false
         }
       },
-      "indexes": {},
+      "indexes": {
+        "growth_reference_tables_growth_reference_table_code_unique": {
+          "name": "growth_reference_tables_growth_reference_table_code_unique",
+          "columns": [
+            "growth_reference_table_code"
+          ],
+          "isUnique": true
+        }
+      },
       "foreignKeys": {},
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
@@ -634,7 +698,15 @@
           "autoincrement": false
         }
       },
-      "indexes": {},
+      "indexes": {
+        "indicators_indicator_code_unique": {
+          "name": "indicators_indicator_code_unique",
+          "columns": [
+            "indicator_code"
+          ],
+          "isUnique": true
+        }
+      },
       "foreignKeys": {},
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
@@ -693,7 +765,15 @@
           "autoincrement": false
         }
       },
-      "indexes": {},
+      "indexes": {
+        "next_appetite_test_references_code_unique": {
+          "name": "next_appetite_test_references_code_unique",
+          "columns": [
+            "code"
+          ],
+          "isUnique": true
+        }
+      },
       "foreignKeys": {},
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
@@ -753,6 +833,147 @@
         },
         "clinical_sign_reference_data": {
           "name": "clinical_sign_reference_data",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "next_clinical_sign_references_clinical_sign_reference_code_unique": {
+          "name": "next_clinical_sign_references_clinical_sign_reference_code_unique",
+          "columns": [
+            "clinical_sign_reference_code"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "next_diagnostic_rule": {
+      "name": "next_diagnostic_rule",
+      "columns": {
+        "diagnostic_rule_id": {
+          "name": "diagnostic_rule_id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "text(50)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "text(50)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "diagnostic_rule_name": {
+          "name": "diagnostic_rule_name",
+          "type": "text(255)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "diagnostic_rule_code": {
+          "name": "diagnostic_rule_code",
+          "type": "text(10)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "diagnostic_rule_criterions": {
+          "name": "diagnostic_rule_criterions",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "next_diagnostic_rule_diagnostic_rule_code_unique": {
+          "name": "next_diagnostic_rule_diagnostic_rule_code_unique",
+          "columns": [
+            "diagnostic_rule_code"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "next_nutritional_diagnostics": {
+      "name": "next_nutritional_diagnostics",
+      "columns": {
+        "next_nutritional_diagnostic_id": {
+          "name": "next_nutritional_diagnostic_id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "text(50)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "text(50)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "patient_id": {
+          "name": "patient_id",
+          "type": "text(50)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "next_nutritional_diagnostic_result": {
+          "name": "next_nutritional_diagnostic_result",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "next_nutritional_diagnostic_date": {
+          "name": "next_nutritional_diagnostic_date",
+          "type": "text(50)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "next_nutritional_diagnostic_notes": {
+          "name": "next_nutritional_diagnostic_notes",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "next_nutritional_diagnostic_at_init": {
+          "name": "next_nutritional_diagnostic_at_init",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "next_nutritional_diagnostic_modification_histories": {
+          "name": "next_nutritional_diagnostic_modification_histories",
           "type": "text",
           "primaryKey": false,
           "notNull": true,
@@ -1116,6 +1337,86 @@
       "uniqueConstraints": {},
       "checkConstraints": {}
     },
+    "next_medical_records": {
+      "name": "next_medical_records",
+      "columns": {
+        "medical_record_id": {
+          "name": "medical_record_id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "text(50)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "text(50)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "patient_id": {
+          "name": "patient_id",
+          "type": "text(50)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "anthropometric_data": {
+          "name": "anthropometric_data",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "ical_data": {
+          "name": "ical_data",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "complications": {
+          "name": "complications",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "data_fields_response": {
+          "name": "data_fields_response",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "appetite_tests": {
+          "name": "appetite_tests",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "orientation_records": {
+          "name": "orientation_records",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
     "appetite_test_references": {
       "name": "appetite_test_references",
       "columns": {
@@ -1169,7 +1470,15 @@
           "autoincrement": false
         }
       },
-      "indexes": {},
+      "indexes": {
+        "appetite_test_references_code_unique": {
+          "name": "appetite_test_references_code_unique",
+          "columns": [
+            "code"
+          ],
+          "isUnique": true
+        }
+      },
       "foreignKeys": {},
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
@@ -1187,7 +1496,7 @@
         },
         "code": {
           "name": "code",
-          "type": "text",
+          "type": "text(50)",
           "primaryKey": false,
           "notNull": true,
           "autoincrement": false
@@ -1277,7 +1586,15 @@
           "autoincrement": false
         }
       },
-      "indexes": {},
+      "indexes": {
+        "care_phase_references_code_unique": {
+          "name": "care_phase_references_code_unique",
+          "columns": [
+            "code"
+          ],
+          "isUnique": true
+        }
+      },
       "foreignKeys": {},
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
@@ -1395,7 +1712,15 @@
           "autoincrement": false
         }
       },
-      "indexes": {},
+      "indexes": {
+        "complications_code_unique": {
+          "name": "complications_code_unique",
+          "columns": [
+            "code"
+          ],
+          "isUnique": true
+        }
+      },
       "foreignKeys": {},
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
@@ -1753,7 +2078,15 @@
           "autoincrement": false
         }
       },
-      "indexes": {},
+      "indexes": {
+        "medicines_code_unique": {
+          "name": "medicines_code_unique",
+          "columns": [
+            "code"
+          ],
+          "isUnique": true
+        }
+      },
       "foreignKeys": {},
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
@@ -1910,7 +2243,7 @@
         },
         "code": {
           "name": "code",
-          "type": "text",
+          "type": "text(50)",
           "primaryKey": false,
           "notNull": true,
           "autoincrement": false
@@ -1958,7 +2291,15 @@
           "autoincrement": false
         }
       },
-      "indexes": {},
+      "indexes": {
+        "monitoring_elements_code_unique": {
+          "name": "monitoring_elements_code_unique",
+          "columns": [
+            "code"
+          ],
+          "isUnique": true
+        }
+      },
       "foreignKeys": {},
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
@@ -2042,7 +2383,7 @@
         },
         "code": {
           "name": "code",
-          "type": "text",
+          "type": "text(50)",
           "primaryKey": false,
           "notNull": true,
           "autoincrement": false
@@ -2118,7 +2459,15 @@
           "autoincrement": false
         }
       },
-      "indexes": {},
+      "indexes": {
+        "next_medicines_code_unique": {
+          "name": "next_medicines_code_unique",
+          "columns": [
+            "code"
+          ],
+          "isUnique": true
+        }
+      },
       "foreignKeys": {},
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
@@ -2136,7 +2485,7 @@
         },
         "code": {
           "name": "code",
-          "type": "text",
+          "type": "text(50)",
           "primaryKey": false,
           "notNull": true,
           "autoincrement": false
@@ -2170,7 +2519,15 @@
           "autoincrement": false
         }
       },
-      "indexes": {},
+      "indexes": {
+        "next_milks_code_unique": {
+          "name": "next_milks_code_unique",
+          "columns": [
+            "code"
+          ],
+          "isUnique": true
+        }
+      },
       "foreignKeys": {},
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
@@ -2188,7 +2545,7 @@
         },
         "code": {
           "name": "code",
-          "type": "text",
+          "type": "text(50)",
           "primaryKey": false,
           "notNull": true,
           "autoincrement": false
@@ -2215,7 +2572,15 @@
           "autoincrement": false
         }
       },
-      "indexes": {},
+      "indexes": {
+        "next_nutritional_products_code_unique": {
+          "name": "next_nutritional_products_code_unique",
+          "columns": [
+            "code"
+          ],
+          "isUnique": true
+        }
+      },
       "foreignKeys": {},
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
@@ -2240,7 +2605,7 @@
         },
         "code": {
           "name": "code",
-          "type": "text",
+          "type": "text(50)",
           "primaryKey": false,
           "notNull": true,
           "autoincrement": false
@@ -2274,7 +2639,15 @@
           "autoincrement": false
         }
       },
-      "indexes": {},
+      "indexes": {
+        "next_orientation_references_code_unique": {
+          "name": "next_orientation_references_code_unique",
+          "columns": [
+            "code"
+          ],
+          "isUnique": true
+        }
+      },
       "foreignKeys": {},
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
@@ -2292,7 +2665,7 @@
         },
         "code": {
           "name": "code",
-          "type": "text",
+          "type": "text(100)",
           "primaryKey": false,
           "notNull": true,
           "autoincrement": false
@@ -2354,7 +2727,15 @@
           "autoincrement": false
         }
       },
-      "indexes": {},
+      "indexes": {
+        "on_going_treatments_code_unique": {
+          "name": "on_going_treatments_code_unique",
+          "columns": [
+            "code"
+          ],
+          "isUnique": true
+        }
+      },
       "foreignKeys": {},
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
@@ -2413,7 +2794,15 @@
           "autoincrement": false
         }
       },
-      "indexes": {},
+      "indexes": {
+        "orientation_references_code_unique": {
+          "name": "orientation_references_code_unique",
+          "columns": [
+            "code"
+          ],
+          "isUnique": true
+        }
+      },
       "foreignKeys": {},
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
@@ -2699,7 +3088,7 @@
         },
         "code": {
           "name": "code",
-          "type": "text",
+          "type": "text(50)",
           "primaryKey": false,
           "notNull": true,
           "autoincrement": false
@@ -2754,7 +3143,15 @@
           "autoincrement": false
         }
       },
-      "indexes": {},
+      "indexes": {
+        "recommended_treatments_code_unique": {
+          "name": "recommended_treatments_code_unique",
+          "columns": [
+            "code"
+          ],
+          "isUnique": true
+        }
+      },
       "foreignKeys": {},
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
@@ -2960,7 +3357,15 @@
           "autoincrement": false
         }
       },
-      "indexes": {},
+      "indexes": {
+        "units_unit_code_unique": {
+          "name": "units_unit_code_unique",
+          "columns": [
+            "unit_code"
+          ],
+          "isUnique": true
+        }
+      },
       "foreignKeys": {},
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
@@ -3027,6 +3432,171 @@
         }
       },
       "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "action_queues": {
+      "name": "action_queues",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "entity_type": {
+          "name": "entity_type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "entity_id": {
+          "name": "entity_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "action": {
+          "name": "action",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "data": {
+          "name": "data",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "version": {
+          "name": "version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "timestamp": {
+          "name": "timestamp",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(CURRENT_TIMESTAMP)"
+        }
+      },
+      "indexes": {
+        "action_queues_entity_idx": {
+          "name": "action_queues_entity_idx",
+          "columns": [
+            "entity_type",
+            "entity_id"
+          ],
+          "isUnique": false
+        },
+        "action_queues_unique": {
+          "name": "action_queues_unique",
+          "columns": [
+            "entity_id",
+            "action"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "users": {
+      "name": "users",
+      "columns": {
+        "user_id": {
+          "name": "user_id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "createdAt": {
+          "name": "createdAt",
+          "type": "text(50)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "updatedAt": {
+          "name": "updatedAt",
+          "type": "text(50)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "user_email": {
+          "name": "user_email",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "user_full_name": {
+          "name": "user_full_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "user_firebase_id": {
+          "name": "user_firebase_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "user_last_login_at": {
+          "name": "user_last_login_at",
+          "type": "text(50)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "user_profile": {
+          "name": "user_profile",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "user_preferences": {
+          "name": "user_preferences",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "users_user_email_unique": {
+          "name": "users_user_email_unique",
+          "columns": [
+            "user_email"
+          ],
+          "isUnique": true
+        },
+        "users_user_firebase_id_unique": {
+          "name": "users_user_firebase_id_unique",
+          "columns": [
+            "user_firebase_id"
+          ],
+          "isUnique": true
+        }
+      },
       "foreignKeys": {},
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},

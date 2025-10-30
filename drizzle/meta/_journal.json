@@ -5,29 +5,8 @@
     {
       "idx": 0,
       "version": "6",
-      "when": 1758274910724,
-      "tag": "0000_mighty_gateway",
-      "breakpoints": true
-    },
-    {
-      "idx": 1,
-      "version": "6",
-      "when": 1758733569616,
-      "tag": "0001_fixed_edwin_jarvis",
-      "breakpoints": true
-    },
-    {
-      "idx": 2,
-      "version": "6",
-      "when": 1760154845385,
-      "tag": "0002_deep_korg",
-      "breakpoints": true
-    },
-    {
-      "idx": 3,
-      "version": "6",
-      "when": 1760862212445,
-      "tag": "0003_chief_la_nuit",
+      "when": 1761839522462,
+      "tag": "0000_cloudy_tarot",
       "breakpoints": true
     }
   ]

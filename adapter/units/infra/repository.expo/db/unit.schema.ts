@@ -6,7 +6,7 @@ export const units = sqliteTable('units', {
   createdAt: text('createdAt', { length: 50 }).notNull(),
   updatedAt: text('updatedAt', { length: 50 }).notNull(),
   name: text('unit_name', { length: 200 }).notNull(),
-  code: text('unit_code', { length: 10 }).notNull(),
+  code: text('unit_code', { length: 10 }).notNull().unique(),
   conversionFactor: integer('unit_conversion_factor').notNull(),
   baseUnitCode: text('unit_base_unit', { length: 10 }).notNull(),
   type: text('unit_type', {

@@ -332,6 +332,7 @@ export const InitializationProvider: React.FC<InitializationProviderProps> = ({
       nextNutritionalProductService:
         nutritionCareServices.nextNutritionalProduct,
       nextOrientationService: nutritionCareServices.nextOrientation,
+      nextDiagnosticRuleService: evaluationServices.nextDiagnosticRule,
     });
 
     // Add observers for state management
@@ -467,6 +468,7 @@ export const InitializationProvider: React.FC<InitializationProviderProps> = ({
       nextNutritionalProductService:
         nutritionCareServices.nextNutritionalProduct,
       nextOrientationService: nutritionCareServices.nextOrientation,
+      nextDiagnosticRuleService: evaluationServices.nextDiagnosticRule,
     });
 
     pediatricDataManager.addObserver({
@@ -681,6 +683,7 @@ export const InitializationProvider: React.FC<InitializationProviderProps> = ({
         nextNutritionalProductService:
           nutritionCareServices.nextNutritionalProduct,
         nextOrientationService: nutritionCareServices.nextOrientation,
+        nextDiagnosticRuleService: evaluationServices.nextDiagnosticRule,
       });
 
       // Stocker les étapes complétées dans une variable locale

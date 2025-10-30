@@ -9,6 +9,7 @@ CREATE TABLE `anthropometric_measures` (
 	`anthropometric_measure_unit` text(10) NOT NULL
 );
 --> statement-breakpoint
+CREATE UNIQUE INDEX `anthropometric_measures_anthropometric_measure_code_unique` ON `anthropometric_measures` (`anthropometric_measure_code`);--> statement-breakpoint
 CREATE TABLE `biochemical_references` (
 	`biochemical_reference_id` text PRIMARY KEY NOT NULL,
 	`created_at` text(50) NOT NULL,
@@ -22,6 +23,7 @@ CREATE TABLE `biochemical_references` (
 	`biochemical_reference_notes` text NOT NULL
 );
 --> statement-breakpoint
+CREATE UNIQUE INDEX `biochemical_references_biochemical_reference_code_unique` ON `biochemical_references` (`biochemical_reference_code`);--> statement-breakpoint
 CREATE TABLE `clinical_sign_references` (
 	`clinical_sign_reference_id` text PRIMARY KEY NOT NULL,
 	`created_at` text(50) NOT NULL,
@@ -33,6 +35,7 @@ CREATE TABLE `clinical_sign_references` (
 	`clinical_sign_reference_data` text NOT NULL
 );
 --> statement-breakpoint
+CREATE UNIQUE INDEX `clinical_sign_references_clinical_sign_reference_code_unique` ON `clinical_sign_references` (`clinical_sign_reference_code`);--> statement-breakpoint
 CREATE TABLE `data_field_references` (
 	`field_id` text PRIMARY KEY NOT NULL,
 	`field_code` text(50) NOT NULL,
@@ -48,6 +51,7 @@ CREATE TABLE `data_field_references` (
 	`updatedAt` text(50) NOT NULL
 );
 --> statement-breakpoint
+CREATE UNIQUE INDEX `data_field_references_field_code_unique` ON `data_field_references` (`field_code`);--> statement-breakpoint
 CREATE TABLE `diagnostic_rules` (
 	`diagnostic_rule_id` text PRIMARY KEY NOT NULL,
 	`created_at` text(50) NOT NULL,
@@ -57,6 +61,7 @@ CREATE TABLE `diagnostic_rules` (
 	`diagnostic_rule_conditions` text NOT NULL
 );
 --> statement-breakpoint
+CREATE UNIQUE INDEX `diagnostic_rules_diagnostic_rule_code_unique` ON `diagnostic_rules` (`diagnostic_rule_code`);--> statement-breakpoint
 CREATE TABLE `formula_field_references` (
 	`field_id` text PRIMARY KEY NOT NULL,
 	`field_code` text(50) NOT NULL,
@@ -65,6 +70,7 @@ CREATE TABLE `formula_field_references` (
 	`updatedAt` text(50) NOT NULL
 );
 --> statement-breakpoint
+CREATE UNIQUE INDEX `formula_field_references_field_code_unique` ON `formula_field_references` (`field_code`);--> statement-breakpoint
 CREATE TABLE `growth_reference_charts` (
 	`growth_reference_chart_id` text PRIMARY KEY NOT NULL,
 	`created_at` text(50) NOT NULL,
@@ -76,6 +82,7 @@ CREATE TABLE `growth_reference_charts` (
 	`growth_reference_chart_data` text NOT NULL
 );
 --> statement-breakpoint
+CREATE UNIQUE INDEX `growth_reference_charts_growth_reference_chart_code_unique` ON `growth_reference_charts` (`growth_reference_chart_code`);--> statement-breakpoint
 CREATE TABLE `growth_reference_tables` (
 	`growth_reference_table_id` text PRIMARY KEY NOT NULL,
 	`created_at` text(50) NOT NULL,
@@ -86,6 +93,7 @@ CREATE TABLE `growth_reference_tables` (
 	`growth_reference_table_data` text NOT NULL
 );
 --> statement-breakpoint
+CREATE UNIQUE INDEX `growth_reference_tables_growth_reference_table_code_unique` ON `growth_reference_tables` (`growth_reference_table_code`);--> statement-breakpoint
 CREATE TABLE `indicators` (
 	`indicator_id` text PRIMARY KEY NOT NULL,
 	`created_at` text(50) NOT NULL,
@@ -103,6 +111,7 @@ CREATE TABLE `indicators` (
 	`indicator_available_ref_tables` text NOT NULL
 );
 --> statement-breakpoint
+CREATE UNIQUE INDEX `indicators_indicator_code_unique` ON `indicators` (`indicator_code`);--> statement-breakpoint
 CREATE TABLE `next_appetite_test_references` (
 	`appetite_test_reference_id` text PRIMARY KEY NOT NULL,
 	`created_at` text(50) NOT NULL,
@@ -113,6 +122,7 @@ CREATE TABLE `next_appetite_test_references` (
 	`appetite_test_table` text NOT NULL
 );
 --> statement-breakpoint
+CREATE UNIQUE INDEX `next_appetite_test_references_code_unique` ON `next_appetite_test_references` (`code`);--> statement-breakpoint
 CREATE TABLE `next_clinical_sign_references` (
 	`clinical_sign_reference_id` text PRIMARY KEY NOT NULL,
 	`created_at` text(50) NOT NULL,
@@ -122,6 +132,29 @@ CREATE TABLE `next_clinical_sign_references` (
 	`clinical_sign_reference_description` text NOT NULL,
 	`clinical_sign_reference_evaluation_rule` text NOT NULL,
 	`clinical_sign_reference_data` text NOT NULL
+);
+--> statement-breakpoint
+CREATE UNIQUE INDEX `next_clinical_sign_references_clinical_sign_reference_code_unique` ON `next_clinical_sign_references` (`clinical_sign_reference_code`);--> statement-breakpoint
+CREATE TABLE `next_diagnostic_rule` (
+	`diagnostic_rule_id` text PRIMARY KEY NOT NULL,
+	`created_at` text(50) NOT NULL,
+	`updated_at` text(50) NOT NULL,
+	`diagnostic_rule_name` text(255) NOT NULL,
+	`diagnostic_rule_code` text(10) NOT NULL,
+	`diagnostic_rule_criterions` text NOT NULL
+);
+--> statement-breakpoint
+CREATE UNIQUE INDEX `next_diagnostic_rule_diagnostic_rule_code_unique` ON `next_diagnostic_rule` (`diagnostic_rule_code`);--> statement-breakpoint
+CREATE TABLE `next_nutritional_diagnostics` (
+	`next_nutritional_diagnostic_id` text PRIMARY KEY NOT NULL,
+	`created_at` text(50) NOT NULL,
+	`updated_at` text(50) NOT NULL,
+	`patient_id` text(50) NOT NULL,
+	`next_nutritional_diagnostic_result` text NOT NULL,
+	`next_nutritional_diagnostic_date` text(50) NOT NULL,
+	`next_nutritional_diagnostic_notes` text NOT NULL,
+	`next_nutritional_diagnostic_at_init` integer NOT NULL,
+	`next_nutritional_diagnostic_modification_histories` text NOT NULL
 );
 --> statement-breakpoint
 CREATE TABLE `nutritional_assessment_results` (
@@ -182,6 +215,19 @@ CREATE TABLE `medical_records` (
 	`orientation_records` text NOT NULL
 );
 --> statement-breakpoint
+CREATE TABLE `next_medical_records` (
+	`medical_record_id` text PRIMARY KEY NOT NULL,
+	`created_at` text(50) NOT NULL,
+	`updated_at` text(50) NOT NULL,
+	`patient_id` text(50) NOT NULL,
+	`anthropometric_data` text NOT NULL,
+	`ical_data` text NOT NULL,
+	`complications` text NOT NULL,
+	`data_fields_response` text NOT NULL,
+	`appetite_tests` text NOT NULL,
+	`orientation_records` text NOT NULL
+);
+--> statement-breakpoint
 CREATE TABLE `appetite_test_references` (
 	`appetite_test_reference_id` text PRIMARY KEY NOT NULL,
 	`created_at` text(50) NOT NULL,
@@ -192,9 +238,10 @@ CREATE TABLE `appetite_test_references` (
 	`appetite_test_table` text NOT NULL
 );
 --> statement-breakpoint
+CREATE UNIQUE INDEX `appetite_test_references_code_unique` ON `appetite_test_references` (`code`);--> statement-breakpoint
 CREATE TABLE `care_phase_references` (
 	`id` text PRIMARY KEY NOT NULL,
-	`code` text NOT NULL,
+	`code` text(50) NOT NULL,
 	`name` text NOT NULL,
 	`description` text NOT NULL,
 	`next_phase_code` text,
@@ -209,6 +256,7 @@ CREATE TABLE `care_phase_references` (
 	`updated_at` text NOT NULL
 );
 --> statement-breakpoint
+CREATE UNIQUE INDEX `care_phase_references_code_unique` ON `care_phase_references` (`code`);--> statement-breakpoint
 CREATE TABLE `care_phases` (
 	`id` text PRIMARY KEY NOT NULL,
 	`status` text NOT NULL,
@@ -229,6 +277,7 @@ CREATE TABLE `complications` (
 	`description` text NOT NULL
 );
 --> statement-breakpoint
+CREATE UNIQUE INDEX `complications_code_unique` ON `complications` (`code`);--> statement-breakpoint
 CREATE TABLE `daily_care_actions` (
 	`id` text PRIMARY KEY NOT NULL,
 	`treatment_id` text NOT NULL,
@@ -288,6 +337,7 @@ CREATE TABLE `medicines` (
 	`notes` text
 );
 --> statement-breakpoint
+CREATE UNIQUE INDEX `medicines_code_unique` ON `medicines` (`code`);--> statement-breakpoint
 CREATE TABLE `messages` (
 	`id` text PRIMARY KEY NOT NULL,
 	`type` text NOT NULL,
@@ -313,7 +363,7 @@ CREATE TABLE `milks` (
 --> statement-breakpoint
 CREATE TABLE `monitoring_elements` (
 	`id` text PRIMARY KEY NOT NULL,
-	`code` text NOT NULL,
+	`code` text(50) NOT NULL,
 	`category` text NOT NULL,
 	`source` text NOT NULL,
 	`frequency` text NOT NULL,
@@ -322,6 +372,7 @@ CREATE TABLE `monitoring_elements` (
 	`updated_at` text NOT NULL
 );
 --> statement-breakpoint
+CREATE UNIQUE INDEX `monitoring_elements_code_unique` ON `monitoring_elements` (`code`);--> statement-breakpoint
 CREATE TABLE `monitoring_parameters` (
 	`id` text PRIMARY KEY NOT NULL,
 	`start_date` text NOT NULL,
@@ -335,7 +386,7 @@ CREATE TABLE `monitoring_parameters` (
 --> statement-breakpoint
 CREATE TABLE `next_medicines` (
 	`id` text PRIMARY KEY NOT NULL,
-	`code` text NOT NULL,
+	`code` text(50) NOT NULL,
 	`name` text NOT NULL,
 	`category` text NOT NULL,
 	`administration_routes` text NOT NULL,
@@ -348,36 +399,40 @@ CREATE TABLE `next_medicines` (
 	`updated_at` text NOT NULL
 );
 --> statement-breakpoint
+CREATE UNIQUE INDEX `next_medicines_code_unique` ON `next_medicines` (`code`);--> statement-breakpoint
 CREATE TABLE `next_milks` (
 	`id` text PRIMARY KEY NOT NULL,
-	`code` text NOT NULL,
+	`code` text(50) NOT NULL,
 	`name` text NOT NULL,
 	`notes` text NOT NULL,
 	`created_at` text NOT NULL,
 	`updated_at` text NOT NULL
 );
 --> statement-breakpoint
+CREATE UNIQUE INDEX `next_milks_code_unique` ON `next_milks` (`code`);--> statement-breakpoint
 CREATE TABLE `next_nutritional_products` (
 	`id` text PRIMARY KEY NOT NULL,
-	`code` text NOT NULL,
+	`code` text(50) NOT NULL,
 	`dosage_tables` text NOT NULL,
 	`created_at` text NOT NULL,
 	`updated_at` text NOT NULL
 );
 --> statement-breakpoint
+CREATE UNIQUE INDEX `next_nutritional_products_code_unique` ON `next_nutritional_products` (`code`);--> statement-breakpoint
 CREATE TABLE `next_orientation_references` (
 	`id` text PRIMARY KEY NOT NULL,
 	`name` text NOT NULL,
-	`code` text NOT NULL,
+	`code` text(50) NOT NULL,
 	`criteria` text NOT NULL,
 	`treatment_phase` text,
 	`created_at` text NOT NULL,
 	`updated_at` text NOT NULL
 );
 --> statement-breakpoint
+CREATE UNIQUE INDEX `next_orientation_references_code_unique` ON `next_orientation_references` (`code`);--> statement-breakpoint
 CREATE TABLE `on_going_treatments` (
 	`id` text PRIMARY KEY NOT NULL,
-	`code` text NOT NULL,
+	`code` text(100) NOT NULL,
 	`start_date` text NOT NULL,
 	`end_date` text,
 	`status` text NOT NULL,
@@ -388,6 +443,7 @@ CREATE TABLE `on_going_treatments` (
 	`updated_at` text NOT NULL
 );
 --> statement-breakpoint
+CREATE UNIQUE INDEX `on_going_treatments_code_unique` ON `on_going_treatments` (`code`);--> statement-breakpoint
 CREATE TABLE `orientation_references` (
 	`orientation_reference_id` text PRIMARY KEY NOT NULL,
 	`created_at` text(50) NOT NULL,
@@ -398,6 +454,7 @@ CREATE TABLE `orientation_references` (
 	`admission_types` text NOT NULL
 );
 --> statement-breakpoint
+CREATE UNIQUE INDEX `orientation_references_code_unique` ON `orientation_references` (`code`);--> statement-breakpoint
 CREATE TABLE `patient_care_session_aggregates` (
 	`id` text PRIMARY KEY NOT NULL,
 	`patient_id` text NOT NULL,
@@ -443,7 +500,7 @@ CREATE TABLE `patient_current_states` (
 --> statement-breakpoint
 CREATE TABLE `recommended_treatments` (
 	`id` text PRIMARY KEY NOT NULL,
-	`code` text NOT NULL,
+	`code` text(50) NOT NULL,
 	`treatment_triggers` text NOT NULL,
 	`duration` text NOT NULL,
 	`frequency` text NOT NULL,
@@ -453,6 +510,7 @@ CREATE TABLE `recommended_treatments` (
 	`updated_at` text NOT NULL
 );
 --> statement-breakpoint
+CREATE UNIQUE INDEX `recommended_treatments_code_unique` ON `recommended_treatments` (`code`);--> statement-breakpoint
 CREATE TABLE `user_response_summaries` (
 	`id` text PRIMARY KEY NOT NULL,
 	`message_id` text NOT NULL,
@@ -487,6 +545,7 @@ CREATE TABLE `units` (
 	`unit_type` text NOT NULL
 );
 --> statement-breakpoint
+CREATE UNIQUE INDEX `units_unit_code_unique` ON `units` (`unit_code`);--> statement-breakpoint
 CREATE TABLE `reminders` (
 	`reminder_id` text PRIMARY KEY NOT NULL,
 	`reminder_title` text NOT NULL,
@@ -497,3 +556,30 @@ CREATE TABLE `reminders` (
 	`reminder_actions` text NOT NULL,
 	`reminder_updated_at` text NOT NULL
 );
+--> statement-breakpoint
+CREATE TABLE `action_queues` (
+	`id` text PRIMARY KEY NOT NULL,
+	`entity_type` text NOT NULL,
+	`entity_id` text NOT NULL,
+	`action` text NOT NULL,
+	`data` text NOT NULL,
+	`version` integer NOT NULL,
+	`timestamp` text DEFAULT (CURRENT_TIMESTAMP) NOT NULL
+);
+--> statement-breakpoint
+CREATE INDEX `action_queues_entity_idx` ON `action_queues` (`entity_type`,`entity_id`);--> statement-breakpoint
+CREATE UNIQUE INDEX `action_queues_unique` ON `action_queues` (`entity_id`,`action`);--> statement-breakpoint
+CREATE TABLE `users` (
+	`user_id` text PRIMARY KEY NOT NULL,
+	`createdAt` text(50) NOT NULL,
+	`updatedAt` text(50) NOT NULL,
+	`user_email` text NOT NULL,
+	`user_full_name` text NOT NULL,
+	`user_firebase_id` text NOT NULL,
+	`user_last_login_at` text(50) NOT NULL,
+	`user_profile` text,
+	`user_preferences` text NOT NULL
+);
+--> statement-breakpoint
+CREATE UNIQUE INDEX `users_user_email_unique` ON `users` (`user_email`);--> statement-breakpoint
+CREATE UNIQUE INDEX `users_user_firebase_id_unique` ON `users` (`user_firebase_id`);

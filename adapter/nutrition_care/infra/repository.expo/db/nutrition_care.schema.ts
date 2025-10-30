@@ -48,7 +48,7 @@ export const appetite_test_references = sqliteTable(
     createdAt: text('created_at', { length: 50 }).notNull(),
     updatedAt: text('updated_at', { length: 50 }).notNull(),
     name: text('name', { length: 255 }).notNull(),
-    code: text('code', { length: 255 }).notNull(),
+    code: text('code', { length: 255 }).notNull().unique(),
     productType: text('product_type', { mode: 'json' }).$type<
       APPETITE_TEST_PRODUCT_TYPE[]
     >(),
@@ -71,7 +71,7 @@ export const complications = sqliteTable('complications', {
   createdAt: text('created_at', { length: 50 }).notNull(),
   updatedAt: text('updated_at', { length: 50 }).notNull(),
   name: text('name', { length: 255 }).notNull(),
-  code: text('code', { length: 255 }).notNull(),
+  code: text('code', { length: 255 }).notNull().unique(),
   description: text('description', { mode: 'json' }).$type<string>().notNull(),
 });
 
@@ -80,7 +80,7 @@ export const medicines = sqliteTable('medicines', {
   createdAt: text('created_at', { length: 50 }).notNull(),
   updatedAt: text('updated_at', { length: 50 }).notNull(),
   name: text('name', { length: 255 }).notNull(),
-  code: text('code', { length: 255 }).notNull(),
+  code: text('code', { length: 255 }).notNull().unique(),
   category: text('category', {
     enum: [
       'antibacterials',
@@ -156,7 +156,7 @@ export const orientation_references = sqliteTable('orientation_references', {
   createdAt: text('created_at', { length: 50 }).notNull(),
   updatedAt: text('updated_at', { length: 50 }).notNull(),
   name: text('name', { length: 255 }).notNull(),
-  code: text('code', { length: 255 }).notNull(),
+  code: text('code', { length: 255 }).notNull().unique(),
   admissionCriteria: text('admission_criteria', { mode: 'json' })
     .$type<{ value: string; variables: string[] }[]>()
     .notNull(),
@@ -223,10 +223,10 @@ export const patient_current_states = sqliteTable('patient_current_states', {
   otherData: text('other_data', { mode: 'json' })
     .$type<{
       [TREATMENT_HISTORY_VARIABLES_CODES.PREVIOUS_TREATMENT]:
-        | 'ORIENTATION_HOME'
-        | 'ORIENTATION_CRENAM'
-        | 'ORIENTATION_CNT'
-        | 'ORIENTATION_CNA';
+      | 'ORIENTATION_HOME'
+      | 'ORIENTATION_CRENAM'
+      | 'ORIENTATION_CNT'
+      | 'ORIENTATION_CNA';
     }>()
     .notNull(),
 });
@@ -254,7 +254,7 @@ export const patient_care_sessions = sqliteTable('patient_care_sessions', {
 
 export const next_medicines = sqliteTable('next_medicines', {
   id: text('id').primaryKey(),
-  code: text('code').notNull(),
+  code: text('code', { length: 50 }).notNull().unique(),
   name: text('name').notNull(),
   category: text('category').notNull(),
   administrationRoutes: text('administration_routes', {
@@ -282,7 +282,7 @@ export const next_nutritional_products = sqliteTable(
   'next_nutritional_products',
   {
     id: text('id').primaryKey(),
-    code: text('code').notNull(),
+    code: text('code', { length: 50 }).notNull().unique(),
     dosageTables: text('dosage_tables', { mode: 'json' })
       .$type<CreateDosageScenario[]>()
       .notNull(),
@@ -293,7 +293,7 @@ export const next_nutritional_products = sqliteTable(
 
 export const next_milks = sqliteTable('next_milks', {
   id: text('id').primaryKey(),
-  code: text('code').notNull(),
+  code: text('code', { length: 50 }).notNull().unique(),
   name: text('name').notNull(),
   notes: text('notes', { mode: 'json' }).$type<string[]>().notNull(),
   createdAt: text('created_at').notNull(),
@@ -306,7 +306,7 @@ export const next_orientation_references = sqliteTable(
   {
     id: text('id').primaryKey(),
     name: text('name').notNull(),
-    code: text('code').notNull(),
+    code: text('code', { length: 50 }).notNull().unique(),
     criteria: text('criteria', { mode: 'json' })
       .$type<CreateCriterion[]>()
       .notNull(),
@@ -395,7 +395,7 @@ export const monitoring_parameters = sqliteTable('monitoring_parameters', {
 
 export const on_going_treatments = sqliteTable('on_going_treatments', {
   id: text('id').primaryKey(),
-  code: text('code').notNull(),
+  code: text('code', { length: 100 }).notNull().unique(),
   startDate: text('start_date').notNull(),
   endDate: text('end_date'),
   status: text('status').notNull(),
@@ -447,7 +447,7 @@ export const patient_care_session_aggregates = sqliteTable(
 
 export const care_phase_references = sqliteTable('care_phase_references', {
   id: text('id').primaryKey(),
-  code: text('code').notNull(),
+  code: text('code', { length: 50 }).notNull().unique(),
   name: text('name').notNull(),
   description: text('description').notNull(),
   nextPhaseCode: text('next_phase_code'),
@@ -470,7 +470,7 @@ export const care_phase_references = sqliteTable('care_phase_references', {
 
 export const recommended_treatments = sqliteTable('recommended_treatments', {
   id: text('id').primaryKey(),
-  code: text('code').notNull(),
+  code: text('code', { length: 50 }).notNull().unique(),
   triggers: text('treatment_triggers', { mode: 'json' })
     .$type<{
       onStart: CreateTreatmentTrigger[];
@@ -487,7 +487,7 @@ export const recommended_treatments = sqliteTable('recommended_treatments', {
 
 export const monitoring_elements = sqliteTable('monitoring_elements', {
   id: text('id').primaryKey(),
-  code: text('code').notNull(),
+  code: text('code', { length: 50 }).notNull().unique(),
   category: text('category', {
     enum: [
       'anthropometric_monitoring_element',

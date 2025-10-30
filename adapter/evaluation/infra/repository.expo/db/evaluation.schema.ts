@@ -20,7 +20,7 @@ export const anthropometric_measures = sqliteTable('anthropometric_measures', {
   createdAt: text('created_at', { length: 50 }).notNull(),
   updatedAt: text('updated_at', { length: 50 }).notNull(),
   name: text('anthropometric_measure_name', { length: 200 }).notNull(),
-  code: text('anthropometric_measure_code', { length: 10 }).notNull(),
+  code: text('anthropometric_measure_code', { length: 10 }).notNull().unique(),
   validationRules: text('anthropometric_measure_validation_rules', {
     mode: 'json',
   }).$type<{ condition: string; rule: string; variables: string[] }[]>(),
@@ -34,7 +34,7 @@ export const growth_reference_charts = sqliteTable('growth_reference_charts', {
   id: text('growth_reference_chart_id').primaryKey(),
   createdAt: text('created_at', { length: 50 }).notNull(),
   updatedAt: text('updated_at', { length: 50 }).notNull(),
-  code: text('growth_reference_chart_code', { length: 10 }).notNull(),
+  code: text('growth_reference_chart_code', { length: 10 }).notNull().unique(),
   name: text('growth_reference_chart_name', { length: 255 }).notNull(),
   standard: text('growth_reference_chart_standard', {
     enum: ['oms', 'nchs', 'cdc'],
@@ -58,7 +58,7 @@ export const growth_reference_tables = sqliteTable('growth_reference_tables', {
   createdAt: text('created_at', { length: 50 }).notNull(),
   updatedAt: text('updated_at', { length: 50 }).notNull(),
   name: text('growth_reference_table_name', { length: 255 }).notNull(),
-  code: text('growth_reference_table_code', { length: 10 }).notNull(),
+  code: text('growth_reference_table_code', { length: 10 }).notNull().unique(),
   standard: text('growth_reference_table_standard', {
     enum: ['oms', 'nchs', 'cdc'],
   }).notNull(),
@@ -84,7 +84,7 @@ export const indicators = sqliteTable('indicators', {
   createdAt: text('created_at', { length: 50 }).notNull(),
   updatedAt: text('updated_at', { length: 50 }).notNull(),
   name: text('indicator_name', { length: 255 }).notNull(),
-  code: text('indicator_code', { length: 10 }).notNull(),
+  code: text('indicator_code', { length: 10 }).notNull().unique(),
   neededMeasureCodes: text('indicator_needed_measure_codes', { mode: 'json' })
     .$type<string[]>()
     .notNull(),
@@ -130,7 +130,7 @@ export const biochemical_references = sqliteTable('biochemical_references', {
   createdAt: text('created_at', { length: 50 }).notNull(),
   updatedAt: text('updated_at', { length: 50 }).notNull(),
   name: text('biochemical_reference_name', { length: 255 }).notNull(),
-  code: text('biochemical_reference_code', { length: 10 }).notNull(),
+  code: text('biochemical_reference_code', { length: 10 }).notNull().unique(),
   unit: text('biochemical_reference_unit', { length: 10 }).notNull(),
   availableUnits: text('biochemical_reference_available_units', {
     mode: 'json',
@@ -163,7 +163,7 @@ export const clinical_sign_references = sqliteTable(
     createdAt: text('created_at', { length: 50 }).notNull(),
     updatedAt: text('updated_at', { length: 50 }).notNull(),
     name: text('clinical_sign_reference_name', { length: 255 }).notNull(),
-    code: text('clinical_sign_reference_code', { length: 10 }).notNull(),
+    code: text('clinical_sign_reference_code', { length: 10 }).notNull().unique(),
     description: text('clinical_sign_reference_description', { mode: 'json' })
       .$type<string>()
       .notNull(),
@@ -221,7 +221,7 @@ export const diagnostic_rules = sqliteTable('diagnostic_rules', {
   createdAt: text('created_at', { length: 50 }).notNull(),
   updatedAt: text('updated_at', { length: 50 }).notNull(),
   name: text('diagnostic_rule_name', { length: 255 }).notNull(),
-  code: text('diagnostic_rule_code', { length: 10 }).notNull(),
+  code: text('diagnostic_rule_code', { length: 10 }).notNull().unique(),
   conditions: text('diagnostic_rule_conditions', { mode: 'json' })
     .$type<{ value: string; variables: string[] }[]>()
     .notNull(),
@@ -353,7 +353,7 @@ export const nutritional_diagnostics = sqliteTable('nutritional_diagnostics', {
  **/
 export const data_field_references = sqliteTable('data_field_references', {
   id: text('field_id').primaryKey(),
-  code: text('field_code', { length: 50 }).notNull(),
+  code: text('field_code', { length: 50 }).notNull().unique(),
   label: text('field_label', { length: 250 }).notNull(),
   question: text('field_question', { length: 500 }).notNull(),
   category: text('field_category', {
@@ -389,7 +389,7 @@ export const formula_field_references = sqliteTable(
   'formula_field_references',
   {
     id: text('field_id').primaryKey(),
-    code: text('field_code', { length: 50 }).notNull(),
+    code: text('field_code', { length: 50 }).notNull().unique(),
     formula: text('field_formula', { mode: 'json' })
       .$type<{
         formula: IFormula;
@@ -412,7 +412,7 @@ export const next_clinical_sign_references = sqliteTable(
     createdAt: text('created_at', { length: 50 }).notNull(),
     updatedAt: text('updated_at', { length: 50 }).notNull(),
     name: text('clinical_sign_reference_name', { length: 255 }).notNull(),
-    code: text('clinical_sign_reference_code', { length: 10 }).notNull(),
+    code: text('clinical_sign_reference_code', { length: 10 }).notNull().unique(),
     description: text('clinical_sign_reference_description', { mode: 'json' })
       .$type<string>()
       .notNull(),
@@ -436,7 +436,7 @@ export const next_appetite_test_references = sqliteTable(
     createdAt: text('created_at', { length: 50 }).notNull(),
     updatedAt: text('updated_at', { length: 50 }).notNull(),
     name: text('name', { length: 255 }).notNull(),
-    code: text('code', { length: 255 }).notNull(),
+    code: text('code', { length: 255 }).notNull().unique(),
     productType: text('product_type', { mode: 'json' }).$type<
       APPETITE_TEST_PRODUCT_TYPE[]
     >(),
@@ -501,7 +501,7 @@ export const next_diagnostic_rule = sqliteTable('next_diagnostic_rule', {
   createdAt: text('created_at', { length: 50 }).notNull(),
   updatedAt: text('updated_at', { length: 50 }).notNull(),
   name: text('diagnostic_rule_name', { length: 255 }).notNull(),
-  code: text('diagnostic_rule_code', { length: 10 }).notNull(),
+  code: text('diagnostic_rule_code', { length: 10 }).notNull().unique(),
   criterions: text('diagnostic_rule_criterions', { mode: 'json' })
     .$type<
       {
