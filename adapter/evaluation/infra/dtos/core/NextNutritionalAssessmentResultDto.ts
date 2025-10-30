@@ -36,5 +36,5 @@ export interface NextNutritionalAssessmentResultPersistenceDto
     interpretation: string[];
     status?: `${BiochemicalRangeStatus}`;
   }[];
-  globalDiagnostics: { code: string; criteriaUsed: string[] }[];
+  globalDiagnostics: { code: string; name: string ,usedCriterionDesc: string  }[];
 }

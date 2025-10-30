@@ -8,11 +8,10 @@ import { NextNutritionalAssessmentResultPersistenceDto } from '../dtos';
 
 export class NextNutritionalAssessmentResultInfraMapper
   implements
-    InfrastructureMapper<
-      NextNutritionalAssessmentResult,
-      NextNutritionalAssessmentResultPersistenceDto
-    >
-{
+  InfrastructureMapper<
+    NextNutritionalAssessmentResult,
+    NextNutritionalAssessmentResultPersistenceDto
+  > {
   toPersistence(
     entity: NextNutritionalAssessmentResult
   ): NextNutritionalAssessmentResultPersistenceDto {
@@ -41,10 +40,10 @@ export class NextNutritionalAssessmentResultInfraMapper
         };
       }),
       globalDiagnostics: entity.getGlobalDiagnostics().map(global => {
-        const { code, criteriaUsed } = global.unpack();
+        const { code, name, usedCriterionDesc } = global.unpack();
         return {
           code: code.unpack(),
-          criteriaUsed,
+          name, usedCriterionDesc
         };
       }),
       growthIndicatorValues: entity

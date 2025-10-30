@@ -9,7 +9,7 @@ import {
   formatError,
 } from '@/core/shared';
 import { MakeNextIndependentDiagnosticResponse } from './Response';
-import { NutritionalAssessmentResultDto } from '../../../../dtos';
+import { NextNutritionalAssessmentResultDto, NutritionalAssessmentResultDto } from '../../../../dtos';
 import {
   AnthropometricData,
   BiologicalTestResult,
@@ -41,7 +41,7 @@ export class MakeNextIndependentDiagnosticUseCase
     private readonly clinicalRefRepo: NextClinicalDomain.ClinicalSignReferenceRepository,
     private mapper: ApplicationMapper<
       NextNutritionalAssessmentResult,
-      NutritionalAssessmentResultDto
+      NextNutritionalAssessmentResultDto
     >
   ) {}
 

@@ -112,6 +112,7 @@ export interface PediatricAppContextType {
     nextNutritionalRiskFactors: ReturnType<
       typeof EvaluationContext.prototype.getNextNutritionalRiskFactorService
     >;
+    nextDiagnosticRule: ReturnType<typeof EvaluationContext.prototype.getNextDiagnosticRule>;
     appetiteTest: ReturnType<
       typeof EvaluationContext.prototype.getAppetiteTest
     >;

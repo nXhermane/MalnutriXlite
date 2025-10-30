@@ -142,6 +142,7 @@ export const PediatricAppProvider: React.FC<PediatricAppProviderProps> = ({
           nextClinicalRefs: evaluationContext.getNextClinicalRefService(),
           nextNutritionalRiskFactors:
             evaluationContext.getNextNutritionalRiskFactorService(),
+          nextDiagnosticRule: evaluationContext.getNextDiagnosticRule(),
           appetiteTest: evaluationContext.getAppetiteTest(),
           patientOrchestrator: evaluationContext.getPatientOrchestrator(),
           formulaField: evaluationContext.getFormulaFieldService(),

@@ -53,6 +53,9 @@ export const PediatricSoftwareDataZipFileArch = {
   diagnosticRules: {
     filePath: 'diagnosticRules/diagnosticRules.json',
   },
+  nextDiagnostiRules: {
+    filePath: 'diagnosticRules/diagnosticRules.next.json',
+  },
   indicators: {
     filePath: [
       'indicators/single/bmi_indicator.json',

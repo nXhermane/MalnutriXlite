@@ -493,3 +493,25 @@ export const next_nutritional_diagnostics = sqliteTable(
       .notNull(),
   }
 );
+/**
+ * @version 1.0.0-alpha.2
+ */
+export const next_diagnostic_rule = sqliteTable('next_diagnostic_rule', {
+  id: text('diagnostic_rule_id').primaryKey(),
+  createdAt: text('created_at', { length: 50 }).notNull(),
+  updatedAt: text('updated_at', { length: 50 }).notNull(),
+  name: text('diagnostic_rule_name', { length: 255 }).notNull(),
+  code: text('diagnostic_rule_code', { length: 10 }).notNull(),
+  criterions: text('diagnostic_rule_criterions', { mode: 'json' })
+    .$type<
+      {
+        condition: { value: string; variables: string[] };
+        description: string;
+        priority: number;
+        variablesExplanation: Record<string, string>;
+      }[]
+    >()
+    .notNull(),
+});
+
+

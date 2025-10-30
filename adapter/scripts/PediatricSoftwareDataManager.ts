@@ -11,6 +11,7 @@ import {
   NextClinicalAppServices,
   TableDataDto,
   IAppetiteTestAppService as EvaluationIAppetiteTestAppService,
+  INextDiagnosticRuleAppService,
 } from '@/core/evaluation';
 import {
   AnthropometricMeasure,
@@ -34,6 +35,7 @@ import {
   NutitionalProduct,
   MilkEntity,
   Next_OrientationRef,
+  NextDiagnosticRule,
 } from './types';
 import {
   IAppetiteTestAppService,
@@ -99,6 +101,7 @@ export interface AppService {
   nextNutritionalProductService: NextNutritionCareAppService.NutritionalProductService;
   nextMilkService: NextNutritionCareAppService.MilkService;
   nextOrientationService: NextNutritionCareAppService.OrientationService;
+  nextDiagnosticRuleService: INextDiagnosticRuleAppService
 }
 
 export interface PediatricSoftwareData {
@@ -108,6 +111,7 @@ export interface PediatricSoftwareData {
   nutritionalRiskFactors: NutritionalRiskFactor[];
   biochemicalReferences: BiochemicalReference[];
   diagnosticRules: DiagnosticRule[];
+  nextDiagnosticRules: NextDiagnosticRule[];
   appetiteTestRefs: AppetiteTestRef[];
   orientationRefs: OrientationRef[];
   medicines: Medicine[];
@@ -191,6 +195,12 @@ export class PediatricSoftwareDataManager {
         name: 'Diagnostic Rules',
         key: 'diagnosticRules',
         process: data => this.addDiagnosticRule(data.diagnosticRules),
+        maxRetries: 3,
+      },
+         {
+        name: 'Diagnostic Rules (Next)',
+        key: 'nextDiagnosticRules',
+        process: data => this.addNextDiagnosticRule(data.nextDiagnosticRules),
         maxRetries: 3,
       },
       {
@@ -793,6 +803,25 @@ export class PediatricSoftwareDataManager {
       })
     );
   }
+    async addNextDiagnosticRule(diagnosticRules: NextDiagnosticRule[]) {
+    await Promise.all(
+      diagnosticRules.map(async rule => {
+        try {
+          const result = await this.appService.nextDiagnosticRuleService.create(rule);
+          if (result instanceof Message) {
+            this.notifyError(
+              'Diagnostic Rule (next)',
+              `${result.type}: ${result.content}`
+            );
+          }
+          return result;
+        } catch (error) {
+          this.notifyError('Diagnostic Rule (next)', `${error}`);
+          throw error;
+        }
+      })
+    );
+  }
 
   async addAppetiteTestRef(appetiteTestRefs: AppetiteTestRef[]) {
     await Promise.all(
@@ -1266,6 +1295,10 @@ export class PediatricSoftwareDataManager {
       ),
       diagnosticRules: this.jsonToObj(
         PediatricSoftwareDataZipFileArch.diagnosticRules.filePath,
+        data
+      ),
+      nextDiagnosticRules: this.jsonToObj(
+        PediatricSoftwareDataZipFileArch.nextDiagnostiRules.filePath,
         data
       ),
       growthReferenceCharts: this.jsonToObj(
