@@ -2,7 +2,6 @@ import { DIAGNOSTIC_CODES } from '@/core/constants';
 import {
   AggregateID,
   ArgumentNotProvidedException,
-  Criterion,
   EmptyStringError,
   Entity,
   EntityPropsBaseType,

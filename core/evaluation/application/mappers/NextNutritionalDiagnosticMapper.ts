@@ -1,15 +1,14 @@
 import { ApplicationMapper } from '@shared';
 import {
-  NextNutritionalAssessmentResult,
-  NextNutritionalDiagnostic,
+    NextNutritionalAssessmentResult,
+    NextNutritionalDiagnostic,
 } from '../../domain';
-import { NextNutritionalDiagnosticDto } from '../dtos';
-import { NextNutritionalAssessmentResultDto } from '../dtos/core/NextNutritionalAssessmentResultDto';
-import { NextDiagnosticModificationDto } from '../dtos/core/NextDiagnosticModificationDto';
-import { NoteDto } from '../dtos/core/NoteDto';
 import { NextDiagnosticModification } from '../../domain/core/models/valueObjects';
 import { Note } from '../../domain/core/models/valueObjects/Note';
-import { NextNextNutritionalAssessmentResultMapper } from './NextNextNutritionalAssessmentResultMapper';
+import { NextNutritionalDiagnosticDto } from '../dtos';
+import { NextDiagnosticModificationDto } from '../dtos/core/NextDiagnosticModificationDto';
+import { NoteDto } from '../dtos/core/NoteDto';
+import { NextNextNutritionalAssessmentResultMapper } from './NextNutritionalAssessmentResultMapper';
 
 export class NextNutritionalDiagnosticMapper
   implements

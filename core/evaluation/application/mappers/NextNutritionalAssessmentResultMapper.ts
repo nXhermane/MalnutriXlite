@@ -1,43 +1,42 @@
 import { ApplicationMapper } from '@shared';
 import {
   BiologicalAnalysisInterpretation,
-  GlobalDiagnostic,
   GrowthIndicatorValue,
   NextNutritionalAssessmentResult,
 } from '../../domain';
 import {
   BiologicalAnalysisInterpretationDto,
   ClinicalNutritionalAnalysisResultDto,
-  GlobalDiagnosticDto,
   GrowthIndicatorValueDto,
-  NutritionalAssessmentResultDto,
 } from '../dtos';
 import { ClinicalNutritionalAnalysisResult } from '../../domain/next/clinical/models/valueObjects/ClinicalNutritionalAnalysisResult';
+import { NextNutritionalAssessmentResultDto } from '../dtos/core/NextNutritionalAssessmentResultDto';
+import { DiagnosticResult } from '../../domain/diagnostic_rule';
+import { DiagnosticResultDto } from '../dtos/diagnostic_rule';
 
 export class NextNutritionalAssessmentResultMapper
   implements
-    ApplicationMapper<
-      NextNutritionalAssessmentResult,
-      NutritionalAssessmentResultDto
-    >
-{
+  ApplicationMapper<
+    NextNutritionalAssessmentResult,
+    NextNutritionalAssessmentResultDto
+  > {
   toResponse(
     entity: NextNutritionalAssessmentResult
-  ): NutritionalAssessmentResultDto {
+  ): NextNutritionalAssessmentResultDto {
     return {
       id: entity.id,
       growthIndicatorValues: entity
         .getGrowthIndicatorValues()
-        .map(this.mapGrowthIndicatorValue),
+        .map(val => this.mapGrowthIndicatorValue(val)),
       biologicalInterpretation: entity
         .getBiologicalInterpretation()
-        .map(this.mapBiologicalResult),
+        .map(val => this.mapBiologicalResult(val)),
       clinicalAnalysis: entity
         .getClinicalAnalysis()
-        .map(this.mapClinicalAnalysisResult),
+        .map(val => this.mapClinicalAnalysisResult(val)),
       globalDiagnostics: entity
         .getGlobalDiagnostics()
-        .map(this.mapGlobalDiagnostic),
+        .map(val => this.mapGlobalDiagnostic(val)),
       createdAt: entity.createdAt,
       updatedAt: entity.updatedAt,
     };
@@ -77,9 +76,13 @@ export class NextNutritionalAssessmentResultMapper
     };
   }
   private mapGlobalDiagnostic(
-    globalDiagnostic: GlobalDiagnostic
-  ): GlobalDiagnosticDto {
-    const { code, criteriaUsed } = globalDiagnostic.unpack();
-    return { code: code.unpack(), criteriaUsed };
+    globalDiagnostic: DiagnosticResult
+  ): DiagnosticResultDto {
+
+    return {
+      code: globalDiagnostic.getCode(),
+      name: globalDiagnostic.getName(),
+      usedCriterionDesc: globalDiagnostic.getUsedCriterionDesc()
+    }
   }
 }

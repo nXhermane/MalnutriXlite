@@ -19,3 +19,4 @@ export * from './DataFieldReferenceService';
 export * from './next';
 export * from './AppetiteTestService';
 export * from './PatientEvaluationOrchestratorService';
+export * from "./NextDiagnosticRuleService";

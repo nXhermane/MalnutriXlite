@@ -1,6 +1,5 @@
 import {
   ConditionResult,
-  evaluateCondition,
   Factory,
   formatError,
   handleError,
@@ -42,30 +41,16 @@ import { CreateNextNutritionalAssessmentResultProps } from '../factories';
 import { CLINICAL_SIGNS } from '@/core/constants';
 import { DiagnosticResult, DiagnosticRule, DiagnosticRuleRepository, IDiagnosticEvaluator } from '../../diagnostic_rule';
 
-/**
- * Type representing variables used in global diagnostic evaluation for next clinical
- */
+
 export type NextGlobalDiagnosticVariable = AnthropometricVariableObject &
   ClinicalVariableObject &
   BiologicalVariableObject;
 
-/**
- * Service responsible forMedicalRecordACL performing nutritional assessments by evaluating anthropometric,
- * clinical, and biological data to generate comprehensive nutritional diagnostics using next clinical services
- */
+
 export class NextNutritionalAssessmentService
   implements INextNutritionalAssessmentService
 {
-  /**
-   * Creates a new instance of NextNutritionalAssessmentService
-   * @param anthropVariableGenerator Service for generating anthropometric variable
-   * @param growthIndicatorService Service for growth indicator evaluations
-   * @param clinicalEvaluationService Service for clinical evaluation using next clinical
-   * @param clinicalVariableGenerator Service for generating clinical variables using next clinical
-   * @param biologicalService Service for biological interpretations
-   * @param diagnosticRuleRepo Repository for diagnostic rules
-   * @param nutritionalAssessmentResultFactory Factory for creating nutritional assessment results
-   */
+
   constructor(
     private readonly anthropVariableGenerator: IAnthropometricVariableGeneratorService,
     private readonly growthIndicatorService: IGrowthIndicatorService,
@@ -82,11 +67,6 @@ export class NextNutritionalAssessmentService
     >
   ) {}
 
-  /**
-   * Evaluates the nutritional status of a patient based on various health indicators using next clinical services
-   * @param patientData Patient diagnostic data to evaluate
-   * @returns Promise containing the result of the nutritional assessment
-   */
   async evaluateNutritionalStatus(
     context: EvaluationContext,
     anthropometric: AnthropometricData,
@@ -243,7 +223,6 @@ export class NextNutritionalAssessmentService
 
   /**
    * Performs global evaluation combining anthropometric and clinical data
-   * @param patientData Patient diagnostic data
    * @param growthIndicatorValues Growth indicator values from anthropometric evaluation
    * @param clinicalAnalysis Results from clinical analysis
    * @param biologicalInterpretation Biological results form biological evaluation
@@ -367,23 +346,6 @@ export class NextNutritionalAssessmentService
     }
   }
 
-
-  /**
-   * Evaluates a single condition against global variables
-   * @param condition Condition string to evaluate
-   * @param globalVariables Global variables for evaluation
-   * @returns Boolean indicating if condition is met
-   */
-  private evaluateCondition(
-    condition: string,
-    globalVariables: NextGlobalDiagnosticVariable
-  ): boolean {
-    const conditionEvaluationResult = evaluateCondition(
-      condition,
-      globalVariables
-    );
-    return conditionEvaluationResult === ConditionResult.True;
-  }
 
   private computeGlobalVariable(
     anthropometricVariableObject: AnthropometricVariableObject,
