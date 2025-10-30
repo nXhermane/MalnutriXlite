@@ -1,4 +1,4 @@
-export const version = '1.0.0-alpha.2';
+export const version = '1.0.0-alpha.3';
 export const CORE_CONFIG = {
   pediatricDataZipUrl: `https://cdn.jsdelivr.net/gh/nxh-labs/Pediatric_Software_Data_Extraction@${version}/dist/PediatricSoftWareData.zip`,
   protocolesUrl: `https://cdn.jsdelivr.net/gh/nxh-labs/Pediatric_Software_Data_Extraction@${version}/dist/protocoles.json`,

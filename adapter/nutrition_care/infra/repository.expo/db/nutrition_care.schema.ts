@@ -306,7 +306,7 @@ export const next_orientation_references = sqliteTable(
   {
     id: text('id').primaryKey(),
     name: text('name').notNull(),
-    code: text('code', { length: 50 }).notNull().unique(),
+    code: text('code', { length: 50 }).notNull(),
     criteria: text('criteria', { mode: 'json' })
       .$type<CreateCriterion[]>()
       .notNull(),
