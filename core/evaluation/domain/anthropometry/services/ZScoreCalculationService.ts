@@ -47,14 +47,6 @@ export class ZScoreCalculationService implements IZScoreCalculationService {
         growthReference: growthRef,
         sex: data.sex as Sex,
       });
-      console.log(
-        data,
-        indicator.getCode(),
-        axeX,
-        axeY,
-        zscore,
-        indicator.getZScoreComputingStrategyType()
-      );
       if (isNaN(zscore)) {
         return handleGrowthIndicatorError(
           GROWTH_INDICATOR_ERRORS.CALCULATION.INVALID_RESULT.path,
