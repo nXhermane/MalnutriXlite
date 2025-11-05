@@ -101,7 +101,6 @@ export class NextNutritionalAssessmentService
         return Result.fail(
           formatError(evaluationResult, NextNutritionalAssessmentService.name)
         );
-
       const globalDiagnostics = await this.globalEvaluation(
         context,
         anthropometric,
@@ -109,6 +108,7 @@ export class NextNutritionalAssessmentService
         clinicalEvaluationResults.val,
         biologicalEvaluation.val
       );
+     
       if (globalDiagnostics.isFailure)
         return Result.fail(
           formatError(globalDiagnostics, NextNutritionalAssessmentService.name)
@@ -253,6 +253,7 @@ export class NextNutritionalAssessmentService
         clinicalVariable,
         biologicalVariable,
       ]);
+     
       if (combinedResult.isFailure) {
         return handleDiagnosticCoreError(
           CORE_SERVICE_ERRORS.NUTRITIONAL_ASSESSMENT

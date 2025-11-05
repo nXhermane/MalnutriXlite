@@ -9,13 +9,13 @@ export class DiagnosticEvaluator implements IDiagnosticEvaluator {
       const hydratedContext = buildEvaluationContext(context)
       const sortedRuleByPriority = this.sortRulesByPriority(rules);
       const results: DiagnosticResult[] = [];
-
+       console.log("on diagnostic service")
       for (const rule of sortedRuleByPriority) {
         const result = this.evaluateRule(rule, hydratedContext);
         if (result.isFailure) {
           return Result.fail(formatError(result, DiagnosticEvaluator.name))
         }
-        if (result.val) {
+        if (result.val != null) {
           results.push(result.val);
         }
       }
@@ -41,13 +41,15 @@ export class DiagnosticEvaluator implements IDiagnosticEvaluator {
           })
         } else if ('variables' in result) {
           return Result.fail(`The variable missing error. La variable ${result.variables?.variableName} (${criterion.getVariablesExplanation()[result.variables?.variableName as string]}) n'est pas disponible. [Error]:${result.message}.`);
-        } else {
-          throw new Error(result.message);
+        } else if ('message' in result && result.message) {
+          return Result.fail(result.message)
+        }else {
+         continue;
         }
       }
       return Result.ok(null);
     } catch (e) {
-      return handleError(e);
+return handleError(e)
     }
   }
   private sortCriterionByPriority(criterions: RuleCriterion[]) {
