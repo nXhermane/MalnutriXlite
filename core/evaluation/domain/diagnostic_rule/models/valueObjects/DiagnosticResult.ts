@@ -4,6 +4,7 @@ import {
   formatError,
   Guard,
   handleError,
+  NegativeValueError,
   Result,
   SystemCode,
   ValueObject,
@@ -11,14 +12,16 @@ import {
 
 export interface IDiagnosticResult {
   name: string;
-  usedCriterionDesc: string;
   code: SystemCode<DIAGNOSTIC_CODES>;
+  usedCriterionDesc: string;
+  priority: number;
 }
 
 export interface CreateIDiagnosticResult {
   name: string;
   usedCriterionDesc: string;
   code: DIAGNOSTIC_CODES;
+  priority: number;
 }
 
 export class DiagnosticResult extends ValueObject<IDiagnosticResult> {
@@ -31,6 +34,9 @@ export class DiagnosticResult extends ValueObject<IDiagnosticResult> {
   getCode(): DIAGNOSTIC_CODES {
     return this.props.code.unpack();
   }
+  getPriority(): number {
+    return this.props.priority;
+  }
   protected validate(props: Readonly<IDiagnosticResult>): void {
     if (Guard.isEmpty(props.name).succeeded) {
       throw new EmptyStringError(
@@ -41,6 +47,9 @@ export class DiagnosticResult extends ValueObject<IDiagnosticResult> {
       throw new EmptyStringError(
         "The used criterion description of diagnostic result can't be empty."
       );
+    }
+    if (Guard.isNegative(props.priority).succeeded) {
+      throw new NegativeValueError("The priority can't be negative value.")
     }
   }
   static create(
@@ -56,6 +65,7 @@ export class DiagnosticResult extends ValueObject<IDiagnosticResult> {
           code: codeRes.val,
           name: createProps.name,
           usedCriterionDesc: createProps.usedCriterionDesc,
+          priority: createProps.priority
         })
       );
     } catch (error) {

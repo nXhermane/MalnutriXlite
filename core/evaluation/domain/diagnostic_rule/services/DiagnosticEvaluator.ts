@@ -37,7 +37,8 @@ export class DiagnosticEvaluator implements IDiagnosticEvaluator {
           return DiagnosticResult.create({
             code: rule.getCode(),
             name: rule.getName(),
-            usedCriterionDesc: criterion.getDescription()
+            usedCriterionDesc: criterion.getDescription(),
+            priority: rule.getPriority()
           })
         } else if ('variables' in result) {
           return Result.fail(`The variable missing error. La variable ${result.variables?.variableName} (${criterion.getVariablesExplanation()[result.variables?.variableName as string]}) n'est pas disponible. [Error]:${result.message}.`);

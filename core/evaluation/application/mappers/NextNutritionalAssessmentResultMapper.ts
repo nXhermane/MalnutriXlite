@@ -82,7 +82,8 @@ export class NextNutritionalAssessmentResultMapper
     return {
       code: globalDiagnostic.getCode(),
       name: globalDiagnostic.getName(),
-      usedCriterionDesc: globalDiagnostic.getUsedCriterionDesc()
+      usedCriterionDesc: globalDiagnostic.getUsedCriterionDesc(),
+      priority: globalDiagnostic.getPriority()
     }
   }
 }
