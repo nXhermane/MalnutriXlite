@@ -14,6 +14,7 @@ import {
   UpdatePatientDiagnosticDataRequest,
 } from '../../useCases';
 import {
+  NextNutritionalAssessmentResultDto,
   NextNutritionalDiagnosticDto,
   NutritionalAssessmentResultDto,
   NutritionalDiagnosticDto,
@@ -29,7 +30,7 @@ export interface INutritionalDiagnosticService {
   ): Promise<AppServiceResponse<NutritionalDiagnosticDto[]> | Message>;
   nextGenerateDiagnosticResult(
     req: NextGenerateDiagnosticResultRequest
-  ): Promise<AppServiceResponse<NutritionalAssessmentResultDto> | Message>;
+  ): Promise<AppServiceResponse<NextNutritionalAssessmentResultDto> | Message>;
   createNext(
     req: CreateNextNutritionalDiagnosticRequest
   ): Promise<AppServiceResponse<{ id: AggregateID }> | Message>;
@@ -56,5 +57,5 @@ export interface INutritionalDiagnosticService {
   ): Promise<AppServiceResponse<NutritionalAssessmentResultDto> | Message>;
   makeNextIndependentDiagnostic(
     req: MakeNextIndependentDiagnosticRequest
-  ): Promise<AppServiceResponse<NutritionalAssessmentResultDto> | Message>;
+  ): Promise<AppServiceResponse<NextNutritionalAssessmentResultDto> | Message>;
 }

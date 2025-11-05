@@ -27,6 +27,7 @@ import {
 } from '../useCases';
 import { INutritionalDiagnosticService } from './interfaces';
 import {
+  NextNutritionalAssessmentResultDto,
   NextNutritionalDiagnosticDto,
   NutritionalAssessmentResultDto,
   NutritionalDiagnosticDto,
@@ -146,14 +147,14 @@ export class NutritionalDiagnosticService
   }
   async makeNextIndependentDiagnostic(
     req: MakeNextIndependentDiagnosticRequest
-  ): Promise<AppServiceResponse<NutritionalAssessmentResultDto> | Message> {
+  ): Promise<AppServiceResponse<NextNutritionalAssessmentResultDto> | Message> {
     const res = await this.ucs.makeNextIndependentDiagnosticUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
     else return new Message('error', JSON.stringify((res.value as any)?.err));
   }
   async nextGenerateDiagnosticResult(
     req: NextGenerateDiagnosticResultRequest
-  ): Promise<AppServiceResponse<NutritionalAssessmentResultDto> | Message> {
+  ): Promise<AppServiceResponse<NextNutritionalAssessmentResultDto> | Message> {
     const res = await this.ucs.nextGenerateDiagnosticResultUC.execute(req);
     if (res.isRight()) return { data: res.value.val };
     else return new Message('error', JSON.stringify((res.value as any)?.err));

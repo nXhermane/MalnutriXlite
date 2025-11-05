@@ -1,10 +1,10 @@
 import { VStack } from '@/components/ui/vstack';
-import { NutritionalAssessmentResultDto } from '@/core/evaluation';
+import { NextNutritionalAssessmentResultDto, NutritionalAssessmentResultDto } from '@/core/evaluation';
 import React, { memo } from 'react';
 import { GlobalDiagnosticSession } from './NutritionalAssementResult';
 
 export interface NutritionalAssessmentResultProps {
-  data: NutritionalAssessmentResultDto;
+  data: NextNutritionalAssessmentResultDto;
 }
 
 export const NutritionalAssessmentResult: React.NamedExoticComponent<NutritionalAssessmentResultProps> =

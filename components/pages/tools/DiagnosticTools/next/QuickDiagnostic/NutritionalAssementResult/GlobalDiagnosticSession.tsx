@@ -1,9 +1,6 @@
 import { VStack } from '@/components/ui/vstack';
 import { Text } from '@/components/ui/text';
-import {
-  GlobalDiagnosticDto,
-  NutritionalAssessmentResultDto,
-} from '@/core/evaluation';
+import { NextNutritionalAssessmentResultDto } from '@/core/evaluation';
 import React, { memo } from 'react';
 import { HStack } from '@/components/ui/hstack';
 import { useGetDiagnosticRule } from '@/src/hooks/app/next';
@@ -11,9 +8,10 @@ import { Loading } from '@/components/custom';
 import { getDiagnosticClasses, getDiagnosticColor } from '@/src/constants/ui';
 import { Center } from '@/components/ui/center';
 import { Icon } from '@/components/ui/icon';
+import { DiagnosticResultDto } from '@/core/evaluation/application/dtos/diagnostic_rule';
 
 export interface GlobalDiagnosticSessionProps {
-  data: NutritionalAssessmentResultDto['globalDiagnostics'];
+  data: NextNutritionalAssessmentResultDto['globalDiagnostics'];
 }
 
 export const GlobalDiagnosticSession: React.NamedExoticComponent<GlobalDiagnosticSessionProps> =
@@ -35,13 +33,10 @@ export const GlobalDiagnosticSession: React.NamedExoticComponent<GlobalDiagnosti
   });
 
 interface GlobalDiagnosticSessionItemProps {
-  data: GlobalDiagnosticDto;
+  data: DiagnosticResultDto;
 }
 const GlobalDiagnosticSessionItem: React.NamedExoticComponent<GlobalDiagnosticSessionItemProps> =
-  memo(({ data: { code } }) => {
-    const { data, error, onError, onLoading, refresh } =
-      useGetDiagnosticRule(code);
-    const loadingState = onError ? 'error' : onLoading ? 'loading' : 'empty';
+  memo(({ data: { code, name ,usedCriterionDesc} }) => {
     const { background, border } = getDiagnosticColor(code);
     const { container, icon, text } = getDiagnosticClasses(code);
     return (
@@ -49,15 +44,17 @@ const GlobalDiagnosticSessionItem: React.NamedExoticComponent<GlobalDiagnosticSe
         <VStack
           className={`w-full rounded-lg bg-background-secondary px-3 py-2 ${background} ${border} ${container}`}
         >
-          <Loading state={loadingState} onReload={refresh} />
-          {data && (
-            <HStack className={`items-center gap-3`}>
-              <Center className="rounded-full p-3">
-                <Icon as={icon} className={`${text} `} />
-              </Center>
-              <Text className={`${text} font-h4 font-medium`}>{data.name}</Text>
-            </HStack>
-          )}
+          <HStack className={`items-center gap-3`}>
+            <Center className="rounded-full p-3">
+              <Icon as={icon} className={`${text} `} />
+            </Center>
+            <Text className={`${text} font-h4 font-medium`}>{name}</Text>
+          </HStack>
+          <HStack>
+            <Text>
+              {usedCriterionDesc}
+            </Text>
+          </HStack>
         </VStack>
       </React.Fragment>
     );

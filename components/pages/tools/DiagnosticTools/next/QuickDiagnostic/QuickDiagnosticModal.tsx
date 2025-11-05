@@ -24,7 +24,7 @@ import {
   CLINICAL_SIGNS,
   OBSERVATIONS,
 } from '@/core/constants';
-import { NutritionalAssessmentResultDto } from '@/core/evaluation';
+import { NextNutritionalAssessmentResultDto } from '@/core/evaluation';
 import { QuickDiagnosticResultModal } from './QuickDiagnosticResultModal';
 
 export interface QuickDiagnosticModalProps {
@@ -38,7 +38,7 @@ export const QuickDiagnosticModal: React.NamedExoticComponent<QuickDiagnosticMod
       evaluationServices: { nutritionalDiagnostic },
     } = usePediatricApp();
     const [diagnosticResult, setDiagnosticResult] =
-      useState<NutritionalAssessmentResultDto | null>(null);
+      useState<NextNutritionalAssessmentResultDto | null>(null);
     const { formRef, handleSubmit, onError, onSubmit, onSucess, reset } =
       useForm({
         submitFn: async data => {

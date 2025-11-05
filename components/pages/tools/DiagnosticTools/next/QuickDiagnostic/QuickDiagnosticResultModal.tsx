@@ -4,7 +4,7 @@ import { Icon } from '@/components/ui/icon';
 import { Pressable } from '@/components/ui/pressable';
 import { VStack } from '@/components/ui/vstack';
 import { Text } from '@/components/ui/text';
-import { NutritionalAssessmentResultDto } from '@/core/evaluation';
+import { NextNutritionalAssessmentResultDto } from '@/core/evaluation';
 import { X } from 'lucide-react-native';
 import React, { memo } from 'react';
 import { NutritionalAssessmentResult } from './NutritionalAssessmentResultDisplay';
@@ -12,7 +12,7 @@ import { NutritionalAssessmentResult } from './NutritionalAssessmentResultDispla
 export interface QuickDiagnosticResultModalProps {
   isVisible: boolean;
   onClose: () => void;
-  data: NutritionalAssessmentResultDto;
+  data: NextNutritionalAssessmentResultDto;
 }
 
 export const QuickDiagnosticResultModal: React.NamedExoticComponent<QuickDiagnosticResultModalProps> =
