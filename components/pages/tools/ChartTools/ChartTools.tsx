@@ -2,6 +2,7 @@ import { VStack } from '@/components/ui/vstack';
 import React, { useState } from 'react';
 import { ChartToolsTopSession } from './ChartToolsTopSession';
 import { ChartListSession } from './ChartListSession';
+import { ChartList } from './next/ChartList';
 
 export function ChartTools() {
   const [searchOptions, setSearchOptions] = useState<{
@@ -15,7 +16,8 @@ export function ChartTools() {
     <React.Fragment>
       <ChartToolsTopSession onChange={value => setSearchOptions(value)} />
       <VStack className="flex-1 gap-v-4 bg-background-primary">
-        <ChartListSession searchOptions={searchOptions} />
+        {/* <ChartListSession searchOptions={searchOptions} /> */}
+        <ChartList />
       </VStack>
     </React.Fragment>
   );
