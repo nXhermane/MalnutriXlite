@@ -13,10 +13,12 @@ import {
 import { Fab, FabIcon } from '@/components/ui/fab';
 import { Plus } from 'lucide-react-native';
 import { motify } from 'moti';
+import { ChartToolDataModal } from './ChartToolDataModal';
 
 export const ChartList: React.NamedExoticComponent<any> = memo(({}) => {
   const { setCharts, setError, setLoading } = useChartListActions();
   const [showFab, setShowFab] = useState<boolean>(true);
+  const [showChartDataModal, setShowChartDataModal] = useState<boolean>(false);
   const { filteredCharts } = useChartListSelectors();
   const { loading, error } = useChartListState();
   const { data, isLoading, refetch, isError } = useGrowthChartRefs();
@@ -45,28 +47,29 @@ export const ChartList: React.NamedExoticComponent<any> = memo(({}) => {
         reloadText="Recharger"
         onReload={refetch}
       />
-      <React.Fragment>
-        <FlashList
-          data={filteredCharts}
-          renderItem={renderItem}
-          onScrollBeginDrag={() => setShowFab(false)}
-          onScrollEndDrag={() => setShowFab(true)}
-          keyExtractor={item => item.id.toString()}
-          showsVerticalScrollIndicator={false}
-          contentContainerClassName="px-2 py-2"
-          ItemSeparatorComponent={() => (
-            <Divider className="h-2 bg-transparent" />
-          )}
-        />
-        {showFab && (
-       <AddDataFab />
+
+      <FlashList
+        data={filteredCharts}
+        renderItem={renderItem}
+        onScrollBeginDrag={() => setShowFab(false)}
+        onScrollEndDrag={() => setShowFab(true)}
+        keyExtractor={item => item.id.toString()}
+        showsVerticalScrollIndicator={false}
+        contentContainerClassName="px-2 py-2"
+        ItemSeparatorComponent={() => (
+          <Divider className="h-2 bg-transparent" />
         )}
-      </React.Fragment>
+      />
+      {showFab && <AddDataFab onPress={() => setShowChartDataModal(true)} />}
+      <ChartToolDataModal
+        isVisible={showChartDataModal}
+        onClose={() => setShowChartDataModal(false)}
+      />
     </React.Fragment>
   );
 });
 
-const AddDataFab = memo(() => {
+const AddDataFab = memo<{onPress: () => void }>(({onPress}) => {
   const MotiFab = motify(Fab)();
 
   return (
@@ -90,6 +93,7 @@ const AddDataFab = memo(() => {
           delay: 300,
         }}
         className="bg-primary-c_light"
+        onPress={onPress}
       >
         <FabIcon as={Plus} size={'md'} className="text-white" />
       </MotiFab>
