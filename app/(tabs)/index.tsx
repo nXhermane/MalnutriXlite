@@ -1,28 +1,21 @@
+import { FadeInCardY } from '@/components/custom/motion';
+import { InitAppBottomSheet } from '@/components/pages/home';
 import {
-  GreetingSession,
+  QuickActionSession,
   HomeHeader,
-  HomeSearchingBar,
-  InitAppBottomSheet,
-  LastPatientsSession,
-  NextReminderSession,
-  QuickAccessSession,
-} from '@pages/home';
-import { Box } from '@/components/ui/box';
+  LastPatientActivitySession,
+  QuickToolsSession,
+} from '@/components/pages/next_home';
+import { VStack } from '@/components/ui/vstack';
+import { useFirebaseAuth, useInitialization } from '@/src/context';
+import { ScrollView } from 'moti';
 import React, { useEffect, useState } from 'react';
-import { ScrollView } from 'react-native';
-import {
-  useFirebaseAuth,
-  useGoogleAuth,
-  useInitialization,
-} from '@/src/context';
-import { FadeInCardY as FadeInCard } from '@/components/custom/motion';
 
 export default function Home() {
   const [showInitializationSheet, setShowInitializationSheet] =
     useState<boolean>(false);
   const { user } = useFirebaseAuth();
   const { isInitialized } = useInitialization();
-
   useEffect(() => {
     if (user) {
       if (!isInitialized) {
@@ -34,35 +27,26 @@ export default function Home() {
   }, [isInitialized, user]);
 
   return (
-    <Box className={'flex-1 bg-background-primary'}>
-      <HomeHeader />
-      <ScrollView
-        contentContainerClassName="px-4 gap-v-4 py-v-3"
-        showsVerticalScrollIndicator={false}
-      >
-        <FadeInCard delayNumber={2}>
-          <GreetingSession />
-        </FadeInCard>
+    <React.Fragment>
+      <VStack className="h-full flex-1 bg-background-primary">
+        <ScrollView
+          showsVerticalScrollIndicator={false}
+          className="flex-1"
+          contentContainerClassName="pb-v-4"
+        >
+          <HomeHeader />
 
-        <FadeInCard delayNumber={3}>
-          <HomeSearchingBar />
-        </FadeInCard>
-        <FadeInCard delayNumber={4}>
-          <QuickAccessSession />
-        </FadeInCard>
+          <QuickActionSession />
 
-        <FadeInCard delayNumber={5}>
-          <LastPatientsSession />
-        </FadeInCard>
-        <FadeInCard delayNumber={6}>
-          <NextReminderSession useMoked />
-        </FadeInCard>
+          <LastPatientActivitySession />
 
+          <QuickToolsSession />
+        </ScrollView>
         <InitAppBottomSheet
           showInitializationSheet={showInitializationSheet}
           onClose={() => setShowInitializationSheet(false)}
         />
-      </ScrollView>
-    </Box>
+      </VStack>
+    </React.Fragment>
   );
 }
