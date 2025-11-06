@@ -17,6 +17,10 @@ export interface BottomSheetModalProps {
   children?: React.ReactNode | React.ReactNode[];
   snapPoints?: (string | number)[] | SharedValue<(string | number)[]>;
   customComponentOnHandler?: React.JSX.Element;
+  enableDynamicSizing?: boolean;
+  enableContentPanningGesture?: boolean;
+  detached?: boolean;
+  bottomInset?: number;
 }
 
 export const BottomSheetModal: React.NamedExoticComponent<BottomSheetModalProps> =
@@ -27,6 +31,10 @@ export const BottomSheetModal: React.NamedExoticComponent<BottomSheetModalProps>
       children,
       snapPoints,
       customComponentOnHandler,
+      enableDynamicSizing = false,
+      enableContentPanningGesture = false,
+      detached = false,
+      bottomInset = 0,
     }) => {
       const { colorMode } = useUI();
       const bottomSheetModalRef = useRef<GHBottomSheetModal>(null);
@@ -56,7 +64,7 @@ export const BottomSheetModal: React.NamedExoticComponent<BottomSheetModalProps>
         );
 
         return () => backHandler.remove();
-      },[isVisible]);
+      }, [isVisible]);
 
       return (
         <React.Fragment>
@@ -91,10 +99,10 @@ export const BottomSheetModal: React.NamedExoticComponent<BottomSheetModalProps>
                 disappearsOnIndex={-1}
               />
             )}
-            enableDynamicSizing={false}
-            enableContentPanningGesture={false}
-            detached={false}
-            bottomInset={0}
+            enableDynamicSizing={enableDynamicSizing}
+            enableContentPanningGesture={enableContentPanningGesture}
+            detached={detached}
+            bottomInset={bottomInset}
           >
             {children}
           </GHBottomSheetModal>
