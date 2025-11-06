@@ -3,11 +3,13 @@ import {
   BottomSheetBackdrop,
   BottomSheetModal as GHBottomSheetModal,
 } from '@gorhom/bottom-sheet';
-import React, { memo, useRef } from 'react';
+import React, { memo, useEffect, useRef } from 'react';
 import colors from 'tailwindcss/colors';
 import { BottomSheetDragIndicator } from '../ui/bottomsheet';
 import { VStack } from '../ui/vstack';
 import { SharedValue } from 'react-native-reanimated';
+import { router } from 'expo-router';
+import { BackHandler } from 'react-native';
 
 export interface BottomSheetModalProps {
   isVisible: boolean;
@@ -36,6 +38,25 @@ export const BottomSheetModal: React.NamedExoticComponent<BottomSheetModalProps>
           bottomSheetModalRef.current?.close();
         }
       }, [isVisible]);
+      useEffect(() => {
+        const backAction = () => {
+          if (isVisible) {
+            bottomSheetModalRef.current?.close();
+          } else {
+            if (router.canGoBack()) {
+              router.back();
+            }
+          }
+          return true;
+        };
+
+        const backHandler = BackHandler.addEventListener(
+          'hardwareBackPress',
+          backAction
+        );
+
+        return () => backHandler.remove();
+      },[isVisible]);
 
       return (
         <React.Fragment>

@@ -59,7 +59,7 @@ const Tool = () => {
           animationMatchesGesture: true,
         }}
       />
-      {!['diagnostic_tools', 'calculs_tools'].includes(
+      {!['diagnostic_tools', 'calculs_tools','chart_tools'].includes(
         tool?.code as string
       ) && (
         <ToolDetailScreenHeader name={tool?.name || 'Oops! Tool Not Found'} />
