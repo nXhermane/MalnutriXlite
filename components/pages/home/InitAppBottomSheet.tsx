@@ -7,7 +7,7 @@ import {
 import { ButtonText, Button, ButtonIcon } from '@/components/ui/button';
 import { Center } from '@/components/ui/center';
 import { Box } from '@/components/ui/box';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import { Text } from '@/components/ui/text';
 import {
   Check,
@@ -16,16 +16,9 @@ import {
   LucideLoader,
   X,
   Zap,
-  Pause,
-  Play,
   RotateCcw,
-  Download,
-  Archive,
-  Database,
-  Settings,
   AlertTriangle,
   Wifi,
-  WifiOff,
 } from 'lucide-react-native';
 import { Icon } from '@/components/ui/icon';
 import { VStack } from '@/components/ui/vstack';
@@ -100,7 +93,7 @@ export const InitAppBottomSheet: React.FC<InitAppBottomSheetProps> = ({
     }
   };
   return (
-    <Actionsheet isOpen={showActionsheet} useRNModal={true}>
+    <Actionsheet isOpen={showActionsheet} useRNModal={true} >
       <ActionsheetBackdrop />
       <ActionsheetContent className={'w-full bg-background-secondary'}>
         {/* <ActionsheetDragIndicatorWrapper className="bg-red-500" > */}

@@ -228,7 +228,7 @@ const actionsheetIconStyle = tva({
   },
 });
 
-type IActionsheetProps = VariantProps<typeof actionsheetStyle> &
+export type IActionsheetProps = VariantProps<typeof actionsheetStyle> &
   React.ComponentPropsWithoutRef<typeof UIActionsheet>;
 
 type IActionsheetContentProps = VariantProps<typeof actionsheetContentStyle> &

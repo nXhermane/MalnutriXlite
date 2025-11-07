@@ -4,6 +4,7 @@ import { ChartList } from './ChartList';
 import { ChartListProvider } from './ChartListContext';
 import { ChartToolHeader } from './ChartToolHeader';
 import { ChartToolsTopSession } from './ChartToolsTopSession';
+import { GrowthFollowUpProvider } from './FollowUpContext';
 
 export function ChartTools() {
   const [searchOptions, setSearchOptions] = useState<{
@@ -16,12 +17,14 @@ export function ChartTools() {
   return (
     <React.Fragment>
       <ChartListProvider>
-        <ChartToolHeader />
-        <ChartToolsTopSession />
-        <VStack className="flex-1 gap-v-4 bg-background-primary">
-          {/* <ChartListSession searchOptions={searchOptions} /> */}
-          <ChartList />
-        </VStack>
+        <GrowthFollowUpProvider>
+          <ChartToolHeader />
+          <ChartToolsTopSession />
+          <VStack className="flex-1 gap-v-4 bg-background-primary">
+            {/* <ChartListSession searchOptions={searchOptions} /> */}
+            <ChartList />
+          </VStack>
+        </GrowthFollowUpProvider>
       </ChartListProvider>
     </React.Fragment>
   );

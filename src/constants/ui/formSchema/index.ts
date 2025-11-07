@@ -7,3 +7,4 @@ export * from './MedicineDosageFormSchema';
 export * from './AnthropometicCalculatorFormSchema';
 export * from './AddAnthropometricMeasureToMedicalRecordForm';
 export * from './QuickDiagnosticFormSchema';
+export * from "./AddGrowthFollowUpFormSchema";
