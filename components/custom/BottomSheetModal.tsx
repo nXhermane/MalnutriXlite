@@ -2,6 +2,7 @@ import { useUI } from '@/src/context';
 import {
   BottomSheetBackdrop,
   BottomSheetModal as GHBottomSheetModal,
+  BottomSheetModalProps as GHBottomSheetModalProps,
 } from '@gorhom/bottom-sheet';
 import React, { memo, useEffect, useRef } from 'react';
 import colors from 'tailwindcss/colors';
@@ -11,16 +12,21 @@ import { SharedValue } from 'react-native-reanimated';
 import { router } from 'expo-router';
 import { BackHandler } from 'react-native';
 
-export interface BottomSheetModalProps {
+export interface BottomSheetModalProps
+  extends Omit<
+    GHBottomSheetModalProps,
+    | 'children'
+    | 'handleIndicatorStyle'
+    | 'ref'
+    | 'handleComponent'
+    | 'backgroundComponent'
+    | 'backdropComponent'
+  > {
   isVisible: boolean;
   onClose?: () => void;
   children?: React.ReactNode | React.ReactNode[];
   snapPoints?: (string | number)[] | SharedValue<(string | number)[]>;
   customComponentOnHandler?: React.JSX.Element;
-  enableDynamicSizing?: boolean;
-  enableContentPanningGesture?: boolean;
-  detached?: boolean;
-  bottomInset?: number;
 }
 
 export const BottomSheetModal: React.NamedExoticComponent<BottomSheetModalProps> =
@@ -35,6 +41,7 @@ export const BottomSheetModal: React.NamedExoticComponent<BottomSheetModalProps>
       enableContentPanningGesture = false,
       detached = false,
       bottomInset = 0,
+      ...props
     }) => {
       const { colorMode } = useUI();
       const bottomSheetModalRef = useRef<GHBottomSheetModal>(null);
@@ -103,6 +110,7 @@ export const BottomSheetModal: React.NamedExoticComponent<BottomSheetModalProps>
             enableContentPanningGesture={enableContentPanningGesture}
             detached={detached}
             bottomInset={bottomInset}
+            {...props}
           >
             {children}
           </GHBottomSheetModal>
