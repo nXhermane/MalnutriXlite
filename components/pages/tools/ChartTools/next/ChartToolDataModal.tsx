@@ -8,6 +8,8 @@ import { Plus, X } from 'lucide-react-native';
 import React, { memo, useState } from 'react';
 import { useGrowthFollowUpState } from './FollowUpContext';
 import { AddSerieModal } from './AddSerieModal';
+import { AddEntrieToSerieModal } from './AddEntryToSerieModal';
+import { SerieInfoModal } from './SerieInfoModal';
 interface ChartTooolDataModalProps {
   isVisible: boolean;
   onClose: () => void;
@@ -16,7 +18,7 @@ export const ChartToolDataModal = memo<ChartTooolDataModalProps>(
   ({ isVisible, onClose }) => {
     const { data } = useGrowthFollowUpState();
     const [showAddSerieModal, setShowAddSerieModal] = useState<boolean>(false);
-
+    const [currentSerieId, setCurrentSerieId] = useState<string | null>(null);
     return (
       <React.Fragment>
         <BottomSheetModal
@@ -41,9 +43,17 @@ export const ChartToolDataModal = memo<ChartTooolDataModalProps>(
             <VStack>
               {data.map(item => {
                 return (
-                  <Text key={item.id}>
-                    {item.name} {item.entries.length}
-                  </Text>
+                  <Pressable
+                    key={item.id}
+                    onPress={() => {
+                      setCurrentSerieId(item.id);
+                    }}
+                    className="w-full bg-red-500 py-3"
+                  >
+                    <Text>
+                      {item.name} {item.entries.length}
+                    </Text>
+                  </Pressable>
                 );
               })}
             </VStack>
@@ -53,6 +63,11 @@ export const ChartToolDataModal = memo<ChartTooolDataModalProps>(
         <AddSerieModal
           isVisible={showAddSerieModal}
           onClose={() => setShowAddSerieModal(false)}
+        />
+        <SerieInfoModal
+          serieId={currentSerieId!}
+          isVisible={!!currentSerieId}
+          onClose={() => setCurrentSerieId(null)}
         />
       </React.Fragment>
     );

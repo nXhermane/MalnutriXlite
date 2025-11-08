@@ -267,23 +267,47 @@ function growthFollowUpReducer(
 
     case GrowthFollowUpActionType.ADD_ENTRY: {
       const { seriesId, entry } = action.payload;
+      const seriesIndex = state.data.findIndex(s => s.id === seriesId);
+
+      if (seriesIndex === -1) {
+        return state; // Series not found
+      }
+
+      const seriesToUpdate = state.data[seriesIndex];
+      const lastEntry =
+        seriesToUpdate.entries.length > 0
+          ? seriesToUpdate.entries[seriesToUpdate.entries.length - 1]
+          : null;
+
+      if (
+        lastEntry &&
+        entry[AnthroSystemCodes.AGE_IN_DAY] <
+          lastEntry[AnthroSystemCodes.AGE_IN_DAY]
+      ) {
+        console.warn(
+          "L'âge de la nouvelle entrée ne peut pas être inférieur à l'âge de la dernière entrée."
+        );
+        state.error =  "L'âge de la nouvelle entrée ne peut pas être inférieur à l'âge de la dernière entrée."
+        return state;
+      }
+
       const newEntry: GrowthFollowUpEntry = {
         ...entry,
         id: `entry_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
-        indicators: [],
+        createdAt: new Date().toISOString(),
         isValid: true,
       };
+
+      const newData = [...state.data];
+      newData[seriesIndex] = {
+        ...seriesToUpdate,
+        entries: [...seriesToUpdate.entries, newEntry],
+        updatedAt: new Date().toISOString(),
+      };
+
       return {
         ...state,
-        data: state.data.map(series =>
-          series.id === seriesId
-            ? {
-                ...series,
-                entries: [...series.entries, newEntry],
-                updatedAt: new Date().toISOString(),
-              }
-            : series
-        ),
+        data: newData,
         lastUpdated: new Date(),
       };
     }
@@ -432,7 +456,7 @@ export const growthFollowUpActions = {
   /** Crée une action pour ajouter une entrée à une série */
   addEntry: (
     seriesId: string,
-    entry: Omit<GrowthFollowUpEntry, 'id' | 'indicators' | 'isValid'>
+    entry: Omit<GrowthFollowUpEntry, 'id' | 'createdAt' | 'isValid'>
   ) => ({
     type: GrowthFollowUpActionType.ADD_ENTRY,
     payload: { seriesId, entry },
@@ -552,7 +576,7 @@ export const useGrowthFollowUp = () => {
       dispatch(growthFollowUpActions.deleteSeries(seriesId)),
     addEntry: async (
       seriesId: string,
-      entry: Omit<GrowthFollowUpEntry, 'id' | 'indicators' | 'isValid'>
+      entry: Omit<GrowthFollowUpEntry, 'id' | 'createdAt' | 'isValid'>
     ) => {
       dispatch(growthFollowUpActions.addEntry(seriesId, entry));
       // TODO: Intégrer le calcul automatique des indicateurs
@@ -641,7 +665,7 @@ export const useGrowthFollowUpActions = () => {
   const addEntry = React.useCallback(
     async (
       seriesId: string,
-      entry: Omit<GrowthFollowUpEntry, 'id' | 'indicators' | 'isValid'>
+      entry: Omit<GrowthFollowUpEntry, 'id'  | 'createdAt' | 'isValid'>
     ) => {
       dispatch(growthFollowUpActions.addEntry(seriesId, entry));
       // TODO: Intégrer le calcul automatique des indicateurs
