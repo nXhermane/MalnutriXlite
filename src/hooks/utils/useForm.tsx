@@ -1,8 +1,15 @@
 import { FormHandler, FormSchema } from '@/components/custom';
 import { useToast } from '@/src/context';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  DependencyList,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 export interface UseFormArgs<T> {
   submitFn: (data: T) => Promise<void>;
+  deps?: DependencyList;
 }
 export function useForm<T extends FormSchema, FormData = any>(
   args: UseFormArgs<FormData>
@@ -35,7 +42,7 @@ export function useForm<T extends FormSchema, FormData = any>(
     } finally {
       setOnSubmit(false);
     }
-  }, [formRef, args.submitFn]);
+  }, [formRef, args.submitFn, ...(args?.deps || [])]);
   useEffect(() => {
     setOnError(!!error);
     if (error) {

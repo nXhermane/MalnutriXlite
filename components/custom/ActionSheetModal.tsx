@@ -20,7 +20,7 @@ export const ActionSheetModal = memo<ActionSheetModalProps>(
       <React.Fragment>
         <Actionsheet isOpen={isVisible} onClose={onClose} {...props}>
           <ActionsheetBackdrop />
-          <ActionsheetContent className="w-full flex-grow-1 rounded-2xl bg-background-primary px-0">
+          <ActionsheetContent className="w-full flex-grow-1 rounded-2xl bg-background-primary px-0 border-0">
             <ActionsheetDragIndicatorWrapper>
               <ActionsheetDragIndicator className="w-5" />
             </ActionsheetDragIndicatorWrapper>

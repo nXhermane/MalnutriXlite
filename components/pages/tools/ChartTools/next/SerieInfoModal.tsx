@@ -13,9 +13,7 @@ import { Icon } from '@/components/ui/icon';
 import { Text } from '@/components/ui/text';
 import { BottomSheetFlashList } from '@gorhom/bottom-sheet';
 import { Button, ButtonIcon, ButtonText } from '@/components/ui/button';
-import { SingleStoreColumnBuilderWithAutoIncrement } from 'drizzle-orm/singlestore-core';
 import { AddEntryToSerieModal } from './AddEntryToSerieModal';
-import { Line2DPathEffectProps } from '@shopify/react-native-skia';
 import { ListRenderItemInfo } from '@shopify/flash-list';
 import { Sex } from '@/core/shared';
 
@@ -33,7 +31,7 @@ export const SerieInfoModal = memo<SerieInfoModalProps>(
     const {} = useGrowthFollowUpActions();
     const serie = useMemo(() => {
       return data.find(serie => serie.id === serieId);
-    }, [serieId]);
+    }, [serieId, data]);
 
     const renderItem = useCallback(
       ({ item, index, extraData }: ListRenderItemInfo<GrowthFollowUpEntry>) => {

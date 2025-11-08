@@ -383,3 +383,81 @@ export class HumanDateFormatter {
     }
   }
 }
+
+
+/**
+ * Formate la période entre deux dates pour l'affichage
+ * @param {string} createdAt - Date de création (ISO string)
+ * @param {string} updatedAt - Date de dernière mise à jour (ISO string)
+ * @returns {string} Période formatée (ex: "Jan - Nov 2024", "Déc 2023 - Jan 2024", "Mars 2024")
+ */
+export function formatPeriod(createdAt: string , updatedAt: string) {
+  const start = new Date(createdAt);
+  const end = new Date(updatedAt);
+  
+  const monthNames = ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin', 
+                      'Juil', 'Août', 'Sep', 'Oct', 'Nov', 'Déc'];
+  
+  const startMonth = monthNames[start.getMonth()];
+  const endMonth = monthNames[end.getMonth()];
+  const startYear = start.getFullYear();
+  const endYear = end.getFullYear();
+  
+  // Même mois et même année
+  if (startMonth === endMonth && startYear === endYear) {
+    return `${startMonth} ${startYear}`;
+  }
+  
+  // Même année, mois différents
+  if (startYear === endYear) {
+    return `${startMonth} - ${endMonth} ${startYear}`;
+  }
+  
+  // Années différentes
+  return `${startMonth} ${startYear} - ${endMonth} ${endYear}`;
+}
+
+/**
+ * Formate la tranche d'âge à partir des âges en jours
+ * @param {number} minAgeInDays - Âge minimum en jours
+ * @param {number} maxAgeInDays - Âge maximum en jours
+ * @param {number} daysPerMonth - Nombre de jours dans un mois (par défaut 30.44)
+ * @returns {string} Tranche d'âge formatée (ex: "2-3 ans", "6-18 mois", "0-1 an")
+ */
+export function formatAgeRange(minAgeInDays:number, maxAgeInDays: number, daysPerMonth = 30.44) {
+  const daysPerYear = daysPerMonth * 12;
+  
+  // Convertir en années et mois
+  const minYears = Math.floor(minAgeInDays / daysPerYear);
+  const minMonths = Math.floor((minAgeInDays % daysPerYear) / daysPerMonth);
+  
+  const maxYears = Math.floor(maxAgeInDays / daysPerYear);
+  const maxMonths = Math.floor((maxAgeInDays % daysPerYear) / daysPerMonth);
+  
+  // Fonction pour obtenir l'âge total en mois
+  const getTotalMonths = (years:number, months: number) => years * 12 + months;
+  
+  const minTotalMonths = getTotalMonths(minYears, minMonths);
+  const maxTotalMonths = getTotalMonths(maxYears, maxMonths);
+  
+  // Si moins de 24 mois (2 ans), afficher en mois
+  if (maxTotalMonths < 24) {
+    if (minTotalMonths === maxTotalMonths) {
+      return maxTotalMonths === 1 ? '1 mois' : `${maxTotalMonths} mois`;
+    }
+    return `${minTotalMonths}-${maxTotalMonths} mois`;
+  }
+  
+  // Sinon afficher en années
+  if (minYears === maxYears) {
+    return maxYears === 1 ? '1 an' : `${maxYears} ans`;
+  }
+  
+  // Cas particulier: transition entre années
+  if (minYears === 0 && maxYears === 1) {
+    return '0-1 an';
+  }
+  
+  return `${minYears}-${maxYears} ans`;
+}
+

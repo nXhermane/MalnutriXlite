@@ -10,15 +10,20 @@ import { Pressable } from '@/components/ui/pressable';
 import { VStack } from '@/components/ui/vstack';
 import { Text } from '@/components/ui/text';
 import { X } from 'lucide-react-native';
-import React, { memo } from 'react';
+import React, { memo, useEffect, useState } from 'react';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import { AddEntryFormSchema, AddEntryFormZodSchema } from '@/src/constants/ui';
 import { useForm } from '@/src/hooks';
-import { useGrowthFollowUpActions } from './FollowUpContext';
+import {
+  useGrowthFollowUpActions,
+  useGrowthFollowUpState,
+} from './FollowUpContext';
 import { BottomSheetScrollView } from '@gorhom/bottom-sheet';
 import { Sex } from '@/core/shared';
 import { AnthroSystemCodes } from '@/core/constants';
 import { usePediatricApp } from '@/adapter';
+import { useToast } from '@/src/context';
+import { GrowthIndicatorValueDto } from '@/core/evaluation';
 
 export interface AddEntryToSerieModalProps {
   serieName: string;
@@ -31,13 +36,17 @@ export interface AddEntryToSerieModalProps {
 
 export const AddEntryToSerieModal = memo<AddEntryToSerieModalProps>(
   ({ serieId, isVisible, serieName, entryId, onClose, sex }) => {
+    const toast = useToast();
     const {
       evaluationServices: { growthIndicatorValue },
     } = usePediatricApp();
-    const { addEntry } = useGrowthFollowUpActions();
+    const { addEntry, updateEntryIndicators, clearError } =
+      useGrowthFollowUpActions();
+    const { error } = useGrowthFollowUpState();
     const { formRef, handleSubmit, onError, onSubmit, onSucess, reset } =
       useForm({
         async submitFn(data) {
+          clearError();
           const { age, ...otherData } = data;
           const measures = Object.values(otherData).filter(
             (measure: any) => measure
@@ -56,21 +65,35 @@ export const AddEntryToSerieModal = memo<AddEntryToSerieModalProps>(
           if ('content' in indicatorComputingResult) {
             throw new Error(JSON.parse(indicatorComputingResult.content));
           }
-          const indicators = indicatorComputingResult.data;
+
           addEntry(serieId, {
             measures: measures as any,
-            indicators,
-            age_in_day: context[AnthroSystemCodes.AGE_IN_DAY]
+            indicators: indicatorComputingResult.data,
+            age_in_day: context[AnthroSystemCodes.AGE_IN_DAY],
           });
         },
       });
+
+    useEffect(() => {
+      if (onSucess && error === null) {
+        onClose();
+      }
+      if (error) {
+        toast.show('Error', "Erreur lors de l'ajout de l'entrée", error, 'top');
+        onClose()
+        clearError();
+        reset();
+      }
+      return () => reset();
+    }, [onSucess, error]);
+
     return (
       <React.Fragment>
         <BottomSheetModal
           isVisible={isVisible}
           onClose={onClose}
           stackBehavior="switch"
-          enableDynamicSizing
+          snapPoints={['80%']}
           enableContentPanningGesture
         >
           <VStack className="h-full flex-1">
@@ -98,8 +121,8 @@ export const AddEntryToSerieModal = memo<AddEntryToSerieModalProps>(
                 <FormButton
                   handleSubmit={handleSubmit}
                   onSubmit={onSubmit}
-                  onError={onError}
-                  onSucess={onSucess}
+                  onError={onError || !!error}
+                  onSucess={onSucess && error === null}
                   leftIcon={undefined}
                 >
                   {'Ajouter'}

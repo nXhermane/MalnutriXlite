@@ -31,7 +31,8 @@ import {
   IGrowthIndicatorValueAppService,
 } from '@/core/evaluation';
 import { Sex } from '@/core/shared';
-import React, { useReducer } from 'react';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import React, { useEffect, useReducer, useState } from 'react';
 import { createContainer } from 'react-tracked';
 
 // Interfaces de données de base
@@ -287,7 +288,8 @@ function growthFollowUpReducer(
         console.warn(
           "L'âge de la nouvelle entrée ne peut pas être inférieur à l'âge de la dernière entrée."
         );
-        state.error =  "L'âge de la nouvelle entrée ne peut pas être inférieur à l'âge de la dernière entrée."
+        state.error =
+          "L'âge de la nouvelle entrée ne peut pas être inférieur à l'âge de la dernière entrée.";
         return state;
       }
 
@@ -519,6 +521,38 @@ export interface GrowthFollowUpProviderProps {
 
 const { Provider: TrackedProvider, useTracked } = createContainer(() => {
   const [state, dispatch] = useReducer(growthFollowUpReducer, initialState);
+
+  useEffect(() => {
+    const loadPersistedData = async () => {
+      dispatch(growthFollowUpActions.setLoading(true));
+      try {
+        const storedData = await AsyncStorage.getItem('growthFollowUpData');
+        if (storedData) {
+          const parsedData: GrowthFollowUpDataType[] = JSON.parse(storedData);
+          dispatch(growthFollowUpActions.setData(parsedData));
+        }
+      } catch (error) {
+        dispatch(growthFollowUpActions.setError('Failed to load persisted data'));
+      } finally {
+        dispatch(growthFollowUpActions.setLoading(false));
+      }
+    };
+
+    loadPersistedData();
+  }, []);
+
+  useEffect(() => {
+    const saveData = async () => {
+      try {
+        await AsyncStorage.setItem('growthFollowUpData', JSON.stringify(state.data));
+      } catch (error) {
+        console.error('Failed to save growth follow up data:', error);
+      }
+    };
+
+    saveData();
+  }, [state.data]);
+
   return [{ state }, dispatch] as const;
 });
 
@@ -590,6 +624,18 @@ export const useGrowthFollowUp = () => {
       dispatch(growthFollowUpActions.updateEntry(seriesId, entryId, updates)),
     deleteEntry: (seriesId: string, entryId: string) =>
       dispatch(growthFollowUpActions.deleteEntry(seriesId, entryId)),
+    updateEntryIndicators: (
+      seriesId: string,
+      entryId: string,
+      indicators: GrowthIndicatorValueDto[]
+    ) =>
+      dispatch(
+        growthFollowUpActions.updateEntryIndicators(
+          seriesId,
+          entryId,
+          indicators
+        )
+      ),
     recalculateIndicators: async (seriesId: string, entryId: string) => {
       // TODO: Implémenter le recalcul des indicateurs
       console.log('Recalculating indicators for entry:', entryId);
@@ -620,7 +666,7 @@ export const useGrowthFollowUpState = () => {
  * @returns Objet contenant uniquement les fonctions d'action du contexte
  */
 export const useGrowthFollowUpActions = () => {
-  const [, dispatch] = useTracked();
+  const [{ state }, dispatch] = useTracked();
 
   const setData = React.useCallback(
     (data: GrowthFollowUpDataType[]) =>
@@ -635,6 +681,10 @@ export const useGrowthFollowUpActions = () => {
 
   const setError = React.useCallback(
     (error: string | null) => dispatch(growthFollowUpActions.setError(error)),
+    [dispatch]
+  );
+  const clearError = React.useCallback(
+    () => dispatch(growthFollowUpActions.clearError()),
     [dispatch]
   );
 
@@ -665,10 +715,9 @@ export const useGrowthFollowUpActions = () => {
   const addEntry = React.useCallback(
     async (
       seriesId: string,
-      entry: Omit<GrowthFollowUpEntry, 'id'  | 'createdAt' | 'isValid'>
+      entry: Omit<GrowthFollowUpEntry, 'id' | 'createdAt' | 'isValid'>
     ) => {
       dispatch(growthFollowUpActions.addEntry(seriesId, entry));
-      // TODO: Intégrer le calcul automatique des indicateurs
     },
     [dispatch]
   );
@@ -688,17 +737,26 @@ export const useGrowthFollowUpActions = () => {
       dispatch(growthFollowUpActions.deleteEntry(seriesId, entryId)),
     [dispatch]
   );
-
-  const recalculateIndicators = React.useCallback(
-    async (seriesId: string, entryId: string) => {
-      // TODO: Implémenter le recalcul des indicateurs
-      console.log('Recalculating indicators for entry:', entryId);
-    },
+  const updateEntryIndicators = React.useCallback(
+    (
+      seriesId: string,
+      entryId: string,
+      indicators: GrowthIndicatorValueDto[]
+    ) =>
+      dispatch(
+        growthFollowUpActions.updateEntryIndicators(
+          seriesId,
+          entryId,
+          indicators
+        )
+      ),
     [dispatch]
   );
 
-  const clearError = React.useCallback(
-    () => dispatch(growthFollowUpActions.clearError()),
+  const recalculateIndicators = React.useCallback(
+    async (seriesId: string, entryId: string) => {
+      console.log('Recalculating indicators for entry:', entryId);
+    },
     [dispatch]
   );
 
@@ -722,6 +780,7 @@ export const useGrowthFollowUpActions = () => {
       recalculateIndicators,
       clearError,
       refreshData,
+      updateEntryIndicators,
     }),
     [
       setData,
@@ -737,6 +796,7 @@ export const useGrowthFollowUpActions = () => {
       recalculateIndicators,
       clearError,
       refreshData,
+      updateEntryIndicators,
     ]
   );
 };

@@ -14,7 +14,9 @@ import { Fab, FabIcon } from '@/components/ui/fab';
 import { Plus } from 'lucide-react-native';
 import { motify } from 'moti';
 import { ChartToolDataModal } from './ChartToolDataModal';
-
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { GrowthFollowUpState, useGrowthFollowUpActions, useGrowthFollowUpState } from './FollowUpContext';
+const GROWTH_UP_STATE_KEY = 'growth_up_state_data';
 export const ChartList: React.NamedExoticComponent<any> = memo(({}) => {
   const { setCharts, setError, setLoading } = useChartListActions();
   const [showFab, setShowFab] = useState<boolean>(true);
@@ -22,11 +24,14 @@ export const ChartList: React.NamedExoticComponent<any> = memo(({}) => {
   const { filteredCharts } = useChartListSelectors();
   const { loading, error } = useChartListState();
   const { data, isLoading, refetch, isError } = useGrowthChartRefs();
+  const { data: growthUpData } = useGrowthFollowUpState();
+  const {setData} = useGrowthFollowUpActions()
   useEffect(() => {
     if (data) {
       setCharts(data);
     }
   }, [data]);
+
 
   const renderItem = useCallback(
     ({ item }: ListRenderItemInfo<GrowthReferenceChartDto>) => {
@@ -69,7 +74,7 @@ export const ChartList: React.NamedExoticComponent<any> = memo(({}) => {
   );
 });
 
-const AddDataFab = memo<{onPress: () => void }>(({onPress}) => {
+const AddDataFab = memo<{ onPress: () => void }>(({ onPress }) => {
   const MotiFab = motify(Fab)();
 
   return (
