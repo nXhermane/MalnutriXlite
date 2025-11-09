@@ -32,7 +32,8 @@ export const ChartToolDataModal = memo<ChartTooolDataModalProps>(
     const { toggleSerieSelection, deleteSeries } = useGrowthFollowUpActions();
     const [showAddSerieModal, setShowAddSerieModal] = useState<boolean>(false);
     const [currentSerieId, setCurrentSerieId] = useState<string | null>(null);
-
+    const [showSerieInfoModal, setShowSerieInfoModal] =
+      useState<boolean>(false);
     const renderItem = useCallback(
       ({ item, extraData }: ListRenderItemInfo<GrowthFollowUpDataType>) => {
         return (
@@ -44,6 +45,7 @@ export const ChartToolDataModal = memo<ChartTooolDataModalProps>(
                 toggleSerieSelection(item.id);
               } else {
                 setCurrentSerieId(item.id);
+                setShowSerieInfoModal(true);
               }
             }}
             onLongPress={() => {
@@ -66,7 +68,6 @@ export const ChartToolDataModal = memo<ChartTooolDataModalProps>(
               <Text className="font-h3 text-lg font-semibold text-typography-primary">
                 Suivi anthropométrique
               </Text>
-             
             </HStack>
             <VStack className="flex-1">
               <BottomSheetFlashList
@@ -130,8 +131,11 @@ export const ChartToolDataModal = memo<ChartTooolDataModalProps>(
         />
         <SerieInfoModal
           serieId={currentSerieId!}
-          isVisible={!!currentSerieId}
-          onClose={() => setCurrentSerieId(null)}
+          isVisible={showSerieInfoModal}
+          onClose={() => {
+            setShowSerieInfoModal(false);
+            setCurrentSerieId(null);
+          }}
         />
       </React.Fragment>
     );

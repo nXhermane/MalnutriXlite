@@ -10,10 +10,7 @@ import { HStack } from '@/components/ui/hstack';
 import { Pressable } from '@/components/ui/pressable';
 import { Plus, Trash2 } from 'lucide-react-native';
 import { Text } from '@/components/ui/text';
-import {
-  ButtonIcon,
-  ButtonText,
-} from '@/components/ui/button';
+import { ButtonIcon, ButtonText } from '@/components/ui/button';
 import { AddEntryToSerieModal } from './AddEntryToSerieModal';
 import { FlashList, ListRenderItemInfo } from '@shopify/flash-list';
 import { Sex } from '@/core/shared';
@@ -26,9 +23,11 @@ import {
   DAY_IN_YEARS,
 } from '@/core/constants';
 import { IndicatorInterpretionBadgeUiData } from '@/src/constants/ui';
-import { router } from 'expo-router';
 import { CardPressEffect } from '@/components/custom/motion';
 import { MotionBtn } from './common';
+import { GrowthIndicatorValueDto } from '@/core/evaluation';
+import { SingleGrowthChartModal } from './SingleGrowthChartModal';
+import { BottomSheetFlashList } from '@gorhom/bottom-sheet';
 
 export interface SerieInfoModalProps {
   serieId: string;
@@ -41,11 +40,13 @@ export const SerieInfoModal = memo<SerieInfoModalProps>(
     const [showAddEntryModal, setShowAddEntryModal] = useState<boolean>(false);
     const [selectedEntryIds, setSelectedEntryIds] = useState<string[]>([]);
     const [currentEntry, setCurrentEntry] = useState<string>();
-    const { data } = useGrowthFollowUpState();
     const { deleteEntry } = useGrowthFollowUpActions();
+    const { data } = useGrowthFollowUpState();
     const serie = useMemo(() => {
-      return data.find(serie => serie.id === serieId);
+      const result = data.find(serie => serie.id === serieId);
+      return result;
     }, [serieId, data]);
+
     const toggleEntrySelection = (id: string) => {
       setSelectedEntryIds(prev => {
         if (prev.includes(id)) {
@@ -55,13 +56,12 @@ export const SerieInfoModal = memo<SerieInfoModalProps>(
       });
     };
     const renderItem = useCallback(
-      ({ item, index, extraData }: ListRenderItemInfo<GrowthFollowUpEntry>) => {
+      ({ item, extraData }: ListRenderItemInfo<GrowthFollowUpEntry>) => {
         return (
           <FollowUpEntryCard
             data={item}
             selected={extraData.includes(item.id)}
             onPress={() => {
-              console.log(extraData);
               if (extraData.length > 0) {
                 toggleEntrySelection(item.id);
               } else {
@@ -69,7 +69,6 @@ export const SerieInfoModal = memo<SerieInfoModalProps>(
               }
             }}
             onLongPress={() => {
-              console.log(extraData);
               toggleEntrySelection(item.id);
             }}
           />
@@ -82,81 +81,83 @@ export const SerieInfoModal = memo<SerieInfoModalProps>(
         <BottomSheetModal
           isVisible={isVisible}
           onClose={onClose}
-          stackBehavior="push"
           snapPoints={['80%']}
         >
           {!serie ? (
-            <VStack>
-              <Text>Serie not found</Text>
-            </VStack>
+            <VStack className="h-full bg-red-500"></VStack>
           ) : (
-            <VStack className="h-full flex-1">
-              <HStack className="items-center justify-between border-b-[1px] border-primary-border/5 px-4 py-3">
-                <VStack>
-                  <Text className="font-h4 text-sm font-medium text-typography-primary">
-                    {`${serie.name} - Suivi ${new Date(serie.createdAt).getFullYear()}`}
-                  </Text>
-                  <Text className="font-body text-xs text-typography-primary_light">
-                    {`${serie.entries.length} entrée${serie.entries.length > 1 ? 's' : ''} enregistrée${serie.entries.length > 1 ? 's' : ''}`}
-                  </Text>
-                </VStack>
-              </HStack>
-              <FlashList
-                data={serie.entries}
-                renderItem={renderItem}
-                extraData={selectedEntryIds}
-                keyExtractor={(item: GrowthFollowUpEntry) => item.id}
-                contentContainerClassName="px-4 py-3"
-                ItemSeparatorComponent={() => (
-                  <Divider className="h-2 bg-transparent" />
-                )}
-                showsVerticalScrollIndicator={false}
-              />
-              <FakeBlur>
-                <HStack className="w-full gap-2 px-4 py-4">
-                  {selectedEntryIds.length > 0 && (
-                    <MotionBtn
-                      className={`h-v-10 flex-1 rounded-xl bg-red-500 ${selectedEntryIds.length === 0 ? 'bg-gray-500' : 'bg-red-500'}`}
-                      onPress={() => {
-                        selectedEntryIds.map(id => deleteEntry(serieId, id));
-                      }}
-                      disabled={selectedEntryIds.length === 0}
-                    >
-                      <ButtonIcon
-                        as={Trash2}
-                        className="text-white"
-                        size={'md'}
-                      />
-                      <ButtonText
-                        className="font-h4 text-sm font-medium text-white"
-                        numberOfLines={1}
-                        textBreakStrategy="highQuality"
-                      >
-                        Supprimer ({selectedEntryIds.length})
-                      </ButtonText>
-                    </MotionBtn>
-                  )}
-
-                  {selectedEntryIds.length === 0 && (
-                    <MotionBtn
-                      className="h-v-10 flex-grow rounded-xl bg-primary-c_light"
-                      onPress={() => {
-                        setShowAddEntryModal(true);
-                      }}
-                    >
-                      <ButtonIcon
-                        as={Plus}
-                        className="text-white"
-                        size={'md'}
-                      />
-                      <ButtonText className="font-h4 text-sm font-medium text-white">
-                        Ajouter une entrée
-                      </ButtonText>
-                    </MotionBtn>
-                  )}
+            <>
+              <VStack className="h-full flex-1">
+                <HStack className="items-center justify-between border-b-[1px] border-primary-border/5 px-4 py-3">
+                  <VStack>
+                    <Text className="font-h4 text-sm font-medium text-typography-primary">
+                      {`${serie.name} - Suivi ${new Date(serie?.createdAt || '').getFullYear()}`}
+                    </Text>
+                    <Text className="font-body text-xs text-typography-primary_light">
+                      {`${serie.entries.length} entrée${serie.entries.length! > 1 ? 's' : ''} enregistrée${serie.entries.length > 1 ? 's' : ''}`}
+                    </Text>
+                  </VStack>
                 </HStack>
-              </FakeBlur>
-            </VStack>
+                <VStack className="flex-1">
+                  <BottomSheetFlashList
+                    data={serie?.entries}
+                    renderItem={renderItem}
+                    extraData={selectedEntryIds}
+                    keyExtractor={(item: GrowthFollowUpEntry) => item.id}
+                    contentContainerClassName="px-4 py-3"
+                    ItemSeparatorComponent={() => (
+                      <Divider className="h-2 bg-transparent" />
+                    )}
+                    showsVerticalScrollIndicator={false}
+                  />
+                </VStack>
+
+                <FakeBlur>
+                  <HStack className="w-full gap-2 px-4 py-4">
+                    {selectedEntryIds.length > 0 && (
+                      <MotionBtn
+                        className={`h-v-10 flex-1 rounded-xl bg-red-500 ${selectedEntryIds.length === 0 ? 'bg-gray-500' : 'bg-red-500'}`}
+                        onPress={() => {
+                          selectedEntryIds.map(id => deleteEntry(serieId, id));
+                        }}
+                        disabled={selectedEntryIds.length === 0}
+                      >
+                        <ButtonIcon
+                          as={Trash2}
+                          className="text-white"
+                          size={'md'}
+                        />
+                        <ButtonText
+                          className="font-h4 text-sm font-medium text-white"
+                          numberOfLines={1}
+                          textBreakStrategy="highQuality"
+                        >
+                          Supprimer ({selectedEntryIds.length})
+                        </ButtonText>
+                      </MotionBtn>
+                    )}
+
+                    {selectedEntryIds.length === 0 && (
+                      <MotionBtn
+                        className="h-v-10 flex-grow rounded-xl bg-primary-c_light"
+                        onPress={() => {
+                          setShowAddEntryModal(true);
+                        }}
+                      >
+                        <ButtonIcon
+                          as={Plus}
+                          className="text-white"
+                          size={'md'}
+                        />
+                        <ButtonText className="font-h4 text-sm font-medium text-white">
+                          Ajouter une entrée
+                        </ButtonText>
+                      </MotionBtn>
+                    )}
+                  </HStack>
+                </FakeBlur>
+              </VStack>
+            </>
           )}
         </BottomSheetModal>
         <AddEntryToSerieModal
@@ -183,11 +184,15 @@ interface FollowUpEntryCardProps {
 
 const FollowUpEntryCard = memo<FollowUpEntryCardProps>(
   ({ data, selected, onLongPress, onPress }) => {
+    const [currentIndicator, setCurrentIndicator] =
+      useState<GrowthIndicatorValueDto | null>(null);
+    const [showSinglePlotGrowthChartModal, setShowSinglePlotGrowthChartModal] =
+      useState<boolean>(false);
     return (
       <React.Fragment>
         <CardPressEffect onPress={onPress} onLongPress={onLongPress}>
           <VStack
-            className={`rounded-xl ${selected ? 'bg-primary-c_light/20 border-0' : ' bg-background-secondary border-l border-primary-c_light'} px-2 py-2`}
+            className={`rounded-xl ${selected ? 'border-0 bg-primary-c_light/20' : 'border-l border-primary-c_light bg-background-secondary'} px-2 py-2`}
           >
             <HStack className="justify-between border-b-[0.5px] border-primary-border/5 px-2 py-1">
               <Text className="font-body text-xs font-normal text-typography-primary">
@@ -236,15 +241,11 @@ const FollowUpEntryCard = memo<FollowUpEntryCardProps>(
                       <Pressable
                         key={item.code}
                         onPress={() => {
-                          router.navigate({
-                            pathname: '/(screens)/growth_chart/[info]',
-                            params: {
-                              info: JSON.stringify(item),
-                            },
-                          });
+                          setCurrentIndicator(item);
+                          setShowSinglePlotGrowthChartModal(true);
                         }}
                       >
-                        <Box className={`${uiData.color}  rounded-sm px-1 py-1`}>
+                        <Box className={`${uiData.color} rounded-sm px-1 py-1`}>
                           <Text
                             className={`font-h4 text-2xs ${uiData.textColor}`}
                           >
@@ -263,6 +264,16 @@ const FollowUpEntryCard = memo<FollowUpEntryCardProps>(
             </VStack>
           </VStack>
         </CardPressEffect>
+        {showSinglePlotGrowthChartModal && (
+          <SingleGrowthChartModal
+            data={currentIndicator}
+            isVisible={!!currentIndicator}
+            onClose={() => {
+              setShowSinglePlotGrowthChartModal(false);
+              setCurrentIndicator(null);
+            }}
+          />
+        )}
       </React.Fragment>
     );
   }

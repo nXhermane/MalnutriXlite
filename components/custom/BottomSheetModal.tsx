@@ -27,6 +27,7 @@ export interface BottomSheetModalProps
   children?: React.ReactNode | React.ReactNode[];
   snapPoints?: (string | number)[] | SharedValue<(string | number)[]>;
   customComponentOnHandler?: React.JSX.Element;
+  bgClassName?: string 
 }
 
 export const BottomSheetModal: React.NamedExoticComponent<BottomSheetModalProps> =
@@ -41,6 +42,7 @@ export const BottomSheetModal: React.NamedExoticComponent<BottomSheetModalProps>
       enableContentPanningGesture = false,
       detached = false,
       bottomInset = 0,
+      bgClassName,
       ...props
     }) => {
       const { colorMode } = useUI();
@@ -94,7 +96,7 @@ export const BottomSheetModal: React.NamedExoticComponent<BottomSheetModalProps>
               return (
                 <VStack
                   {...props}
-                  className="rounded-2xl bg-background-primary"
+                  className={`rounded-2xl bg-background-primary ${bgClassName}`}
                 />
               );
             }}
