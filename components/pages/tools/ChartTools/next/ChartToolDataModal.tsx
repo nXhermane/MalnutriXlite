@@ -1,7 +1,5 @@
 import { BottomSheetModal, FakeBlur } from '@/components/custom';
 import { HStack } from '@/components/ui/hstack';
-import { Icon } from '@/components/ui/icon';
-import { Pressable } from '@/components/ui/pressable';
 import { Text } from '@/components/ui/text';
 import { VStack } from '@/components/ui/vstack';
 import { Plus, Trash2 } from 'lucide-react-native';
@@ -14,14 +12,15 @@ import {
 import { AddSerieModal } from './AddSerieModal';
 import { SerieInfoModal } from './SerieInfoModal';
 import { CardPressEffect } from '@/components/custom/motion';
-import { formatAgeRange, formatPeriod, HumanDateFormatter } from '@/utils';
-import { Sex } from '@/core/shared';
+import { formatAgeRange, formatPeriod } from '@/utils';
 import { ListRenderItemInfo } from '@shopify/flash-list';
 import { BottomSheetFlashList } from '@gorhom/bottom-sheet';
 import { Divider } from '@/components/ui/divider';
 import { Box } from '@/components/ui/box';
-import { Button, ButtonIcon, ButtonText } from '@/components/ui/button';
+import { ButtonIcon, ButtonText } from '@/components/ui/button';
 import { DAY_IN_MONTHS } from '@/core/constants';
+import { ChartListItemSexBadge } from './ChartListItem';
+import { MotionBtn } from './common';
 
 interface ChartTooolDataModalProps {
   isVisible: boolean;
@@ -30,7 +29,7 @@ interface ChartTooolDataModalProps {
 export const ChartToolDataModal = memo<ChartTooolDataModalProps>(
   ({ isVisible, onClose }) => {
     const { data, selectedSeriesIds } = useGrowthFollowUpState();
-    const { toggleSerieSelection,deleteSeries } = useGrowthFollowUpActions();
+    const { toggleSerieSelection, deleteSeries } = useGrowthFollowUpActions();
     const [showAddSerieModal, setShowAddSerieModal] = useState<boolean>(false);
     const [currentSerieId, setCurrentSerieId] = useState<string | null>(null);
 
@@ -67,14 +66,7 @@ export const ChartToolDataModal = memo<ChartTooolDataModalProps>(
               <Text className="font-h3 text-lg font-semibold text-typography-primary">
                 Suivi anthropométrique
               </Text>
-              <Pressable
-                onPress={() => {
-                  setShowAddSerieModal(true);
-                }}
-                className="rounded-xl bg-primary-c_light p-2"
-              >
-                <Icon as={Plus} size={'md'} className="text-white" />
-              </Pressable>
+             
             </HStack>
             <VStack className="flex-1">
               <BottomSheetFlashList
@@ -82,42 +74,51 @@ export const ChartToolDataModal = memo<ChartTooolDataModalProps>(
                 renderItem={renderItem}
                 keyExtractor={(item: GrowthFollowUpDataType) => item.id}
                 extraData={{ selectedSeriesIds }}
-                contentContainerClassName="px-1 py-3"
+                contentContainerClassName="px-4 py-3"
                 ItemSeparatorComponent={() => (
                   <Divider className="h-2 bg-transparent" />
                 )}
+                showsVerticalScrollIndicator={false}
               />
             </VStack>
             <FakeBlur>
               <HStack className="w-full gap-2 px-4 py-4">
-                <Button
-                  className="h-v-10 flex-1 rounded-xl bg-red-500"
-                  onPress={() => {
-                    selectedSeriesIds.map(id => deleteSeries(id))
-                  }}
-                  disabled={selectedSeriesIds.length === 0}
-                  
-                >
-                  <ButtonIcon as={Trash2} className="text-white" size={'md'} />
-                  <ButtonText
-                    className="font-h4 text-sm font-medium text-white"
-                    numberOfLines={1}
-                    textBreakStrategy="highQuality"
+                {selectedSeriesIds.length > 0 && (
+                  <MotionBtn
+                    className={`h-v-10 flex-1 rounded-xl bg-red-500 ${selectedSeriesIds.length === 0 ? 'bg-gray-500' : 'bg-red-500'}`}
+                    onPress={() => {
+                      selectedSeriesIds.map(id => deleteSeries(id));
+                    }}
+                    disabled={selectedSeriesIds.length === 0}
                   >
-                    Supprimer ({selectedSeriesIds.length})
-                  </ButtonText>
-                </Button>
-                <Button
-                  className="h-v-10 flex-1 rounded-xl bg-primary-c_light"
-                  onPress={() => {
-                    setShowAddSerieModal(true);
-                  }}
-                >
-                  <ButtonIcon as={Plus} className="text-white" size={'md'} />
-                  <ButtonText className="font-h4 text-sm font-medium text-white">
-                    Ajouter une serie
-                  </ButtonText>
-                </Button>
+                    <ButtonIcon
+                      as={Trash2}
+                      className="text-white"
+                      size={'md'}
+                    />
+                    <ButtonText
+                      className="font-h4 text-sm font-medium text-white"
+                      numberOfLines={1}
+                      textBreakStrategy="highQuality"
+                    >
+                      Supprimer ({selectedSeriesIds.length})
+                    </ButtonText>
+                  </MotionBtn>
+                )}
+
+                {selectedSeriesIds.length === 0 && (
+                  <MotionBtn
+                    className="h-v-10 flex-1 rounded-xl bg-primary-c_light"
+                    onPress={() => {
+                      setShowAddSerieModal(true);
+                    }}
+                  >
+                    <ButtonIcon as={Plus} className="text-white" size={'md'} />
+                    <ButtonText className="font-h4 text-sm font-medium text-white">
+                      Ajouter une serie
+                    </ButtonText>
+                  </MotionBtn>
+                )}
               </HStack>
             </FakeBlur>
           </VStack>
@@ -146,59 +147,41 @@ interface SerieItemProps {
 
 const SerieItem = memo<SerieItemProps>(
   ({ data, onPress, onLongPress, selected }) => {
+    const sortedEntries = data.entries.sort(
+      (a, b) => b.age_in_day - a.age_in_day
+    );
+    const min = sortedEntries[sortedEntries.length - 1]?.age_in_day;
+    const max = sortedEntries[0]?.age_in_day;
     return (
       <React.Fragment>
         <CardPressEffect onPress={onPress} onLongPress={onLongPress}>
           <VStack
-            className={`elevation-sm w-full rounded-xl border-[0.5px] ${selected ? 'border-primary-c_light' : 'border-primary-border/5'} bg-background-secondary px-2 py-2`}
+            className={`elevation-sm w-full rounded-xl border-[0.5px] ${selected ? 'border-primary-c_light' : 'border-primary-border/5'} bg-background-secondary px-4 py-4`}
           >
             <HStack className="items-center justify-between">
               <Text className="font-h4 text-sm font-medium text-typography-primary">
                 {data.name}
               </Text>
               <Box className="items-center rounded-xl bg-primary-c_light px-3 py-1">
-                <Text className="font-h4 text-xs font-medium text-white">
+                <Text className="font-h4 text-2xs font-medium text-white">
                   {data.entries.length} entrée{data.entries.length > 1 && 's'}
                 </Text>
               </Box>
             </HStack>
-            <HStack className="w-full items-center justify-between pt-2">
-              <VStack className="flex-grow">
-                <Text className="font-body text-2xs font-normal uppercase text-typography-primary_light">
-                  Période
-                </Text>
-                <Text className="font-h4 text-xs font-medium text-typography-primary">
-                  {formatPeriod(data.createdAt, data.updatedAt)}
-                </Text>
-              </VStack>
-              <VStack className="flex-grow">
-                <Text className="font-body text-2xs font-normal uppercase text-typography-primary_light">
-                  Sexe
-                </Text>
-                <Text className="font-h4 text-xs font-medium text-typography-primary">
-                  {data.sex === Sex.FEMALE
-                    ? 'Féminin'
-                    : data.sex === Sex.MALE
-                      ? 'Masculin'
-                      : 'Sexe'}
-                </Text>
-              </VStack>
-              <VStack className="flex-grow">
-                <Text className="font-body text-2xs font-normal uppercase text-typography-primary_light">
-                  Âge
-                </Text>
-                <Text className="font-h4 text-xs font-medium text-typography-primary">
-                  {(() => {
-                    const sortedEntries = data.entries.sort(
-                      (a, b) => b.age_in_day - a.age_in_day
-                    );
-                    const min = sortedEntries[sortedEntries.length -1]?.age_in_day
-                    const max = sortedEntries[0]?.age_in_day
-
-                    return( min && max) ? formatAgeRange(min,max,DAY_IN_MONTHS) : "-" ;
-                  })()}
-                </Text>
-              </VStack>
+            <HStack className="w-full items-center gap-4 pt-2">
+              <Text className="font-body text-xs font-medium text-typography-primary_light">
+                {formatPeriod(data.createdAt, data.updatedAt)}
+              </Text>
+              <Divider className="h-1 w-1 rounded-full" />
+              <ChartListItemSexBadge sex={data.sex} />
+              {min && max && (
+                <>
+                  <Divider className="h-1 w-1 rounded-full" />
+                  <Text className="font-body text-xs font-medium text-typography-primary_light">
+                    {formatAgeRange(min, max, DAY_IN_MONTHS)}
+                  </Text>
+                </>
+              )}
             </HStack>
           </VStack>
         </CardPressEffect>

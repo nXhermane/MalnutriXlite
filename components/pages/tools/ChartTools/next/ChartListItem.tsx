@@ -66,7 +66,7 @@ export const ChartListItem: React.NamedExoticComponent<ChartListItemProps> =
     );
   });
 
-const ChartListItemSexBadge = memo<{ sex: Sex }>(({ sex }) => {
+export const ChartListItemSexBadge = memo<{ sex: Sex }>(({ sex }) => {
   const icon =
     sex === Sex.FEMALE ? Venus : sex === Sex.MALE ? Mars : VenusAndMars;
   const label =

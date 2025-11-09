@@ -1,3 +1,5 @@
+import { AnthroSystemCodes } from "@/core/constants";
+
 /**
  * Classe utilitaire pour formatter les dates de manière lisible
  * dans une application de santé pédiatrique (français)
@@ -461,3 +463,136 @@ export function formatAgeRange(minAgeInDays:number, maxAgeInDays: number, daysPe
   return `${minYears}-${maxYears} ans`;
 }
 
+/**
+ * Formate l'âge en jours avec la conversion en années et mois
+ * @param {number} ageInDays - Âge en jours
+ * @param {number} daysPerMonth - Nombre de jours dans un mois (par défaut 30.44)
+ * @param {number} daysPerYear - Nombre de jours dans une année (par défaut 365.25)
+ * @returns {string} Âge formaté (ex: "1071 jours (2 ans 11 mois)", "365 jours (1 an)", "90 jours (3 mois)")
+ */
+export function formatAgeWithConversion(ageInDays:number, daysPerMonth = 30.44, daysPerYear = 365.25) {
+  // Arrondir ageInDays pour éviter les virgules
+  const days = Math.round(ageInDays);
+  
+  const years = Math.floor(days / daysPerYear);
+  const remainingDaysAfterYears = days - (years * daysPerYear);
+  const months = Math.floor(remainingDaysAfterYears / daysPerMonth);
+  
+  // Construire la partie de conversion
+  let conversion = '';
+  
+  if (years > 0 && months > 0) {
+    // Ex: "2 ans 11 mois"
+    const yearText = years === 1 ? 'an' : 'ans';
+    conversion = `${years} ${yearText} ${months} mois`;
+  } else if (years > 0 && months === 0) {
+    // Ex: "1 an", "2 ans"
+    const yearText = years === 1 ? 'an' : 'ans';
+    conversion = `${years} ${yearText}`;
+  } else if (years === 0 && months > 0) {
+    // Ex: "3 mois", "11 mois"
+    conversion = `${months} mois`;
+  } else {
+    // Moins d'un mois (très rare en suivi de croissance)
+    conversion = `${days} jours`;
+  }
+  
+  return `${days} jours (${conversion})`;
+}
+
+/**
+ * Convertit un code AnthroSystemCode en nom français
+ * @param {string} code - Code du système anthropométrique
+ * @param {boolean} useAbbreviation - Si true, retourne une abréviation pour les mesures longues
+ * @returns {string} Nom en français ou abréviation
+ */
+export function getAnthroCodeLabel(code:AnthroSystemCodes, useAbbreviation = false) {
+  // Mappage pour les mesures anthropométriques
+  const measuresMap = {
+    'height': useAbbreviation ? 'Taille' : 'Taille debout',
+    'length': useAbbreviation ? 'Taille' : 'Taille couchée',
+    'lenhei': useAbbreviation ? 'Taille' : 'Taille',
+    'weight': 'Poids',
+    'bmi': 'IMC',
+    'head_circumference': useAbbreviation ? 'PC' : 'Périmètre Crânien',
+    'muac': useAbbreviation ? 'PB' : 'Périmètre Brachial',
+    'tsf': useAbbreviation ? 'PCT' : 'Pli Cutané Tricipital',
+    'ssf': useAbbreviation ? 'PCS' : 'Pli Cutané Subscapulaire',
+  };
+  
+  // Mappage pour les indicateurs (toujours abrégés)
+  const indicatorsMap = {
+    'wflh': 'P/T',           // Poids pour Taille
+    'wflh_unisex': 'P/Tu',
+    'wfh_unisex_nchs': 'P/Tun',
+    'wfa': 'P/A',            // Poids pour Âge
+    'hfa': 'T/A',            // Taille pour Âge
+    'bmi_for_age': 'IMC/A',  // IMC pour Âge
+    'muac_for_age': 'PB/A',  // Périmètre Brachial pour Âge
+    'tsf_for_age': 'PCT/A',  // Pli Cutané Tricipital pour Âge
+    'ssf_for_age': 'PCS/A',  // Pli Cutané Subscapulaire pour Âge
+    'hc_for_age': 'PC/A',    // Périmètre Crânien pour Âge
+  };
+  
+  // Mappage pour les autres codes
+  const othersMap = {
+    'age_in_day': 'Âge (jours)',
+    'age_in_month': 'Âge (mois)',
+    'sex': 'Sexe',
+  };
+  
+  // Rechercher dans l'ordre : indicateurs, mesures, autres
+  if (indicatorsMap[code]) {
+    return indicatorsMap[code];
+  }
+  
+  if (measuresMap[code]) {
+    return measuresMap[code];
+  }
+  
+  if (othersMap[code]) {
+    return othersMap[code];
+  }
+  
+  // Retour par défaut si le code n'est pas trouvé
+  return code;
+}
+
+/**
+ * Obtient le nom complet en français (sans abréviation)
+ * @param {string} code - Code du système anthropométrique
+ * @returns {string} Nom complet en français
+ */
+export function getAnthroCodeFullName(code:AnthroSystemCodes) {
+  const fullNamesMap = {
+    // Mesures
+    'height': 'Taille debout',
+    'length': 'Taille couchée',
+    'lenhei': 'Taille',
+    'weight': 'Poids',
+    'bmi': 'Indice de Masse Corporelle',
+    'head_circumference': 'Périmètre Crânien',
+    'muac': 'Périmètre Brachial',
+    'tsf': 'Pli Cutané Tricipital',
+    'ssf': 'Pli Cutané Subscapulaire',
+    
+    // Indicateurs
+    'wflh': 'Poids pour Taille/Longueur',
+    'wflh_unisex': 'Poids pour Taille/Longueur',
+    'wfh_unisex_nchs': 'Poids pour Taille (NCHS)',
+    'wfa': 'Poids pour Âge',
+    'hfa': 'Taille pour Âge',
+    'bmi_for_age': 'IMC pour Âge',
+    'muac_for_age': 'Périmètre Brachial pour Âge',
+    'tsf_for_age': 'Pli Cutané Tricipital pour Âge',
+    'ssf_for_age': 'Pli Cutané Subscapulaire pour Âge',
+    'hc_for_age': 'Périmètre Crânien pour Âge',
+    
+    // Autres
+    'age_in_day': 'Âge en jours',
+    'age_in_month': 'Âge en mois',
+    'sex': 'Sexe',
+  };
+  
+  return fullNamesMap[code] || code;
+}
