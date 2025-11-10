@@ -63,7 +63,7 @@ const GrowthChart = () => {
             chartData={growthCharts[0]?.data || []}
             chartName={''}
             code={growthIndicatorValue.reference.source}
-            singlePlotteData={{
+            singlePlotData={{
               xAxis: growthIndicatorValue.computedValue[0],
               yAxis: growthIndicatorValue.computedValue[1],
               zScore: growthIndicatorValue.value,

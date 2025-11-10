@@ -4,7 +4,7 @@ import { GrowthInteractiveChart } from './GrowthChartInteractive';
 import { ChartDataDto, GrowthRefChartAndTableCodes } from '@/core/evaluation';
 import {
   PlottedPointData,
-  SelectedChartMeasurementSerie,
+  PlottedSerieData,
   useGrowthChartDataGenerator,
   useSeriePlottingDataGenerator,
 } from '@/src/hooks/pages/tool_detail';
@@ -15,12 +15,12 @@ export interface GrowthReferenceChartProps {
   code: GrowthRefChartAndTableCodes;
   chartData: ChartDataDto[];
   chartName: string;
-  selectedSeries?: SelectedChartMeasurementSerie[];
-  singlePlotteData?: PlottedPointData;
+  multiplePlotData?: PlottedSerieData[]
+  singlePlotData?: PlottedPointData;
 }
 export const GrowthReferenceChart: React.FC<GrowthReferenceChartProps> =
   React.memo(
-    ({ chartData, code, chartName, selectedSeries, singlePlotteData }) => {
+    ({ chartData, code, chartName, multiplePlotData, singlePlotData }) => {
       const [zoomActivate, setZoomActivate] = useState<boolean>(false);
       const {
         data,
@@ -30,8 +30,6 @@ export const GrowthReferenceChart: React.FC<GrowthReferenceChartProps> =
         displayMode,
         displayedXAxisRange,
       } = useGrowthChartDataGenerator(chartData, code);
-      const { plottedSeriesData } =
-        useSeriePlottingDataGenerator(selectedSeries);
 
       return (
         <VStack className="">
@@ -41,8 +39,8 @@ export const GrowthReferenceChart: React.FC<GrowthReferenceChartProps> =
             chartUiData={chartUiData as ChartUiDataType}
             chartName={chartName}
             zoomActivate={zoomActivate}
-            plottedSeriesData={plottedSeriesData}
-            singlePlotteData={singlePlotteData}
+            plottedSeriesData={multiplePlotData ||[]}
+            singlePlotteData={singlePlotData}
           />
           <GrowthChartInteractiveOptions
             chartUiData={chartUiData as ChartUiDataType}

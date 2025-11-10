@@ -65,7 +65,7 @@ export const SingleGrowthChartModal = memo<SingleGrowthChartModalProps>(
                   chartData={growthCharts[0]?.data || []}
                   chartName={''}
                   code={data.reference.source}
-                  singlePlotteData={{
+                  singlePlotData={{
                     xAxis: data.computedValue[0],
                     yAxis: data.computedValue[1],
                     zScore: data.value,

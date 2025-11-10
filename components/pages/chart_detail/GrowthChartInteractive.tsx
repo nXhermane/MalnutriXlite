@@ -18,7 +18,7 @@ import {
   PlottedSerieData,
 } from '@/src/hooks';
 import { Poppins_500Medium } from '@expo-google-fonts/poppins';
-import { Circle, ImageFormat, useFont } from '@shopify/react-native-skia';
+import { Circle, useFont } from '@shopify/react-native-skia';
 import React, {
   useCallback,
   useEffect,
@@ -38,12 +38,6 @@ import {
   useChartTransformState,
 } from 'victory-native';
 import { Pressable } from '@/components/ui/pressable';
-import { Icon } from '@/components/ui/icon';
-import { Share } from 'lucide-react-native';
-import { Image } from 'react-native';
-import * as Print from 'expo-print';
-import { shareAsync } from 'expo-sharing';
-import { generateGrowthInteractiveChartPdf } from '@/data';
 
 const html = `
 <html>

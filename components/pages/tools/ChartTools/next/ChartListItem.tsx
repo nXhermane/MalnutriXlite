@@ -57,11 +57,13 @@ export const ChartListItem: React.NamedExoticComponent<ChartListItemProps> =
             </VStack>
           </Pressable>
         </FadeInCardY>
-        <ChartModal
-          data={data}
-          isVisible={viewDetail}
-          onClose={() => setViewDetail(false)}
-        />
+        {viewDetail && (
+          <ChartModal
+            data={data}
+            isVisible={viewDetail}
+            onClose={() => setViewDetail(false)}
+          />
+        )}
       </React.Fragment>
     );
   });

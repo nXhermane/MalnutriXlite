@@ -75,7 +75,7 @@ export const ChartToolDataModal = memo<ChartTooolDataModalProps>(
                 renderItem={renderItem}
                 keyExtractor={(item: GrowthFollowUpDataType) => item.id}
                 extraData={{ selectedSeriesIds }}
-                contentContainerClassName="px-4 py-3"
+                contentContainerClassName="px-2 py-3"
                 ItemSeparatorComponent={() => (
                   <Divider className="h-2 bg-transparent" />
                 )}
@@ -160,7 +160,7 @@ const SerieItem = memo<SerieItemProps>(
       <React.Fragment>
         <CardPressEffect onPress={onPress} onLongPress={onLongPress}>
           <VStack
-            className={`elevation-sm w-full rounded-xl border-[0.5px] ${selected ? 'border-primary-c_light' : 'border-primary-border/5'} bg-background-secondary px-4 py-4`}
+            className={`elevation-sm w-full rounded-lg border-[0.5px] ${selected ? 'border-primary-c_light' : 'border-primary-border/5'} bg-background-secondary px-3 py-2`}
           >
             <HStack className="items-center justify-between">
               <Text className="font-h4 text-sm font-medium text-typography-primary">

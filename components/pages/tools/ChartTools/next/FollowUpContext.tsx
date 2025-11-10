@@ -25,7 +25,10 @@
  * @since 2025
  */
 
-import { AnthroSystemCodes } from '@/core/constants';
+import {
+  AnthroSystemCodes,
+  GrowthRefChartAndTableCodes,
+} from '@/core/constants';
 import {
   GrowthIndicatorValueDto,
   IGrowthIndicatorValueAppService,
@@ -532,7 +535,9 @@ const { Provider: TrackedProvider, useTracked } = createContainer(() => {
           dispatch(growthFollowUpActions.setData(parsedData));
         }
       } catch (error) {
-        dispatch(growthFollowUpActions.setError('Failed to load persisted data'));
+        dispatch(
+          growthFollowUpActions.setError('Failed to load persisted data')
+        );
       } finally {
         dispatch(growthFollowUpActions.setLoading(false));
       }
@@ -544,7 +549,10 @@ const { Provider: TrackedProvider, useTracked } = createContainer(() => {
   useEffect(() => {
     const saveData = async () => {
       try {
-        await AsyncStorage.setItem('growthFollowUpData', JSON.stringify(state.data));
+        await AsyncStorage.setItem(
+          'growthFollowUpData',
+          JSON.stringify(state.data)
+        );
       } catch (error) {
         console.error('Failed to save growth follow up data:', error);
       }
@@ -666,7 +674,12 @@ export const useGrowthFollowUpState = () => {
  * @returns Objet contenant uniquement les fonctions d'action du contexte
  */
 export const useGrowthFollowUpActions = () => {
-  const [{ state }, dispatch] = useTracked();
+  const [
+    {
+      state: { data },
+    },
+    dispatch,
+  ] = useTracked();
 
   const setData = React.useCallback(
     (data: GrowthFollowUpDataType[]) =>
@@ -765,6 +778,34 @@ export const useGrowthFollowUpActions = () => {
     [dispatch]
   );
 
+  const getAllIndicatorByChartCodeAndSerieId = React.useCallback(
+    (chartCode: GrowthRefChartAndTableCodes, serieId?: string) => {
+      const serieIndicators: {
+        name: string;
+        id: string;
+        indicators: GrowthIndicatorValueDto[];
+      }[] = [];
+      for (const serie of data) {
+        if (serie.id === serieId || serieId === undefined) {
+          const filteredIndicators = serie.entries
+            .flatMap(entry => entry.indicators)
+            .filter(indicator => {
+              return indicator.reference.source === chartCode;
+            });
+          if (filteredIndicators.length > 0) {
+            serieIndicators.push({
+              id: serie.id,
+              name: serie.name,
+              indicators: filteredIndicators,
+            });
+          }
+        }
+      }
+      return serieIndicators;
+    },
+    [data]
+  );
+
   return React.useMemo(
     () => ({
       setData,
@@ -781,6 +822,7 @@ export const useGrowthFollowUpActions = () => {
       clearError,
       refreshData,
       updateEntryIndicators,
+      getAllIndicatorByChartCodeAndSerieId,
     }),
     [
       setData,
@@ -797,6 +839,7 @@ export const useGrowthFollowUpActions = () => {
       clearError,
       refreshData,
       updateEntryIndicators,
+      getAllIndicatorByChartCodeAndSerieId,
     ]
   );
 };

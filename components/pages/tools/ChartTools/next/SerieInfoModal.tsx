@@ -104,7 +104,7 @@ export const SerieInfoModal = memo<SerieInfoModalProps>(
                     renderItem={renderItem}
                     extraData={selectedEntryIds}
                     keyExtractor={(item: GrowthFollowUpEntry) => item.id}
-                    contentContainerClassName="px-4 py-3"
+                    contentContainerClassName="px-2 py-3"
                     ItemSeparatorComponent={() => (
                       <Divider className="h-2 bg-transparent" />
                     )}
