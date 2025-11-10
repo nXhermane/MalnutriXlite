@@ -66,7 +66,7 @@ export const ChartToolsTopSession = memo(({}) => {
                     {genderFilter === ChartGenderFilter.ALL
                       ? 'Sexe'
                       : genderFilter === ChartGenderFilter.FEMALE
-                        ? 'Féminin'
+                        ? 'Féminin'
                         : genderFilter === ChartGenderFilter.MALE
                           ? 'Masculin'
                           : 'Unisexe'}

@@ -1,4 +1,4 @@
-import { ActionSheetModal, BottomSheetModal } from '@/components/custom';
+import { BottomSheetModal } from '@/components/custom';
 import { GrowthReferenceChart } from '@/components/pages/chart_detail';
 import {
   GrowthRefChartAndTableCodes,
@@ -11,15 +11,13 @@ import {
 import React, { memo, useCallback, useMemo, useState } from 'react';
 import {
   useGrowthFollowUpActions,
-  useGrowthFollowUpState,
 } from './FollowUpContext';
 import { VStack } from '@/components/ui/vstack';
 import { HStack } from '@/components/ui/hstack';
 import { Text } from '@/components/ui/text';
 import { Pressable } from '@/components/ui/pressable';
 import { Icon } from '@/components/ui/icon';
-import { CheckIcon, Flashlight, Plus, X } from 'lucide-react-native';
-import { BottomSheet } from '@/components/ui/bottomsheet';
+import { CheckIcon, Plus, X } from 'lucide-react-native';
 import { FlashList, ListRenderItemInfo } from '@shopify/flash-list';
 import { Divider } from '@/components/ui/divider';
 import {
@@ -28,7 +26,6 @@ import {
   CheckboxIndicator,
   CheckboxLabel,
 } from '@/components/ui/checkbox';
-import { ClinicalItemComponent } from '@/components/pages/patient_detail/components';
 import { getSerieColor } from '@/src/constants/ui';
 import { useUI } from '@/src/context';
 
@@ -175,7 +172,7 @@ const SelectPlotSerieModal = memo<SelectPlotSerieProps>(
         <VStack className="h-full">
           <HStack className="items-center justify-between border-b-[1px] border-primary-border/5 px-4 py-3">
             <Text className="font-h3 text-lg font-semibold text-typography-primary">
-              Selection de serie
+              Sélection de série
             </Text>
             <Pressable
               onPress={() => {
@@ -199,12 +196,11 @@ const SelectPlotSerieModal = memo<SelectPlotSerieProps>(
               return (
                 <VStack className="min-h-[72px] flex-1 items-center justify-center bg-background-primary px-8 py-4">
                   <Text className="text-center font-body text-xs text-typography-primary_light">
-                    Aucune serie n'est compatible avec cette courbe pour le
-                    moment.
+                    Aucune série compatible trouvée pour ce graphique.
                   </Text>
                   <Text className="mt-2 text-center font-body text-xs text-typography-primary_light">
-                    Ajoutez de nouvelle entrée qui respecte les spécifications
-                    de cette courbe afin de voir les series compatibles ici.
+                    Pour afficher des séries, ajoutez des mesures anthropométriques
+                    pertinentes (poids, taille, etc.) qui correspondent aux exigences de ce type de courbe de croissance.
                   </Text>
                 </VStack>
               );

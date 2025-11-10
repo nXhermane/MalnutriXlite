@@ -33,10 +33,10 @@ export const ChartListItem: React.NamedExoticComponent<ChartListItemProps> =
                 <HStack className="items-center gap-1">
                   <Text className="font-body text-xs font-normal text-typography-primary_light">
                     {uiData.by === 'age'
-                      ? 'Âge:'
+                      ? 'Âge :'
                       : uiData.by === 'height'
-                        ? 'Taille debout:'
-                        : 'Taille couchée:'}
+                        ? 'Taille debout :'
+                        : 'Taille couchée :'}
                   </Text>
                   <Text className="font-body text-xs font-normal text-typography-primary_light">
                     {uiData.label}
@@ -51,7 +51,7 @@ export const ChartListItem: React.NamedExoticComponent<ChartListItemProps> =
 
               <HStack className="justify-between px-3 pb-3">
                 <Text className="font-body text-2xs font-normal text-primary-border/50">
-                  {`standard ${data.standard}`.toUpperCase()}
+                  {`Standard ${data.standard}`.toUpperCase()}
                 </Text>
               </HStack>
             </VStack>

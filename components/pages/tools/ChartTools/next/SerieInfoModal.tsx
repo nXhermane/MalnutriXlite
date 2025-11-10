@@ -12,7 +12,7 @@ import { Plus, Trash2 } from 'lucide-react-native';
 import { Text } from '@/components/ui/text';
 import { ButtonIcon, ButtonText } from '@/components/ui/button';
 import { AddEntryToSerieModal } from './AddEntryToSerieModal';
-import { FlashList, ListRenderItemInfo } from '@shopify/flash-list';
+import { ListRenderItemInfo } from '@shopify/flash-list';
 import { Sex } from '@/core/shared';
 import { Box } from '@/components/ui/box';
 import { formatAgeWithConversion, getAnthroCodeLabel } from '@/utils';
@@ -91,10 +91,10 @@ export const SerieInfoModal = memo<SerieInfoModalProps>(
                 <HStack className="items-center justify-between border-b-[1px] border-primary-border/5 px-4 py-3">
                   <VStack>
                     <Text className="font-h4 text-sm font-medium text-typography-primary">
-                      {`${serie.name} - Suivi ${new Date(serie?.createdAt || '').getFullYear()}`}
+                      {`${serie.name} - Suivi de croissance ${new Date(serie?.createdAt || '').getFullYear()}`}
                     </Text>
                     <Text className="font-body text-xs text-typography-primary_light">
-                      {`${serie.entries.length} entrée${serie.entries.length! > 1 ? 's' : ''} enregistrée${serie.entries.length > 1 ? 's' : ''}`}
+                      Nombre d'entrées : {serie.entries.length}
                     </Text>
                   </VStack>
                 </HStack>
@@ -109,6 +109,18 @@ export const SerieInfoModal = memo<SerieInfoModalProps>(
                       <Divider className="h-2 bg-transparent" />
                     )}
                     showsVerticalScrollIndicator={false}
+                    ListEmptyComponent={() => {
+                      return (
+                        <VStack className="min-h-[72px] flex-1 items-center justify-center bg-background-primary px-8 py-4">
+                          <Text className="text-center font-body text-xs text-typography-primary_light">
+                            Aucune entrée dans cette série pour le moment.
+                          </Text>
+                          <Text className="mt-2 text-center font-body text-xs text-typography-primary_light">
+                            Ajoutez votre première mesure pour commencer le suivi de croissance.
+                          </Text>
+                        </VStack>
+                      );
+                    }}
                   />
                 </VStack>
 
@@ -150,7 +162,7 @@ export const SerieInfoModal = memo<SerieInfoModalProps>(
                           size={'md'}
                         />
                         <ButtonText className="font-h4 text-sm font-medium text-white">
-                          Ajouter une entrée
+                          Ajouter une entrée
                         </ButtonText>
                       </MotionBtn>
                     )}
@@ -229,7 +241,7 @@ const FollowUpEntryCard = memo<FollowUpEntryCardProps>(
             </HStack>
             <VStack className="mx-2 mb-1 gap-2 rounded-xl bg-background-primary px-2 py-2">
               <Text className="font-body text-2xs uppercase text-typography-primary_light">
-                Indicateurs
+                Indicateurs de croissance
               </Text>
               <HStack className="flex-wrap gap-2">
                 {data.indicators

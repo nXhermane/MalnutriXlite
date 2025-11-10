@@ -11,10 +11,12 @@ import {
   useChartListState,
 } from './ChartListContext';
 import { Fab, FabIcon } from '@/components/ui/fab';
+import {Text} from "@/components/ui/text";
 import { ClipboardList } from 'lucide-react-native';
 import { motify } from 'moti';
 import { ChartToolDataModal } from './ChartToolDataModal';
 import { useGrowthFollowUpActions, useGrowthFollowUpState } from './FollowUpContext';
+import { VStack } from '@/components/ui/vstack';
 export const ChartList: React.NamedExoticComponent<any> = memo(({}) => {
   const { setCharts } = useChartListActions();
   const [showFab, setShowFab] = useState<boolean>(true);
@@ -60,6 +62,18 @@ export const ChartList: React.NamedExoticComponent<any> = memo(({}) => {
         ItemSeparatorComponent={() => (
           <Divider className="h-2 bg-transparent" />
         )}
+        ListEmptyComponent={() => {
+          return (
+            <VStack className="min-h-[72px] flex-1 items-center justify-center bg-background-primary px-8 py-4">
+              <Text className="text-center font-body text-xs text-typography-primary_light">
+                Aucune courbe de croissance n'est disponible pour le moment.
+              </Text>
+              <Text className="mt-2 text-center font-body text-xs text-typography-primary_light">
+                Commencez par ajouter des données de suivi pour générer et visualiser vos courbes de croissance.
+              </Text>
+            </VStack>
+          );
+        }}
       />
       {showFab && <AddDataFab onPress={() => setShowChartDataModal(true)} />}
       <ChartToolDataModal

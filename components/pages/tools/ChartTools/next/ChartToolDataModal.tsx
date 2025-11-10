@@ -66,7 +66,7 @@ export const ChartToolDataModal = memo<ChartTooolDataModalProps>(
           <VStack className="h-full flex-1">
             <HStack className="items-center justify-between border-b-[1px] border-primary-border/5 px-4 py-3">
               <Text className="font-h3 text-lg font-semibold text-typography-primary">
-                Suivi anthropométrique
+                Suivi de croissance
               </Text>
             </HStack>
             <VStack className="flex-1">
@@ -80,6 +80,20 @@ export const ChartToolDataModal = memo<ChartTooolDataModalProps>(
                   <Divider className="h-2 bg-transparent" />
                 )}
                 showsVerticalScrollIndicator={false}
+                ListEmptyComponent={() => {
+                  return (
+                    <VStack className="min-h-[72px] flex-1 items-center justify-center bg-background-primary px-8 py-4">
+                      <Text className="text-center font-body text-xs text-typography-primary_light">
+                        Aucune série de suivi de croissance n'est disponible pour le
+                        moment.
+                      </Text>
+                      <Text className="mt-2 text-center font-body text-xs text-typography-primary_light">
+                        Appuyez sur "Ajouter une série" pour créer votre première
+                        série de suivi.
+                      </Text>
+                    </VStack>
+                  );
+                }}
               />
             </VStack>
             <FakeBlur>
@@ -116,7 +130,7 @@ export const ChartToolDataModal = memo<ChartTooolDataModalProps>(
                   >
                     <ButtonIcon as={Plus} className="text-white" size={'md'} />
                     <ButtonText className="font-h4 text-sm font-medium text-white">
-                      Ajouter une serie
+                      Ajouter une série
                     </ButtonText>
                   </MotionBtn>
                 )}
@@ -168,7 +182,7 @@ const SerieItem = memo<SerieItemProps>(
               </Text>
               <Box className="items-center rounded-xl bg-primary-c_light px-3 py-1">
                 <Text className="font-h4 text-2xs font-medium text-white">
-                  {data.entries.length} entrée{data.entries.length > 1 && 's'}
+                  {data.entries.length} entrée{data.entries.length > 1 ? 's' : ''}
                 </Text>
               </Box>
             </HStack>
