@@ -82,7 +82,7 @@ export const ChartModal = memo<ChartModalProps>(
         <BottomSheetModal
           isVisible={isVisible}
           onClose={onClose}
-          snapPoints={['95%']}
+          snapPoints={['90%']}
           bgClassName="bg-background-secondary"
         >
           <VStack className="h-full flex-1">

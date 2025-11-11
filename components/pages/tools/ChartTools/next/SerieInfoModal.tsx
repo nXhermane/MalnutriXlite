@@ -94,7 +94,7 @@ export const SerieInfoModal = memo<SerieInfoModalProps>(
                       {`${serie.name} - Suivi de croissance ${new Date(serie?.createdAt || '').getFullYear()}`}
                     </Text>
                     <Text className="font-body text-xs text-typography-primary_light">
-                      Nombre d'entrées : {serie.entries.length}
+                      Nombre de visites : {serie.entries.length}
                     </Text>
                   </VStack>
                 </HStack>
@@ -113,10 +113,10 @@ export const SerieInfoModal = memo<SerieInfoModalProps>(
                       return (
                         <VStack className="min-h-[72px] flex-1 items-center justify-center bg-background-primary px-8 py-4">
                           <Text className="text-center font-body text-xs text-typography-primary_light">
-                            Aucune entrée dans cette série pour le moment.
+                            Aucune visite dans ce suivi pour le moment.
                           </Text>
                           <Text className="mt-2 text-center font-body text-xs text-typography-primary_light">
-                            Ajoutez votre première mesure pour commencer le suivi de croissance.
+                            Ajoutez votre première visite pour commencer le suivi de croissance.
                           </Text>
                         </VStack>
                       );
@@ -162,7 +162,7 @@ export const SerieInfoModal = memo<SerieInfoModalProps>(
                           size={'md'}
                         />
                         <ButtonText className="font-h4 text-sm font-medium text-white">
-                          Ajouter une entrée
+                          Ajouter une visite
                         </ButtonText>
                       </MotionBtn>
                     )}

@@ -88,7 +88,7 @@ export const ChartToolDataModal = memo<ChartTooolDataModalProps>(
                         moment.
                       </Text>
                       <Text className="mt-2 text-center font-body text-xs text-typography-primary_light">
-                        Appuyez sur "Ajouter une série" pour créer votre première
+                        Appuyez sur "Commencer un suivi" pour créer votre première
                         série de suivi.
                       </Text>
                     </VStack>
@@ -128,9 +128,9 @@ export const ChartToolDataModal = memo<ChartTooolDataModalProps>(
                       setShowAddSerieModal(true);
                     }}
                   >
-                    <ButtonIcon as={Plus} className="text-white" size={'md'} />
+                    {/* <ButtonIcon as={Plus} className="text-white" size={'md'} /> */}
                     <ButtonText className="font-h4 text-sm font-medium text-white">
-                      Ajouter une série
+                      Commencer un suivi
                     </ButtonText>
                   </MotionBtn>
                 )}

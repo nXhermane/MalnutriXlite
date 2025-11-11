@@ -42,7 +42,7 @@ export const SingleGrowthChartModal = memo<SingleGrowthChartModalProps>(
         <BottomSheetModal
           isVisible={isVisible}
           onClose={onClose}
-          snapPoints={['80%']}
+          snapPoints={['90%']}
           bgClassName='bg-background-secondary'
         >
           <Loading state={onLoading ? 'loading' : error ? 'error' : 'empty'} />
@@ -52,13 +52,6 @@ export const SingleGrowthChartModal = memo<SingleGrowthChartModalProps>(
                 <Text className="font-h4 text-lg font-medium text-typography-primary">
                   Courbe de croissance
                 </Text>
-                <Pressable onPress={() => onClose()}>
-                  <Icon
-                    as={X}
-                    size={'md'}
-                    className="text-typography-primary"
-                  />
-                </Pressable>
               </HStack>
               <BottomSheetScrollView showsVerticalScrollIndicator={false}>
                 <GrowthReferenceChart

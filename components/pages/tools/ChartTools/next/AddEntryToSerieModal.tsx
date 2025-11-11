@@ -99,7 +99,7 @@ export const AddEntryToSerieModal = memo<AddEntryToSerieModalProps>(
           <VStack className="h-full flex-1">
             <HStack className="items-center justify-between border-b-[1px] border-primary-border/5 px-4 py-3">
               <Text className="font-h4 text-lg font-medium text-typography-primary">
-                Ajouter une entrée a la serie {serieName}
+                Ajouter une visite au suivi {serieName}
               </Text>
 
               <Pressable onPress={() => onClose()}>
