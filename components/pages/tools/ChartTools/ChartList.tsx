@@ -1,22 +1,21 @@
 import { Loading } from '@/components/custom';
+import { Divider } from '@/components/ui/divider';
+import { Fab, FabIcon } from '@/components/ui/fab';
+import { Text } from "@/components/ui/text";
+import { VStack } from '@/components/ui/vstack';
+import { GrowthReferenceChartDto } from '@/core/evaluation';
 import { useGrowthChartRefs } from '@/src/hooks/app/next';
 import { FlashList, ListRenderItemInfo } from '@shopify/flash-list';
+import { ClipboardList } from 'lucide-react-native';
+import { motify } from 'moti';
 import React, { memo, useCallback, useEffect, useState } from 'react';
-import { ChartListItem } from './ChartListItem';
-import { GrowthReferenceChartDto } from '@/core/evaluation';
-import { Divider } from '@/components/ui/divider';
 import {
   useChartListActions,
   useChartListSelectors,
   useChartListState,
 } from './ChartListContext';
-import { Fab, FabIcon } from '@/components/ui/fab';
-import {Text} from "@/components/ui/text";
-import { ClipboardList } from 'lucide-react-native';
-import { motify } from 'moti';
+import { ChartListItem } from './ChartListItem';
 import { ChartToolDataModal } from './ChartToolDataModal';
-import { useGrowthFollowUpActions, useGrowthFollowUpState } from './FollowUpContext';
-import { VStack } from '@/components/ui/vstack';
 export const ChartList: React.NamedExoticComponent<any> = memo(({}) => {
   const { setCharts } = useChartListActions();
   const [showFab, setShowFab] = useState<boolean>(true);

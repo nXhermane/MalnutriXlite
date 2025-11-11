@@ -1,1 +1,1 @@
-export * from './next/TableTools';
+export * from './TableTools';

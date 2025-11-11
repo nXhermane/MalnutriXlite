@@ -2,19 +2,18 @@ import { StackScreenHeader } from '@/components/pages/shared';
 import { Box } from '@/components/ui/box';
 import { Icon } from '@/components/ui/icon';
 import { Pressable } from '@/components/ui/pressable';
-import React from 'react';
-import { memo } from 'react';
-import { useChartListActions, useChartListState } from './ChartListContext';
 import { Search, SearchX } from 'lucide-react-native';
+import React, { memo } from 'react';
+import { useTableListActions, useTableListState } from './TableListContext';
 
-export const ChartToolHeader = memo(() => {
-  const { toggleSearchBar } = useChartListActions();
-  const { showSearchBar } = useChartListState();
+export const TableToolHeader = memo(() => {
+  const { showSearchBar } = useTableListState();
+  const { toggleSearchBar } = useTableListActions();
 
   return (
     <React.Fragment>
       <StackScreenHeader
-        name="Courbes"
+        name="Tables"
         right={
           <Box>
             <Pressable onPress={toggleSearchBar}>

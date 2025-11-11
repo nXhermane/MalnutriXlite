@@ -1,5 +1,7 @@
+import { FadeInCardY } from '@/components/custom/motion';
 import { HStack } from '@/components/ui/hstack';
 import { Icon } from '@/components/ui/icon';
+import { Pressable } from '@/components/ui/pressable';
 import { Text } from '@/components/ui/text';
 import { VStack } from '@/components/ui/vstack';
 import { GrowthReferenceChartDto } from '@/core/evaluation';
@@ -8,8 +10,6 @@ import { CHART_UI_DATA } from '@/src/constants/ui';
 import { Mars, Venus, VenusAndMars } from 'lucide-react-native';
 import React, { memo, useState } from 'react';
 import { ChartModal } from './ChartModal';
-import { Pressable } from '@/components/ui/pressable';
-import { FadeInCardY } from '@/components/custom/motion';
 interface ChartListItemProps {
   data: GrowthReferenceChartDto;
   index?: number;

@@ -1,3 +1,4 @@
+import { usePediatricApp } from '@/adapter';
 import {
   BottomSheetModal,
   DynamicFormGenerator,
@@ -7,23 +8,21 @@ import {
 import { HStack } from '@/components/ui/hstack';
 import { Icon } from '@/components/ui/icon';
 import { Pressable } from '@/components/ui/pressable';
-import { VStack } from '@/components/ui/vstack';
 import { Text } from '@/components/ui/text';
-import { X } from 'lucide-react-native';
-import React, { memo, useEffect, useState } from 'react';
-import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
+import { VStack } from '@/components/ui/vstack';
+import { AnthroSystemCodes } from '@/core/constants';
+import { Sex } from '@/core/shared';
 import { AddEntryFormSchema, AddEntryFormZodSchema } from '@/src/constants/ui';
+import { useToast } from '@/src/context';
 import { useForm } from '@/src/hooks';
+import { BottomSheetScrollView } from '@gorhom/bottom-sheet';
+import { X } from 'lucide-react-native';
+import React, { memo, useEffect } from 'react';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import {
   useGrowthFollowUpActions,
   useGrowthFollowUpState,
-} from './FollowUpContext';
-import { BottomSheetScrollView } from '@gorhom/bottom-sheet';
-import { Sex } from '@/core/shared';
-import { AnthroSystemCodes } from '@/core/constants';
-import { usePediatricApp } from '@/adapter';
-import { useToast } from '@/src/context';
-import { GrowthIndicatorValueDto } from '@/core/evaluation';
+} from '../FollowUpContext';
 
 export interface AddEntryToSerieModalProps {
   serieName: string;

@@ -1,1 +1,1 @@
-export * from './next/ChartTools';
+export * from './ChartTools';

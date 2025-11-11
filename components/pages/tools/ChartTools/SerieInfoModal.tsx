@@ -1,33 +1,33 @@
 import { BottomSheetModal, FakeBlur } from '@/components/custom';
-import React, { memo, useCallback, useMemo, useState } from 'react';
-import {
-  GrowthFollowUpEntry,
-  useGrowthFollowUpActions,
-  useGrowthFollowUpState,
-} from './FollowUpContext';
-import { VStack } from '@/components/ui/vstack';
-import { HStack } from '@/components/ui/hstack';
-import { Pressable } from '@/components/ui/pressable';
-import { Plus, Trash2 } from 'lucide-react-native';
-import { Text } from '@/components/ui/text';
-import { ButtonIcon, ButtonText } from '@/components/ui/button';
-import { AddEntryToSerieModal } from './AddEntryToSerieModal';
-import { ListRenderItemInfo } from '@shopify/flash-list';
-import { Sex } from '@/core/shared';
+import { CardPressEffect } from '@/components/custom/motion';
 import { Box } from '@/components/ui/box';
-import { formatAgeWithConversion, getAnthroCodeLabel } from '@/utils';
+import { ButtonIcon, ButtonText } from '@/components/ui/button';
 import { Divider } from '@/components/ui/divider';
+import { HStack } from '@/components/ui/hstack';
+import {./FollowUpContextomponents/ui/pressable';
+import { Text } from '@/components/ui/text';
+import { VStack } from '@/components/ui/vstack';
 import {
   AnthroSystemCodes,
   DAY_IN_MONTHS,
   DAY_IN_YEARS,
 } from '@/core/constants';
-import { IndicatorInterpretionBadgeUiData } from '@/src/constants/ui';
-import { CardPressEffect } from '@/components/custom/motion';
-import { MotionBtn } from './common';
 import { GrowthIndicatorValueDto } from '@/core/evaluation';
-import { SingleGrowthChartModal } from './SingleGrowthChartModal';
+import { Sex } from '@/core/shared';
+import { IndicatorInterpretionBadgeUiData } from '@/src/constants/ui';
+import { formatAgeWithConversion, getAnthroCodeLabel } from '@/utils';
 import { BottomSheetFlashList } from '@gorhom/bottom-sheet';
+import { ListRenderItemInfo } from '@shopify/flash-list';
+import { Plus, Trash2 } from 'lucide-react-native';
+import React, { memo, useCallback, useMemo, useState } from 'react';
+import { AddEntryToSerieModal } from './next/AddEntryToSerieModal';
+import { MotionBtn } from './common';
+import {
+  GrowthFollowUpEntry,
+  useGrowthFollowUpActions,
+  useGrowthFollowUpState,
+} from './next/FollowUpContext';
+import { SingleGrowthChartModal } from './SingleGrowthChartModal';
 
 export interface SerieInfoModalProps {
   serieId: string;

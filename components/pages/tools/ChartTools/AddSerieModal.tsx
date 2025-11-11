@@ -5,18 +5,18 @@ import {
   FormButton,
 } from '@/components/custom';
 import { HStack } from '@/components/ui/hstack';
-import { Pressable } from '@/components/ui/pressable';
-import { VStack } from '@/components/ui/vstack';
-import { Text } from '@/components/ui/text';
-import React, { memo } from 'react';
 import { Icon } from '@/components/ui/icon';
+import { Pressable } from '@/components/ui/pressable';
+import { Text } from '@/components/ui/text';
+import { VStack } from '@/components/ui/vstack';
+import { AddSerieFormSchema, AddSerieFormZodSchema } from '@/src/constants/ui';
+import { useForm } from '@/src/hooks';
 import { X } from 'lucide-react-native';
+import React, { memo } from 'react';
 import {
   KeyboardAwareScrollView,
 } from 'react-native-keyboard-controller';
-import { useForm } from '@/src/hooks';
-import { AddSerieFormSchema, AddSerieFormZodSchema } from '@/src/constants/ui';
-import { useGrowthFollowUpActions } from './FollowUpContext';
+import { useGrowthFollowUpActions } from '../FollowUpContext';
 
 interface AddSerieModalProps {
   isVisible: boolean;

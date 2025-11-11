@@ -1,26 +1,26 @@
 import { BottomSheetModal, FakeBlur } from '@/components/custom';
+import { CardPressEffect } from '@/components/custom/motion';
+import { Box } from '@/components/ui/box';
+import { ButtonIcon, ButtonText } from '@/components/ui/button';
+import { Divider } from '@/components/ui/divider';
 import { HStack } from '@/components/ui/hstack';
 import { Text } from '@/components/ui/text';
 import { VStack } from '@/components/ui/vstack';
-import { Plus, Trash2 } from 'lucide-react-native';
+import { DAY_IN_MONTHS } from '@/core/constants';
+import { formatAgeRange, formatPeriod } from '@/utils';
+import { ListRenderItemInfo } from '@shopify/flash-list';
+import { Trash2 } from 'lucide-react-native';
 import React, { memo, useCallback, useState } from 'react';
+import { SerieInfoModal } from './SerieInfoModal';
+import { ChartListItemSexBadge } from './ChartListItem';
+import { MotionBtn } from './common';
 import {
   GrowthFollowUpDataType,
   useGrowthFollowUpActions,
   useGrowthFollowUpState,
 } from './FollowUpContext';
-import { AddSerieModal } from './AddSerieModal';
-import { SerieInfoModal } from './SerieInfoModal';
-import { CardPressEffect } from '@/components/custom/motion';
-import { formatAgeRange, formatPeriod } from '@/utils';
-import { ListRenderItemInfo } from '@shopify/flash-list';
 import { BottomSheetFlashList } from '@gorhom/bottom-sheet';
-import { Divider } from '@/components/ui/divider';
-import { Box } from '@/components/ui/box';
-import { ButtonIcon, ButtonText } from '@/components/ui/button';
-import { DAY_IN_MONTHS } from '@/core/constants';
-import { ChartListItemSexBadge } from './ChartListItem';
-import { MotionBtn } from './common';
+import { AddSerieModal } from './AddSerieModal';
 
 interface ChartTooolDataModalProps {
   isVisible: boolean;
@@ -84,12 +84,12 @@ export const ChartToolDataModal = memo<ChartTooolDataModalProps>(
                   return (
                     <VStack className="min-h-[72px] flex-1 items-center justify-center bg-background-primary px-8 py-4">
                       <Text className="text-center font-body text-xs text-typography-primary_light">
-                        Aucune série de suivi de croissance n'est disponible pour le
-                        moment.
+                        Aucune série de suivi de croissance n'est disponible
+                        pour le moment.
                       </Text>
                       <Text className="mt-2 text-center font-body text-xs text-typography-primary_light">
-                        Appuyez sur "Commencer un suivi" pour créer votre première
-                        série de suivi.
+                        Appuyez sur "Commencer un suivi" pour créer votre
+                        première série de suivi.
                       </Text>
                     </VStack>
                   );
@@ -139,18 +139,22 @@ export const ChartToolDataModal = memo<ChartTooolDataModalProps>(
           </VStack>
         </BottomSheetModal>
 
-        <AddSerieModal
-          isVisible={showAddSerieModal}
-          onClose={() => setShowAddSerieModal(false)}
-        />
-        <SerieInfoModal
-          serieId={currentSerieId!}
-          isVisible={showSerieInfoModal}
-          onClose={() => {
-            setShowSerieInfoModal(false);
-            setCurrentSerieId(null);
-          }}
-        />
+        {showAddSerieModal && (
+          <AddSerieModal
+            isVisible={showAddSerieModal}
+            onClose={() => setShowAddSerieModal(false)}
+          />
+        )}
+        {showSerieInfoModal && (
+          <SerieInfoModal
+            serieId={currentSerieId!}
+            isVisible={showSerieInfoModal}
+            onClose={() => {
+              setShowSerieInfoModal(false);
+              setCurrentSerieId(null);
+            }}
+          />
+        )}
       </React.Fragment>
     );
   }
@@ -182,7 +186,8 @@ const SerieItem = memo<SerieItemProps>(
               </Text>
               <Box className="items-center rounded-xl bg-primary-c_light px-3 py-1">
                 <Text className="font-h4 text-2xs font-medium text-white">
-                  {data.entries.length} entrée{data.entries.length > 1 ? 's' : ''}
+                  {data.entries.length} entrée
+                  {data.entries.length > 1 ? 's' : ''}
                 </Text>
               </Box>
             </HStack>

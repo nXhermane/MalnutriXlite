@@ -1,8 +1,7 @@
 import { VStack } from '@/components/ui/vstack';
 import React from 'react';
-import { TableListSession } from '../TableListSession';
-import { TableListProvider } from './TableListContext';
 import { TableList } from './TableList';
+import { TableListProvider } from './TableListContext';
 import { TableToolHeader } from './TableToolHeader';
 import { TableToolTopSession } from './TableToolTopSession';
 

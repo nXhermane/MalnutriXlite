@@ -1,33 +1,32 @@
 import { BottomSheetModal } from '@/components/custom';
 import { GrowthReferenceChart } from '@/components/pages/chart_detail';
 import {
-  GrowthRefChartAndTableCodes,
-  GrowthReferenceChartDto,
-} from '@/core/evaluation';
-import {
-  BottomSheetFlashList,
-  BottomSheetScrollView,
-} from '@gorhom/bottom-sheet';
-import React, { memo, useCallback, useMemo, useState } from 'react';
-import {
-  useGrowthFollowUpActions,
-} from './FollowUpContext';
-import { VStack } from '@/components/ui/vstack';
-import { HStack } from '@/components/ui/hstack';
-import { Text } from '@/components/ui/text';
-import { Pressable } from '@/components/ui/pressable';
-import { Icon } from '@/components/ui/icon';
-import { CheckIcon, Plus, X } from 'lucide-react-native';
-import { FlashList, ListRenderItemInfo } from '@shopify/flash-list';
-import { Divider } from '@/components/ui/divider';
-import {
   Checkbox,
   CheckboxIcon,
   CheckboxIndicator,
   CheckboxLabel,
 } from '@/components/ui/checkbox';
+import { Divider } from '@/components/ui/divider';
+import { HStack } from '@/components/ui/hstack';
+import { Icon } from '@/components/ui/icon';
+import { Pressable } from '@/components/ui/pressable';
+import { Text } from '@/components/ui/text';
+import { VStack } from '@/components/ui/vstack';
+import {
+  GrowthRefChartAndTableCodes,
+  GrowthReferenceChartDto,
+} from '@/core/evaluation';
 import { getSerieColor } from '@/src/constants/ui';
 import { useUI } from '@/src/context';
+import {
+  BottomSheetScrollView
+} from '@gorhom/bottom-sheet';
+import { FlashList, ListRenderItemInfo } from '@shopify/flash-list';
+import { CheckIcon, Plus, X } from 'lucide-react-native';
+import React, { memo, useCallback, useMemo, useState } from 'react';
+import {
+  useGrowthFollowUpActions,
+} from './FollowUpContext';
 
 export interface ChartModalProps {
   data: GrowthReferenceChartDto;

@@ -1,17 +1,16 @@
-import { memo, useCallback, useEffect, useState } from 'react';
+import { Loading } from '@/components/custom';
+import { Divider } from '@/components/ui/divider';
+import { Text } from '@/components/ui/text';
+import { VStack } from '@/components/ui/vstack';
+import { GrowthReferenceTableDto } from '@/core/evaluation';
+import { useGrowthTableRefs } from '@/src/hooks/app/next';
+import { FlashList, ListRenderItemInfo } from '@shopify/flash-list';
+import React, { memo, useCallback, useEffect } from 'react';
 import {
   useTableListActions,
   useTableListSelectors,
   useTableListState,
 } from './TableListContext';
-import { useGrowthTableRefs } from '@/src/hooks/app/next';
-import { GrowthReferenceTableDto } from '@/core/evaluation';
-import { Text } from '@/components/ui/text';
-import React from 'react';
-import { Loading } from '@/components/custom';
-import { FlashList, ListRenderItemInfo } from '@shopify/flash-list';
-import { Divider } from '@/components/ui/divider';
-import { VStack } from '@/components/ui/vstack';
 import { TableListItem } from './TableListItem';
 
 export const TableList = memo(() => {
