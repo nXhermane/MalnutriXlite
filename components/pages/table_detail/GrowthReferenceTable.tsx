@@ -2,6 +2,7 @@ import React, {
   PropsWithChildren,
   useCallback,
   useEffect,
+  useRef,
   useState,
 } from 'react';
 import { GrowthReferenceTableDto, TableDataDto } from '@/core/evaluation';
@@ -17,21 +18,27 @@ import {
 } from '@/components/ui/table';
 import { TABLE_UI_DATA } from '@/src/constants/ui';
 import {
+  AnimatedFlashList,
   FlashList,
+  FlashListRef,
   ListRenderItemInfo,
 } from '@shopify/flash-list';
-import { BottomSheetModal } from '@/components/custom';
 import { BottomSheetScrollView } from '@gorhom/bottom-sheet';
-import { router } from 'expo-router';
+import { LayoutAnimation } from 'react-native';
 
 export interface GrowthReferenceTableProps {
   growthTableData: GrowthReferenceTableDto;
-  
+  currentValue?: number;
+  currentZValue?: number;
 }
 
 export const GrwothReferenceTable: React.FC<GrowthReferenceTableProps> = ({
   growthTableData,
+  currentValue,
+  currentZValue,
 }) => {
+  const scrollRef = useRef<FlashListRef<TableDataDto>>(null);
+
   const [tableStruct, setTableStruct] =
     useState<
       (typeof TABLE_UI_DATA)[keyof typeof TABLE_UI_DATA]['tableStruct']
@@ -43,12 +50,61 @@ export const GrwothReferenceTable: React.FC<GrowthReferenceTableProps> = ({
         <AminatedTableRow
           data={item}
           tableStruct={extraData.tableStruct as any}
-          isHightLight={index % 2 === 0}
+          isHightLight={item.value === extraData.currentValue}
         />
       );
     },
     []
   );
+  useEffect(() => {
+    if (currentValue) {
+      const index = growthTableData.data.findIndex(
+        item => item.value === currentValue
+      );
+
+      scrollRef.current?.prepareForLayoutAnimationRender();
+      LayoutAnimation.configureNext(LayoutAnimation.Presets.spring);
+      scrollRef.current?.scrollToIndex({
+        animated: true,
+        index,
+      });
+      if (currentZValue) {
+        const tableRow = growthTableData.data[index];
+        const columnValue = currentZValue;
+        let zValue = 0;
+        if (columnValue <= tableRow.hightSeverNeg) zValue = -4;
+        if (
+          columnValue > tableRow.hightSeverNeg &&
+          columnValue <= tableRow.severeNeg
+        )
+          zValue = -3; // Si c'est c'est inférieur a severeNeg nous allons le mettre a -3
+        else if (
+          columnValue > tableRow.severeNeg &&
+          columnValue <= tableRow.moderateNeg
+        )
+          zValue = -2;
+        else if (
+          columnValue > tableRow.moderateNeg &&
+          columnValue <= tableRow.outComeTargetValueNeg
+        )
+          zValue = -1.5;
+        else if (
+          columnValue > tableRow.outComeTargetValueNeg &&
+          columnValue <= tableRow.normalNeg
+        )
+          zValue = -1;
+        else if (
+          columnValue > tableRow.normalNeg &&
+          columnValue <= tableRow.median
+        )
+          zValue = 0;
+        else if (columnValue > tableRow.median) zValue = 1;
+        else zValue = NaN;
+
+        console.log(zValue);
+      }
+    }
+  }, [currentValue, growthTableData.data, currentZValue]);
 
   useEffect(() => {
     if (growthTableData) {
@@ -60,60 +116,52 @@ export const GrwothReferenceTable: React.FC<GrowthReferenceTableProps> = ({
   }, [growthTableData]);
 
   return (
-    <BottomSheetModal 
-     onClose={() => {
-      router.canGoBack() && router.back()
-     }}
-    snapPoints={['70%', '90%']} isVisible={true}>
-      <BottomSheetScrollView
-       className={"h-[90vh] "}
-        contentContainerClassName={''}
-        showsVerticalScrollIndicator={false}
-        
-        horizontal
-      >
-          <Table className="w-full flex-1">
-            <TableHeader className="w-full">
-              <TableRow>
-                <TableHead className="w-16 flex-1 px-0" useRNView={true}>
-                  <Text className="text-center font-h4 text-xs font-medium text-typography-primary">
-                    Taille
-                  </Text>
-                  <Text className="text-center font-body text-2xs font-normal text-typography-primary_light">
-                    {'(cm)'}
-                  </Text>
-                </TableHead>
-                {tableStruct?.colUiData?.map((colData, index) => (
-                  <TableData
-                    useRNView={true}
-                    className="items-center justify-center font-h4 text-xs font-medium text-typography-primary"
-                    key={index}
-                  >
-                    <Text className="text-center font-h4 text-xs font-medium text-typography-primary">
-                      {colData.title}
-                    </Text>
-                    <Text className="text-center font-body text-[8px] font-normal text-typography-primary_light">
-                      {`${colData.desc}`}
-                    </Text>
-                  </TableData>
-                ))}
-              </TableRow>
-            </TableHeader>
-            <TableBody className='flex-1 h-full'>
-              <FlashList
-                
-                className={' flex-1 '}
-                data={growthTableData?.data}
-                keyExtractor={item => item.value.toString()}
-                renderItem={renderItem}
-                extraData={{ tableStruct }}
-                showsVerticalScrollIndicator={false}
-              />
-            </TableBody>
-          </Table>
-        
-      </BottomSheetScrollView>
-    </BottomSheetModal>
+    <BottomSheetScrollView
+      className={'h-[90vh]'}
+      contentContainerClassName={''}
+      showsVerticalScrollIndicator={false}
+      horizontal
+    >
+      <Table className="w-full flex-1">
+        <TableHeader className="w-full">
+          <TableRow>
+            <TableHead className="w-16 flex-1 px-0" useRNView={true}>
+              <Text className="text-center font-h4 text-xs font-medium text-typography-primary">
+                Taille
+              </Text>
+              <Text className="text-center font-body text-2xs font-normal text-typography-primary_light">
+                {'(cm)'}
+              </Text>
+            </TableHead>
+            {tableStruct?.colUiData?.map((colData, index) => (
+              <TableData
+                useRNView={true}
+                className="items-center justify-center font-h4 text-xs font-medium text-typography-primary"
+                key={index}
+              >
+                <Text className="text-center font-h4 text-xs font-medium text-typography-primary">
+                  {colData.title}
+                </Text>
+                <Text className="text-center font-body text-[8px] font-normal text-typography-primary_light">
+                  {`${colData.desc}`}
+                </Text>
+              </TableData>
+            ))}
+          </TableRow>
+        </TableHeader>
+        <TableBody className="h-full flex-1">
+          <FlashList
+            ref={scrollRef}
+            className={'flex-1'}
+            data={growthTableData?.data}
+            keyExtractor={item => item.value.toString()}
+            renderItem={renderItem}
+            extraData={{ tableStruct, currentValue }}
+            showsVerticalScrollIndicator={false}
+          />
+        </TableBody>
+      </Table>
+    </BottomSheetScrollView>
   );
 };
 
@@ -129,8 +177,7 @@ export const AminatedTableRow: React.FC<AnimatedTableRowProps> = ({
 }) => {
   return (
     <TableRow
-      className=""
-      //  className={` ${isHightLight ? "border-y border-primary-c_light bg-background-secondary" : ""}`}
+      className={` ${isHightLight ? 'border-y border-primary-c_light bg-background-secondary' : ''}`}
     >
       <TableData useRNView={true} className="w-12 flex-1">
         <Text className="text-center font-h4 text-2xs font-medium">

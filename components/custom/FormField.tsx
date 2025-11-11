@@ -706,7 +706,7 @@ export const FormField = <T,>({
       isInvalid={isInvalid}
       isDisabled={field.isDisable}
       isReadOnly={field.type === 'date' ? true : field.isReadOnly}
-      className={'w-full gap-2 py-2'}
+      className={'flex-1 gap-2 py-2'}
     >
       <FormControlLabel className="m-0">
         <FormControlLabelText

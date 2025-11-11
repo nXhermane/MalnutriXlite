@@ -59,7 +59,7 @@ export default function TableDetailScreen() {
           presentation: 'transparentModal',
         }}
       />
-      <GrwothReferenceTable growthTableData={growthTables[0]} />
+      
     </React.Fragment>
   );
 }
