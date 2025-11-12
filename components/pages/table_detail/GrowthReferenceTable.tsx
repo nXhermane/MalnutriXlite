@@ -6,7 +6,6 @@ import React, {
   useState,
 } from 'react';
 import { GrowthReferenceTableDto, TableDataDto } from '@/core/evaluation';
-
 import { Text } from '@/components/ui/text';
 import {
   Table,
@@ -23,8 +22,11 @@ import {
   FlashListRef,
   ListRenderItemInfo,
 } from '@shopify/flash-list';
-import { BottomSheetScrollView } from '@gorhom/bottom-sheet';
-import { LayoutAnimation } from 'react-native';
+import {
+  BottomSheetScrollView,
+  BottomSheetScrollViewMethods,
+} from '@gorhom/bottom-sheet';
+import { LayoutAnimation, Text as RNText, View } from 'react-native';
 
 export interface GrowthReferenceTableProps {
   growthTableData: GrowthReferenceTableDto;
@@ -37,12 +39,22 @@ export const GrwothReferenceTable: React.FC<GrowthReferenceTableProps> = ({
   currentValue,
   currentZValue,
 }) => {
+  const scrollViewRef = useRef<BottomSheetScrollViewMethods>(null);
   const scrollRef = useRef<FlashListRef<TableDataDto>>(null);
-
+  const columnRefs = useRef<
+    Record<
+      (typeof TABLE_UI_DATA)[keyof typeof TABLE_UI_DATA]['tableStruct']['colUiData'][number]['key'],
+      View | RNText | null
+    >
+  >({} as any);
   const [tableStruct, setTableStruct] =
     useState<
       (typeof TABLE_UI_DATA)[keyof typeof TABLE_UI_DATA]['tableStruct']
     >();
+  const [currentZColumn, setCurrentZColumn] = useState<
+    | (typeof TABLE_UI_DATA)[keyof typeof TABLE_UI_DATA]['tableStruct']['colUiData'][number]['key']
+    | null
+  >(null);
 
   const renderItem = useCallback(
     ({ item, index, extraData }: ListRenderItemInfo<TableDataDto>) => {
@@ -51,11 +63,33 @@ export const GrwothReferenceTable: React.FC<GrowthReferenceTableProps> = ({
           data={item}
           tableStruct={extraData.tableStruct as any}
           isHightLight={item.value === extraData.currentValue}
+          currentZColumn={extraData.currentZColumn}
         />
       );
     },
     []
   );
+  // Fonction pour scroller vers un élément spécifique
+  const scrollToElement = (
+    key: (typeof TABLE_UI_DATA)[keyof typeof TABLE_UI_DATA]['tableStruct']['colUiData'][number]['key']
+  ) => {
+    columnRefs.current[key]?.measureLayout(
+      scrollViewRef.current as any,
+      (x, y, width, height) => {
+        // x, y sont les coordonnées relatives au ScrollView
+        console.log(`Position de l'élément ${key}:`, { x, y, width, height });
+
+        scrollViewRef.current?.scrollTo({
+          x: x,
+          y: 0,
+          animated: true,
+        });
+      },
+      () => {
+        console.error('Erreur de mesure:');
+      }
+    );
+  };
   useEffect(() => {
     if (currentValue) {
       const index = growthTableData.data.findIndex(
@@ -70,38 +104,37 @@ export const GrwothReferenceTable: React.FC<GrowthReferenceTableProps> = ({
       });
       if (currentZValue) {
         const tableRow = growthTableData.data[index];
+        if (!tableRow) return;
         const columnValue = currentZValue;
-        let zValue = 0;
-        if (columnValue <= tableRow.hightSeverNeg) zValue = -4;
-        if (
+        if (columnValue <= tableRow.hightSeverNeg)
+          setCurrentZColumn('hightSeverNeg');
+        else if (
           columnValue > tableRow.hightSeverNeg &&
           columnValue <= tableRow.severeNeg
         )
-          zValue = -3; // Si c'est c'est inférieur a severeNeg nous allons le mettre a -3
+          setCurrentZColumn('severeNeg');
         else if (
           columnValue > tableRow.severeNeg &&
           columnValue <= tableRow.moderateNeg
         )
-          zValue = -2;
+          setCurrentZColumn('moderateNeg');
         else if (
           columnValue > tableRow.moderateNeg &&
           columnValue <= tableRow.outComeTargetValueNeg
         )
-          zValue = -1.5;
+          setCurrentZColumn('outComeTargetValueNeg');
         else if (
           columnValue > tableRow.outComeTargetValueNeg &&
           columnValue <= tableRow.normalNeg
         )
-          zValue = -1;
+          setCurrentZColumn('normalNeg');
         else if (
           columnValue > tableRow.normalNeg &&
           columnValue <= tableRow.median
         )
-          zValue = 0;
-        else if (columnValue > tableRow.median) zValue = 1;
-        else zValue = NaN;
-
-        console.log(zValue);
+          setCurrentZColumn('median');
+        else if (columnValue > tableRow.median) setCurrentZColumn('median');
+        else setCurrentZColumn(null);
       }
     }
   }, [currentValue, growthTableData.data, currentZValue]);
@@ -115,8 +148,15 @@ export const GrwothReferenceTable: React.FC<GrowthReferenceTableProps> = ({
     }
   }, [growthTableData]);
 
+  useEffect(() => {
+    console.log(currentZColumn);
+    if (currentZColumn) {
+      scrollToElement(currentZColumn);
+    }
+  }, [currentZColumn]);
   return (
     <BottomSheetScrollView
+      ref={scrollViewRef}
       className={'h-[90vh]'}
       contentContainerClassName={''}
       showsVerticalScrollIndicator={false}
@@ -135,6 +175,7 @@ export const GrwothReferenceTable: React.FC<GrowthReferenceTableProps> = ({
             </TableHead>
             {tableStruct?.colUiData?.map((colData, index) => (
               <TableData
+                ref={ref => (columnRefs.current[colData.key] = ref)}
                 useRNView={true}
                 className="items-center justify-center font-h4 text-xs font-medium text-typography-primary"
                 key={index}
@@ -156,7 +197,7 @@ export const GrwothReferenceTable: React.FC<GrowthReferenceTableProps> = ({
             data={growthTableData?.data}
             keyExtractor={item => item.value.toString()}
             renderItem={renderItem}
-            extraData={{ tableStruct, currentValue }}
+            extraData={{ tableStruct, currentValue, currentZColumn }}
             showsVerticalScrollIndicator={false}
           />
         </TableBody>
@@ -169,11 +210,13 @@ export interface AnimatedTableRowProps extends PropsWithChildren {
   data: TableDataDto;
   tableStruct: (typeof TABLE_UI_DATA)[keyof typeof TABLE_UI_DATA]['tableStruct'];
   isHightLight?: boolean;
+  currentZColumn?: (typeof TABLE_UI_DATA)[keyof typeof TABLE_UI_DATA]['tableStruct']['colUiData'][number]['key'];
 }
 export const AminatedTableRow: React.FC<AnimatedTableRowProps> = ({
   data,
   tableStruct,
   isHightLight = false,
+  currentZColumn = null,
 }) => {
   return (
     <TableRow
@@ -189,7 +232,7 @@ export const AminatedTableRow: React.FC<AnimatedTableRowProps> = ({
           <TableData
             key={key}
             useRNView={true}
-            className={`w-12 ${key === 'median' ? 'bg-green-600/30' : key === 'normalNeg' ? 'bg-green-500/30' : key === 'outComeTargetValueNeg' ? 'bg-green-300/30' : key === 'moderateNeg' ? 'bg-yellow-300/30' : key === 'severeNeg' ? 'bg-red-400/30' : 'bg-red-500/30'}`}
+            className={`w-12 ${key === 'median' ? `bg-green-600/30` : key === 'normalNeg' ? 'bg-green-500/30' : key === 'outComeTargetValueNeg' ? 'bg-green-300/30' : key === 'moderateNeg' ? 'bg-yellow-300/30' : key === 'severeNeg' ? 'bg-red-400/30' : 'bg-red-500/30'} ${currentZColumn === key && isHightLight ? 'bg-white dark:bg-black' : ''}`}
           >
             <Text className="font-body text-2xs font-normal">
               {data[key].toString().split('.').join(',')}

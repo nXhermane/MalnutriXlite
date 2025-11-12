@@ -3,6 +3,7 @@ import {
   useDownloadManager,
   DownloadConfig,
   DownloadObserver,
+  DownloadManagerConfig,
 } from '../src/services/DownloadManager';
 
 /**
@@ -37,8 +38,8 @@ export const extractFileNameFromUrl = (url: string): string => {
  *
  * @returns Objet contenant les fonctions helper de téléchargement
  */
-export const useDownloadHelpers = () => {
-  const downloadManager = useDownloadManager();
+export const useDownloadHelpers = (config: DownloadManagerConfig ) => {
+  const downloadManager = useDownloadManager(config);
 
   /**
    * Télécharge un fichier avec cache intelligent en utilisant DownloadManager.

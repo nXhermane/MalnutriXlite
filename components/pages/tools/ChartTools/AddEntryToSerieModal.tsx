@@ -22,7 +22,7 @@ import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import {
   useGrowthFollowUpActions,
   useGrowthFollowUpState,
-} from '../FollowUpContext';
+} from './FollowUpContext';
 
 export interface AddEntryToSerieModalProps {
   serieName: string;

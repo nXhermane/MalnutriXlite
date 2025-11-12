@@ -1,15 +1,12 @@
 import { BottomSheetModal, Loading } from '@/components/custom';
 import { GrowthReferenceChart } from '@/components/pages/chart_detail';
 import { HStack } from '@/components/ui/hstack';
-import { Icon } from '@/components/ui/icon';
-import { Pressable } from '@/components/ui/pressable';
 import { VStack } from '@/components/ui/vstack';
 import { Text } from '@/components/ui/text';
 import { GrowthIndicatorValueDto } from '@/core/evaluation';
 import { useToast } from '@/src/context';
 import { useGrowthCharts } from '@/src/hooks';
 import { BottomSheetScrollView } from '@gorhom/bottom-sheet';
-import { X } from 'lucide-react-native';
 import React, { memo, useEffect } from 'react';
 
 export interface SingleGrowthChartModalProps {

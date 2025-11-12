@@ -4,7 +4,7 @@ import { Icon } from '@/components/ui/icon';
 import { Pressable } from '@/components/ui/pressable';
 import { Search, SearchX } from 'lucide-react-native';
 import React, { memo } from 'react';
-import { useChartListActions, useChartListState } from './next/ChartListContext';
+import { useChartListActions, useChartListState } from './ChartListContext';
 
 export const ChartToolHeader = memo(() => {
   const { toggleSearchBar } = useChartListActions();

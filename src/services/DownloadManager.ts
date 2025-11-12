@@ -506,18 +506,22 @@ export class DownloadManager {
   }
 }
 
+export interface DownloadManagerConfig {
+  enableNotification?: boolean ,
+  enableToast?: boolean 
+}
 // React hook for using DownloadManager
-export function useDownloadManager() {
+export function useDownloadManager({enableNotification = true,enableToast = true}: DownloadManagerConfig = {enableNotification: true, enableToast: true }) {
   const notificationService = useNotificationService();
   const toast = useToast();
   const downloadManager = DownloadManager.getInstance();
 
   // Set notification service when hook is used
-  if (!downloadManager.notificationServiceExist())
+  if (!downloadManager.notificationServiceExist() && enableNotification)
     downloadManager.setNotificationService(notificationService);
 
   // Set toast service when hook is used
-  if (!downloadManager.toastServiceExist())
+  if (!downloadManager.toastServiceExist() && enableToast)
     downloadManager.setToastService(toast);
 
   return downloadManager;

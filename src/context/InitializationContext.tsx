@@ -110,7 +110,7 @@ export const InitializationProvider: React.FC<InitializationProviderProps> = ({
 }) => {
   const { evaluationServices, nutritionCareServices, unitService } =
     usePediatricApp();
-  const downloadManager = useDownloadManager();
+  const downloadManager = useDownloadManager({enableNotification: false});
 
   // State management
   const [isInitialized, setIsInitialized] = useState(false);

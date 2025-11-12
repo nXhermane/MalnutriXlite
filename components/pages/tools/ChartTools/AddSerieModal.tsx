@@ -16,7 +16,7 @@ import React, { memo } from 'react';
 import {
   KeyboardAwareScrollView,
 } from 'react-native-keyboard-controller';
-import { useGrowthFollowUpActions } from '../FollowUpContext';
+import { useGrowthFollowUpActions } from './FollowUpContext';
 
 interface AddSerieModalProps {
   isVisible: boolean;

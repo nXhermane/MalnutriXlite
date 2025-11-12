@@ -1,7 +1,6 @@
 import { VStack } from '@/components/ui/vstack';
 import { GROWTH_INDICATORS } from '@/src/constants/ui';
 import React, { memo } from 'react';
-import { FilterChips, SearchBar } from '../../../shared';
 import {
   ChartGenderFilter,
   ChartIndicatorFilter,
@@ -11,6 +10,7 @@ import {
 import { Pressable } from '@/components/ui/pressable';
 import { HStack } from '@/components/ui/hstack';
 import { Text } from '@/components/ui/text';
+import { FilterChips, SearchBar } from '../../shared';
 export const ChartToolsTopSession = memo(({}) => {
   const { showSearchBar, searchText, indicatorFilter, genderFilter } =
     useChartListState();

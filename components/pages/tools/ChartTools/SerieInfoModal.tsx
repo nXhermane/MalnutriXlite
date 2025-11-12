@@ -4,7 +4,6 @@ import { Box } from '@/components/ui/box';
 import { ButtonIcon, ButtonText } from '@/components/ui/button';
 import { Divider } from '@/components/ui/divider';
 import { HStack } from '@/components/ui/hstack';
-import {./FollowUpContextomponents/ui/pressable';
 import { Text } from '@/components/ui/text';
 import { VStack } from '@/components/ui/vstack';
 import {
@@ -20,14 +19,15 @@ import { BottomSheetFlashList } from '@gorhom/bottom-sheet';
 import { ListRenderItemInfo } from '@shopify/flash-list';
 import { Plus, Trash2 } from 'lucide-react-native';
 import React, { memo, useCallback, useMemo, useState } from 'react';
-import { AddEntryToSerieModal } from './next/AddEntryToSerieModal';
+import { AddEntryToSerieModal } from './AddEntryToSerieModal';
 import { MotionBtn } from './common';
 import {
   GrowthFollowUpEntry,
   useGrowthFollowUpActions,
   useGrowthFollowUpState,
-} from './next/FollowUpContext';
+} from './FollowUpContext';
 import { SingleGrowthChartModal } from './SingleGrowthChartModal';
+import { Pressable } from '@/components/ui/pressable';
 
 export interface SerieInfoModalProps {
   serieId: string;

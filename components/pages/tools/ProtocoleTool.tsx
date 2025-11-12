@@ -32,7 +32,10 @@ export const ProtocoleTool: React.FC<ProtocoleToolProps> = ({}) => {
   const toast = useToast();
   const [newVersionAvailable, setNewVersionAvailable] =
     useState<boolean>(false);
-  const { downloadFileWithCache, downloadTempFile } = useDownloadHelpers();
+  const { downloadFileWithCache, downloadTempFile } = useDownloadHelpers({
+    enableNotification: false,
+    enableToast: false,
+  });
 
   const loadFormString = (jsonData: string) => {
     const data = JSON.parse(jsonData);
