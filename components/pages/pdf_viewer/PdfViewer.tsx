@@ -36,7 +36,7 @@ function PdfViewerComponent({ source, forceDownload }: PdfViewerProps) {
     React.useState<boolean>(false);
   const currentPageNumber = React.useRef(0);
   const toast = useToast();
-  const { downloadFileWithCache } = useDownloadHelpers({});
+  const { downloadFileWithCache } = useDownloadHelpers({enableToast: true , enableNotification: false});
 
   const onUri = async (uri: string, isFromCache: boolean = false) => {
     const info = await FileSystem.getInfoAsync(uri);

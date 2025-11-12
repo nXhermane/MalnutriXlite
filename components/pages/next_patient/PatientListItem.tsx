@@ -56,7 +56,7 @@ export const PatientListItem: React.NamedExoticComponent<PatientListItemProps> =
                 togglePatientSelection(data.id.toString());
               } else {
                 router.push({
-                  pathname: '/[patientdetail]',
+                  pathname: '/(screens)/[patientdetail]',
                   params: {
                     patientdetail: data.id,
                   },
