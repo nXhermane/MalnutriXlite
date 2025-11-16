@@ -1,0 +1,1 @@
+ALTER TABLE `next_diagnostic_rule` ADD `diagnostic_rule_priority` integer;

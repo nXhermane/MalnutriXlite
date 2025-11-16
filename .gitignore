@@ -55,3 +55,7 @@ visit_based_demo.html
 dosage_result_demo.html
 prototype-dashboard/
 /legacy/
+evaluation_use_cases.txt
+.gitignore
+nutrition_care_use_cases.txt
+medical_record_use_cases.txt

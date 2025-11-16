@@ -8,6 +8,7 @@ import { NextNutritionalAssessmentResultDto } from '@/core/evaluation';
 import { X } from 'lucide-react-native';
 import React, { memo } from 'react';
 import { NutritionalAssessmentResult } from './NutritionalAssessmentResultDisplay';
+import { BottomSheetView } from '@gorhom/bottom-sheet';
 
 export interface QuickDiagnosticResultModalProps {
   isVisible: boolean;
@@ -22,28 +23,31 @@ export const QuickDiagnosticResultModal: React.NamedExoticComponent<QuickDiagnos
         <BottomSheetModal
           isVisible={isVisible}
           onClose={() => onClose()}
-          snapPoints={['85%']}
+          enableDynamicSizing={true}
+          stackBehavior='push'
         >
-          <VStack className="h-full flex-1">
-            <HStack className="items-center justify-between border-b-[1px] border-primary-border/5 px-4 py-3">
-              <Text className="font-h3 text-lg font-semibold text-typography-primary">
-                Diagnostic Nutritionnel
-              </Text>
-              <Pressable
-                onPress={() => {
-                  onClose();
-                }}
-                className="rounded-full bg-background-secondary p-2"
-              >
-                <Icon as={X} size={'md'} className="text-typography-primary" />
-              </Pressable>
-            </HStack>
-            {data === null ? (
-              <Loading />
-            ) : (
-              <NutritionalAssessmentResult data={data} />
-            )}
-          </VStack>
+          <BottomSheetView>
+            <VStack className="h-full flex-1 pb-8">
+              <HStack className="items-center justify-between border-b-[1px] border-primary-border/5 px-4 py-3">
+                <Text className="font-h3 text-lg font-semibold text-typography-primary">
+                  Résultats d'évaluation
+                </Text>
+                <Pressable
+                  onPress={() => {
+                    onClose();
+                  }}
+                  className="rounded-full bg-background-secondary p-2"
+                >
+                  <Icon as={X} size={'md'} className="text-typography-primary" />
+                </Pressable>
+              </HStack>
+              {data === null ? (
+                <Loading />
+              ) : (
+                <NutritionalAssessmentResult data={data} />
+              )}
+            </VStack>
+          </BottomSheetView>
         </BottomSheetModal>
       </React.Fragment>
     );

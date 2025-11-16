@@ -1,19 +1,14 @@
-import { FadeInCardX, FadeInCardY } from '@/components/custom/motion';
-import { BottomSheetDragIndicator } from '@/components/ui/bottomsheet';
-import { VStack } from '@/components/ui/vstack';
+import { FadeInCardX } from '@/components/custom/motion';
 import { GrowthIndicatorValueDto } from '@/core/evaluation';
-import { useUI } from '@/src/context';
-import React, { useState, useRef } from 'react';
-import colors from 'tailwindcss/colors';
-import { AnthropometricCalculatorResult } from './AnthropometricCalculatorResult';
+import React, { useState } from 'react';
 import { Button, ButtonIcon } from '@/components/ui/button';
 import { Save } from 'lucide-react-native';
 import { Alert } from 'react-native';
 import { BottomSheetModal } from '@/components/custom';
 import {
-  BottomSheetModalProvider,
   BottomSheetScrollView,
 } from '@gorhom/bottom-sheet';
+import { GrowthIndicatorValueSession } from './next/QuickDiagnostic/NutritionalAssementResult/GrowthIndicatorValueSession';
 
 interface AnthropometricCalculatorResultModalProps {
   title?: string;
@@ -54,7 +49,7 @@ export const AnthropometricCalculatorResultModal: React.FC<
           );
         } else onClose();
       }}
-      snapPoints={['60%', '85%']}
+      enableDynamicSizing={true}
       customComponentOnHandler={
         onSave && (
           <Button
@@ -72,7 +67,8 @@ export const AnthropometricCalculatorResultModal: React.FC<
       <BottomSheetScrollView showsVerticalScrollIndicator={false}>
         {results && (
           <FadeInCardX delayNumber={3}>
-            <AnthropometricCalculatorResult title={title} results={results} />
+            <GrowthIndicatorValueSession data={results} />
+            {/* <AnthropometricCalculatorResult title={title} results={results} /> */}
           </FadeInCardX>
         )}
       </BottomSheetScrollView>

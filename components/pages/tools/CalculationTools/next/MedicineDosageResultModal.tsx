@@ -41,6 +41,7 @@ export const MedicineDosageResultModal: React.NamedExoticComponent<MedicineDosag
       return (
         <React.Fragment>
           <BottomSheetModal
+           bgClassName='bg-background-secondary'
             isVisible={isVisible}
             onClose={() => {
               if (onSave && !isSaved) {

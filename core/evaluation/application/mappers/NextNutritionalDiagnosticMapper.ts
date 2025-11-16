@@ -8,14 +8,14 @@ import { Note } from '../../domain/core/models/valueObjects/Note';
 import { NextNutritionalDiagnosticDto } from '../dtos';
 import { NextDiagnosticModificationDto } from '../dtos/core/NextDiagnosticModificationDto';
 import { NoteDto } from '../dtos/core/NoteDto';
-import { NextNextNutritionalAssessmentResultMapper } from './NextNutritionalAssessmentResultMapper';
+import { NextNutritionalAssessmentResultMapper } from './NextNutritionalAssessmentResultMapper';
 
 export class NextNutritionalDiagnosticMapper
   implements
     ApplicationMapper<NextNutritionalDiagnostic, NextNutritionalDiagnosticDto>
 {
   constructor(
-    private readonly nutritionalAssessmentMapper: NextNextNutritionalAssessmentResultMapper
+    private readonly nutritionalAssessmentMapper: NextNutritionalAssessmentResultMapper
   ) {}
 
   toResponse(entity: NextNutritionalDiagnostic): NextNutritionalDiagnosticDto {

@@ -44,6 +44,7 @@ export class Result<T> {
   }
 
   public static fail<U>(error: string): Result<U> {
+    console.error(error);
     return new Result<U>(false, error);
   }
 

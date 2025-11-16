@@ -9,7 +9,7 @@ import {
   formatError,
 } from '@/core/shared';
 import { MakeNextIndependentDiagnosticResponse } from './Response';
-import { NextNutritionalAssessmentResultDto, NutritionalAssessmentResultDto } from '../../../../dtos';
+import { NextNutritionalAssessmentResultDto } from '../../../../dtos';
 import {
   AnthropometricData,
   BiologicalTestResult,

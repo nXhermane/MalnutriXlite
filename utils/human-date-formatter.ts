@@ -577,16 +577,16 @@ export function getAnthroCodeFullName(code:AnthroSystemCodes) {
     'ssf': 'Pli Cutané Subscapulaire',
     
     // Indicateurs
-    'wflh': 'Poids pour Taille/Longueur',
-    'wflh_unisex': 'Poids pour Taille/Longueur',
+    'wflh': 'Poids/Taille ou Longueur',
+    'wflh_unisex': 'Poids/Taille ou Longueur (UNISEXE)',
     'wfh_unisex_nchs': 'Poids pour Taille (NCHS)',
-    'wfa': 'Poids pour Âge',
-    'hfa': 'Taille pour Âge',
-    'bmi_for_age': 'IMC pour Âge',
-    'muac_for_age': 'Périmètre Brachial pour Âge',
-    'tsf_for_age': 'Pli Cutané Tricipital pour Âge',
-    'ssf_for_age': 'Pli Cutané Subscapulaire pour Âge',
-    'hc_for_age': 'Périmètre Crânien pour Âge',
+    'wfa': 'Poids/Âge',
+    'hfa': 'Taille/Âge',
+    'bmi_for_age': 'IMC/Âge',
+    'muac_for_age': 'Périmètre Brachial/Âge',
+    'tsf_for_age': 'Pli Cutané Tricipital/Âge',
+    'ssf_for_age': 'Pli Cutané Subscapulaire/Âge',
+    'hc_for_age': 'Périmètre Crânien/Âge',
     
     // Autres
     'age_in_day': 'Âge en jours',

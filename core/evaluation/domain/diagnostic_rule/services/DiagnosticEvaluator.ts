@@ -9,7 +9,7 @@ export class DiagnosticEvaluator implements IDiagnosticEvaluator {
       const hydratedContext = buildEvaluationContext(context)
       const sortedRuleByPriority = this.sortRulesByPriority(rules);
       const results: DiagnosticResult[] = [];
-       console.log("on diagnostic service")
+    
       for (const rule of sortedRuleByPriority) {
         const result = this.evaluateRule(rule, hydratedContext);
         if (result.isFailure) {
@@ -43,7 +43,11 @@ export class DiagnosticEvaluator implements IDiagnosticEvaluator {
         } else if ('variables' in result) {
           return Result.fail(`The variable missing error. La variable ${result.variables?.variableName} (${criterion.getVariablesExplanation()[result.variables?.variableName as string]}) n'est pas disponible. [Error]:${result.message}.`);
         } else if ('message' in result && result.message) {
-          return Result.fail(result.message)
+          // BUG: un bug potentiel peut survenir ici 
+          // BETA: solution temporaire -> on ne retourne plus l'erreur puisque ce cas genere une erreur lorsque l'edema est eq a true. et que les incateurs relatifs sont désactivés. 
+          console.error(result.message,result.variables)
+          continue;
+         // return Result.fail(result.message)
         }else {
          continue;
         }

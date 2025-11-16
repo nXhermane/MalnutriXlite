@@ -502,6 +502,7 @@ export const next_diagnostic_rule = sqliteTable('next_diagnostic_rule', {
   updatedAt: text('updated_at', { length: 50 }).notNull(),
   name: text('diagnostic_rule_name', { length: 255 }).notNull(),
   code: text('diagnostic_rule_code', { length: 10 }).notNull().unique(),
+  priority: integer('diagnostic_rule_priority'),
   criterions: text('diagnostic_rule_criterions', { mode: 'json' })
     .$type<
       {

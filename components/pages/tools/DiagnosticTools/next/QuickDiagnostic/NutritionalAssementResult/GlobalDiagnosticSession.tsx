@@ -1,14 +1,13 @@
 import { VStack } from '@/components/ui/vstack';
 import { Text } from '@/components/ui/text';
 import { NextNutritionalAssessmentResultDto } from '@/core/evaluation';
-import React, { memo } from 'react';
+import React, { memo, useEffect, useState } from 'react';
 import { HStack } from '@/components/ui/hstack';
-import { useGetDiagnosticRule } from '@/src/hooks/app/next';
-import { Loading } from '@/components/custom';
-import { getDiagnosticClasses, getDiagnosticColor } from '@/src/constants/ui';
-import { Center } from '@/components/ui/center';
+import { getDiagnosticClasses } from '@/src/constants/ui';
 import { Icon } from '@/components/ui/icon';
 import { DiagnosticResultDto } from '@/core/evaluation/application/dtos/diagnostic_rule';
+import { Pressable } from '@/components/ui/pressable';
+import { ChevronDown, ChevronUp } from 'lucide-react-native';
 
 export interface GlobalDiagnosticSessionProps {
   data: NextNutritionalAssessmentResultDto['globalDiagnostics'];
@@ -16,14 +15,25 @@ export interface GlobalDiagnosticSessionProps {
 
 export const GlobalDiagnosticSession: React.NamedExoticComponent<GlobalDiagnosticSessionProps> =
   memo(({ data }) => {
+    const [showAllGlobalDiagnostic, setShowAllGlobalDiagn] = useState(false)
+    const [filteredData, setFilteredData] = useState(data);
+    useEffect(() => {
+      const filteredByPriority = data.sort((a, b) => a.priority - b.priority);
+      setFilteredData(showAllGlobalDiagnostic ? filteredByPriority : filteredByPriority.slice(0, 1));
+    }, [showAllGlobalDiagnostic])
     return (
       <React.Fragment>
-        <VStack>
-          <HStack className="px-4 py-2">
-            <Text>Diagnostics globaux</Text>
+        <VStack className=''>
+          <HStack className="px-4 py-2 justify-between items-end">
+            <Text className='font-medium font-h4 text-sm text-typography-primary_light'>{"Diagnostic nutritionnel"}</Text>
+            <Pressable onPress={() => setShowAllGlobalDiagn(!showAllGlobalDiagnostic)}>
+              <Text className='font-medium text-2xs text-primary-c_light'>
+                {showAllGlobalDiagnostic ? "View all" : "See priority"}
+              </Text>
+            </Pressable>
           </HStack>
-          <VStack className="gap-2 px-4">
-            {data.map(item => (
+          <VStack className="gap-2 px-4 py-2">
+            {filteredData.map(item => (
               <GlobalDiagnosticSessionItem data={item} key={item.code} />
             ))}
           </VStack>
@@ -34,27 +44,36 @@ export const GlobalDiagnosticSession: React.NamedExoticComponent<GlobalDiagnosti
 
 interface GlobalDiagnosticSessionItemProps {
   data: DiagnosticResultDto;
+  isPriority?: boolean;
 }
 const GlobalDiagnosticSessionItem: React.NamedExoticComponent<GlobalDiagnosticSessionItemProps> =
-  memo(({ data: { code, name ,usedCriterionDesc} }) => {
-    const { background, border } = getDiagnosticColor(code);
+  memo(({ data: { code, name, usedCriterionDesc, priority }, isPriority = false }) => {
     const { container, icon, text } = getDiagnosticClasses(code);
+    const [showDesc, setShowDesc] = useState(false);
     return (
       <React.Fragment>
         <VStack
-          className={`w-full rounded-lg bg-background-secondary px-3 py-2 ${background} ${border} ${container}`}
+          className={`w-full rounded-lg bg-background-secondary px-3 py-2  ${container} border-[0.5px]`}
         >
-          <HStack className={`items-center gap-3`}>
-            <Center className="rounded-full p-3">
-              <Icon as={icon} className={`${text} `} />
-            </Center>
+          <HStack className='items-center gap-2 justify-between'>
             <Text className={`${text} font-h4 font-medium`}>{name}</Text>
+            <Pressable onPress={() => setShowDesc(!showDesc)}>
+              <Icon
+                as={showDesc ? ChevronUp : ChevronDown}
+                size="md"
+              />
+            </Pressable>
           </HStack>
-          <HStack>
-            <Text>
+          {showDesc && <VStack className='bg-transparent rounded-sm  '>
+            <HStack>
+              <Text className='font-normal font-body text-2xs uppercase underline text-black dark:text-white'>
+                Règle
+              </Text>
+            </HStack>
+            <Text className='font-normal font-body text-xs'>
               {usedCriterionDesc}
             </Text>
-          </HStack>
+          </VStack>}
         </VStack>
       </React.Fragment>
     );

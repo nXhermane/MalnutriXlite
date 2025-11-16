@@ -78,7 +78,6 @@ export const QuickDiagnosticModal: React.NamedExoticComponent<QuickDiagnosticMod
               biological: [],
               context,
             });
-          console.log(result)
           if ('content' in result) throw new Error(JSON.parse(result.content));
           setDiagnosticResult(result.data);
         },
