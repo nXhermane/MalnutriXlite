@@ -14,6 +14,7 @@ export const PediatricSoftwareDataZipFileArch = {
       'charts/arm_circumference_girls_0_5.json',
       'charts/bmi_for_age_boys_0_5.json',
       'charts/bmi_for_age_girls_0_5.json',
+      'charts/bmi_for_age_boys_5_19.json',
       'charts/bmi_for_age_girls_5_19.json',
       'charts/head_circumference_boys_0_5.json',
       'charts/head_circumference_girls_0_5.json',
