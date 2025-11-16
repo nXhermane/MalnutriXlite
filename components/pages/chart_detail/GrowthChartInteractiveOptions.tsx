@@ -6,10 +6,10 @@ import {
   DisplayModeUiLabel,
 } from '@/src/constants/ui';
 import React from 'react';
-import { FilterChips } from '../shared';
 import { Switch } from '@/components/ui/switch';
 import { HStack } from '@/components/ui/hstack';
 import colors from 'tailwindcss/colors';
+import { FilterChips } from '@/components/custom';
 
 export interface GrowthChartInteractiveOptionsProps {
   chartUiData: ChartUiDataType;

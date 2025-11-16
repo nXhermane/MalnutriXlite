@@ -1,7 +1,6 @@
 import React, { memo } from 'react';
 import { Button, ButtonIcon, ButtonSpinner, ButtonText } from '../ui/button';
 import { Check, icons, X } from 'lucide-react-native';
-import { handleError } from '@/core/shared';
 
 export interface FormButtonProps {
   onSubmit: boolean;

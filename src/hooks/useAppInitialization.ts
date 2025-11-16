@@ -9,10 +9,10 @@ interface UseAppInitializationOptions {
 export const useAppInitialization = (
   options: UseAppInitializationOptions = {}
 ) => {
-  const { fontFamily = 'lato' } = options;
+ 
 
   // Charger la police sélectionnée avec les noms standard
-  const [isLoaded, error] = useFonts(fontFamily);
+  const [isLoaded, error] = useFonts();
 
   const onLayoutRootView = useCallback(async () => {
     if (isLoaded) {
@@ -29,6 +29,5 @@ export const useAppInitialization = (
   return {
     appIsReady: isLoaded,
     onLayoutRootView,
-    fontFamily,
   };
 };

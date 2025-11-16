@@ -1,7 +1,5 @@
-import {
-  APPETITE_TEST_PRODUCT_TYPE,
-  APPETITE_TEST_SACHET_FRACTION_PARTITION,
-} from '@/core/nutrition_care';
+import { APPETITE_TEST_PRODUCT_TYPE, APPETITE_TEST_SACHET_FRACTION_PARTITION } from "@/core/constants";
+
 
 export const APPETITE_TEST_PRODUCT = [
   {

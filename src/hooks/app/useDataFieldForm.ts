@@ -1,15 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
 import { DataFieldReferenceDto } from '@/core/evaluation';
 import { IField } from '@/components/custom/FormField';
-import { ConditionResult, FieldDataType } from '@/core/constants';
+import { FieldDataType } from '@/core/constants';
 import z from 'zod';
 import { DynamicFormZodSchemaType, FormSchema } from '@/components/custom';
 import {
   AgeField,
   AgeZodSchema,
-  ClinicalRefCategoryUiData,
-  ClinicalSignRefDataCategory,
-  DataFieldCategoryUI,
   SexField,
   SexZodSchema,
   validateWithSchemaPipeline,

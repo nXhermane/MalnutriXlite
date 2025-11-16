@@ -16,9 +16,9 @@ import {
   WeightField,
   WeightZodSchema,
 } from './sharedAnthropometricDataForm';
-import { APPETITE_TEST_RESULT_CODES } from '@/core/nutrition_care';
 import z from 'zod';
 import { validateWithSchemaPipeline } from './utils';
+import { APPETITE_TEST_RESULT_CODES } from '@/core/evaluation';
 
 export const SuggestMilkFormSchema: FormSchema = [
   {

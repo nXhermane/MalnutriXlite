@@ -1,7 +1,6 @@
 import { combineReducers, configureStore } from '@reduxjs/toolkit';
 import { persistReducer, persistStore } from 'redux-persist';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { patientInteractionReducer } from './patientInteractions';
 import { uiReducer } from './uiState';
 import { chartToolStoreReducer } from './chartToolStore';
 import { anthropometricCalculatorResultReducer } from './anthropometricCalculatorResultStore';
@@ -11,14 +10,12 @@ import { clinicalEvaluationResultReducer } from './clinicalEvaluationResultStore
 import { biologicalInterpretationResultReducer } from './biologicalInterpretationResultStore';
 import { nextGlobalDiagnosticResultReducer } from './nextGlobalDiagnosticResultStore';
 import { appetiteTestResultReducer } from './appetiteTestResultStore';
-import { patientUiInteractionsReducer } from './patientUiInteraction';
 const persistConfig = {
   key: 'root',
   storage: AsyncStorage,
   version: 1,
 };
 export const rootReducer = combineReducers({
-  patientInteractionReducer,
   uiReducer,
   chartToolStoreReducer,
   anthropometricCalculatorResultReducer,
@@ -28,7 +25,6 @@ export const rootReducer = combineReducers({
   biologicalInterpretationResultReducer,
   nextGlobalDiagnosticResultReducer,
   appetiteTestResultReducer,
-  patientUiInteractionsReducer,
 });
 const persistedReducer = persistReducer(persistConfig, rootReducer);
 

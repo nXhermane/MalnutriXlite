@@ -1,19 +1,10 @@
 import {
   APPETITE_TEST_PRODUCT_TYPE,
   APPETITE_TEST_SACHET_FRACTION_PARTITION,
-  BiochemicalRangeStatus,
-  ClinicalDataType,
   GrowthIndicatorRange,
-  GrowthRefChartAndTableCodes,
-  GrowthStandard,
-  StandardShape,
 } from '@core/constants';
 import { IFormula, Sex } from '@shared';
 import { integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
-import {
-  NextNutritionalAssessmentResultPersistenceDto,
-  NutritionalAssessmentResultPersistenceDto,
-} from '../../dtos';
 
 export const anthropometric_measures = sqliteTable('anthropometric_measures', {
   id: text('anthropometric_measure_id').primaryKey(),
@@ -156,39 +147,6 @@ export const biochemical_references = sqliteTable('biochemical_references', {
     .notNull(),
 });
 
-export const clinical_sign_references = sqliteTable(
-  'clinical_sign_references',
-  {
-    id: text('clinical_sign_reference_id').primaryKey(),
-    createdAt: text('created_at', { length: 50 }).notNull(),
-    updatedAt: text('updated_at', { length: 50 }).notNull(),
-    name: text('clinical_sign_reference_name', { length: 255 }).notNull(),
-    code: text('clinical_sign_reference_code', { length: 10 }).notNull().unique(),
-    description: text('clinical_sign_reference_description', { mode: 'json' })
-      .$type<string>()
-      .notNull(),
-    evaluationRule: text('clinical_sign_reference_evaluation_rule', {
-      mode: 'json',
-    })
-      .$type<{ value: string; variables: string[] }>()
-      .notNull(),
-    data: text('clinical_sign_reference_data', { mode: 'json' })
-      .$type<
-        {
-          name: string;
-          code: string;
-          question: string;
-          dataType: ClinicalDataType;
-          required: boolean;
-          dataRange?: [number, number];
-          enumValue?: { label: string; value: string }[];
-          units?: { default: string; available: string[] };
-        }[]
-      >()
-      .notNull(),
-  }
-);
-
 export const nutritional_risk_factors = sqliteTable(
   'nutritional_risk_factors',
   {
@@ -216,137 +174,7 @@ export const nutritional_risk_factors = sqliteTable(
   }
 );
 
-export const diagnostic_rules = sqliteTable('diagnostic_rules', {
-  id: text('diagnostic_rule_id').primaryKey(),
-  createdAt: text('created_at', { length: 50 }).notNull(),
-  updatedAt: text('updated_at', { length: 50 }).notNull(),
-  name: text('diagnostic_rule_name', { length: 255 }).notNull(),
-  code: text('diagnostic_rule_code', { length: 10 }).notNull().unique(),
-  conditions: text('diagnostic_rule_conditions', { mode: 'json' })
-    .$type<{ value: string; variables: string[] }[]>()
-    .notNull(),
-});
 
-export const nutritional_assessment_results = sqliteTable(
-  'nutritional_assessment_results',
-  {
-    id: text('nutritional_assessment_result_id').primaryKey(),
-    createdAt: text('created_at', { length: 50 }).notNull(),
-    updatedAt: text('updated_at', { length: 50 }).notNull(),
-    globalDiagnostics: text(
-      'nutritional_assessment_result_global_diagnostics',
-      { mode: 'json' }
-    )
-      .$type<{ code: string; criteriaUsed: string[] }[]>()
-      .notNull(),
-    growthIndicatorValues: text(
-      'nutritional_assessment_result_growth_indicator_values',
-      { mode: 'json' }
-    )
-      .$type<
-        {
-          code: string;
-          unit: string;
-          reference: {
-            standard: `${GrowthStandard}`;
-            sourceType: `${StandardShape}`;
-            source: `${GrowthRefChartAndTableCodes}`;
-          };
-          valueRange: `${GrowthIndicatorRange}`;
-          interpretation: string;
-          value: number;
-          isValid: boolean;
-          computedValue: [xAxis: number, yAxis: number];
-        }[]
-      >()
-      .notNull(),
-    clinicalAnalysis: text('nutritional_assessment_result_clinical_analysis', {
-      mode: 'json',
-    })
-      .$type<
-        {
-          clinicalSign: string;
-          suspectedNutrients: {
-            nutrient: string;
-            effect: 'deficiency' | 'excess';
-          }[];
-          recommendedTests: {
-            testName: string;
-            reason: string;
-          }[];
-        }[]
-      >()
-      .notNull(),
-    biologicalInterpretation: text(
-      'nutritional_assessment_result_biological_interpretation',
-      { mode: 'json' }
-    )
-      .$type<
-        {
-          code: string;
-          interpretation: string[];
-          status?: `${BiochemicalRangeStatus}`;
-        }[]
-      >()
-      .notNull(),
-  }
-);
-
-export const patient_diagnostic_data = sqliteTable('patient_diagnostic_data', {
-  id: text('patient_diagnostic_data_id').primaryKey(),
-  createdAt: text('created_at', { length: 50 }).notNull(),
-  updatedAt: text('updated_at', { length: 50 }).notNull(),
-  sex: text('patient_diagnostic_data_sex', { enum: ['F', 'M', 'O'] }).notNull(),
-  birthday: text('patient_diagnostic_data_birthday', { length: 50 }).notNull(),
-  anthropMeasures: text('patient_diagnostic_data_anthrop_measures', {
-    mode: 'json',
-  })
-    .$type<{ code: string; value: number; unit: string }[]>()
-    .notNull(),
-  clinicalSigns: text('patient_diagnostic_data_clinical_signs', {
-    mode: 'json',
-  })
-    .$type<
-      {
-        clinicalSigns: { code: string; data: Record<string, any> }[];
-      }[]
-    >()
-    .notNull(),
-  biologicalTestResults: text(
-    'patient_diagnostic_data_biological_test_results',
-    { mode: 'json' }
-  )
-    .$type<{ code: string; value: number; unit: string }[]>()
-    .notNull(),
-});
-
-export const nutritional_diagnostics = sqliteTable('nutritional_diagnostics', {
-  id: text('nutritional_diagnostic_id').primaryKey(),
-  createdAt: text('created_at', { length: 50 }).notNull(),
-  updatedAt: text('updated_at', { length: 50 }).notNull(),
-  patientId: text('patient_id', { length: 50 }).notNull(),
-  patientData: text('patient_data_id', { length: 50 }).notNull(),
-  result: text('nutritional_diagnostic_results_id', { length: 50 }),
-  date: text('nutritional_diagnostic_date', { length: 50 }).notNull(),
-  notes: text('nutritional_diagnostic_notes', { mode: 'json' })
-    .$type<{ date: string; content: string }[]>()
-    .notNull(),
-  atInit: integer('nutritional_diagnostic_at_init', {
-    mode: 'boolean',
-  }).notNull(),
-  modificationHistories: text('nutritional_diagnostic_modification_histories', {
-    mode: 'json',
-  })
-    .$type<
-      {
-        prevResult: NutritionalAssessmentResultPersistenceDto;
-        nextResult: NutritionalAssessmentResultPersistenceDto;
-        date: string;
-        reason: string;
-      }[]
-    >()
-    .notNull(),
-});
 
 /**
  * @version v0.0.1-next
@@ -449,45 +277,6 @@ export const next_appetite_test_references = sqliteTable(
             APPETITE_TEST_SACHET_FRACTION_PARTITION,
           ];
           potRange: [number, number];
-        }[]
-      >()
-      .notNull(),
-  }
-);
-/**
- * @version v0.1.7-next
- **/
-export const next_nutritional_diagnostics = sqliteTable(
-  'next_nutritional_diagnostics',
-  {
-    id: text('next_nutritional_diagnostic_id').primaryKey(),
-    createdAt: text('created_at', { length: 50 }).notNull(),
-    updatedAt: text('updated_at', { length: 50 }).notNull(),
-    patientId: text('patient_id', { length: 50 }).notNull(),
-    result: text('next_nutritional_diagnostic_result', { mode: 'json' })
-      .$type<NextNutritionalAssessmentResultPersistenceDto | undefined>()
-      .notNull(),
-    date: text('next_nutritional_diagnostic_date', { length: 50 }).notNull(),
-    notes: text('next_nutritional_diagnostic_notes', { mode: 'json' })
-      .$type<
-        { id: string; content: string; createdAt: string; updatedAt: string }[]
-      >()
-      .notNull(),
-    atInit: integer('next_nutritional_diagnostic_at_init', {
-      mode: 'boolean',
-    }).notNull(),
-    modificationHistories: text(
-      'next_nutritional_diagnostic_modification_histories',
-      {
-        mode: 'json',
-      }
-    )
-      .$type<
-        {
-          prevResult: NextNutritionalAssessmentResultPersistenceDto;
-          nextResult: NextNutritionalAssessmentResultPersistenceDto;
-          date: string;
-          reason: string;
         }[]
       >()
       .notNull(),

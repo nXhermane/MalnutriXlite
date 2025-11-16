@@ -47,15 +47,7 @@
         }
       ],
       "expo-font",
-      "@react-native-firebase/app",
-      "@react-native-firebase/auth",
       "expo-asset",
-      [
-        "expo-image-picker",
-        {
-          "photosPermission": "The app accesses your photos to let you share them with your friends."
-        }
-      ],
       "expo-web-browser",
       "expo-sqlite"
     ],

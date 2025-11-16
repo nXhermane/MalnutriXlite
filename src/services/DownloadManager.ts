@@ -1,6 +1,4 @@
 import * as FileSystem from 'expo-file-system/legacy';
-import { useNotificationService } from '../context/NotificationServiceContext';
-import { NotificationType } from '../../adapter/services/Notification/NotificationService';
 import { checkFullNetworkConnectivity } from '../../utils/networkUtils';
 import { useToast } from '../context/ToastContext';
 import { ToastPlacement } from '@gluestack-ui/core/lib/esm/toast/creator/types';
@@ -82,11 +80,7 @@ export class DownloadManager {
     return DownloadManager.instance;
   }
 
-  // Set notification service (call this in React context)
-  setNotificationService(service: ReturnType<typeof useNotificationService>) {
-    this.notificationService = service;
-    console.log('[DownloadManager] Notification service set:', !!service);
-  }
+
   notificationServiceExist(): boolean {
     return !!this.notificationService;
   }
@@ -191,17 +185,6 @@ export class DownloadManager {
       // Notify start
       this.notifyObservers(state, 'start');
 
-      // Show single progress notification that auto-updates
-      if (this.notificationService) {
-        state.notificationId = `download_${downloadId}`;
-        await this.notificationService.showProgressNotification(
-          state.notificationId,
-          `Téléchargement: ${config.filename}`,
-          { progress: 0, message: 'Démarrage du téléchargement...' },
-          NotificationType.DOWNLOAD_PROGRESS
-        );
-      }
-
       // Create download resumable
       const downloadResumable = FileSystem.createDownloadResumable(
         config.url,
@@ -234,20 +217,6 @@ export class DownloadManager {
       // Notify completion
       this.notifyObservers(state, 'complete', downloadResult);
 
-      // Complete notification (will auto-hide after delay)
-      if (this.notificationService && state.notificationId) {
-        await this.notificationService.showProgressNotification(
-          state.notificationId,
-          `Téléchargement: ${config.filename}`,
-          { progress: 100, message: 'Téléchargement terminé !' },
-          NotificationType.DOWNLOAD_PROGRESS
-        );
-
-        // Auto-hide after 2 seconds
-        setTimeout(() => {
-          this.notificationService?.cancelNotification(state.notificationId!);
-        }, 2000);
-      }
 
       return downloadResult;
     } catch (error) {
@@ -417,26 +386,6 @@ export class DownloadManager {
 
     // Notify observers
     this.notifyObservers(state, 'progress', progress);
-
-    // Update notification (single notification that auto-updates)
-    if (this.notificationService && state.notificationId) {
-      const progressPercent = Math.round(progress.progress * 100);
-      const speedText = this.formatSpeed(speed);
-      const message = speedText
-        ? `${progressPercent}% - ${speedText}`
-        : `${progressPercent}%`;
-
-      this.notificationService
-        .showProgressNotification(
-          state.notificationId,
-          `Téléchargement: ${state.config.filename}`,
-          { progress: progressPercent, message },
-          NotificationType.DOWNLOAD_PROGRESS
-        )
-        .catch(() => {
-          // Ignore notification errors
-        });
-    }
   }
 
   private notifyObservers(
@@ -512,14 +461,8 @@ export interface DownloadManagerConfig {
 }
 // React hook for using DownloadManager
 export function useDownloadManager({enableNotification = true,enableToast = true}: DownloadManagerConfig = {enableNotification: true, enableToast: true }) {
-  const notificationService = useNotificationService();
   const toast = useToast();
   const downloadManager = DownloadManager.getInstance();
-
-  // Set notification service when hook is used
-  if (!downloadManager.notificationServiceExist() && enableNotification)
-    downloadManager.setNotificationService(notificationService);
-
   // Set toast service when hook is used
   if (!downloadManager.toastServiceExist() && enableToast)
     downloadManager.setToastService(toast);

@@ -6,7 +6,7 @@ import {
 } from '../../domain';
 import {
   BiologicalAnalysisInterpretationDto,
-  ClinicalNutritionalAnalysisResultDto,
+NextClinicalDtos,
   GrowthIndicatorValueDto,
 } from '../dtos';
 import { ClinicalNutritionalAnalysisResult } from '../../domain/next/clinical/models/valueObjects/ClinicalNutritionalAnalysisResult';
@@ -53,11 +53,11 @@ export class NextNutritionalAssessmentResultMapper
   }
   private mapClinicalAnalysisResult(
     clinicalAnalysis: ClinicalNutritionalAnalysisResult
-  ): ClinicalNutritionalAnalysisResultDto {
+  ): NextClinicalDtos.ClinicalNutritionalAnalysisDto {
     const { signCode, recommendedTests, suspectedNutrients } =
       clinicalAnalysis.unpack();
     return {
-      clinicalSign: signCode.unpack(),
+      signCode: signCode.unpack(),
       recommendedTests: recommendedTests.map(test => test.unpack()),
       suspectedNutrients: suspectedNutrients.map(nutrient => {
         const { effect, nutrient: code } = nutrient.unpack();

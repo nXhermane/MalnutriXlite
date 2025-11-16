@@ -1,50 +1,18 @@
 import { useFonts as useExpoFonts } from 'expo-font';
 import {
   Lato_100Thin,
-  Lato_100Thin_Italic,
   Lato_300Light,
   Lato_300Light_Italic,
   Lato_400Regular,
-  Lato_400Regular_Italic,
   Lato_700Bold,
-  Lato_700Bold_Italic,
   Lato_900Black,
   Lato_900Black_Italic,
 } from '@expo-google-fonts/lato';
-
 import {
-  OpenSans_300Light,
-  OpenSans_300Light_Italic,
-  OpenSans_400Regular,
-  OpenSans_400Regular_Italic,
-  OpenSans_500Medium,
-  OpenSans_500Medium_Italic,
-  OpenSans_600SemiBold,
-  OpenSans_600SemiBold_Italic,
-  OpenSans_700Bold,
-  OpenSans_700Bold_Italic,
-  OpenSans_800ExtraBold,
-  OpenSans_800ExtraBold_Italic,
-} from '@expo-google-fonts/open-sans';
-
-import {
-  Roboto_100Thin,
-  Roboto_100Thin_Italic,
-  Roboto_300Light,
-  Roboto_300Light_Italic,
-  Roboto_400Regular,
-  Roboto_400Regular_Italic,
-  Roboto_500Medium,
-  Roboto_500Medium_Italic,
-  Roboto_600SemiBold,
   Roboto_700Bold,
-  Roboto_700Bold_Italic,
-  Roboto_800ExtraBold,
-  Roboto_900Black,
-  Roboto_900Black_Italic,
 } from '@expo-google-fonts/roboto';
 
-export type FontFamily = 'lato' | 'open-sans' | 'roboto';
+export type FontFamily = 'lato'
 
 interface FontConfig {
   [key: string]: any;
@@ -68,40 +36,7 @@ const FONT_CONFIGS: Record<FontFamily, FontConfig> = {
     ExtraBoldItalic: Lato_900Black_Italic,
     Black: Lato_900Black,
     BlackItalic: Lato_900Black_Italic,
-  },
-  'open-sans': {
-    // Anciens noms utilisés dans Tailwind\
-    logoName: Roboto_700Bold,
-
-    SemiBold: OpenSans_600SemiBold,
-    Medium: OpenSans_500Medium,
-    Regular: OpenSans_400Regular,
-    Thin: OpenSans_300Light,
-    ExtraLightItalic: OpenSans_300Light_Italic,
-    Light: OpenSans_300Light,
-    LightItalic: OpenSans_300Light_Italic,
-    Bold: OpenSans_700Bold,
-    ExtraBold: OpenSans_800ExtraBold,
-    ExtraBoldItalic: OpenSans_800ExtraBold_Italic,
-    Black: OpenSans_800ExtraBold,
-    BlackItalic: OpenSans_800ExtraBold_Italic,
-  },
-  roboto: {
-    // Anciens noms utilisés dans Tailwind (originaux)
-    logoName: Roboto_700Bold,
-    SemiBold: Roboto_600SemiBold,
-    Medium: Roboto_500Medium,
-    Regular: Roboto_400Regular,
-    Thin: Roboto_100Thin,
-    ExtraLightItalic: Roboto_300Light_Italic,
-    Light: Roboto_300Light,
-    LightItalic: Roboto_300Light_Italic,
-    Bold: Roboto_700Bold,
-    ExtraBold: Roboto_800ExtraBold,
-    ExtraBoldItalic: Roboto_700Bold_Italic,
-    Black: Roboto_900Black,
-    BlackItalic: Roboto_900Black_Italic,
-  },
+  }
 };
 
 /**
@@ -109,12 +44,12 @@ const FONT_CONFIGS: Record<FontFamily, FontConfig> = {
  * @param fontFamily - La famille de police à charger ('lato', 'open-sans', 'roboto')
  * @returns Un tuple [fontsLoaded, error] comme useFonts d'expo-font
  */
-export function useFonts(fontFamily: FontFamily) {
-  const fontConfig = FONT_CONFIGS[fontFamily];
+export function useFonts() {
+  const fontConfig = FONT_CONFIGS['lato'];
 
   if (!fontConfig) {
     throw new Error(
-      `Police '${fontFamily}' non supportée. Polices disponibles: ${Object.keys(FONT_CONFIGS).join(', ')}`
+      `Police  non supportée. Polices disponibles: ${Object.keys(FONT_CONFIGS).join(', ')}`
     );
   }
 
@@ -166,8 +101,6 @@ export const AVAILABLE_FONTS: FontFamily[] = Object.keys(
  */
 export const FONT_FAMILIES = {
   LATO: 'lato' as FontFamily,
-  OPEN_SANS: 'open-sans' as FontFamily,
-  ROBOTO: 'roboto' as FontFamily,
 } as const;
 
 /**

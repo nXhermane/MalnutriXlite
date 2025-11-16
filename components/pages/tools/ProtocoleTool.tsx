@@ -114,11 +114,6 @@ export const ProtocleToolList: React.FC<ProtocoleToolListProps> = React.memo(
   ({ data }) => {
     return (
       <VStack className="flex-1 bg-background-primary px-4 pt-4">
-        <HStack className="">
-          <Heading className="font-h3 text-xl font-semibold">
-            Liste des protocoles de traitement
-          </Heading>
-        </HStack>
         <FlatList
           contentContainerClassName="gap-4 pt-4"
           data={data}
@@ -141,7 +136,7 @@ export const ProtocoleToolCard: React.FC<ProtocoleToolCardProps> = React.memo(
       <CardPressEffect
         onPress={() => {
           router.navigate({
-            pathname: '/(screens)/pdf_viewer/[uri_or_url]',
+            pathname: '/pdf_viewer/[uri_or_url]',
             params: {
               uri_or_url: data.url,
               name: data.name,
@@ -150,7 +145,7 @@ export const ProtocoleToolCard: React.FC<ProtocoleToolCardProps> = React.memo(
         }}
         onLongPress={() => {
           router.navigate({
-            pathname: '/(screens)/pdf_viewer/[uri_or_url]',
+            pathname: '/pdf_viewer/[uri_or_url]',
             params: {
               uri_or_url: data.url,
               name: data.name,

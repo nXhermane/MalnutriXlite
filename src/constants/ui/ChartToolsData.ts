@@ -383,51 +383,50 @@ export const GROWTH_INDICATORS = {
     tableCodes: [],
   },
 } as const;
-
 export const IndicatorInterpretionBadgeUiData = {
   [GrowthIndicatorRange.BELOW_M4]: {
-    color: 'bg-red-700',
-    textColor: 'text-white', // Contraste élevé sur rouge foncé
+    color: 'bg-red-700 dark:bg-red-800',
+    textColor: 'text-white dark:text-red-50',
     label: 'Sévère',
   },
   [GrowthIndicatorRange.BELOW_M3]: {
-    color: 'bg-red-500',
-    textColor: 'text-white', // Contraste élevé sur rouge moyen
+    color: 'bg-red-500 dark:bg-red-600',
+    textColor: 'text-white dark:text-red-50',
     label: 'Modérée',
   },
   [GrowthIndicatorRange.BELOW_M2]: {
-    color: 'bg-orange-500',
-    textColor: 'text-white', // Contraste élevé sur orange foncé
+    color: 'bg-orange-500 dark:bg-orange-600',
+    textColor: 'text-white dark:text-orange-50',
     label: 'Risque',
   },
   [GrowthIndicatorRange.BELOW_M1]: {
-    color: 'bg-yellow-500',
-    textColor: 'text-black', // Contraste élevé sur jaune foncé
+    color: 'bg-yellow-500 dark:bg-yellow-600',
+    textColor: 'text-black dark:text-yellow-50',
     label: 'Normal',
   },
   [GrowthIndicatorRange.MEDIAN]: {
-    color: 'bg-green-500',
-    textColor: 'text-white', // Contraste élevé sur vert moyen
+    color: 'bg-green-500 dark:bg-green-600',
+    textColor: 'text-white dark:text-green-50',
     label: 'Normal',
   },
   [GrowthIndicatorRange.ABOVE_1]: {
-    color: 'bg-yellow-400',
-    textColor: 'text-black', // Contraste élevé sur jaune clair
+    color: 'bg-yellow-400 dark:bg-yellow-500',
+    textColor: 'text-black dark:text-yellow-50',
     label: 'Normal',
   },
   [GrowthIndicatorRange.ABOVE_2]: {
-    color: 'bg-orange-400',
-    textColor: 'text-black', // Contraste élevé sur orange clair
+    color: 'bg-orange-400 dark:bg-orange-500',
+    textColor: 'text-black dark:text-orange-50',
     label: 'Risque',
   },
   [GrowthIndicatorRange.ABOVE_3]: {
-    color: 'bg-red-400',
-    textColor: 'text-white', // Contraste élevé sur rouge clair
+    color: 'bg-red-400 dark:bg-red-500',
+    textColor: 'text-white dark:text-red-50',
     label: 'Modérée',
   },
   [GrowthIndicatorRange.ABOVE_4]: {
-    color: 'bg-red-600',
-    textColor: 'text-white', // Contraste élevé sur rouge moyen-foncé
+    color: 'bg-red-600 dark:bg-red-700',
+    textColor: 'text-white dark:text-red-50',
     label: 'Sévère',
   },
 } as const;

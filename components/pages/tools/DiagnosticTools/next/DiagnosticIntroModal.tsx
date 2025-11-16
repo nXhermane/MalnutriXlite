@@ -46,7 +46,7 @@ export const DiagnosticIntroModal: React.NamedExoticComponent<DiagnosticIntroMod
                   {title}
                 </Text>
 
-                <Text className="font-body text-sm leading-5 text-typography-primary_light">
+                <Text className="font-body text-xs leading-5 text-typography-primary_light">
                   {description}
                 </Text>
 
@@ -72,7 +72,7 @@ export const DiagnosticIntroModal: React.NamedExoticComponent<DiagnosticIntroMod
 
             <HStack className="mt-6 gap-3">
               <Button
-                className="flex-1 rounded-xl bg-primary-c_light"
+                className="flex-1 h-v-10 rounded-xl bg-primary-c_light"
                 onPress={handleClose}
               >
                 <ButtonText className="font-h4 text-sm font-medium text-white">

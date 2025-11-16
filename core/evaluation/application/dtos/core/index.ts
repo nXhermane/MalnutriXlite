@@ -1,10 +1,2 @@
-export * from './DiagnosticModificationDto';
-export * from './DiagnosticRuleDto';
-export * from './GlobalDiagnosticDto';
-export * from './NextDiagnosticModificationDto';
-export * from './NextNutritionalAssessmentResultDto';
-export * from './NextNutritionalDiagnosticDto';
-export * from './NoteDto';
-export * from './NutritionalAssessmentResultDto';
-export * from './NutritionalDiagnosticDto';
-export * from './PatientDiagnosticDataDto';
+export * from "./NextNutritionalAssessmentResultDto";
+

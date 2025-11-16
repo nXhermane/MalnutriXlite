@@ -10,7 +10,7 @@ import {
 import { Pressable } from '@/components/ui/pressable';
 import { HStack } from '@/components/ui/hstack';
 import { Text } from '@/components/ui/text';
-import { FilterChips, SearchBar } from '../../shared';
+import { FilterChips, SearchBar } from '@/components/custom';
 export const ChartToolsTopSession = memo(({}) => {
   const { showSearchBar, searchText, indicatorFilter, genderFilter } =
     useChartListState();

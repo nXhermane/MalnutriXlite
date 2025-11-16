@@ -1,10 +1,10 @@
-import { SearchBar } from '@/components/pages/shared';
 import { VStack } from '@/components/ui/vstack';
 import React, { memo } from 'react';
 import {
   useTableListActions,
   useTableListState
 } from './TableListContext';
+import { SearchBar } from '@/components/custom';
 
 export const TableToolTopSession = memo(() => {
   const { showSearchBar, searchText } = useTableListState();

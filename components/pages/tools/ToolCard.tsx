@@ -20,7 +20,7 @@ const ToolCardComponent: React.FC<ToolCardProps> = ({
   name,
   desc,
   iconName,
-  onPress = () => {},
+  onPress = () => { },
 }) => {
   const LucideIcon = icons[iconName];
   const [pressed, setPressed] = useState<boolean>(false);
@@ -31,18 +31,32 @@ const ToolCardComponent: React.FC<ToolCardProps> = ({
       onPressIn={() => setPressed(true)}
       onPressOut={() => setPressed(false)}
     >
-      <HStack
+      <VStack
         className={
-          'h-v-16 items-center justify-between gap-3 rounded-xl bg-background-secondary px-3 py-2'
+          'rounded-lg bg-background-secondary px-3 py-3 gap-2 border-[0.5px] border-primary-border/10'
         }
       >
-        <Box
-          className={
-            'h-v-12 w-v-12 items-center justify-center rounded-lg bg-background-primary'
-          }
-        >
-          <Icon as={LucideIcon} className={'text-typography-primary'} />
-        </Box>
+        <HStack className='items-center justify-between'>
+          <Box
+            className={
+              'h-10 w-10 items-center justify-center rounded-lg bg-primary-c_light/10'
+            }
+          >
+            <Icon as={LucideIcon} className={'text-primary-c_light'} />
+          </Box>
+          <MotiView
+            from={{ translateX: 0 }}
+            transition={{
+              type: 'timing',
+              duration: 200,
+            }}
+            animate={{ translateX: pressed ? 10 : 0 }}
+            className={'items-end justify-center'}
+          >
+            <Icon as={ChevronRight} />
+          </MotiView>
+        </HStack>
+
         <VStack className="flex-1 gap-1">
           <Heading
             className={'font-h4 text-base font-medium text-typography-primary'}
@@ -53,18 +67,8 @@ const ToolCardComponent: React.FC<ToolCardProps> = ({
             {desc}
           </Text>
         </VStack>
-        <MotiView
-          from={{ translateX: 0 }}
-          transition={{
-            type: 'timing',
-            duration: 200,
-          }}
-          animate={{ translateX: pressed ? 10 : 0 }}
-          className={'items-end justify-center'}
-        >
-          <Icon as={ChevronRight} />
-        </MotiView>
-      </HStack>
+
+      </VStack>
     </CardPressEffect>
   );
 };

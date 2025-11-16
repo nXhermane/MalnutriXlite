@@ -5,22 +5,8 @@
     {
       "idx": 0,
       "version": "6",
-      "when": 1761839522462,
-      "tag": "0000_cloudy_tarot",
-      "breakpoints": true
-    },
-    {
-      "idx": 1,
-      "version": "6",
-      "when": 1761868629597,
-      "tag": "0001_quiet_mole_man",
-      "breakpoints": true
-    },
-    {
-      "idx": 2,
-      "version": "6",
-      "when": 1763265567245,
-      "tag": "0002_abnormal_jamie_braddock",
+      "when": 1763333897611,
+      "tag": "0000_handy_the_fury",
       "breakpoints": true
     }
   ]

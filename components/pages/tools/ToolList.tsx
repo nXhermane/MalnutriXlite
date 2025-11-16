@@ -2,21 +2,27 @@ import { Heading } from '@/components/ui/heading';
 import { VStack } from '@/components/ui/vstack';
 import { TOOLS_DATA } from '@/src/constants/ui';
 import { FlatList } from 'react-native';
-import { SessionEmpty } from '../home/shared/SessionEmpty';
 import { ToolCard } from './ToolCard';
 import { icons } from 'lucide-react-native';
 import { Box } from '@/components/ui/box';
+import { Text } from '@/components/ui/text';
 import { router } from 'expo-router';
 import { FadeInCardY as FadeInCard } from '@/components/custom/motion';
 
 export const ToolList = () => {
   return (
     <VStack className="mt-4 flex-1 gap-4 px-4">
-      <Heading className="font-h2 text-xl font-semibold text-typography-primary">
-        Tous les Outils
-      </Heading>
+      {/* <VStack>
+        <Text className='font-h3 font-bold text-lg text-typography-primary'>
+          Boîte à outils
+        </Text>
+        <Text className='font-body text-xs text-typography-primary_light'>
+          Sélectionnez un outil pour commencer
+        </Text>
+      </VStack> */}
       <FlatList
         className="pt-4"
+        contentContainerClassName='pb-8'
         initialNumToRender={10}
         data={TOOLS_DATA}
         keyExtractor={(item, index) => item.code}
@@ -28,7 +34,7 @@ export const ToolList = () => {
               iconName={item.iconName as keyof typeof icons}
               onPress={() => {
                 router.navigate({
-                  pathname: '/(screens)/tools/[tool]',
+                  pathname: '/tools/[tool]',
                   params: {
                     tool: item.code,
                   },
@@ -38,10 +44,11 @@ export const ToolList = () => {
           </FadeInCard>
         )}
         ListEmptyComponent={() => (
-          <SessionEmpty
-            message={'Aucun patient pour le moment.'}
-            iconName={'SearchSlash'}
-          />
+          <VStack className="min-h-[72px] flex-1 items-center justify-center bg-background-primary px-8 py-4">
+            <Text className="text-center font-body text-xs text-typography-primary_light">
+              Aucun outils n'est disponible
+            </Text>
+          </VStack>
         )}
         ItemSeparatorComponent={() => <Box className={'h-v-3'} />}
         showsVerticalScrollIndicator={false}

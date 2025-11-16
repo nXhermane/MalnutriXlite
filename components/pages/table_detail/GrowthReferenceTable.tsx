@@ -175,7 +175,7 @@ export const GrwothReferenceTable: React.FC<GrowthReferenceTableProps> = ({
             </TableHead>
             {tableStruct?.colUiData?.map((colData, index) => (
               <TableData
-                ref={ref => (columnRefs.current[colData.key] = ref)}
+                ref={ref => (columnRefs.current[colData.key] = ref as any)}
                 useRNView={true}
                 className="items-center justify-center font-h4 text-xs font-medium text-typography-primary"
                 key={index}

@@ -1,13 +1,11 @@
 import {
   IAnthropometricMeasureService,
   IBiochemicalReferenceService,
-  IClinicalSignReferenceService,
   IDataFieldReferenceService,
   IDiagnosticRuleService,
   IGrowthReferenceChartService,
   IGrowthReferenceTableService,
   IIndicatorService,
-  INutritionalRiskFactorService,
   NextClinicalAppServices,
   TableDataDto,
   IAppetiteTestAppService as EvaluationIAppetiteTestAppService,
@@ -38,11 +36,7 @@ import {
   NextDiagnosticRule,
 } from './types';
 import {
-  IAppetiteTestAppService,
   IComplicationAppService,
-  IMedicineAppService,
-  IMilkAppService,
-  IOrientationAppService,
   NextNutritionCareAppService,
   ICarePhaseReferenceAppService,
 } from '@core/nutrition_care';
@@ -82,21 +76,13 @@ export interface AppService {
   growthChartService: IGrowthReferenceChartService;
   growthTableService: IGrowthReferenceTableService;
   indicatorService: IIndicatorService;
-  clinicalRefService: IClinicalSignReferenceService;
-  nutritionalRiskService: INutritionalRiskFactorService;
   biochemicalRefService: IBiochemicalReferenceService;
   diagnosticRuleService: IDiagnosticRuleService;
-  appetiteTestRefService: IAppetiteTestAppService;
-  medicineService: IMedicineAppService;
-  orientationService: IOrientationAppService;
-  complicationService: IComplicationAppService;
   unitService: IUnitService;
-  milkService: IMilkAppService;
   nextClinicalRefService: NextClinicalAppServices.IClinicalSignRefService;
   nextNutritionalRiskRefService: NextClinicalAppServices.INutritionalRiskFactorService;
   dataFieldService: IDataFieldReferenceService;
   evaluationAppetiteTest: EvaluationIAppetiteTestAppService;
-  carePhaseReferenceService: ICarePhaseReferenceAppService;
   nextMedicineService: NextNutritionCareAppService.IMedicineAppService;
   nextNutritionalProductService: NextNutritionCareAppService.NutritionalProductService;
   nextMilkService: NextNutritionCareAppService.MilkService;
@@ -179,22 +165,10 @@ export class PediatricSoftwareDataManager {
         maxRetries: 3,
       },
       {
-        name: 'Clinical Signs',
-        key: 'clinicalSigns',
-        process: data => this.addClinicalSignReference(data.clinicalSigns),
-        maxRetries: 3,
-      },
-      {
         name: 'Biochemical References',
         key: 'biochemicalReferences',
         process: data =>
           this.addBiochemicalReference(data.biochemicalReferences),
-        maxRetries: 3,
-      },
-      {
-        name: 'Diagnostic Rules',
-        key: 'diagnosticRules',
-        process: data => this.addDiagnosticRule(data.diagnosticRules),
         maxRetries: 3,
       },
          {
@@ -203,47 +177,11 @@ export class PediatricSoftwareDataManager {
         process: data => this.addNextDiagnosticRule(data.nextDiagnosticRules),
         maxRetries: 3,
       },
-      {
-        name: 'Appetite Tests',
-        key: 'appetiteTests',
-        process: data => this.addAppetiteTestRef(data.appetiteTestRefs),
-        maxRetries: 3,
-      },
-      {
-        name: 'Orientation References',
-        key: 'orientationRefs',
-        process: data => this.addOrientationRef(data.orientationRefs),
-        maxRetries: 3,
-      },
-      {
-        name: 'Complications',
-        key: 'complications',
-        process: data => this.addComplication(data.complications),
-        maxRetries: 3,
-      },
-      {
-        name: 'Milks',
-        key: 'milks',
-        process: data => this.addMilk(data.milks),
-        maxRetries: 3,
-      },
-      {
-        name: 'Medicines',
-        key: 'medicines',
-        process: data => this.addMedicine(data.medicines),
-        maxRetries: 3,
-      },
+
       {
         name: 'Units',
         key: 'units',
         process: data => this.addUnit(data.units),
-        maxRetries: 3,
-      },
-      {
-        name: 'Nutritional Risk Factors',
-        key: 'nutritionalRiskFactors',
-        process: data =>
-          this.addNutritionalRiskFactor(data.nutritionalRiskFactors),
         maxRetries: 3,
       },
       {
@@ -256,12 +194,6 @@ export class PediatricSoftwareDataManager {
         name: 'Data Fields',
         key: 'dataFields',
         process: data => this.addDataFields(data.dataFields),
-        maxRetries: 3,
-      },
-      {
-        name: 'Care Phases',
-        key: 'carePhases',
-        process: data => this.addCarePhase(data.carePhases),
         maxRetries: 3,
       },
       {
@@ -714,52 +646,6 @@ export class PediatricSoftwareDataManager {
     );
   }
 
-  async addClinicalSignReference(clinicalSigns: ClinicalSignReference[]) {
-    await Promise.all(
-      clinicalSigns.map(async sign => {
-        try {
-          const result = await this.appService.clinicalRefService.create({
-            data: sign,
-          });
-          if (result instanceof Message) {
-            this.notifyError(
-              'Clinical Sign Reference',
-              `${result.type}: ${result.content}`
-            );
-          }
-          return result;
-        } catch (error) {
-          this.notifyError('Clinical Sign Reference', `${error}`);
-          throw error;
-        }
-      })
-    );
-  }
-
-  async addNutritionalRiskFactor(
-    nutritionalRiskFactors: NutritionalRiskFactor[]
-  ) {
-    await Promise.all(
-      nutritionalRiskFactors.map(async factor => {
-        try {
-          const result = await this.appService.nutritionalRiskService.create({
-            data: factor,
-          });
-          if (result instanceof Message) {
-            this.notifyError(
-              'Nutritional Risk Factor',
-              `${result.type}: ${result.content}`
-            );
-          }
-          return result;
-        } catch (error) {
-          this.notifyError('Nutritional Risk Factor', `${error}`);
-          throw error;
-        }
-      })
-    );
-  }
-
   async addBiochemicalReference(biochemicalReferences: BiochemicalReference[]) {
     await Promise.all(
       biochemicalReferences.map(async ref => {
@@ -782,27 +668,6 @@ export class PediatricSoftwareDataManager {
     );
   }
 
-  async addDiagnosticRule(diagnosticRules: DiagnosticRule[]) {
-    await Promise.all(
-      diagnosticRules.map(async rule => {
-        try {
-          const result = await this.appService.diagnosticRuleService.create({
-            data: rule,
-          });
-          if (result instanceof Message) {
-            this.notifyError(
-              'Diagnostic Rule',
-              `${result.type}: ${result.content}`
-            );
-          }
-          return result;
-        } catch (error) {
-          this.notifyError('Diagnostic Rule', `${error}`);
-          throw error;
-        }
-      })
-    );
-  }
     async addNextDiagnosticRule(diagnosticRules: NextDiagnosticRule[]) {
     await Promise.all(
       diagnosticRules.map(async rule => {
@@ -823,75 +688,6 @@ export class PediatricSoftwareDataManager {
     );
   }
 
-  async addAppetiteTestRef(appetiteTestRefs: AppetiteTestRef[]) {
-    await Promise.all(
-      appetiteTestRefs.map(async ref => {
-        try {
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          const result = await this.appService.appetiteTestRefService.create({
-            data: ref as any,
-          });
-          if (result instanceof Message) {
-            this.notifyError(
-              'Appetite Test Reference',
-              `${result.type}: ${result.content}`
-            );
-          }
-          return result;
-        } catch (error) {
-          this.notifyError('Appetite Test Reference', `${error}`);
-          throw error;
-        }
-      })
-    );
-  }
-
-  async addOrientationRef(orientationRefs: OrientationRef[]) {
-    await Promise.all(
-      orientationRefs.map(async ref => {
-        try {
-          const result = await this.appService.orientationService.create({
-            data: ref,
-          });
-          if (result instanceof Message) {
-            this.notifyError(
-              'Orientation Reference',
-              `${result.type}: ${result.content}`
-            );
-          }
-          return result;
-        } catch (error) {
-          this.notifyError('Orientation Reference', `${error}`);
-          throw error;
-        }
-      })
-    );
-  }
-  async addMedicine(medicines: Medicine[]) {
-    await Promise.all(
-      medicines.map(async medicine => {
-        try {
-          const result = await this.appService.medicineService.create({
-            data: {
-              ...medicine,
-              notes: medicine.notes ?? [],
-              warnings: medicine.warnings ?? [],
-              interactions: medicine.interactions ?? [],
-              contraindications: medicine.contraindications ?? [],
-            },
-          });
-          if (result instanceof Message) {
-            this.notifyError('Medicine', `${result.type}: ${result.content}`);
-          }
-          return result;
-        } catch (error) {
-          this.notifyError('Medicine', `${error}`);
-          throw error;
-        }
-      })
-    );
-  }
-
   async addUnit(units: UnitProps[]) {
     await Promise.all(
       units.map(async unit => {
@@ -905,47 +701,6 @@ export class PediatricSoftwareDataManager {
           return result;
         } catch (error) {
           this.notifyError('Unit', `${error}`);
-          throw error;
-        }
-      })
-    );
-  }
-
-  async addMilk(milks: Milk[]) {
-    await Promise.all(
-      milks.map(async milk => {
-        try {
-          const result = await this.appService.milkService.create({
-            data: milk,
-          });
-          if (result instanceof Message) {
-            this.notifyError('Milk', `${result.type}: ${result.content}`);
-          }
-          return result;
-        } catch (error) {
-          this.notifyError('Milk', `${error}`);
-          throw error;
-        }
-      })
-    );
-  }
-
-  async addComplication(complications: ComplicationDto[]) {
-    await Promise.all(
-      complications.map(async complication => {
-        try {
-          const result = await this.appService.complicationService.create({
-            data: complication,
-          });
-          if (result instanceof Message) {
-            this.notifyError(
-              'Complication',
-              `${result.type}: ${result.content}`
-            );
-          }
-          return result;
-        } catch (error) {
-          this.notifyError('Complication', `${error}`);
           throw error;
         }
       })
@@ -1021,117 +776,6 @@ export class PediatricSoftwareDataManager {
           return result;
         } catch (error) {
           this.notifyError('Next Appetite Test Reference', `${error}`);
-          throw error;
-        }
-      })
-    );
-  }
-
-  async addCarePhase(carePhases: CarePhaseReference[]) {
-    await Promise.all(
-      carePhases.map(async carePhase => {
-        try {
-          const result = await this.appService.carePhaseReferenceService.create(
-            {
-              data: {
-                applicabilyConditions: carePhase.applicabilyConditions,
-                code: carePhase.code,
-                description: carePhase.description,
-                failureCriteria: carePhase.failureCriteria,
-                followUpPlan: carePhase.followUpPlan.map(plan => ({
-                  applicabilities: plan.applicabilities,
-                  treatmentToApply: plan.treatmentToApply.map(
-                    recommendedTreatment =>
-                      recommendedTreatment.identifier as any
-                  ),
-                })),
-                monitoringPlan: carePhase.monitoringPlan.map(plan => ({
-                  category: plan.category,
-                  code: plan.code,
-                  duration: plan.duration as any,
-                  frequency: plan.frequency as any,
-                  source: plan.source,
-                })),
-                name: carePhase.name,
-                transitionCriteria: carePhase.transitionCriteria,
-                recommendedTreatments: carePhase.recommendedTreatments.map(
-                  treatment => ({
-                    applicabilyCondition: {
-                      condition: treatment.applicabilityCondition.condition,
-                      description: treatment.applicabilityCondition.descritpion,
-                      variablesExplanation:
-                        treatment.applicabilityCondition.variablesExplanation,
-                    },
-                    code: treatment.identifier as any,
-                    type: treatment.type,
-                    treatmentCode: treatment.code,
-                    duration: treatment.duration as any,
-                    frequency: treatment.frequency as any,
-                    triggers: {
-                      onEnd:
-                        treatment.triggers?.onEnd?.map(trigger => ({
-                          action: trigger.action as any,
-                          targetTreatment: trigger.targetCode,
-                        })) || [],
-                      onStart:
-                        treatment.triggers?.onStart?.map(trigger => ({
-                          action: trigger.action as any,
-                          targetTreatment: trigger.targetCode,
-                        })) || [],
-                    },
-                  })
-                ),
-              },
-            }
-          );
-          const followUpRecommendedTreatmentResult = await Promise.all(
-            carePhase.followUpPlan.flatMap(plan =>
-              plan.treatmentToApply.map(treatment =>
-                this.appService.carePhaseReferenceService.createRecommendedTreatment(
-                  {
-                    data: {
-                      applicabilyCondition: {
-                        condition: treatment.applicabilityCondition.condition,
-                        description:
-                          treatment.applicabilityCondition.descritpion,
-                        variablesExplanation:
-                          treatment.applicabilityCondition.variablesExplanation,
-                      },
-                      code: treatment.identifier as any,
-                      type: treatment.type,
-                      treatmentCode: treatment.code,
-                      duration: treatment.duration as any,
-                      frequency: treatment.frequency as any,
-                      triggers: {
-                        onEnd:
-                          treatment.triggers?.onEnd?.map(trigger => ({
-                            action: trigger.action as any,
-                            targetTreatment: trigger.targetCode,
-                          })) || [],
-                        onStart:
-                          treatment.triggers?.onStart?.map(trigger => ({
-                            action: trigger.action as any,
-                            targetTreatment: trigger.targetCode,
-                          })) || [],
-                      },
-                    },
-                  }
-                )
-              )
-            )
-          );
-
-          if (result instanceof Message) {
-            this.notifyError('Care Phase', `${result.type}: ${result.content}`);
-          }
-          followUpRecommendedTreatmentResult.forEach(
-            res =>
-              res instanceof Message &&
-              this.notifyError('Care Phase', `${res.type}: ${res.content}`)
-          );
-          return result;
-        } catch (error) {
-          this.notifyError('Care Phase', `${error}`);
           throw error;
         }
       })
