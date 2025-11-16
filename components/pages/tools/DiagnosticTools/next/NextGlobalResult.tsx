@@ -2,7 +2,6 @@ import { usePediatricApp } from '@/adapter';
 import { Loading } from '@/components/custom/Loading';
 import { useWizard, useWizardStep } from '@/components/custom/Wizard';
 import { Badge, BadgeText } from '@/components/ui/badge';
-import { Button, ButtonIcon } from '@/components/ui/button';
 import { Center } from '@/components/ui/center';
 import { Divider } from '@/components/ui/divider';
 import { Heading } from '@/components/ui/heading';
@@ -12,24 +11,24 @@ import { VStack } from '@/components/ui/vstack';
 import {
   GetDiagnosticRuleRequest,
   GlobalDiagnosticDto,
-  NutritionalAssessmentResultDto,
+  NextNutritionalAssessmentResultDto
 } from '@/core/evaluation';
 import { GLOBAL_DIAGNOSTIC_UI_INDICATOR } from '@/src/constants/ui';
 import { useToast } from '@/src/context';
 import { useDiagnosticRules } from '@/src/hooks';
-import { useDispatch } from 'react-redux';
 import { addNextGlobalDiagnosticResult } from '@/src/store';
 import React, { useEffect, useMemo, useState } from 'react';
 import { ScrollView } from 'react-native';
-import { AnthropometricCalculatorResult } from '../AnthropometricCalculatorResult';
-import { BiologicalInterpretationResults } from '../BiologicalInterpretationResults';
-import { ClinicalEvaluationResult } from '../ClinicalEvaluationResult';
-import { Save } from 'lucide-react-native';
+import { useDispatch } from 'react-redux';
 import { NextGlobalDiagnosticSavingLabelModal } from './NextGlobalDiagnosticSavedLabelModal';
+import { GlobalDiagnosticSession } from './NutritionalAssementResult';
+import { BiologicalAnalysisResultSession } from './NutritionalAssementResult/BiologicalAnalysisResultSession';
+import { ClinicalAnalysisResultSession } from './NutritionalAssementResult/ClinicalAnalysisResultSession';
+import { GrowthIndicatorValueSession } from './NutritionalAssementResult/GrowthIndicatorValueSession';
 
-export interface NextGlobalResultProps {}
+export interface NextGlobalResultProps { }
 
-export const NextGlobalResult: React.FC<NextGlobalResultProps> = ({}) => {
+export const NextGlobalResult: React.FC<NextGlobalResultProps> = ({ }) => {
   const toast = useToast();
   const dispatch = useDispatch();
   const {
@@ -38,7 +37,7 @@ export const NextGlobalResult: React.FC<NextGlobalResultProps> = ({}) => {
   const { onPrev, onNext, data, error, setData, setError } = useWizardStep();
   const { wizardStates } = useWizard();
   const [diagnosticResult, setDiagnosticResult] =
-    useState<NutritionalAssessmentResultDto | null>(null);
+    useState<NextNutritionalAssessmentResultDto | null>(null);
   const [onAnalysis, setOnAnalisis] = useState<boolean>(true);
   const [showSaveModal, setShowSaveModal] = useState<boolean>(false);
   const handlePerformDiagnostic = async () => {
@@ -116,7 +115,7 @@ export const NextGlobalResult: React.FC<NextGlobalResultProps> = ({}) => {
       setShowSaveModal(true);
       // Le bouton de sauvegarde sera géré ici
     });
-    onPrev(e => {});
+    onPrev(e => { });
   }, []);
   const content = (
     <ScrollView showsVerticalScrollIndicator={false} className="flex-1">
@@ -139,30 +138,19 @@ export const NextGlobalResult: React.FC<NextGlobalResultProps> = ({}) => {
         {diagnosticResult != null && (
           // Résultats disponibles
           <VStack>
-            <VStack className="pt-8">
-              <VStack className="px-4 pb-v-4">
-                <Heading className="font-h4 text-lg font-medium text-typography-primary">
-                  Diagnostic Nutritionnel
-                </Heading>
-                <Text className="font-body text-xs font-normal text-typography-primary_light">
-                  Analyse complète anthropométrique, clinique et biologique
-                </Text>
-              </VStack>
-              <VStack className="gap-2 px-4">
-                {diagnosticResult.globalDiagnostics.map(item => (
-                  <GlobalDiagnosticResultCard key={item.code} results={item} />
-                ))}
-              </VStack>
+            <VStack className="px-4  py-4">
+              <Heading className="font-h4 text-lg font-medium text-typography-primary">
+                Résultats d'évalutation
+              </Heading>
+              <Text className="font-body text-xs font-normal text-typography-primary_light">
+                Analyse complète anthropométrique, clinique et biologique
+              </Text>
             </VStack>
-            <AnthropometricCalculatorResult
-              results={diagnosticResult.growthIndicatorValues}
-            />
-            <ClinicalEvaluationResult
-              results={diagnosticResult.clinicalAnalysis}
-            />
-            <BiologicalInterpretationResults
-              results={diagnosticResult.biologicalInterpretation}
-            />
+
+            <GlobalDiagnosticSession data={diagnosticResult.globalDiagnostics} />
+            <GrowthIndicatorValueSession data={diagnosticResult.growthIndicatorValues} />
+            <ClinicalAnalysisResultSession data={diagnosticResult.clinicalAnalysis} />
+            <BiologicalAnalysisResultSession data={diagnosticResult.biologicalInterpretation} />
           </VStack>
         )}
       </VStack>
@@ -222,18 +210,16 @@ export const GlobalDiagnosticResultCard: React.FC<
             </Heading>
           </VStack>
           <Badge
-            className={`rounded-full py-0 ${
-              GLOBAL_DIAGNOSTIC_UI_INDICATOR[
+            className={`rounded-full py-0 ${GLOBAL_DIAGNOSTIC_UI_INDICATOR[
                 results.code as keyof typeof GLOBAL_DIAGNOSTIC_UI_INDICATOR
               ]?.color
-            }`}
+              }`}
           >
             <BadgeText
-              className={`text-right font-body text-xs font-normal ${
-                GLOBAL_DIAGNOSTIC_UI_INDICATOR[
+              className={`text-right font-body text-xs font-normal ${GLOBAL_DIAGNOSTIC_UI_INDICATOR[
                   results.code as keyof typeof GLOBAL_DIAGNOSTIC_UI_INDICATOR
                 ]?.textColor
-              }`}
+                }`}
             >
               {
                 GLOBAL_DIAGNOSTIC_UI_INDICATOR[

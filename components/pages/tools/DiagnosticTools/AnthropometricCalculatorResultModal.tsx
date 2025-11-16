@@ -1,14 +1,14 @@
-import { FadeInCardX } from '@/components/custom/motion';
-import { GrowthIndicatorValueDto } from '@/core/evaluation';
-import React, { useState } from 'react';
-import { Button, ButtonIcon } from '@/components/ui/button';
-import { Save } from 'lucide-react-native';
-import { Alert } from 'react-native';
 import { BottomSheetModal } from '@/components/custom';
+import { FadeInCardX } from '@/components/custom/motion';
+import { Button, ButtonIcon } from '@/components/ui/button';
+import { GrowthIndicatorValueDto } from '@/core/evaluation';
 import {
-  BottomSheetScrollView,
+    BottomSheetScrollView,
 } from '@gorhom/bottom-sheet';
-import { GrowthIndicatorValueSession } from './next/QuickDiagnostic/NutritionalAssementResult/GrowthIndicatorValueSession';
+import { Save } from 'lucide-react-native';
+import React, { useState } from 'react';
+import { Alert } from 'react-native';
+import { GrowthIndicatorValueSession } from './next/NutritionalAssementResult/GrowthIndicatorValueSession';
 
 interface AnthropometricCalculatorResultModalProps {
   title?: string;

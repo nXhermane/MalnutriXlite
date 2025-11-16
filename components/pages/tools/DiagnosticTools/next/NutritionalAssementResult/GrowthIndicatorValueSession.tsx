@@ -26,9 +26,17 @@ export const GrowthIndicatorValueSession = memo(({ data }: GrowthIndicatorValueS
                         </Text>
                     </Pressable>
                 </HStack>
-                <HStack className="flex-wrap px-4 gap-2">
+                {data.length > 0 ? (<HStack className="flex-wrap px-4 gap-2">
                     {data.map(item => <GrowthIndicatorValueSessionItem item={item} key={item.code} />)}
-                </HStack>
+                </HStack>) : <VStack className="min-h-[72px] flex-1 items-center justify-center bg-background-primary px-8 py-4">
+                    <Text className="text-center font-body text-xs text-typography-primary_light">
+                        Aucun indicateur de croissance n'a été calculé.
+                    </Text>
+                    <Text className="mt-2 text-center font-body text-xs text-typography-primary_light">
+                        Verifier vos données d'entrée
+                    </Text>
+
+                </VStack>}
             </VStack>
         </React.Fragment>
     );
@@ -50,11 +58,11 @@ const GrowthIndicatorValueSessionItem = memo(({ item }: GrowthIndicatorValueSess
             if (reference.sourceType === StandardShape.CURVE) {
                 setCurrentIndicator(item);
                 setIsModalVisible(true);
-            }else {
-               toast.show("Info", "Courbe non disponible")
+            } else {
+                toast.show("Info", "Courbe non disponible")
             }
         }} className={`px-4 py-4 bg-background-secondary rounded-lg w-[48%] items-center justify-center gap-2 ${isValid ? uiData.color : "bg-slate-500"} `}>
-            <Text className="absolute font-light rotate-45 text-4xl opacity-15 text-white">
+            <Text className={` absolute font-light rotate-45 text-4xl ${isValid ? "opacity-15" : "opacity-5"} text-white`}>
                 {reference.standard}
             </Text>
             <Text className="font-medium text-xs text-center text-white uppercase">

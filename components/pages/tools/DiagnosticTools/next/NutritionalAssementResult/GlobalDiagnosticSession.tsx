@@ -32,11 +32,17 @@ export const GlobalDiagnosticSession: React.NamedExoticComponent<GlobalDiagnosti
               </Text>
             </Pressable>
           </HStack>
-          <VStack className="gap-2 px-4 py-2">
+          {data.length > 0 ? (<VStack className="gap-2 px-4 py-2">
             {filteredData.map(item => (
               <GlobalDiagnosticSessionItem data={item} key={item.code} />
             ))}
-          </VStack>
+          </VStack>) : (
+            <VStack className="min-h-[72px] flex-1 items-center justify-center bg-background-primary px-8 py-4">
+              <Text className="text-center font-body text-xs text-typography-primary_light">
+                Aucun diagnostic global detecté.
+              </Text>
+            </VStack>
+          )}
         </VStack>
       </React.Fragment>
     );

@@ -11,22 +11,19 @@ import { VStack } from '@/components/ui/vstack';
 import {
   GetDiagnosticRuleRequest,
   GlobalDiagnosticDto,
-  NutritionalAssessmentResultDto,
+  NextNutritionalAssessmentResultDto,
 } from '@/core/evaluation';
 import { GLOBAL_DIAGNOSTIC_UI_INDICATOR } from '@/src/constants/ui';
 import { useToast } from '@/src/context';
 import { useDiagnosticRules } from '@/src/hooks';
 import React, { useEffect, useMemo, useState } from 'react';
 import { ScrollView } from 'react-native';
-import { AnthropometricCalculatorResult } from './AnthropometricCalculatorResult';
-import { BiologicalInterpretationResults } from './BiologicalInterpretationResults';
-import { ClinicalEvaluationResult } from './ClinicalEvaluationResult';
 
-export interface GlobalDiagnosticResultProps {}
+export interface GlobalDiagnosticResultProps { }
 
 export const GlobalDiagnosticResult: React.FC<
   GlobalDiagnosticResultProps
-> = ({}) => {
+> = ({ }) => {
   const toast = useToast();
   const {
     evaluationServices: { nutritionalDiagnostic },
@@ -34,7 +31,7 @@ export const GlobalDiagnosticResult: React.FC<
   const { onPrev, onNext, data, error, setData, setError } = useWizardStep();
   const { wizardStates } = useWizard();
   const [diagnosticResult, setDiagnosticResult] =
-    useState<NutritionalAssessmentResultDto | null>(null);
+    useState<NextNutritionalAssessmentResultDto | null>(null);
 
   useEffect(() => {
     onNext(async e => {
@@ -47,7 +44,7 @@ export const GlobalDiagnosticResult: React.FC<
       const clinicalData = wizardStates[2].data.data;
       const biologicalData = wizardStates[3].data.data;
       if (context && anthropometricData && clinicalData && biologicalData) {
-        const result = await nutritionalDiagnostic.makeIndependanteDiagnostic({
+        const result = await nutritionalDiagnostic.makeNextIndependentDiagnostic({
           context,
           anthropometric: anthropometricData,
           clinical: clinicalData,
@@ -68,7 +65,7 @@ export const GlobalDiagnosticResult: React.FC<
         setError('Something wrongs!');
       }
     });
-    onPrev(e => {});
+    onPrev(e => { });
   }, []);
   return (
     <ScrollView showsVerticalScrollIndicator={false} className="flex-1">
@@ -84,21 +81,11 @@ export const GlobalDiagnosticResult: React.FC<
                   Analyse complète anthropométrique, clinique et biologique
                 </Text>
               </VStack>
-              <VStack className="gap-2 px-4">
-                {diagnosticResult.globalDiagnostics.map(item => (
-                  <GlobalDiagnosticResultCard key={item.code} results={item} />
-                ))}
-              </VStack>
             </VStack>
-            <AnthropometricCalculatorResult
-              results={diagnosticResult.growthIndicatorValues}
-            />
-            <ClinicalEvaluationResult
-              results={diagnosticResult.clinicalAnalysis}
-            />
-            <BiologicalInterpretationResults
-              results={diagnosticResult.biologicalInterpretation}
-            />
+            {/* <GlobalDiagnosticSession data={diagnosticResult.globalDiagnostics} />
+            <GrowthIndicatorValueSession data={diagnosticResult.growthIndicatorValues} />
+            <ClinicalAnalysisResultSession data={diagnosticResult.clinicalAnalysis} />
+            <BiologicalAnalysisResultSession data={diagnosticResult.biologicalInterpretation} /> */}
           </VStack>
         ) : (
           <Center className="flex-grow pt-8">

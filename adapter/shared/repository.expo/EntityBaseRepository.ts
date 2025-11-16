@@ -33,8 +33,7 @@ export abstract class EntityBaseRepositoryExpo<
   PersistenceModel extends object,
   TableSchema extends SQLiteTable & BaseTableFields,
   PersistenceRecord extends object = PersistenceModel,
-> implements Repository<DomainEntity>
-{
+> implements Repository<DomainEntity> {
   protected readonly db: ExpoSQLiteDatabase;
   // Propriété optionnelle pour les repositories synchronisés
   protected readonly entityType?: string;
@@ -111,13 +110,12 @@ export abstract class EntityBaseRepositoryExpo<
   }
   async getById(id: AggregateID): Promise<DomainEntity> {
     try {
-      const entityPersistenceType = await this.db
+      const entityPersistenceType = this.db
         .select()
         .from(this.table)
         .where(eq(this.table.id, id as string))
         .get();
-      if (!entityPersistenceType)
-        throw new RepositoryNotFoundError(`Entity with id [${id}] not found.`);
+      if (!entityPersistenceType) { throw new RepositoryNotFoundError(`Entity with id [${id}] not found.`); }
       const entity = this.mapper.toDomain(
         entityPersistenceType as PersistenceModel
       );
@@ -138,10 +136,10 @@ export abstract class EntityBaseRepositoryExpo<
   }
   async getAll(): Promise<DomainEntity[]> {
     try {
-      const entityPersistenceTypes = (await this.db
+      const entityPersistenceTypes = this.db
         .select()
         .from(this.table)
-        .all()) as PersistenceModel[];
+        .all() as PersistenceModel[];
       return entityPersistenceTypes.map(this.mapper.toDomain);
     } catch (e: unknown) {
       console.error(e);

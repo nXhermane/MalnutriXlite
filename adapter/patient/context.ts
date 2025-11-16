@@ -63,12 +63,7 @@ export class PatientContext {
     this.eventBus = eventBus;
     dbConnection;
     this.infraMapper = new PatientInfraMapper();
-    this.repository = isWebEnv()
-      ? new PatientRepositoryWebImpl(
-          this.dbConnection as IndexedDBConnection,
-          this.infraMapper
-        )
-      : new PatientRepositoryExpoImpl(
+    this.repository = new PatientRepositoryExpoImpl(
           this.expo as SQLiteDatabase,
           this.infraMapper,
           patients,

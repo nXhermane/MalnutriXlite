@@ -1,14 +1,15 @@
-import { FadeInCardY } from '@/components/custom/motion';
 import { BiologicalAnalysisInterpretationDto } from '@/core/evaluation';
-
-import React, { useState } from 'react';
-import { BiologicalInterpretationResults } from './BiologicalInterpretationResults';
+import { BottomSheetModal } from '@/components/custom';
 import { Button, ButtonIcon } from '@/components/ui/button';
+import { HStack } from '@/components/ui/hstack';
+import { Text } from '@/components/ui/text';
+import { VStack } from '@/components/ui/vstack';
+import { BottomSheetView } from '@gorhom/bottom-sheet';
 import { Save } from 'lucide-react-native';
+import React, { useState } from 'react';
 import { Alert } from 'react-native';
 import { BiologicalInterpretationSavingLabelModal } from './next/BiologicalInterpretationSavedLabelModal';
-import { BottomSheetModal } from '@/components/custom';
-import { BottomSheetScrollView } from '@gorhom/bottom-sheet';
+import { BiologicalAnalysisResultSession } from './next/NutritionalAssementResult/BiologicalAnalysisResultSession';
 
 export interface BiologicalInterpretationResultModalProps {
   title?: string;
@@ -59,7 +60,7 @@ export const BiologicalInterpretationResultModal: React.FC<
             );
           } else onClose();
         }}
-        snapPoints={['50%', '70%', '85%']}
+        enableDynamicSizing={true}
         customComponentOnHandler={
           onSave && (
             <Button
@@ -71,13 +72,23 @@ export const BiologicalInterpretationResultModal: React.FC<
           )
         }
       >
-        <BottomSheetScrollView showsVerticalScrollIndicator={false}>
-          {results && (
-            <FadeInCardY delayNumber={3}>
-              <BiologicalInterpretationResults results={results} />
-            </FadeInCardY>
-          )}
-        </BottomSheetScrollView>
+        <BottomSheetView>
+          <VStack className="h-full flex-1">
+            <HStack className="items-center justify-between border-b-[1px] border-primary-border/5 px-4 py-3">
+              <VStack>
+                <Text className="font-h4 text-sm font-medium text-typography-primary">
+                  Analyses Biologiques
+                </Text>
+                <Text className="font-body text-xs text-typography-primary_light">
+                  Interprétation des résultats de l'analyse
+                </Text>
+              </VStack>
+            </HStack>
+            <BiologicalAnalysisResultSession data={results} />
+
+          </VStack>
+        </BottomSheetView>
+
       </BottomSheetModal>
       <BiologicalInterpretationSavingLabelModal
         isOpen={showSaveModal}

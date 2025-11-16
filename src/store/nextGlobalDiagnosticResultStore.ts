@@ -1,8 +1,8 @@
 import {
-  GlobalDiagnosticDto,
   GrowthIndicatorValueDto,
   BiologicalAnalysisInterpretationDto,
 } from '@/core/evaluation';
+import { DiagnosticResultDto } from '@/core/evaluation/application/dtos/diagnostic_rule';
 import { ClinicalEvaluationResultDto } from '@/core/evaluation/application/dtos/next/clinical';
 import { createSlice, nanoid, PayloadAction } from '@reduxjs/toolkit';
 
@@ -20,7 +20,7 @@ export type NextGlobalDiagnosticResultDataType = {
     biologicalData: any; // Biological data
   };
   result: {
-    globalDiagnostics: GlobalDiagnosticDto[];
+    globalDiagnostics: DiagnosticResultDto[];
     growthIndicatorValues: GrowthIndicatorValueDto[];
     clinicalAnalysis: ClinicalEvaluationResultDto[];
     biologicalInterpretation: BiologicalAnalysisInterpretationDto[];

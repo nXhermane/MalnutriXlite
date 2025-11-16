@@ -171,9 +171,9 @@ export const BiologicalInterpretationPanel: React.FC<
           </HStack>
           <HStack className="items-center justify-between rounded-xl bg-background-secondary px-4 py-2">
             <Button
-              variant="outline"
+              variant="link"
               size="sm"
-              className="mr-2 flex-1 rounded-xl"
+              className="mr-2 flex-1 rounded-lg"
               onPress={resetToDefault}
               isDisabled={
                 selectedBioMarker.length ===
@@ -190,9 +190,9 @@ export const BiologicalInterpretationPanel: React.FC<
             </Button>
 
             <Button
-              variant="outline"
+              variant="link"
               size="sm"
-              className="ml-2 flex-1 rounded-xl"
+              className="ml-2 flex-1 rounded-lg"
               onPress={clearAll}
               isDisabled={selectedBioMarker.length === 0}
             >

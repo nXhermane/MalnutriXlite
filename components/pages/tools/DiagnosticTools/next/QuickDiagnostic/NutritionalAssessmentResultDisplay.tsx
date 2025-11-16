@@ -1,8 +1,8 @@
 import { VStack } from '@/components/ui/vstack';
-import { NextNutritionalAssessmentResultDto, NutritionalAssessmentResultDto } from '@/core/evaluation';
+import { NextNutritionalAssessmentResultDto } from '@/core/evaluation';
 import React, { memo } from 'react';
-import { GlobalDiagnosticSession } from './NutritionalAssementResult';
-import { GrowthIndicatorValueSession } from './NutritionalAssementResult/GrowthIndicatorValueSession';
+import { GlobalDiagnosticSession } from '../NutritionalAssementResult';
+import { GrowthIndicatorValueSession } from '../NutritionalAssementResult/GrowthIndicatorValueSession';
 
 export interface NutritionalAssessmentResultProps {
   data: NextNutritionalAssessmentResultDto;

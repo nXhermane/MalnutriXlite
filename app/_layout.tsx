@@ -92,6 +92,7 @@ function RootStack() {
 
       {/* Le dossier (screens) gère ses propres routes via son _layout.tsx */}
       <Stack.Screen name="(screens)" />
+      <Stack.Screen name="[patient_detail]" />
     </Stack>
   );
 }

@@ -532,7 +532,7 @@ const Footer = memo<WizardFooterProps>(
         {!isStart && !hidePrevBtn && (
           <Button
             variant="outline"
-            className="flex-grow rounded-xl border-[0.5px] border-primary-border/5 bg-primary-c_light/20"
+            className="flex-grow rounded-xl h-v-10 border-[0.5px] border-primary-border/5 bg-primary-c_light/20"
             onPress={onPrev}
           >
             <ButtonText className="border-typography-primary_light font-h4 text-base font-medium text-primary-c_light">
@@ -542,7 +542,7 @@ const Footer = memo<WizardFooterProps>(
         )}
         {!hideNextBtn && (
           <Button
-            className={`flex-grow rounded-xl ${
+            className={`flex-grow rounded-xl h-v-10 ${
               hasError ? 'bg-red-500' : 'bg-primary-c_light'
             }`}
             onPress={onNext}

@@ -542,11 +542,11 @@ export const FormField = <T,>({
             onChange={handleChange}
           >
             {field.radioOptions.map((item, index) => (
-              <Radio key={index} value={item.value}>
-                <RadioIndicator className={'h-4 w-4 border-[1px]'}>
+              <Radio key={index} value={item.value} className=''>
+                <RadioIndicator className={`h-4 w-4 `}>
                   <RadioIcon
                     as={Circle}
-                    className="bg-primary-c_light text-primary-c_light"
+                    className=""
                   />
                 </RadioIndicator>
                 <RadioLabel

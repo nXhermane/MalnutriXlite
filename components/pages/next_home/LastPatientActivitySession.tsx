@@ -128,7 +128,7 @@ const LastPatientActivityItem: React.NamedExoticComponent<LastPatientActivityIte
         } else {
           throw new Error(JSON.parse(result.content));
         }
-      }, [patientService]);
+      }, [patientId]);
 
     const { status, onLoading: onStatusLoading } = usePatientStatus(patientId);
 
@@ -141,9 +141,9 @@ const LastPatientActivityItem: React.NamedExoticComponent<LastPatientActivityIte
         <Pressable
           onPress={() => {
             router.push({
-              pathname: '/[patientdetail]',
+              pathname: '/[patient_detail]',
               params: {
-                patientdetail: patientId,
+                patient_detail: patientId,
               },
             });
           }}

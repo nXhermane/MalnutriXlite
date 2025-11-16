@@ -2,7 +2,7 @@ import { VStack } from '@/components/ui/vstack';
 import { HStack } from '@/components/ui/hstack';
 import { Text } from '@/components/ui/text';
 import { Heading } from '@/components/ui/heading';
-import React, { useCallback, useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Button, ButtonIcon, ButtonText } from '@/components/ui/button';
 import { Plus, RotateCcw, Trash2 } from 'lucide-react-native';
 import { ClinicalDataFieldSelectorModal } from './ClinicalDataFieldSelectorModal';
@@ -12,7 +12,6 @@ import {
   Loading,
 } from '@/components/custom';
 import { useDataFields, useClinicalFieldSelector } from '@/src/hooks';
-import { AggregateID } from '@/core/shared';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import { ScrollView } from 'react-native';
 import { useDataFieldForm } from '@/src/hooks/app/useDataFieldForm';
@@ -142,9 +141,9 @@ export const NextGlobalClinicalStep: React.FC<
 
           <HStack className="items-center justify-between rounded-xl bg-background-secondary px-4 py-2">
             <Button
-              variant="outline"
+              variant="link"
               size="sm"
-              className="mr-2 flex-1 rounded-xl"
+              className="mr-2 flex-1 rounded-lg"
               onPress={resetToDefault}
               isDisabled={
                 selectedFields.length === CLINICAL_DEFAULT_TEMPLATE.length &&
@@ -160,9 +159,9 @@ export const NextGlobalClinicalStep: React.FC<
             </Button>
 
             <Button
-              variant="outline"
+              variant="link"
               size="sm"
-              className="ml-2 flex-1 rounded-xl"
+              className="ml-2 flex-1 rounded-lg"
               onPress={clearAll}
               isDisabled={selectedFields.length === 0}
             >
