@@ -1,8 +1,8 @@
 {
   "expo": {
-    "name": "MalNutrix",
-    "slug": "MalNutrix",
-    "version": "1.0.0-alpha.1",
+    "name": "MalnutriX lite",
+    "slug": "Malnutrix-lite",
+    "version": "1.0.0-alpha.4",
     "orientation": "portrait",
     "icon": "./assets/images/malnutrix.ic.launcher.dark.png",
     "scheme": "malnutrix",
@@ -10,8 +10,7 @@
     "newArchEnabled": true,
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.nxhermano.malnutrix",
-      "googleServicesFile": "./google-services.json"
+      "bundleIdentifier": "com.nxhermano.malnutrixlite"
     },
     "android": {
       "adaptiveIcon": {
@@ -22,8 +21,7 @@
       },
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false,
-      "googleServicesFile": "./google-services.json",
-      "package": "com.nxhermano.malnutrix"
+      "package": "com.nxhermano.malnutrixlite"
     },
     "web": {
       "output": "static",
@@ -58,9 +56,8 @@
     "extra": {
       "router": {},
       "eas": {
-        "projectId": "c9cc9878-f237-40fa-a029-ccb6267c6923"
+        "projectId": "3fa0059b-9646-4053-99f7-f052f09bff44"
       }
-    },
-    "owner": "nxhermano"
+    }
   }
 }
