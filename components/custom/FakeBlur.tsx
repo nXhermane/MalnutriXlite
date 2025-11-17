@@ -17,8 +17,8 @@ export const FakeBlur: React.FC<FakeBlurProps> = React.memo(
         className={className}
         {...props}
         tint={colorMode}
-        intensity={100}
-        experimentalBlurMethod="none"
+        intensity={90}
+        experimentalBlurMethod="dimezisBlurView"
       />
       // <LinearGradient
       //   className={className}

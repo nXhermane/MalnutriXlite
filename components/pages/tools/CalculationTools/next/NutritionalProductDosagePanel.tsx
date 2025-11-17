@@ -16,6 +16,7 @@ import { addNutritionalProductDosageResult } from '@/src/store/nutritionalProduc
 import { NutritionalProductDosageSavingLabelModal } from './NutritionalProductDosageSavedLabelModal';
 import { CalculationIntroModal } from './CalculationIntroModal';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { AnthroSystemCodes } from '@/core/constants';
 
 export const NutritionalProductDosagePanel = memo(() => {
   const [showResultModal, setShowResultModal] = useState<boolean>(false);
@@ -62,8 +63,11 @@ export const NutritionalProductDosagePanel = memo(() => {
 
   const { formRef, handleSubmit, onError, onSubmit, onSucess } = useForm({
     submitFn: async data => {
-      const { birthday, ...context } = data;
-      const result = await nextNutritionalProduct.evaluate({ context });
+      const { age, ...context } = data;
+      const result = await nextNutritionalProduct.evaluate({ context:{
+        ...context,
+        [AnthroSystemCodes.AGE_IN_MONTH]: age[AnthroSystemCodes.AGE_IN_MONTH],
+      } });
       if ('data' in result) {
         setShowResultModal(true);
         setDosage(result.data);
@@ -135,8 +139,8 @@ export const NutritionalProductDosagePanel = memo(() => {
       <CalculationIntroModal
         isVisible={showIntroModal}
         onClose={() => setShowIntroModal(false)}
-        title="Calculateur de Dosage Produit Nutritionnel"
-        description="Calculez les dosages optimaux des produits nutritionnels pour vos patients pédiatriques. Entrez les informations requises ci-dessous pour obtenir des recommandations personnalisées basées sur l'âge, le poids et les besoins nutritionnels spécifiques."
+        title="Dosage de laits thérapeutiques"
+        description="Calculez les dosages optimaux des laits thérapeutiques. Entrez les informations requises ci-dessous pour obtenir des recommandations personnalisées basées sur l'âge, le poids, etc."
         onDontShowAgain={handleIntroModalClose}
       />
     </React.Fragment>

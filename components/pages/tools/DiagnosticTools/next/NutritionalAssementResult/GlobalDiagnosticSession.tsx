@@ -28,7 +28,7 @@ export const GlobalDiagnosticSession: React.NamedExoticComponent<GlobalDiagnosti
             <Text className='font-medium font-h4 text-sm text-typography-primary_light'>{"Diagnostic nutritionnel"}</Text>
             <Pressable onPress={() => setShowAllGlobalDiagn(!showAllGlobalDiagnostic)}>
               <Text className='font-medium text-2xs text-primary-c_light'>
-                {showAllGlobalDiagnostic ? "View all" : "See priority"}
+                {!showAllGlobalDiagnostic ? "View all" : "See priority"}
               </Text>
             </Pressable>
           </HStack>

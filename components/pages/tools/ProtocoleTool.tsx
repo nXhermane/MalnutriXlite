@@ -155,7 +155,7 @@ export const ProtocoleToolCard: React.FC<ProtocoleToolCardProps> = React.memo(
         }}
       >
         <React.Fragment>
-          <VStack className="rounded-xl bg-background-secondary px-3 py-3">
+          <VStack className="rounded-lg bg-background-secondary px-3 py-3">
             <HStack>
               <Text className="font-h4 text-sm font-medium text-typography-primary">
                 {data.name}

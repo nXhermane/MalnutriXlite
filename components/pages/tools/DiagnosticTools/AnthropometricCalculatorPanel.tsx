@@ -146,7 +146,7 @@ const AnthropometricCalculatorPanelComponent = () => {
 
   return (
     <React.Fragment>
-      <VStack className="bg-background-primary pb-16">
+      <VStack className="bg-background-primary pb-14">
         <AnthropometricCalcualtorForm
           formRef={formRef}
           schema={AnthropometricCalculatorFormSchema}
@@ -154,7 +154,7 @@ const AnthropometricCalculatorPanelComponent = () => {
         />
       </VStack>
       <HStack className="absolute bottom-0 w-full overflow-hidden rounded-xl">
-        <FakeBlur className="w-full px-8 py-4">
+        <FakeBlur className="w-full px-4 py-v-2">
           <Button
             className={`h-v-10 w-full rounded-xl ${error ? 'bg-red-500' : 'bg-primary-c_light'}`}
             onPress={handleFormSubmit}
@@ -194,7 +194,7 @@ const AnthropometricCalculatorPanelComponent = () => {
         isVisible={showIntroModal}
         onClose={() => setShowIntroModal(false)}
         title="Calculateur Anthropométrique"
-        description="Calculez les indicateurs de croissance de vos patients pédiatriques. Saisissez les mesures anthropométriques disponibles pour obtenir des percentiles et des évaluations basées sur les courbes de croissance internationales."
+        description="Calculez les indicateurs de croissance. Saisissez les mesures anthropométriques disponibles pour obtenir des indicateurs et des évaluations basées sur les courbes de croissance."
         onDontShowAgain={handleIntroModalClose}
       />
     </React.Fragment>

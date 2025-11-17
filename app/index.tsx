@@ -3,8 +3,6 @@ import React, { useEffect, useState } from 'react';
 import { Center } from '@/components/ui/center';
 import { useRouter } from 'expo-router';
 import { VStack } from '@/components/ui/vstack';
-import { Heading } from '@/components/ui/heading';
-import { AppConstants } from '@/src/constants';
 import { AppLogo } from '@/components/custom';
 import { useInitialization } from '@/src/context';
 import { InitAppBottomSheet } from '@/components/pages/InitAppBottomSheet';
@@ -31,19 +29,13 @@ export default function Index() {
       <Center className={'bg-background-primary'} style={{ flex: 1 }}>
         <AppLogo className={'aspect-[320/320] h-v-32'} />
         <VStack className={'absolute bottom-8 items-center gap-4'}>
-          <Heading className="font-heading text-h2 color-typography-primary">
-            {AppConstants.app_name}
-          </Heading>
-          <Text
-            className={
-              'font-light_italic text-subtitle3 color-typography-primary_light'
-            }
-          >
-            {AppConstants.app_version}
+          <Text className="font-h3 text-xl  font-semibold dark:text-white text-black">
+            MalnutriX<Text className='text-2xs font-light text-black dark:text-white'>lite</Text>
           </Text>
+         
         </VStack>
       </Center>
-      {showInitializationSheet && <InitAppBottomSheet showInitializationSheet={showInitializationSheet} onClose={() => setShowInitializationSheet(false)} />}
+      {showInitializationSheet && <InitAppBottomSheet showInitializationSheet={showInitializationSheet} onClose={() => {}} />}
     </React.Fragment>
   );
 }

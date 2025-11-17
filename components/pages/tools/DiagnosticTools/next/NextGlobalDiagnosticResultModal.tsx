@@ -12,13 +12,13 @@ import colors from 'tailwindcss/colors';
 import { Button, ButtonIcon } from '@/components/ui/button';
 import { Save } from 'lucide-react-native';
 import { Alert } from 'react-native';
-import { GlobalDiagnosticResultCard } from './NextGlobalResult';
-import { AnthropometricCalculatorResult } from '../AnthropometricCalculatorResult';
-import { BiologicalInterpretationResults } from '../BiologicalInterpretationResults';
-import { ClinicalEvaluationResult } from '../ClinicalEvaluationResult';
 import { ScrollView } from 'react-native';
 import { Heading } from '@/components/ui/heading';
 import { Text } from '@/components/ui/text';
+import { GlobalDiagnosticSession } from './NutritionalAssementResult';
+import { GrowthIndicatorValueSession } from './NutritionalAssementResult/GrowthIndicatorValueSession';
+import { BiologicalAnalysisResultSession } from './NutritionalAssementResult/BiologicalAnalysisResultSession';
+import { ClinicalAnalysisResultSession } from './NutritionalAssementResult/ClinicalAnalysisResultSession';
 
 interface NextGlobalDiagnosticResultModalProps {
   title?: string;
@@ -99,33 +99,21 @@ export const NextGlobalDiagnosticResultModal: React.FC<
         {results && (
           <FadeInCardY delayNumber={3}>
             <ScrollView showsVerticalScrollIndicator={false} className="flex-1">
-              <VStack className="flex-1">
-                <VStack className="pt-8">
-                  <VStack className="px-4 pb-4">
-                    <Heading className="font-h4 text-lg font-medium text-typography-primary">
-                      {title || 'Diagnostic Nutritionnel'}
-                    </Heading>
-                    <Text className="font-body text-xs font-normal text-typography-primary_light">
-                      Analyse complète anthropométrique, clinique et biologique
-                    </Text>
-                  </VStack>
-                  <VStack className="gap-2 px-4">
-                    {results.globalDiagnostics.map((item: any) => (
-                      <GlobalDiagnosticResultCard
-                        key={item.code}
-                        results={item}
-                      />
-                    ))}
-                  </VStack>
-                </VStack>
-                <AnthropometricCalculatorResult
-                  results={results.growthIndicatorValues}
-                />
-                <ClinicalEvaluationResult results={results.clinicalAnalysis} />
-                <BiologicalInterpretationResults
-                  results={results.biologicalInterpretation}
-                />
-              </VStack>
+              <VStack>
+                         <VStack className="px-4  py-4">
+                           <Heading className="font-h4 text-lg font-medium text-typography-primary">
+                             Résultats d'évalutation
+                           </Heading>
+                           <Text className="font-body text-xs font-normal text-typography-primary_light">
+                             Analyse complète anthropométrique, clinique et biologique
+                           </Text>
+                         </VStack>
+             
+                         <GlobalDiagnosticSession data={results.globalDiagnostics} />
+                         <GrowthIndicatorValueSession data={results.growthIndicatorValues} />
+                         <ClinicalAnalysisResultSession data={results.clinicalAnalysis} />
+                         <BiologicalAnalysisResultSession data={results.biologicalInterpretation} />
+                       </VStack>
             </ScrollView>
           </FadeInCardY>
         )}

@@ -18,14 +18,14 @@ export const ToolsScreenHeader = () => {
     >
       <HStack
         className={
-          'items-center w-full justify-between border-b-[0.4px] border-white/10 px-4 pb-2'
+          'items-center w-full justify-between px-4 pb-2'
         }
       >
         <Box>
           <HStack className="items-center">
-            <AppLogo className="h-6 w-6" />
-            <Text className="font-logo text-xl font-bold dark:text-white text-black">
-              Malnutrix
+          
+            <Text className="font-h3 text-xl  font-semibold dark:text-white text-black">
+              MalnutriX<Text className='text-2xs font-light text-black dark:text-white'>lite</Text>
             </Text>
           </HStack>
         </Box>

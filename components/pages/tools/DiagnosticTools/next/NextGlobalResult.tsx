@@ -9,13 +9,10 @@ import { HStack } from '@/components/ui/hstack';
 import { Text } from '@/components/ui/text';
 import { VStack } from '@/components/ui/vstack';
 import {
-  GetDiagnosticRuleRequest,
-  GlobalDiagnosticDto,
   NextNutritionalAssessmentResultDto
 } from '@/core/evaluation';
 import { GLOBAL_DIAGNOSTIC_UI_INDICATOR } from '@/src/constants/ui';
 import { useToast } from '@/src/context';
-import { useDiagnosticRules } from '@/src/hooks';
 import { addNextGlobalDiagnosticResult } from '@/src/store';
 import React, { useEffect, useMemo, useState } from 'react';
 import { ScrollView } from 'react-native';
@@ -178,74 +175,5 @@ export const NextGlobalResult: React.FC<NextGlobalResultProps> = ({ }) => {
         }}
       />
     </React.Fragment>
-  );
-};
-
-export interface GlobalDiagnosticResultCardProps {
-  results: GlobalDiagnosticDto;
-}
-
-export const GlobalDiagnosticResultCard: React.FC<
-  GlobalDiagnosticResultCardProps
-> = ({ results }) => {
-  const getDiagnosticRuleRequest = useMemo<GetDiagnosticRuleRequest>(
-    () => ({
-      code: results.code,
-    }),
-    [results.code]
-  );
-  const { data, error, onLoading } = useDiagnosticRules(
-    getDiagnosticRuleRequest
-  );
-
-  if (onLoading) return <Loading />;
-
-  return (
-    <>
-      <VStack className={`rounded-xl bg-background-secondary p-3`}>
-        <HStack className="items-center justify-between">
-          <VStack>
-            <Heading className="font-h4 text-sm font-medium text-typography-primary">
-              {data[0]?.name}
-            </Heading>
-          </VStack>
-          <Badge
-            className={`rounded-full py-0 ${GLOBAL_DIAGNOSTIC_UI_INDICATOR[
-                results.code as keyof typeof GLOBAL_DIAGNOSTIC_UI_INDICATOR
-              ]?.color
-              }`}
-          >
-            <BadgeText
-              className={`text-right font-body text-xs font-normal ${GLOBAL_DIAGNOSTIC_UI_INDICATOR[
-                  results.code as keyof typeof GLOBAL_DIAGNOSTIC_UI_INDICATOR
-                ]?.textColor
-                }`}
-            >
-              {
-                GLOBAL_DIAGNOSTIC_UI_INDICATOR[
-                  results.code as keyof typeof GLOBAL_DIAGNOSTIC_UI_INDICATOR
-                ]?.label
-              }
-            </BadgeText>
-          </Badge>
-        </HStack>
-        <Divider className="mb-2 mt-2 h-[1px] bg-primary-border/5" />
-        <VStack>
-          <Heading className="font-h4 text-xs font-medium text-typography-primary dark:text-typography-primary_light">
-            Critères utilisés
-          </Heading>
-          <VStack className="mt-2 rounded-xl border-[0.5px] border-primary-border/5 p-2">
-            {results.criteriaUsed.map(item => (
-              <Text
-                key={item}
-                className="font-light_italic text-xs text-typography-primary dark:text-typography-primary_light"
-              >
-                {item}
-              </Text>
-            ))}
-          </VStack>
-        </VStack>
-      </VStack>
-    </>
   );
 };

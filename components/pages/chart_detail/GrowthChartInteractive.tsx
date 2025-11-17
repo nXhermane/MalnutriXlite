@@ -17,7 +17,7 @@ import {
   PlottedPointData,
   PlottedSerieData,
 } from '@/src/hooks';
-import { Poppins_500Medium } from '@expo-google-fonts/poppins';
+import { Lato_400Regular } from '@expo-google-fonts/lato';
 import { Circle, useFont } from '@shopify/react-native-skia';
 import React, {
   useCallback,
@@ -73,7 +73,7 @@ export const GrowthInteractiveChart: React.FC<GrowthInteractiveChartProps> = ({
   plottedSeriesData,
   singlePlotteData,
 }) => {
-  const font = useFont(Poppins_500Medium, 8);
+  const font = useFont(Lato_400Regular, 8);
   const toast = useToast();
   const [pointIsPlottedOnChart, setPointIsPLottedOnChart] =
     useState<boolean>(false);

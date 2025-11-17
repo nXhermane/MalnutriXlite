@@ -30,11 +30,11 @@ export const CalculTools: React.NamedExoticComponent = memo(() => {
             drawerContent={props => <ToolDrawerNavigatorContent {...props} />}
           >
             <Drawer.Screen
-              name="Dosage Produit Nutritionnel"
+             name="Laits thérapeutiques"
               component={NutritionalProductDosageScreen}
             />
             <Drawer.Screen
-              name="Dosage Médicamenteux"
+              name="Médicaments"
               component={MedicineDosageScreen}
             />
           </Drawer.Navigator>

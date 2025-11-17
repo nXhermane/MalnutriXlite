@@ -4,7 +4,7 @@ import { StackScreenHeader } from './StackScreenHeader';
 import { VStack } from '@/components/ui/vstack';
 import { Pressable } from '@/components/ui/pressable';
 import { Icon } from '@/components/ui/icon';
-import { Menu } from 'lucide-react-native';
+import { Menu, PanelLeft, PanelRight } from 'lucide-react-native';
 
 export type ToolDrawerNavigatorHeaderProps = DrawerHeaderProps;
 
@@ -16,7 +16,7 @@ export const ToolDrawerNavigatorHeader: React.FC<ToolDrawerNavigatorHeaderProps>
         right={
           <VStack className="h-full items-center justify-center">
             <Pressable className="" onPress={() => navigation.toggleDrawer()}>
-              <Icon as={Menu} className="h-5 w-5 text-typography-primary" />
+              <Icon as={PanelRight} className="h-5 w-5 text-typography-primary" />
             </Pressable>
           </VStack>
         }

@@ -1,3 +1,4 @@
+import { usePediatricApp } from "@/adapter";
 import { Accordion, AccordionContent, AccordionHeader, AccordionIcon, AccordionItem, AccordionTitleText, AccordionTrigger } from "@/components/ui/accordion";
 import { Box } from "@/components/ui/box";
 import { Center } from "@/components/ui/center";
@@ -5,13 +6,14 @@ import { HStack } from "@/components/ui/hstack";
 import { Icon } from "@/components/ui/icon";
 import { Text } from "@/components/ui/text";
 import { VStack } from "@/components/ui/vstack";
-import { ClinicalNutritionalAnalysisResultDto } from "@/core/evaluation";
-import { useClinicalReference } from "@/src/hooks";
+import { NextClinicalDtos } from "@/core/evaluation";
+import { useAsyncData } from "@/src/hooks";
+
 import { ChevronDown, ChevronUp, TestTube2, TriangleAlert } from "lucide-react-native";
 import React, { memo } from "react";
 
 export interface ClinicalAnalysisResultSessionProps {
-    data: ClinicalNutritionalAnalysisResultDto[]
+    data:  NextClinicalDtos.ClinicalNutritionalAnalysisDto[]
 }
 
 export const ClinicalAnalysisResultSession = memo(({ data }: ClinicalAnalysisResultSessionProps) => {
@@ -24,7 +26,7 @@ export const ClinicalAnalysisResultSession = memo(({ data }: ClinicalAnalysisRes
             <VStack>
                 {data.length > 0 ? (
                     <Accordion className="gap-3 bg-transparent">
-                        {data.map((item) => <ClinicalAnalysisResultSessionItem item={item} key={item.clinicalSign} />)}
+                        {data.map((item) => <ClinicalAnalysisResultSessionItem item={item} key={item.signCode} />)}
                     </Accordion>
                 ) : (
                     <VStack className="min-h-[72px] flex-1 items-center justify-center bg-background-primary px-8 py-4">
@@ -43,16 +45,23 @@ export const ClinicalAnalysisResultSession = memo(({ data }: ClinicalAnalysisRes
 })
 
 interface ClinicalAnalysisResultSessionItemProps {
-    item: ClinicalNutritionalAnalysisResultDto
+    item:  NextClinicalDtos.ClinicalNutritionalAnalysisDto
 }
 const ClinicalAnalysisResultSessionItem = memo(({ item }: ClinicalAnalysisResultSessionItemProps) => {
-    const { data, error, onLoading } = useClinicalReference(
-        { code: item.clinicalSign }
+    const {evaluationServices: {nextClinicalRefs}} = usePediatricApp()
+    const { data, error, onLoading } = useAsyncData(
+        async () => {
+           const results = await nextClinicalRefs.get({code: item.signCode})
+           if('data' in results ) {
+            return results.data[0]
+           }
+           throw new Error(JSON.stringify(results.content));
+        },[nextClinicalRefs,item.signCode]
     );
 
     return <React.Fragment>
         <AccordionItem
-            value={item.clinicalSign}
+            value={item.signCode}
             className={`mx-4 overflow-hidden rounded-lg border-[1px] border-primary-border/5 bg-background-secondary ${item.suspectedNutrients.length > 0 || item.recommendedTests.length > 0 ? 'bg-yellow-500/10 border-[0.5px] border-yellow-500' : ''}`}
         >
             <AccordionHeader className="">
@@ -63,12 +72,12 @@ const ClinicalAnalysisResultSessionItem = memo(({ item }: ClinicalAnalysisResult
                                 <Center className="w-10 h-10 bg-background-primary/50 rounded-md">
                                     <Box className={`w-4 h-4 ${item.suspectedNutrients.length > 0 ? 'bg-yellow-500' : 'bg-gray-500'}  rounded-full`} />
                                 </Center>
-                                <VStack className="w-full gap-1">
+                                <VStack className="w-full gap-1 justify-center">
                                     <HStack>
                                         <AccordionTitleText
                                             className={`font-h4 text-sm font-medium text-typography-primary`}
                                         >
-                                            {data[0]?.name}
+                                            {data?.name}
                                         </AccordionTitleText>
                                         {item.suspectedNutrients.length != 0 &&
                                             (isExpanded ? (

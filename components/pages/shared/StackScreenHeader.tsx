@@ -22,13 +22,13 @@ export const StackScreenHeader: React.FC<StackScreenHeaderProps> = ({
   return (
     <HStack
       className={
-        'p-safe dark:elevation-md h-v-20 w-full items-center justify-between bg-background-secondary'
+        'p-safe h-v-20 w-full items-center justify-between bg-background-secondary'
       }
     >
       <HStack>
         <Pressable
           onPress={() => router.back()}
-          className="left-4 h-full items-center justify-center"
+          className="left-3 h-full items-center justify-center"
         >
           <Icon
             as={ChevronLeft}

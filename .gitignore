@@ -59,3 +59,5 @@ evaluation_use_cases.txt
 .gitignore
 nutrition_care_use_cases.txt
 medical_record_use_cases.txt
+credentials
+credentials.json

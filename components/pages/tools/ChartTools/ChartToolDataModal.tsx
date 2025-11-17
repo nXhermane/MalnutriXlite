@@ -178,7 +178,7 @@ const SerieItem = memo<SerieItemProps>(
       <React.Fragment>
         <CardPressEffect onPress={onPress} onLongPress={onLongPress}>
           <VStack
-            className={`elevation-sm w-full rounded-lg border-[0.5px] ${selected ? 'border-primary-c_light' : 'border-primary-border/5'} bg-background-secondary px-3 py-2`}
+            className={` w-full rounded-lg border-[0.5px] ${selected ? 'border-primary-c_light' : 'border-primary-border/5'} bg-background-secondary px-3 py-2`}
           >
             <HStack className="items-center justify-between">
               <Text className="font-h4 text-sm font-medium text-typography-primary">

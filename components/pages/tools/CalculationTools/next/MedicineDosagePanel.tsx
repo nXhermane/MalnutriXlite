@@ -153,8 +153,8 @@ export const MedicineDosagePanel: React.NamedExoticComponent = memo(() => {
       <CalculationIntroModal
         isVisible={showIntroModal}
         onClose={() => setShowIntroModal(false)}
-        title="Calculateur de Dosage Médicamenteux"
-        description="Déterminez les dosages appropriés des médicaments pour vos patients pédiatriques. Sélectionnez le médicament et saisissez les informations du patient pour obtenir des recommandations de dosage sûres et précises basées sur les normes médicales."
+        title="Dosage de médicament"
+        description="Déterminez les dosages appropriés des médicaments. Sélectionnez le médicament et saisissez les informations du patient pour obtenir des recommandations de dosage sûres et précises basées sur les références."
         onDontShowAgain={handleIntroModalClose}
       />
     </React.Fragment>

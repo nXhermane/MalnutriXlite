@@ -44,7 +44,7 @@ export function DiagnosticTools() {
               component={BiologicalInterpretationScreen}
             />
             <Drawer.Screen
-              name="Evaluation nutritionnelle"
+              name="Diagnostic nutritionnel"
               component={NextGlobalDiagnosticScreen}
             />
           </Drawer.Navigator>

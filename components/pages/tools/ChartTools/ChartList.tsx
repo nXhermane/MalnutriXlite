@@ -49,7 +49,7 @@ export const ChartList: React.NamedExoticComponent<any> = memo(({}) => {
         reloadText="Recharger"
         onReload={refetch}
       />
-
+{(!isLoading || !loading) &&
       <FlashList
         data={filteredCharts}
         renderItem={renderItem}
@@ -73,7 +73,7 @@ export const ChartList: React.NamedExoticComponent<any> = memo(({}) => {
             </VStack>
           );
         }}
-      />
+      />}
       {showFab && <AddDataFab onPress={() => setShowChartDataModal(true)} />}
       <ChartToolDataModal
         isVisible={showChartDataModal}

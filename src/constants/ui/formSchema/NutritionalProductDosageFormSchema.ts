@@ -2,8 +2,8 @@ import { FormSchema } from '@/components/custom';
 import {
   AdmissionEdemaField,
   AdmissionWeightField,
-  BirthDateField,
-  BirthDateToTodayZodSchema,
+  AgeField,
+  AgeZodSchema,
   CurrentCarePhaseField,
   CurrentCarePhaseZodSchema,
   EdemaField,
@@ -22,7 +22,7 @@ import { validateWithSchemaPipeline } from './utils';
 
 export const NutritionalProductDosageFormSchema: FormSchema = [
   {
-    fields: [BirthDateField, CurrentCarePhaseField],
+    fields: [AgeField, CurrentCarePhaseField],
     section: 'Général',
   },
   {
@@ -38,7 +38,7 @@ export const NutritionalProductDosageFormSchema: FormSchema = [
 export const NutritionalProductDosageFromZodSchema = {
   validate(data: any) {
     const zodSchemaLists: z.ZodTypeAny[] = [
-      BirthDateToTodayZodSchema,
+      AgeZodSchema,
       z.object({
         [AnthroSystemCodes.WEIGHT]: WeightZodSchema.transform(data => {
           return data.unit === 'kg' ? data.value : data.value / 1000;

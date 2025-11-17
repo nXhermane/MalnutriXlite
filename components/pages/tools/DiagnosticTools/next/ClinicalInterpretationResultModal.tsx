@@ -78,11 +78,7 @@ export const ClinicalInterpretationResultModal: React.FC<
               </VStack>
             </HStack>
             <ClinicalAnalysisResultSession
-              data={results.map(result => ({
-                clinicalSign: result.signCode,
-                recommendedTests: result.recommendedTests,
-                suspectedNutrients: result.suspectedNutrients,
-              }))}
+              data={results}
             />
           </VStack>
         </BottomSheetView>

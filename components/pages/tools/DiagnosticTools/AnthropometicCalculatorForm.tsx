@@ -23,15 +23,8 @@ const AnthropometricCalcualtorFormComponent: React.FC<
   AnthropometricCalculatorFormProps
 > = ({ formRef, schema, title, zodSchema, initialState }) => {
   return (
-    <VStack className="m-4 gap-4 rounded-xl bg-background-secondary">
-      {title && (
-        <HStack className="items-center justify-between">
-          <Heading className="font-h4 text-base font-medium text-typography-primary">
-            {title}
-          </Heading>
-        </HStack>
-      )}
-      <KeyboardAwareScrollView showsVerticalScrollIndicator={false}>
+    <VStack className=" gap-4 rounded-xl">
+      <KeyboardAwareScrollView showsVerticalScrollIndicator={false} contentContainerClassName='px-4'>
         {!schema ? (
           <Loading />
         ) : (
