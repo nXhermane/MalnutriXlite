@@ -1,19 +1,33 @@
+import migrations from '@/drizzle/migrations';
+import { drizzle } from 'drizzle-orm/expo-sqlite';
+import { migrate } from 'drizzle-orm/expo-sqlite/migrator';
 import { DatabaseEngine } from './IDatabaseEngine';
+import { openDatabaseAsync, SQLiteDatabase } from 'expo-sqlite';
 
-export default class Engine implements DatabaseEngine {
-  open(): Promise<void> {
-    throw new Error('Not Supported Platform.');
+export default class NativeDatabaseEngine implements DatabaseEngine {
+  private expoDb: SQLiteDatabase | null = null;
+
+  async init(): Promise<void> {
+    try {
+      this.expoDb = await openDatabaseAsync('nutrition_app.db');
+      const db = drizzle(this.expoDb);
+      await migrate(db, migrations);
+      console.log('db initialisé avec success.');
+    } catch (error) {
+      console.error("Erreur lors d'initialisation de la base de donnee", error);
+      throw error;
+    }
   }
-  close(): Promise<void> {
-    throw new Error('Not Supported Platform.');
+  getDb() {
+    return this.expoDb;
   }
-  delete(): Promise<void> {
-    throw new Error('Not Supported Platform.');
+  async open(): Promise<void> {
+    //Nothing to do
   }
-  init(): Promise<void> {
-    throw new Error('Not Supported Platform.');
+  async close(): Promise<void> {
+    //Nothing to do
   }
-  getDb(): unknown {
-    throw new Error('Not Supported Platform.');
+  async delete(): Promise<void> {
+    // Nothing to do
   }
 }

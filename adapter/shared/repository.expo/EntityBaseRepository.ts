@@ -21,7 +21,6 @@ import {
   RepositoryException,
   RepositoryNotFoundError,
 } from './expo.repository.errors';
-import { ActionQueue } from '../sync/ActionQueue';
 
 export interface BaseTableFields {
   id: SQLiteColumn;
@@ -47,7 +46,6 @@ export abstract class EntityBaseRepositoryExpo<
     >,
     protected table: TableSchema,
     protected readonly eventBus: IEventBus | null = null,
-    protected readonly actionQueue?: ActionQueue
   ) {
     this.db = drizzle(expo);
   }
@@ -69,24 +67,6 @@ export abstract class EntityBaseRepositoryExpo<
           .update(this.table)
           .set(persistenceType)
           .where(eq(this.table.id, entity.id.toString()));
-      }
-
-      // Capture automatique des changements pour synchronisation
-      if (this.actionQueue && this.entityType) {
-        try {
-          await this.actionQueue.recordAction(
-            this.entityType,
-            entity.id.toString(),
-            action,
-            persistenceType
-          );
-        } catch (actionQueueError) {
-          // Log l'erreur mais ne bloque pas l'opération CRUD
-          console.warn(
-            `[ActionQueue] Failed to record action for ${this.entityType}:`,
-            actionQueueError
-          );
-        }
       }
 
       if (entity instanceof AggregateRoot && this.eventBus) {
@@ -171,25 +151,6 @@ export abstract class EntityBaseRepositoryExpo<
     trx?: SQLiteTransaction<any, any, any, any>
   ) {
     try {
-      // Capture DELETE avant suppression pour avoir les données
-      if (this.actionQueue && this.entityType) {
-        try {
-          const persistenceType = this.mapper.toPersistence(entity);
-          await this.actionQueue.recordAction(
-            this.entityType,
-            entity.id.toString(),
-            'DELETE',
-            persistenceType
-          );
-        } catch (actionQueueError) {
-          // Log l'erreur mais ne bloque pas l'opération CRUD
-          console.warn(
-            `[ActionQueue] Failed to record DELETE action for ${this.entityType}:`,
-            actionQueueError
-          );
-        }
-      }
-
       await this.delete(entity.id, trx);
       await this.dispatchEventIfItAggregateRoot(entity);
     } catch (e: unknown) {
@@ -220,6 +181,16 @@ export abstract class EntityBaseRepositoryExpo<
         domainEvents.map(event =>
           this.eventBus?.publishAndDispatchImmediate(event)
         )
+      );
+    }
+  }
+  async reset(trx?: SQLiteTransaction<any, any, any, any>): Promise<void> {
+    try {
+      await (trx || this.db).delete(this.table);
+    } catch (e: unknown) {
+      throw new RepositoryException(
+        `Repository reset internal error`,
+        e as Error
       );
     }
   }

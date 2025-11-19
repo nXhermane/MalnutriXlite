@@ -1,6 +1,7 @@
 import {
   InitializationProgress,
   PediatricSoftwareDataManager,
+  PediatricSoftwareDataZipFileArch,
   usePediatricApp,
 } from '@/adapter';
 import { CORE_CONFIG } from '@config/core';
@@ -70,13 +71,12 @@ export interface InitializationContextType {
   isLoading: boolean;
 
   // Actions
-  initializeApp: () => Promise<void>;
-  initializeWithState: (savedState?: InitializationStateData) => Promise<void>;
-  retryFailedStages: () => Promise<void>;
+  initializeApp: (dataSourceUrl?: string) => Promise<void>;
+  retryFailedStages: (dataSourceUrl?: string) => Promise<void>;
   pauseInitialization: () => Promise<void>;
   resumeInitialization: () => Promise<void>;
   cancelInitialization: () => Promise<void>;
-  resetInitialization: () => Promise<void>;
+  resetInitialization: (dataSourceUrl?: string) => Promise<void>;
 
   // State management
   saveState: () => InitializationStateData;
@@ -108,7 +108,7 @@ export interface InitializationProviderProps {
 export const InitializationProvider: React.FC<InitializationProviderProps> = ({
   children,
 }) => {
-  const { evaluationServices, nutritionCareServices, unitService } =
+  const { evaluationServices, nutritionCareServices, unitService,reset } =
     usePediatricApp();
   const downloadManager = useDownloadManager({enableNotification: false});
 
@@ -297,144 +297,10 @@ export const InitializationProvider: React.FC<InitializationProviderProps> = ({
     });
   };
 
-  // Initialize with saved state
-  const initializeWithState = async (
-    savedState?: InitializationStateData
-  ): Promise<void> => {
-    if (savedState) {
-      setInitializationState(savedState);
-    }
 
-    // Use the new PediatricSoftwareDataManager with state management
-    const pediatricDataManager = new PediatricSoftwareDataManager({
-      anthropometricService: evaluationServices.anthropometricMeasure,
-      appetiteTestRefService: nutritionCareServices.appetiteTest,
-      biochemicalRefService: evaluationServices.biochemicalReference,
-      clinicalRefService: evaluationServices.clinicalSign,
-      complicationService: nutritionCareServices.complication,
-      diagnosticRuleService: evaluationServices.diagnosticRule,
-      growthChartService: evaluationServices.growthChart,
-      growthTableService: evaluationServices.growthTable,
-      indicatorService: evaluationServices.indicator,
-      medicineService: nutritionCareServices.medicine,
-      milkService: nutritionCareServices.milk,
-      nutritionalRiskService: evaluationServices.nutritionalRisk,
-      orientationService: nutritionCareServices.orientation,
-      unitService: unitService,
-      dataFieldService: evaluationServices.dataFields,
-      evaluationAppetiteTest: evaluationServices.appetiteTest,
-      nextClinicalRefService: evaluationServices.nextClinicalRefs,
-      nextNutritionalRiskRefService:
-        evaluationServices.nextNutritionalRiskFactors,
-      carePhaseReferenceService: nutritionCareServices.carePhaseReference,
-      nextMedicineService: nutritionCareServices.nextMedicine,
-      nextMilkService: nutritionCareServices.nextMilk,
-      nextNutritionalProductService:
-        nutritionCareServices.nextNutritionalProduct,
-      nextOrientationService: nutritionCareServices.nextOrientation,
-      nextDiagnosticRuleService: evaluationServices.nextDiagnosticRule,
-    });
-
-    // Add observers for state management
-    pediatricDataManager.addObserver({
-      onProgress: (p: InitializationProgress) => {
-        const phaseProgress = (p.completed / p.total) * 100;
-        updateProgress({
-          phaseProgress,
-          currentStage: p.stage,
-          statusMessage: p.message,
-        });
-      },
-      onError: e => {
-        updateInitializationState({
-          failedStages: [
-            ...initializationState.failedStages,
-            {
-              stage: e.stage,
-              error: e.error,
-              retryCount: 0,
-            },
-          ],
-          canRetry: true,
-        });
-        updateProgress({
-          state: 'error',
-          error: `${e.stage}: ${e.error}`,
-          statusMessage: 'An error occurred during initialization',
-        });
-      },
-      onComplete: () => {
-        updateInitializationState({
-          canRetry: false,
-          isPaused: false,
-        });
-        updateProgress({
-          phase: 'completed',
-          state: 'completed',
-          overallProgress: 100,
-          phaseProgress: 100,
-          currentStage: 'completed',
-          statusMessage: 'Initialization completed successfully!',
-        });
-        setIsInitialized(true);
-      },
-      onStateChange: state => {
-        updateInitializationState(state);
-      },
-    });
-
-    try {
-      // Télécharger et préparer les données
-      const zipFilename = `pediatric_data_${Date.now()}.zip`;
-      const zipPath = `${FileSystem.cacheDirectory}${zipFilename}`;
-
-      await downloadManager.download(
-        {
-          url: CORE_CONFIG.pediatricDataZipUrl,
-          filename: zipFilename,
-          destination: zipPath,
-        },
-        []
-      );
-
-      const processor = new ZipProcessor(allowedExtensions, {
-        onProgress: event => {
-          const stepProgress = event.progress
-            ? Math.round(event.progress * 100)
-            : 0;
-          updateProgress({
-            currentStage: event.type,
-            statusMessage: event.message || '',
-          });
-        },
-      });
-
-      const zipFileData = await processor.processLocalFile(zipPath);
-      const preparedData = pediatricDataManager.prepareData(zipFileData);
-
-      // Initialize with state management
-      if (savedState) {
-        await pediatricDataManager.initializeWithState(preparedData, {
-          completedStages: savedState.completedStages,
-          failedStages: savedState.failedStages.map(f => ({
-            stage: f.stage,
-            error: f.error,
-            retryCount: f.retryCount,
-          })),
-          isPaused: savedState.isPaused,
-          canRetry: savedState.canRetry,
-        });
-      } else {
-        await pediatricDataManager.initialize(preparedData);
-      }
-    } catch (error) {
-      updateInitializationState({ canRetry: true });
-      throw error;
-    }
-  };
 
   // Retry failed stages
-  const retryFailedStages = async (): Promise<void> => {
+  const retryFailedStages = async (dataSourceUrl?:string): Promise<void> => {
     if (
       !initializationState.canRetry ||
       initializationState.failedStages.length === 0
@@ -444,31 +310,22 @@ export const InitializationProvider: React.FC<InitializationProviderProps> = ({
 
     const pediatricDataManager = new PediatricSoftwareDataManager({
       anthropometricService: evaluationServices.anthropometricMeasure,
-      appetiteTestRefService: nutritionCareServices.appetiteTest,
       biochemicalRefService: evaluationServices.biochemicalReference,
-      clinicalRefService: evaluationServices.clinicalSign,
-      complicationService: nutritionCareServices.complication,
-      diagnosticRuleService: evaluationServices.diagnosticRule,
       growthChartService: evaluationServices.growthChart,
       growthTableService: evaluationServices.growthTable,
       indicatorService: evaluationServices.indicator,
-      medicineService: nutritionCareServices.medicine,
-      milkService: nutritionCareServices.milk,
-      nutritionalRiskService: evaluationServices.nutritionalRisk,
-      orientationService: nutritionCareServices.orientation,
       unitService: unitService,
       dataFieldService: evaluationServices.dataFields,
       evaluationAppetiteTest: evaluationServices.appetiteTest,
-      nextClinicalRefService: evaluationServices.nextClinicalRefs,
+      nextClinicalRefService: evaluationServices.clinicalRefs,
       nextNutritionalRiskRefService:
-        evaluationServices.nextNutritionalRiskFactors,
-      carePhaseReferenceService: nutritionCareServices.carePhaseReference,
+        evaluationServices.nutritionalRiskFactors,
       nextMedicineService: nutritionCareServices.nextMedicine,
       nextMilkService: nutritionCareServices.nextMilk,
       nextNutritionalProductService:
         nutritionCareServices.nextNutritionalProduct,
       nextOrientationService: nutritionCareServices.nextOrientation,
-      nextDiagnosticRuleService: evaluationServices.nextDiagnosticRule,
+      nextDiagnosticRuleService: evaluationServices.diagnosticRule,
     });
 
     pediatricDataManager.addObserver({
@@ -516,7 +373,7 @@ export const InitializationProvider: React.FC<InitializationProviderProps> = ({
 
       await downloadManager.download(
         {
-          url: CORE_CONFIG.pediatricDataZipUrl,
+          url: dataSourceUrl || CORE_CONFIG.pediatricDataZipUrl,
           filename: zipFilename,
           destination: zipPath,
         },
@@ -533,7 +390,11 @@ export const InitializationProvider: React.FC<InitializationProviderProps> = ({
       });
 
       const zipFileData = await processor.processLocalFile(zipPath);
-      const preparedData = pediatricDataManager.prepareData(zipFileData);
+      const dataStructString = zipFileData.get(process.env.EXPO_PUBLIC_DATA_SOURCE_STRUCT_FILE_PATH || 'struct.json')!
+      if(!dataStructString) {
+        throw new Error('Data source structure file not found');
+      }
+      const preparedData = pediatricDataManager.prepareData(zipFileData, JSON.parse(dataStructString) satisfies PediatricSoftwareDataZipFileArch);
 
       await pediatricDataManager.retryFailedStages(preparedData);
     } catch (error) {
@@ -553,7 +414,7 @@ export const InitializationProvider: React.FC<InitializationProviderProps> = ({
   };
 
   // Initialization logic
-  const initializeApp = async (): Promise<void> => {
+  const initializeApp = async (dataSourceUrl?:string): Promise<void> => {
     if (progressData.state === 'in_process') {
       throw new Error('Initialization already in progress');
     }
@@ -585,7 +446,7 @@ export const InitializationProvider: React.FC<InitializationProviderProps> = ({
       const zipPath = `${FileSystem.cacheDirectory}${zipFilename}`;
 
       console.log('[Initialization] Starting download:', {
-        url: CORE_CONFIG.pediatricDataZipUrl,
+        url: dataSourceUrl || CORE_CONFIG.pediatricDataZipUrl,
         filename: zipFilename,
         destination: zipPath,
       });
@@ -593,7 +454,7 @@ export const InitializationProvider: React.FC<InitializationProviderProps> = ({
       // Télécharger le fichier ZIP
       await downloadManager.download(
         {
-          url: CORE_CONFIG.pediatricDataZipUrl,
+          url: dataSourceUrl || CORE_CONFIG.pediatricDataZipUrl,
           filename: zipFilename,
           destination: zipPath,
         },
@@ -659,31 +520,22 @@ export const InitializationProvider: React.FC<InitializationProviderProps> = ({
 
       const pediatricDataManager = new PediatricSoftwareDataManager({
         anthropometricService: evaluationServices.anthropometricMeasure,
-        appetiteTestRefService: nutritionCareServices.appetiteTest,
         biochemicalRefService: evaluationServices.biochemicalReference,
-        clinicalRefService: evaluationServices.clinicalSign,
-        complicationService: nutritionCareServices.complication,
-        diagnosticRuleService: evaluationServices.diagnosticRule,
         growthChartService: evaluationServices.growthChart,
         growthTableService: evaluationServices.growthTable,
         indicatorService: evaluationServices.indicator,
-        medicineService: nutritionCareServices.medicine,
-        milkService: nutritionCareServices.milk,
-        nutritionalRiskService: evaluationServices.nutritionalRisk,
-        orientationService: nutritionCareServices.orientation,
         unitService: unitService,
         dataFieldService: evaluationServices.dataFields,
         evaluationAppetiteTest: evaluationServices.appetiteTest,
-        nextClinicalRefService: evaluationServices.nextClinicalRefs,
+        nextClinicalRefService: evaluationServices.clinicalRefs,
         nextNutritionalRiskRefService:
-          evaluationServices.nextNutritionalRiskFactors,
-        carePhaseReferenceService: nutritionCareServices.carePhaseReference,
+          evaluationServices.nutritionalRiskFactors,
         nextMedicineService: nutritionCareServices.nextMedicine,
         nextMilkService: nutritionCareServices.nextMilk,
         nextNutritionalProductService:
           nutritionCareServices.nextNutritionalProduct,
         nextOrientationService: nutritionCareServices.nextOrientation,
-        nextDiagnosticRuleService: evaluationServices.nextDiagnosticRule,
+        nextDiagnosticRuleService: evaluationServices.diagnosticRule,
       });
 
       // Stocker les étapes complétées dans une variable locale
@@ -727,7 +579,14 @@ export const InitializationProvider: React.FC<InitializationProviderProps> = ({
         },
       });
 
-      const preparedData = pediatricDataManager.prepareData(zipFileData);
+      const dataStructString = zipFileData.get(process.env.EXPO_PUBLIC_DATA_SOURCE_STRUCT_FILE_PATH || 'struct.json')!
+      if(!dataStructString) {
+        throw new Error('Data source structure file not found');
+      }
+      console.log('[DATA STRUCT]: ',dataStructString)
+      const preparedData = pediatricDataManager.prepareData(zipFileData, JSON.parse(dataStructString) satisfies PediatricSoftwareDataZipFileArch);
+      // Reset initialization before initializing
+      await reset();
       await pediatricDataManager.initialize(preparedData);
 
       // Phase 4: Complete
@@ -802,7 +661,7 @@ export const InitializationProvider: React.FC<InitializationProviderProps> = ({
       AsyncStorage.removeItem(INIT_PROGRESS_KEY),
       AsyncStorage.removeItem(INIT_PHASE_KEY),
     ]);
-
+    await reset()
     setIsInitialized(false);
     updateProgress({
       phase: 'idle',
@@ -823,7 +682,6 @@ export const InitializationProvider: React.FC<InitializationProviderProps> = ({
     isInitialized,
     isLoading,
     initializeApp,
-    initializeWithState,
     retryFailedStages,
     pauseInitialization,
     resumeInitialization,

@@ -33,16 +33,16 @@ export interface PediatricAppContextType {
     dataFields: ReturnType<
       typeof EvaluationContext.prototype.getDataFieldService
     >;
-    nextClinicalRefs: ReturnType<
+    clinicalRefs: ReturnType<
       typeof EvaluationContext.prototype.getNextClinicalRefService
     >;
-    nextClinicalAnalysis: ReturnType<
+    clinicalAnalysis: ReturnType<
       typeof EvaluationContext.prototype.getNextClinicalAnalysis
     >;
-    nextNutritionalRiskFactors: ReturnType<
+    nutritionalRiskFactors: ReturnType<
       typeof EvaluationContext.prototype.getNextNutritionalRiskFactorService
     >;
-    nextDiagnosticRule: ReturnType<typeof EvaluationContext.prototype.getNextDiagnosticRule>;
+    diagnosticRule: ReturnType<typeof EvaluationContext.prototype.getNextDiagnosticRule>;
     appetiteTest: ReturnType<
       typeof EvaluationContext.prototype.getAppetiteTest
     >;
@@ -73,6 +73,8 @@ export interface PediatricAppContextType {
 
   // Services from Unit BC
   unitService: ReturnType<typeof UnitContext.prototype.getService>;
+
+  reset: () => Promise<void>;
 }
 
 export const PediatricAppContext = createContext<

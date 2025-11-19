@@ -15,7 +15,7 @@ export default function Index() {
   useEffect(() => {
     if (isInitialized) {
       setTimeout(() => {
-        router.replace('./tools');
+        router.replace('./init');
       }, 2000);
     } else {
       setTimeout(() => {

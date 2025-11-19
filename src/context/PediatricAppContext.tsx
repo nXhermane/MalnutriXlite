@@ -27,7 +27,6 @@ export interface PediatricAppProviderType {
 
 export const PediatricAppProvider: React.FC<PediatricAppProviderType> = ({
   children,
-  onLoading = () => null,
 }) => {
   const eventBus = useEventBus();
   const { db, dbOpened } = useDatabase();
@@ -95,7 +94,6 @@ export const PediatricAppProvider: React.FC<PediatricAppProviderType> = ({
     <PediatricAppContext.Provider value={{}}>
       <QueryClientProvider client={queryClient}>
         <AdapterPediatricAppProvider
-          dbConnection={db as any}
           expo={db as any}
           eventBus={eventBus as unknown as IEventBus}
         >

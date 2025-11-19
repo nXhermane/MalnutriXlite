@@ -22,7 +22,7 @@ import {
 import { CarePhaseReferenceDto } from '@/core/nutrition_care/application/dtos/carePhase';
 import { NextOrientationAppMapper } from '@/core/nutrition_care/application/mappers/next';
 import { SQLiteDatabase } from 'expo-sqlite';
-import { GenerateUUID, IndexedDBConnection } from '../shared';
+import { GenerateUUID } from '../shared';
 import {
   NextNutritionCareInfra,
   NextNutritionCareInfraMapper,
@@ -32,12 +32,12 @@ import {
   next_nutritional_products,
   next_orientation_references,
 } from './infra';
+import { drizzle } from 'drizzle-orm/expo-sqlite';
 
 
 
 export class NutritionCareContext {
   private static instance: NutritionCareContext | null = null;
-  private readonly dbConnection: IndexedDBConnection | null;
   private readonly expo: SQLiteDatabase | null;
   private readonly idGenerator: GenerateUniqueId;
   private readonly eventBus: IEventBus;
@@ -151,11 +151,9 @@ export class NutritionCareContext {
   private readonly nextOrientationAppService: NextNutritionCareAppService.OrientationService;
 
   private constructor(
-    dbConnection: IndexedDBConnection | null,
     expo: SQLiteDatabase | null,
     eventBus: IEventBus
   ) {
-    this.dbConnection = dbConnection;
     this.expo = expo;
     this.idGenerator = new GenerateUUID();
     this.eventBus = eventBus;
@@ -325,12 +323,11 @@ export class NutritionCareContext {
   }
 
   static init(
-    dbConnection: IndexedDBConnection | null,
     expo: SQLiteDatabase | null,
     eventBus: IEventBus
   ) {
     if (!NutritionCareContext.instance) {
-      this.instance = new NutritionCareContext(dbConnection, expo, eventBus);
+      this.instance = new NutritionCareContext( expo, eventBus);
     }
     return this.instance as NutritionCareContext;
   }
@@ -356,5 +353,15 @@ export class NutritionCareContext {
   // Méthode existante de nettoyage
   dispose(): void {
     NutritionCareContext.instance = null;
+  }
+
+  async reset() {
+     const db = drizzle(this.expo as SQLiteDatabase)
+     db.transaction(async (tx) => {
+      await this.nextMedicineRepo.reset(tx);
+      await this.nextNutritionalProductRepo.reset(tx);
+      await this.nextMilkRepo.reset(tx);
+      await this.nextOrientationRefRepo.reset(tx);
+     })
   }
 }

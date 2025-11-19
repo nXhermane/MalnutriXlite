@@ -4,7 +4,6 @@ import { SQLiteDatabase } from 'expo-sqlite';
 import React, { ReactNode, useState } from 'react';
 import { EvaluationContext } from '../../evaluation';
 import { NutritionCareContext } from '../../nutrition_care';
-import { IndexedDBConnection } from '../../shared';
 import { UnitContext } from '../../units';
 import {
   PediatricAppContext,
@@ -13,14 +12,12 @@ import {
 
 interface PediatricAppProviderProps {
   children: ReactNode;
-  dbConnection: IndexedDBConnection | null;
   expo: SQLiteDatabase | null;
   eventBus: IEventBus;
 }
 
 export const PediatricAppProvider: React.FC<PediatricAppProviderProps> = ({
   children,
-  dbConnection,
   expo,
   eventBus,
 }) => {
@@ -32,23 +29,18 @@ export const PediatricAppProvider: React.FC<PediatricAppProviderProps> = ({
   React.useEffect(() => {
     const initPediatricApp = () => {
       // Initialize all bounded contexts
-      // NOTE: ici on utilise la technique d'injection différée donc faite attention
       const evaluationContext = EvaluationContext.init(
-        dbConnection,
         expo,
         eventBus
       );
 
-      const unitContext = UnitContext.init(dbConnection, expo, eventBus);
+      const unitContext = UnitContext.init( expo, eventBus);
 
       const nutritionCareContext = NutritionCareContext.init(
-        dbConnection,
         expo,
         eventBus
       );
       const value: PediatricAppContextType = {
-        // Get services from Patient BC
-
         // Get services from Diagnostic BC
         evaluationServices: {
           anthropometricMeasure:
@@ -64,11 +56,11 @@ export const PediatricAppProvider: React.FC<PediatricAppProviderProps> = ({
           nutritionalDiagnostic:
             evaluationContext.getNutritionalDiagnosticService(),
           dataFields: evaluationContext.getDataFieldService(),
-          nextClinicalAnalysis: evaluationContext.getNextClinicalAnalysis(),
-          nextClinicalRefs: evaluationContext.getNextClinicalRefService(),
-          nextNutritionalRiskFactors:
+          clinicalAnalysis: evaluationContext.getNextClinicalAnalysis(),
+          clinicalRefs: evaluationContext.getNextClinicalRefService(),
+          nutritionalRiskFactors:
             evaluationContext.getNextNutritionalRiskFactorService(),
-          nextDiagnosticRule: evaluationContext.getNextDiagnosticRule(),
+          diagnosticRule: evaluationContext.getNextDiagnosticRule(),
           appetiteTest: evaluationContext.getAppetiteTest(),
           formulaField: evaluationContext.getFormulaFieldService(),
           normalizeData: evaluationContext.getNormalizeDataService(),
@@ -85,6 +77,11 @@ export const PediatricAppProvider: React.FC<PediatricAppProviderProps> = ({
 
         // Get service from Unit BC
         unitService: unitContext.getService(),
+        reset: async () => {
+          await evaluationContext.reset();
+          await nutritionCareContext.reset();
+          await unitContext.reset();
+        },  
       };
       setPediatricApp(value);
 
@@ -98,7 +95,7 @@ export const PediatricAppProvider: React.FC<PediatricAppProviderProps> = ({
     const dispose = initPediatricApp();
 
     return () => dispose();
-  }, [expo, dbConnection]);
+  }, [expo]);
 
   return (
     <PediatricAppContext.Provider value={pediatricApp}>

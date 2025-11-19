@@ -33,7 +33,7 @@ export const ClinicalEvaluationPanel: React.FC<
   ClinicalEvaluationPanelProps
 > = () => {
   const {
-    evaluationServices: { nextClinicalAnalysis },
+    evaluationServices: { clinicalAnalysis },
   } = usePediatricApp();
   const { data, onLoading, error: loadingError, reload } = useDataFields();
   const { selectedFields, toggleField, resetToDefault, clearAll } =
@@ -72,13 +72,13 @@ export const ClinicalEvaluationPanel: React.FC<
       const dataFieldsResponse = Object.entries(fieldData).map(
         ([code, value]) => ({ value, code })
       );
-      const response = await nextClinicalAnalysis.evaluate({
+      const response = await clinicalAnalysis.evaluate({
         context,
         data: dataFieldsResponse as any,
       });
       if ('data' in response) {
         setClinicalEvaluationResult(response.data);
-        const interpretationResult = await nextClinicalAnalysis.interpret({
+        const interpretationResult = await clinicalAnalysis.interpret({
           context,
           data: response.data.filter(result => result.isPresent),
         });

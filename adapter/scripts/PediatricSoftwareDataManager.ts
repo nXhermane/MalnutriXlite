@@ -2,7 +2,6 @@ import {
   IAnthropometricMeasureService,
   IBiochemicalReferenceService,
   IDataFieldReferenceService,
-  IDiagnosticRuleService,
   IGrowthReferenceChartService,
   IGrowthReferenceTableService,
   IIndicatorService,
@@ -15,20 +14,13 @@ import {
   AnthropometricMeasure,
   AppetiteTestRef,
   BiochemicalReference,
-  ClinicalSignReference,
-  ComplicationDto,
   CreateIndicatorProps,
   DataFieldReference,
-  DiagnosticRule,
   GrowthReferenceChartProps,
   GrowthReferenceTableProps,
-  Medicine,
-  Milk,
   Next_ClinicalSignReference,
   NutritionalRiskFactor,
-  OrientationRef,
   UnitProps,
-  CarePhaseReference,
   Next_Medicine,
   NutitionalProduct,
   MilkEntity,
@@ -36,9 +28,7 @@ import {
   NextDiagnosticRule,
 } from './types';
 import {
-  IComplicationAppService,
   NextNutritionCareAppService,
-  ICarePhaseReferenceAppService,
 } from '@core/nutrition_care';
 import { IUnitService } from '@core/units';
 import { Message, Sex } from '@shared';
@@ -77,7 +67,6 @@ export interface AppService {
   growthTableService: IGrowthReferenceTableService;
   indicatorService: IIndicatorService;
   biochemicalRefService: IBiochemicalReferenceService;
-  diagnosticRuleService: IDiagnosticRuleService;
   unitService: IUnitService;
   nextClinicalRefService: NextClinicalAppServices.IClinicalSignRefService;
   nextNutritionalRiskRefService: NextClinicalAppServices.INutritionalRiskFactorService;
@@ -93,31 +82,23 @@ export interface AppService {
 export interface PediatricSoftwareData {
   measures: AnthropometricMeasure[];
   indicators: CreateIndicatorProps[];
-  clinicalSigns: ClinicalSignReference[];
   nutritionalRiskFactors: NutritionalRiskFactor[];
   biochemicalReferences: BiochemicalReference[];
-  diagnosticRules: DiagnosticRule[];
-  nextDiagnosticRules: NextDiagnosticRule[];
-  appetiteTestRefs: AppetiteTestRef[];
-  orientationRefs: OrientationRef[];
-  medicines: Medicine[];
+  diagnosticRules: NextDiagnosticRule[];
   units: UnitProps[];
-  milks: Milk[];
-  complications: ComplicationDto[];
   growthReferenceCharts: GrowthReferenceChartProps[];
   growthReferenceTables: GrowthReferenceTableProps[];
-  nextClinicalSigns: Next_ClinicalSignReference[];
+  clinicalSigns: Next_ClinicalSignReference[];
   dataFields: DataFieldReference[];
-  carePhases: CarePhaseReference[];
-  nextMedicines: Next_Medicine[];
+  medicines: Next_Medicine[];
   nutritionalProducts: NutitionalProduct[];
-  nextMilks: MilkEntity[];
-  nextOrientations: Next_OrientationRef[];
-  nextAppetiteTestRefs: AppetiteTestRef[];
+  milks: MilkEntity[];
+  orientations: Next_OrientationRef[];
+  appetiteTestRefs: AppetiteTestRef[];
 }
 export class PediatricSoftwareDataManager {
   private observers: InitializationObserver[] = [];
-  private totalSteps = 22; // Nombre total d'étapes d'initialisation
+  private totalSteps = 14; // Nombre total d'étapes d'initialisation
   private currentStep = 0;
   private initializationState: InitializationState = {
     completedStages: [],
@@ -172,9 +153,9 @@ export class PediatricSoftwareDataManager {
         maxRetries: 3,
       },
          {
-        name: 'Diagnostic Rules (Next)',
-        key: 'nextDiagnosticRules',
-        process: data => this.addNextDiagnosticRule(data.nextDiagnosticRules),
+        name: 'Diagnostic Rules',
+        key: 'diagnosticRules',
+        process: data => this.addNextDiagnosticRule(data.diagnosticRules),
         maxRetries: 3,
       },
 
@@ -185,9 +166,9 @@ export class PediatricSoftwareDataManager {
         maxRetries: 3,
       },
       {
-        name: 'Next Clinical Signs',
-        key: 'nextClinicalSigns',
-        process: data => this.addNextClinicalRef(data.nextClinicalSigns),
+        name: 'Clinical Signs',
+        key: 'clinicalSigns',
+        process: data => this.addNextClinicalRef(data.clinicalSigns),
         maxRetries: 3,
       },
       {
@@ -197,34 +178,34 @@ export class PediatricSoftwareDataManager {
         maxRetries: 3,
       },
       {
-        name: 'Next Medicines',
-        key: 'nextMedicines',
-        process: data => this.addNextMedicine(data.nextMedicines),
+        name: 'Medicines',
+        key: 'medicines',
+        process: data => this.addNextMedicine(data.medicines),
         maxRetries: 3,
       },
       {
-        name: 'Next Nutritional Products',
-        key: 'nextNutritionalProducts',
+        name: 'Nutritional Products',
+        key: 'nutritionalProducts',
         process: data =>
           this.addNextNutritionalProduct(data.nutritionalProducts),
         maxRetries: 3,
       },
       {
-        name: 'Next Milks',
-        key: 'nextMilks',
-        process: data => this.addNextMilk(data.nextMilks),
+        name: 'Milks',
+        key: 'milks',
+        process: data => this.addNextMilk(data.milks),
         maxRetries: 3,
       },
       {
-        name: 'Next Orientations',
-        key: 'nextOrientations',
-        process: data => this.addNextOrientationRef(data.nextOrientations),
+        name: 'Orientations',
+        key: 'orientations',
+        process: data => this.addNextOrientationRef(data.orientations),
         maxRetries: 3,
       },
       {
-        name: 'Next Appetite Tests',
-        key: 'nextAppetiteTests',
-        process: data => this.addNextAppetiteTestRef(data.nextAppetiteTestRefs),
+        name: 'Appetite Tests',
+        key: 'appetiteTests',
+        process: data => this.addNextAppetiteTestRef(data.appetiteTestRefs),
         maxRetries: 3,
       },
     ];
@@ -915,98 +896,66 @@ export class PediatricSoftwareDataManager {
     );
   }
 
-  prepareData(data: Map<string, string>): PediatricSoftwareData {
+  prepareData(data: Map<string, string>, dataStruct: PediatricSoftwareDataZipFileArch): PediatricSoftwareData {
     return {
       measures: this.jsonToObj(
-        PediatricSoftwareDataZipFileArch.anthropometricMeasure.filePath,
+        dataStruct.measures.filePath,
         data
       ),
       appetiteTestRefs: this.jsonToObj(
-        PediatricSoftwareDataZipFileArch.appetiteTestRef.filePath,
+        dataStruct.appetiteTestRefs.filePath,
         data
       ),
       biochemicalReferences: this.jsonToObj(
-        PediatricSoftwareDataZipFileArch.biochemicalRef.filePath,
-        data
-      ),
-      clinicalSigns: this.jsonToObj(
-        PediatricSoftwareDataZipFileArch.clinicalRef.filePath,
-        data
-      ),
-      complications: this.jsonToObj(
-        PediatricSoftwareDataZipFileArch.complications.filePath,
+        dataStruct.biochemicalRefs.filePath,
         data
       ),
       diagnosticRules: this.jsonToObj(
-        PediatricSoftwareDataZipFileArch.diagnosticRules.filePath,
-        data
-      ),
-      nextDiagnosticRules: this.jsonToObj(
-        PediatricSoftwareDataZipFileArch.nextDiagnostiRules.filePath,
+        dataStruct.diagnosticRules.filePath,
         data
       ),
       growthReferenceCharts: this.jsonToObj(
-        PediatricSoftwareDataZipFileArch.charts.filePath,
+        dataStruct.charts.filePath,
         data
       ),
       growthReferenceTables: this.jsonToObj(
-        PediatricSoftwareDataZipFileArch.tables.filePath,
+        dataStruct.tables.filePath,
         data
       ),
       indicators: this.jsonToObj(
-        PediatricSoftwareDataZipFileArch.indicators.filePath,
-        data
-      ),
-      medicines: this.jsonToObj(
-        PediatricSoftwareDataZipFileArch.medicine.filePath,
-        data
-      ),
-      milks: this.jsonToObj(
-        PediatricSoftwareDataZipFileArch.milks.filePath,
-        data
-      ),
-      orientationRefs: this.jsonToObj(
-        PediatricSoftwareDataZipFileArch.orientationRef.filePath,
+        dataStruct.indicators.filePath,
         data
       ),
       units: this.jsonToObj(
-        PediatricSoftwareDataZipFileArch.units.filePath,
+        dataStruct.units.filePath,
         data
       ),
       nutritionalRiskFactors: this.jsonToObj(
-        PediatricSoftwareDataZipFileArch.nutritionalRiskFactors.filePath,
+        dataStruct.nutritionalRiskFactors.filePath,
         data
       ),
-      nextClinicalSigns: this.jsonToObj(
-        PediatricSoftwareDataZipFileArch.nextClinicalRef.filePath,
+      clinicalSigns: this.jsonToObj(
+        dataStruct.clinicalRefs.filePath,
         data
       ),
       dataFields: this.jsonToObj(
-        PediatricSoftwareDataZipFileArch.dataFields.filePath,
+        dataStruct.dataFields.filePath,
         data
       ),
-      carePhases: this.jsonToObj(
-        PediatricSoftwareDataZipFileArch.carePhases.filePath,
-        data
-      ),
-      nextMedicines: this.jsonToObj(
-        PediatricSoftwareDataZipFileArch.nextMedicine.filePath,
+      medicines: this.jsonToObj(
+        dataStruct.medicines.filePath,
         data
       ),
       nutritionalProducts: this.jsonToObj(
-        PediatricSoftwareDataZipFileArch.nutritionalProduct.filePath,
+        dataStruct.nutritionalProducts.filePath,
         data
       ),
-      nextMilks: this.jsonToObj(
-        PediatricSoftwareDataZipFileArch.milkEntitie.filePath,
+      milks: this.jsonToObj(
+        dataStruct.milks.filePath,
         data
       ),
-      nextOrientations: this.jsonToObj(
-        PediatricSoftwareDataZipFileArch.nextOrientationRef.filePath,
-        data
-      ),
-      nextAppetiteTestRefs: this.jsonToObj(
-        PediatricSoftwareDataZipFileArch.appetiteTestRef.filePath,
+      orientations: this.jsonToObj(
+        dataStruct.orientationRefs.filePath,
         data
       ),
     };

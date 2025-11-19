@@ -1,9 +1,8 @@
 import { IEventBus } from '@shared';
-import { IndexedDBConnection, GenerateUUID, isWebEnv } from '../shared';
+import { GenerateUUID } from '../shared';
 import {
   UnitInfraMapper,
   UnitRepositoryExpoImpl,
-  UnitRepositoryWebImpl,
   units,
 } from './infra';
 import {
@@ -21,7 +20,6 @@ import { SQLiteDatabase } from 'expo-sqlite';
 
 export class UnitContext {
   private static instance: UnitContext | null = null;
-  private readonly dbConnection: IndexedDBConnection | null;
   private readonly expo: SQLiteDatabase | null;
   private readonly eventBus: IEventBus;
   private readonly infraMapper: UnitInfraMapper;
@@ -40,35 +38,19 @@ export class UnitContext {
   private readonly service: UnitService;
 
   private constructor(
-    dbConnection: IndexedDBConnection | null,
     expo: SQLiteDatabase | null,
     eventBus: IEventBus
   ) {
     // Infrastructure
-    if (isWebEnv() && dbConnection === null) {
-      throw new Error(`The web db connection must be provided when isWebEnv`);
-    }
-    if (!isWebEnv() && expo === null) {
-      throw new Error(
-        `The expo db connection must be provided when is not a web env.`
-      );
-    }
-    this.dbConnection = dbConnection;
     this.expo = expo;
     this.eventBus = eventBus;
     this.infraMapper = new UnitInfraMapper();
-    this.repository = isWebEnv()
-      ? new UnitRepositoryWebImpl(
-          this.dbConnection as IndexedDBConnection,
-          this.infraMapper,
-          this.eventBus
-        )
-      : new UnitRepositoryExpoImpl(
-          this.expo as SQLiteDatabase,
-          this.infraMapper,
-          units,
-          this.eventBus
-        );
+    this.repository = new UnitRepositoryExpoImpl(
+      this.expo as SQLiteDatabase,
+      this.infraMapper,
+      units,
+      this.eventBus
+    );
 
     // Application
     this.applicationMapper = new UnitMapper();
@@ -100,12 +82,11 @@ export class UnitContext {
     });
   }
   static init(
-    dbConnection: IndexedDBConnection | null,
     expo: SQLiteDatabase | null,
     eventBus: IEventBus
   ) {
     if (!UnitContext.instance) {
-      this.instance = new UnitContext(dbConnection, expo, eventBus);
+      this.instance = new UnitContext(expo, eventBus);
     }
     return this.instance as UnitContext;
   }
@@ -115,5 +96,8 @@ export class UnitContext {
   }
   dispose(): void {
     UnitContext.instance = null;
+  }
+  async reset() {
+   await this.repository.reset();
   }
 }

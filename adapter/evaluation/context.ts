@@ -131,7 +131,6 @@ import {
   IBiologicalValidationService,
   IBiologicalVariableGeneratorService,
   IDataFieldReferenceService,
-  IDiagnosticRuleService,
   IFormulaFieldReferenceService,
   IGrowthIndicatorService,
   IGrowthIndicatorValueAppService,
@@ -247,7 +246,7 @@ import {
 
 import { NextClinicalUseCase } from '@/core/evaluation/application/useCases/next';
 import { SQLiteDatabase } from 'expo-sqlite';
-import { GenerateUUID, IndexedDBConnection } from '../shared';
+import { GenerateUUID } from '../shared';
 import {
   anthropometric_measures,
   AnthropometricMeasureRepositoryExpoImpl,
@@ -273,11 +272,11 @@ import {
   NextDiagnosticRuleInfraRepo,
   nutritional_risk_factors,
 } from './infra';
+import { drizzle } from 'drizzle-orm/expo-sqlite';
 
 
 export class EvaluationContext {
   private static instance: EvaluationContext | null = null;
-  private readonly dbConnection: IndexedDBConnection | null;
   private readonly expo: SQLiteDatabase | null;
   private readonly idGenerator: GenerateUniqueId;
   private readonly eventBus: IEventBus;
@@ -495,7 +494,7 @@ export class EvaluationContext {
     NormalizeAndFillDefaultDataFieldResponseRequest,
     NormalizeAndFillDefaultDataFieldResponseResponse
   >;
- 
+
   private readonly createBiochemicalRefUC: UseCase<
     CreateBiochemicalReferenceRequest,
     CreateBiochemicalReferenceResponse
@@ -574,12 +573,12 @@ export class EvaluationContext {
   >;
 
   // Core Diagnostic Use Cases
-  
+
   private readonly makeNextIndependentDiagnosticUC: UseCase<
     MakeNextIndependentDiagnosticRequest,
     MakeNextIndependentDiagnosticResponse
   >;
- 
+
   private readonly nextCreateDiagnosticRuleUC: UseCase<NextCreateDiagnosticRuleRequest, NextCreateDiagnosticRuleResponse>
   private readonly nextGetDiagnosticRuleUC: UseCase<NextGetDiagnosticRuleRequest, NextGetDiagnosticRuleResponse>
 
@@ -605,18 +604,15 @@ export class EvaluationContext {
   private readonly unitAcl: UnitAcl;
 
   private constructor(
-    dbConnection: IndexedDBConnection | null,
     expo: SQLiteDatabase | null,
     eventBus: IEventBus
   ) {
-
-    this.dbConnection = dbConnection;
     this.expo = expo;
     this.idGenerator = new GenerateUUID();
     this.eventBus = eventBus;
 
     this.unitAcl = new UnitACLImpl(
-      UnitContext.init(dbConnection, expo, this.eventBus).getService()
+      UnitContext.init(expo, this.eventBus).getService()
     );
 
 
@@ -635,65 +631,65 @@ export class EvaluationContext {
     this.nextDiagnosticRuleInfraMapper = new NextDiagnosticRuleInfraMappers.DiagnosticRuleInfraMapper()
 
     // Initialiser les repositories
-    this.anthroMeasureRepo =  new AnthropometricMeasureRepositoryExpoImpl(
-        this.expo as SQLiteDatabase,
-        this.anthroMeasureInfraMapper,
-        anthropometric_measures,
-        this.eventBus
-      );
+    this.anthroMeasureRepo = new AnthropometricMeasureRepositoryExpoImpl(
+      this.expo as SQLiteDatabase,
+      this.anthroMeasureInfraMapper,
+      anthropometric_measures,
+      this.eventBus
+    );
     this.indicatorRepo = new IndicatorRepositoryExpoImpl(
-        this.expo as SQLiteDatabase,
-        this.indicatorInfraMapper,
-        indicators,
-        this.eventBus
-      );
+      this.expo as SQLiteDatabase,
+      this.indicatorInfraMapper,
+      indicators,
+      this.eventBus
+    );
     this.growthRefTableRepo = new GrowthReferenceTableRepositoryExpoImpl(
-        this.expo as SQLiteDatabase,
-        this.growthRefTableInfraMapper,
-        growth_reference_tables,
-        this.eventBus
-      );
+      this.expo as SQLiteDatabase,
+      this.growthRefTableInfraMapper,
+      growth_reference_tables,
+      this.eventBus
+    );
     this.growthRefChartRepo = new GrowthReferenceChartRepositoryExpoImpl(
-        this.expo as SQLiteDatabase,
-        this.growthRefChartInfraMapper,
-        growth_reference_charts,
-        this.eventBus
-      );
-    
+      this.expo as SQLiteDatabase,
+      this.growthRefChartInfraMapper,
+      growth_reference_charts,
+      this.eventBus
+    );
+
     this.biochemicalRefRepo = new BiochemicalReferenceRepositoryExpoImpl(
-        this.expo as SQLiteDatabase,
-        this.biochemicalRefInfraMapper,
-        biochemical_references,
-        this.eventBus
-      );
+      this.expo as SQLiteDatabase,
+      this.biochemicalRefInfraMapper,
+      biochemical_references,
+      this.eventBus
+    );
     this.dataFieldRefRepo = new DataFieldRepositoryExpoImpl(
-        this.expo as SQLiteDatabase,
-        this.dataFieldRefInfraMapper,
-        data_field_references,
-        this.eventBus
-      );
-    this.formulaFieldRefRepo =new FormulaFieldReferenceExpoRepo(
-        this.expo as SQLiteDatabase,
-        this.formulaFieldRefInfraMapper,
-        formula_field_references
+      this.expo as SQLiteDatabase,
+      this.dataFieldRefInfraMapper,
+      data_field_references,
+      this.eventBus
+    );
+    this.formulaFieldRefRepo = new FormulaFieldReferenceExpoRepo(
+      this.expo as SQLiteDatabase,
+      this.formulaFieldRefInfraMapper,
+      formula_field_references
     )
-    this.nextClinicalSignRefRepo =new NextClinicalInfraRepo.ClinicalSignReferenceRepositoryExpoImpl(
-        this.expo as SQLiteDatabase,
-        this.nextClinicalSignRefInfraMapper,
-        next_clinical_sign_references,
-        this.eventBus
-      );
+    this.nextClinicalSignRefRepo = new NextClinicalInfraRepo.ClinicalSignReferenceRepositoryExpoImpl(
+      this.expo as SQLiteDatabase,
+      this.nextClinicalSignRefInfraMapper,
+      next_clinical_sign_references,
+      this.eventBus
+    );
     this.nextNutritionalRiskFactorRepo = new NextClinicalInfraRepo.NutritionalRiskFactorRepositoryExpoImpl(
-        this.expo as SQLiteDatabase,
-        this.nextNutritionalRiskFactorInfraMapper,
-        nutritional_risk_factors,
-        this.eventBus
-      );
+      this.expo as SQLiteDatabase,
+      this.nextNutritionalRiskFactorInfraMapper,
+      nutritional_risk_factors,
+      this.eventBus
+    );
     this.appetiteTestRepo = new AppetiteTestRefRepositoryExpoImpl(
-        this.expo as SQLiteDatabase,
-        this.appetiteTestInfraMapper,
-        next_appetite_test_references
-      );
+      this.expo as SQLiteDatabase,
+      this.appetiteTestInfraMapper,
+      next_appetite_test_references
+    );
 
     this.nextDiagnosticRuleRepo = new NextDiagnosticRuleInfraRepo.DiagnosticRuleRepositoryExpoImpl(this.expo as SQLiteDatabase, this.nextDiagnosticRuleInfraMapper, next_diagnostic_rule, this.eventBus)
     // Initialiser les services de domaine
@@ -740,7 +736,7 @@ export class EvaluationContext {
     );
     this.biologicalVariableGeneratorService =
       new BiologicalVariableGeneratorService(this.biochemicalRefRepo);
-  
+
     this.dataFieldValidationService = new DataFieldValidationService(
       this.dataFieldRefRepo
     );
@@ -770,7 +766,7 @@ export class EvaluationContext {
     this.appetiteTestService = new AppetiteTestService(this.appetiteTestRepo);
     this.diagnosticEvaluator = new DiagnosticEvaluator();
     // Factories Needs
-  
+
     this.nextNutritionalAssessmentFactory =
       new NextNutritionalAssessmentResultFactory(this.idGenerator);
     // Services
@@ -1039,7 +1035,7 @@ export class EvaluationContext {
       normalizeAndFillDefaultUC:
         this.normalizeAndFillDefaultDataFieldResponseUC,
     });
-   
+
     this.biochemicalRefAppService = new BiochemicalReferenceService({
       createUC: this.createBiochemicalRefUC,
       getUC: this.getBiochemicalRefUC,
@@ -1091,12 +1087,11 @@ export class EvaluationContext {
   }
 
   static init(
-    dbConnection: IndexedDBConnection | null,
     expo: SQLiteDatabase | null,
     eventBus: IEventBus
   ) {
     if (!this.instance) {
-      this.instance = new EvaluationContext(dbConnection, expo, eventBus);
+      this.instance = new EvaluationContext(expo, eventBus);
     }
     return this.instance as EvaluationContext;
   }
@@ -1119,7 +1114,7 @@ export class EvaluationContext {
   getGrowthIndicatorValueService(): IGrowthIndicatorValueAppService {
     return this.growthIndicatorValueAppService;
   }
- 
+
 
   getBiochemicalReferenceService(): IBiochemicalReferenceService {
     return this.biochemicalRefAppService;
@@ -1131,7 +1126,7 @@ export class EvaluationContext {
     return this.nutritionalDiagnosticAppService;
   }
 
-  
+
   getNormalizeDataService(): INormalizeDataAppService {
     return this.normalizeDataAppService;
   }
@@ -1160,5 +1155,19 @@ export class EvaluationContext {
   // Méthode de nettoyage des ressources si nécessaire
   dispose(): void {
     EvaluationContext.instance = null;
+  }
+  async reset() {
+    const db = drizzle(this.expo as SQLiteDatabase)
+    db.transaction(async (tx) => {
+      await this.indicatorRepo.reset(tx);
+      await this.appetiteTestRepo.reset(tx);
+      await this.dataFieldRefRepo.reset(tx);
+      await this.anthroMeasureRepo.reset(tx);
+      await this.growthRefChartRepo.reset(tx);
+      await this.growthRefTableRepo.reset(tx);
+      await this.biochemicalRefRepo.reset(tx);
+      await this.nextClinicalSignRefRepo.reset(tx);
+      await this.nextDiagnosticRuleRepo.reset(tx);
+    })
   }
 }

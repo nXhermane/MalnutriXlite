@@ -1,5 +1,3 @@
-import { IndexedDBConnection } from '@/adapter';
-
 import React, {
   createContext,
   ReactNode,
@@ -8,8 +6,10 @@ import React, {
   useState,
 } from 'react';
 import DataBaseEngine from '@services/DatabaseEngine/engine';
+import { SQLiteDatabase } from 'expo-sqlite';
+
 export interface DatabaseContextType {
-  db: any | IndexedDBConnection | null;
+  db: SQLiteDatabase | null;
   dbOpened: boolean;
 }
 
@@ -26,7 +26,7 @@ export const DatabaseProvider: React.FC<DatabaseProviderProps> = ({
   children,
 }) => {
   const [dbOpened, setDbOpened] = useState(false);
-  const [db, setDb] = useState<any | IndexedDBConnection | null>(null);
+  const [db, setDb] = useState<SQLiteDatabase | null>(null);
   const engine = new DataBaseEngine();
 
   useEffect(() => {
@@ -35,7 +35,7 @@ export const DatabaseProvider: React.FC<DatabaseProviderProps> = ({
         await engine.init();
         await engine.open();
         if (engine.getDb() != null) {
-          setDb(engine.getDb() as any | IndexedDBConnection | null);
+          setDb(engine.getDb() as SQLiteDatabase | null);
           setDbOpened(true);
         }
       } catch (e: unknown) {

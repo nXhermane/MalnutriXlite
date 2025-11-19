@@ -4,4 +4,5 @@ export interface Repository<DomainEntity extends Entity<EntityPropsBaseType>> {
   getById(id: AggregateID): Promise<DomainEntity>;
   save(entity: DomainEntity, trx?: any): Promise<void>;
   delete(id: AggregateID, trx?: any): Promise<void>;
+  reset(trx?:any): Promise<void>;
 }

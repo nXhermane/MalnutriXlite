@@ -48,15 +48,15 @@ interface ClinicalAnalysisResultSessionItemProps {
     item:  NextClinicalDtos.ClinicalNutritionalAnalysisDto
 }
 const ClinicalAnalysisResultSessionItem = memo(({ item }: ClinicalAnalysisResultSessionItemProps) => {
-    const {evaluationServices: {nextClinicalRefs}} = usePediatricApp()
+    const {evaluationServices: {clinicalRefs}} = usePediatricApp()
     const { data, error, onLoading } = useAsyncData(
         async () => {
-           const results = await nextClinicalRefs.get({code: item.signCode})
+           const results = await clinicalRefs.get({code: item.signCode})
            if('data' in results ) {
             return results.data[0]
            }
            throw new Error(JSON.stringify(results.content));
-        },[nextClinicalRefs,item.signCode]
+        },[clinicalRefs,item.signCode]
     );
 
     return <React.Fragment>

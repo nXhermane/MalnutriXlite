@@ -1,6 +1,9 @@
-export const version = '1.0.0-alpha.3';
+export const version = process.env.EXPO_PUBLIC_APP_DEFAULT_DATA_SOURCE_VERSION
+if (!version) {
+  throw new Error('Missing environment variable: EXPO_PUBLIC_APP_DEFAULT_DATA_SOURCE_VERSION');
+}
 export const CORE_CONFIG = {
-  pediatricDataZipUrl: `https://cdn.jsdelivr.net/gh/nxh-labs/Pediatric_Software_Data_Extraction@${version}/dist/PediatricSoftWareData.zip`,
-  protocolesUrl: `https://cdn.jsdelivr.net/gh/nxh-labs/Pediatric_Software_Data_Extraction@${version}/dist/protocoles.json`,
-  anthropometricCalculatorResultExportTemplateUrl: `https://raw.githubusercontent.com/nxh-labs/Pediatric_Software_Data_Extraction/${version}/dist/export_anthropometric_result_template.xlsx`,
+  pediatricDataZipUrl: `https://cdn.jsdelivr.net/gh/nXhermane/MalnutriXlite_data@v${version}/dist/MalnutriXlite_data.zip`,
+  protocolesUrl: `https://cdn.jsdelivr.net/gh/nXhermane/MalnutriXlite_data@v/dist/protocoles.json`,
+  anthropometricCalculatorResultExportTemplateUrl: `https://github.com/nXhermane/MalnutriXlite_data/releases/download/v${version}/export_anthropometric_result_template.xlsx`,
 } as const;
