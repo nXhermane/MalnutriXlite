@@ -187,7 +187,7 @@ class NativeZipProcessor implements IZipProcessor {
 
     // Read all files from the extracted directory with progress
     this.emit({
-      type: 'read',
+      type: 'extract',
       message: 'Début de la lecture des fichiers',
       progress: totalProgress,
     });
@@ -259,7 +259,7 @@ class NativeZipProcessor implements IZipProcessor {
         type: 'read',
         filePath: relativePath,
         message: `Lecture: ${i + 1}/${allowedFiles.length} fichiers`,
-        progress: currentTotalProgress,
+        progress:  currentTotalProgress,
       });
     }
   }

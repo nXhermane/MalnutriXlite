@@ -58,9 +58,10 @@ export const useDownloadHelpers = (config: DownloadManagerConfig ) => {
     try {
       const fileName = extractFileNameFromUrl(fileUrl);
       const fileUri = `${FileSystem.documentDirectory}${fileName}`;
-
+      console.log('Tentative de téléchargement de', fileUrl, 'vers', fileUri);
       // Vérifier si le fichier existe déjà
       const fileInfo = await FileSystem.getInfoAsync(fileUri);
+      console.log(fileInfo)
       if (fileInfo.exists && !forceDownload) {
         return fileUri;
       }

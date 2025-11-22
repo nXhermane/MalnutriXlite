@@ -38,13 +38,14 @@ export const ProtocoleTool: React.FC<ProtocoleToolProps> = ({}) => {
   });
 
   const loadFormString = (jsonData: string) => {
+    console.log(jsonData)
     const data = JSON.parse(jsonData);
     setProtocolList(data);
   };
   const downloadProtocole = async () => {
     const fileUri = await downloadFileWithCache(
       CORE_CONFIG.protocolesUrl,
-      false
+      true
     );
     if (fileUri) {
       const readFile = await FileSystem.readAsStringAsync(fileUri, {

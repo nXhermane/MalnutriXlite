@@ -220,6 +220,15 @@ export const InitializationProvider: React.FC<InitializationProviderProps> = ({
   // Update progress and notify observers
   const updateProgress = (updates: Partial<InitializationProgressData>) => {
     setProgressData(prev => {
+      // Check if there are actual changes to prevent unnecessary updates
+      const hasChanges = Object.keys(updates).some(key => 
+        prev[key as keyof InitializationProgressData] !== updates[key as keyof InitializationProgressData]
+      );
+      
+      if (!hasChanges) {
+        return prev;
+      }
+
       const newProgress = { ...prev, ...updates };
 
       // Auto-calculate overallProgress if phaseProgress is updated
