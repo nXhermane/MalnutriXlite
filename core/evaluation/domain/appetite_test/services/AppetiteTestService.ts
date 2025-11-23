@@ -73,6 +73,7 @@ export class AppetiteTestService implements IAppetiteTestService {
       const ref = await this.repo.getByCode(code);
       return Result.ok(ref);
     } catch (e) {
+      console.log(e)
       return handleError(e);
     }
   }

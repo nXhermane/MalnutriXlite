@@ -107,9 +107,9 @@ export const MedicineDosageResult: React.NamedExoticComponent<MedicineDosageResu
       if ('data' in result) {
         return result.data[0];
       }
-      throw new Error(JSON.parse(result.content));
+      const _errorContent = JSON.parse(result.content)
+      throw new Error(_errorContent.slice(_errorContent.lastIndexOf(']:') + 2));
     }, [data, nextMedicine]);
-    console.log(data);
     if (!data || onLoading) {
       return <Loading />;
     }
@@ -118,18 +118,18 @@ export const MedicineDosageResult: React.NamedExoticComponent<MedicineDosageResu
       <React.Fragment>
         <VStack className="h-full w-full flex-1 p-4">
           <HStack className="justify-center pb-v-4">
-            <Text className="font-h2 text-lg font-medium text-primary-c_light">
+            <Text className="font-h2 text-lg font-medium text-typography-primary">
               {medicineInfo?.name}
             </Text>
           </HStack>
-          <Divider className="mb-3 h-[1px] w-full" />
+          <Divider className="mb-3 h-[0.5px] w-full" />
           <VStack className="gap-v-3">
             <HStack className="border-l-2 border-blue-500 px-4">
               <Text className="w-full font-h4 text-xs font-medium uppercase text-blue-500">
                 Prescription
               </Text>
             </HStack>
-            <VStack className="rounded-xl border-[0.6px] border-primary-border/10 bg-background-primary p-2">
+            <VStack className="rounded-lg border-[0.5px] border-primary-border/10  p-2">
               <Text className="font-body text-xs font-normal text-typography-primary_light">
                 Quantité calculée
               </Text>
@@ -142,7 +142,7 @@ export const MedicineDosageResult: React.NamedExoticComponent<MedicineDosageResu
                 </Text>
               </HStack>
             </VStack>
-            <VStack className="rounded-xl border-[0.6px] border-primary-border/10 bg-background-primary p-2">
+            <VStack className="rounded-lg border-[0.5px] border-primary-border/10  p-2">
               <Text className="font-body text-xs font-normal text-typography-primary_light">
                 Fréquence d'administration
               </Text>
@@ -153,17 +153,17 @@ export const MedicineDosageResult: React.NamedExoticComponent<MedicineDosageResu
               </HStack>
             </VStack>
           </VStack>
-          <Divider className="my-3 h-[1px] w-full" />
+          <Divider className="my-3 h-[0.5px] w-full" />
           <VStack className="flex-1 gap-v-3">
             <HStack className="border-l-2 border-blue-500 px-4">
               <Text className="w-full font-h4 text-xs font-medium uppercase text-blue-500">
                 Protocole Posologique
               </Text>
             </HStack>
-            <VStack className="w-full flex-1">
+            <VStack className="w-full flex-1 rounded-lg overflow-hidden border-[0.5px] border-primary-border/10">
               <Table className="w-full flex-1">
                 <TableHeader className="">
-                  <TableRow>
+                  <TableRow className='bg-background-secondary'>
                     <TableHead>
                       <Text className="font-body text-2xs font-normal text-typography-primary_light">
                         Plage de poids
@@ -182,7 +182,7 @@ export const MedicineDosageResult: React.NamedExoticComponent<MedicineDosageResu
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  <TableRow className="">
+                  <TableRow className="bg-background-secondary  border-0">
                     <TableData>
                       <Text className="font-h4 text-2xs font-medium text-typography-primary">
                         {data.dosage.weightRange.description}
@@ -206,7 +206,7 @@ export const MedicineDosageResult: React.NamedExoticComponent<MedicineDosageResu
               </Table>
             </VStack>
           </VStack>
-          <Divider className="my-3 h-[1px] w-full" />
+          <Divider className="my-3 h-[0.5px] w-full" />
           <VStack className="gap-v-3">
             <HStack className="border-l-2 border-blue-500 px-4">
               <Text className="w-full font-h4 text-xs font-medium uppercase text-blue-500">
@@ -215,7 +215,7 @@ export const MedicineDosageResult: React.NamedExoticComponent<MedicineDosageResu
             </HStack>
             <VStack className="gap-2">
               {medicineInfo?.warnings.length != 0 && (
-                <VStack className="gap-2 rounded-xl border-[0.5px] border-primary-border/20 p-2">
+                <VStack className="gap-2 rounded-lg border-[0.5px] border-primary-border/10 p-2">
                   <HStack className="mb-1 items-center gap-2">
                     <Text className="font-h4 text-sm font-medium text-warning-500">
                       Avertissements
@@ -235,7 +235,7 @@ export const MedicineDosageResult: React.NamedExoticComponent<MedicineDosageResu
                 </VStack>
               )}
               {medicineInfo?.interactions.length != 0 && (
-                <VStack className="gap-2 rounded-xl border-[0.5px] border-primary-border/20 p-2">
+                <VStack className="gap-2 rounded-lg border-[0.5px] border-primary-border/10 p-2">
                   <HStack className="mb-1 items-center gap-2">
                     <Text className="font-h4 text-sm font-medium text-error-500">
                       Interactions
@@ -255,7 +255,7 @@ export const MedicineDosageResult: React.NamedExoticComponent<MedicineDosageResu
                 </VStack>
               )}
               {medicineInfo?.notes.length != 0 && (
-                <VStack className="gap-2 rounded-xl border-[0.5px] border-primary-border/20 p-2">
+                <VStack className="gap-2 rounded-lg border-[0.5px] border-primary-border/10 p-2">
                   <HStack className="mb-1 items-center gap-2">
                     <Text className="font-h4 text-sm font-medium text-info-500">
                       Notes importantes

@@ -2,10 +2,6 @@ import { usePediatricApp } from '@/adapter';
 import { FakeBlur, FormButton } from '@/components/custom';
 import { HStack } from '@/components/ui/hstack';
 import { VStack } from '@/components/ui/vstack';
-import {
-  AppetiteTestResultDto,
-  EvaluateAppetiteRequest,
-} from '@/core/nutrition_care';
 import React, { memo, useState, useEffect } from 'react';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import { AppetiteTestResultModal } from './AppetiteTestResultModal';
@@ -15,14 +11,12 @@ import { addAppetiteTestResult } from '@/src/store/appetiteTestResultStore';
 import { AppetiteTestIntroModal } from './AppetiteTestIntroModal';
 import { AppetiteTestForm } from './AppetiteTestForm';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { FadeInCardY } from '@/components/custom/motion';
-import { Button, ButtonSpinner, ButtonText } from '@/components/ui/button';
-import { Icon } from '@/components/ui/icon';
 import { useToast } from '@/src/context';
-import { X } from 'lucide-react-native';
 import {
   APPETITE_TEST_PRODUCT_TYPE,
   APPETITE_TEST_SACHET_FRACTION_PARTITION,
+  AppetiteTestResultDto,
+  EvaluateAppetiteRequest,
 } from '@/core/evaluation';
 
 export const AppetiteTestPanel: React.NamedExoticComponent = memo(() => {
@@ -115,12 +109,12 @@ export const AppetiteTestPanel: React.NamedExoticComponent = memo(() => {
         setAppetiteTestResult(result.data);
         setOnSuccess(true);
       } else {
-        const _errorContent = JSON.stringify(result.content);
+        const _errorContent = JSON.parse(result.content);
         setOnError(true);
         toast.show(
           'Error',
           'Erreur lors du test',
-          'Veillez vérifier les données entrées et réessayer'
+          _errorContent.slice(_errorContent.lastIndexOf(']:') + 2)
         );
       }
     } catch (err) {
@@ -142,15 +136,11 @@ export const AppetiteTestPanel: React.NamedExoticComponent = memo(() => {
           contentContainerStyle={{ paddingBottom: 100 }}
           keyboardShouldPersistTaps="handled"
         >
-          <VStack className="mt-5 gap-4">
-            <FadeInCardY delayNumber={2}>
-              <VStack className="mx-4 gap-4 rounded-xl bg-background-secondary px-6 py-6">
-                <AppetiteTestForm
-                  data={appetiteTestData}
-                  onChange={setAppetiteTestData}
-                />
-              </VStack>
-            </FadeInCardY>
+          <VStack className="mx-4 mt-4 gap-4 rounded-xl bg-background-secondary px-6 py-6">
+            <AppetiteTestForm
+              data={appetiteTestData}
+              onChange={setAppetiteTestData}
+            />
           </VStack>
         </KeyboardAwareScrollView>
       </VStack>

@@ -17,8 +17,8 @@ export function useGrowthIndicators(request?: GetIndicatorRequest) {
       const result = await indicator.get(request || {});
       if ('data' in result) setIndicatorList(result.data);
       else {
-        console.error(result.content);
-        setError(result.content);
+        const _errorContent = JSON.parse(result.content);
+        setError(_errorContent.slice(_errorContent.lastIndexOf(']:') + 2));
       }
       setOnLoading(false);
     };

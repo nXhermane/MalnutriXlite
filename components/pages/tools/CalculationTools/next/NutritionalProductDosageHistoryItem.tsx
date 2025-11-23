@@ -32,7 +32,7 @@ export const NutritionalProductDosageHistoryItem: React.NamedExoticComponent<Nut
 
       return (
         <TouchableOpacity onPress={onView}>
-          <VStack className="mb-3 rounded-xl border border-primary-border/10 bg-background-primary p-4">
+          <VStack className="mb-3 rounded-xl border border-primary-border/10 bg-background-secondary p-4">
             <HStack className="mb-2 items-start justify-between">
               <VStack className="flex-1">
                 <Text className="mb-1 font-h4 text-sm font-medium text-typography-primary">

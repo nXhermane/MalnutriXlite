@@ -3,11 +3,12 @@ import { AnthropometricCalculatorResultDataType } from './../../../store';
 import { useCallback, useMemo } from 'react';
 import { CORE_CONFIG } from '@/adapter/config/core';
 import { type WorkSheet, utils, write } from 'xlsx';
-import { Alert } from 'react-native';
 import * as FileSystem from 'expo-file-system/legacy';
 import * as Sharing from 'expo-sharing';
+import { useToast } from '@/src/context';
 
 export function useExportAnthropometicResultToXlsx() {
+  const toast = useToast()
   const mapDataToRow = useMemo(
     () =>
       (
@@ -20,11 +21,11 @@ export function useExportAnthropometicResultToXlsx() {
           sex: data.usedData.sex,
           age_in_day: Math.trunc(data.usedData.age_in_day),
           age_in_month: Math.trunc(data.usedData.age_in_month),
-          created_at: new Date(data.createdAt).toDateString(),
+          created_at: new Date(data.createdAt).toLocaleDateString("fr-FR"),
           ...data.usedData.anthropometricData.reduce(
             (acc, curVal) => ({
               ...acc,
-              [curVal.code]: `${curVal.value} ${curVal.unit}`,
+              [curVal.code]: `${curVal.value}`,
             }),
             {}
           ),
@@ -103,14 +104,14 @@ export function useExportAnthropometicResultToXlsx() {
             UTI: 'com.microsoft.excel.xlsx',
           });
         } else {
-          Alert.alert(
+          toast.show("Success",
             'Fichier créé',
             `Le fichier a été créé avec succès dans: ${fileUri}`
           );
         }
       } catch (error) {
         console.error('Erreur lors de la création du fichier:', error);
-        Alert.alert('Erreur', 'Impossible de créer le fichier Excel');
+        toast.show('Error', 'Impossible de créer le fichier Excel');
         return null;
       }
     },

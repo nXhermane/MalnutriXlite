@@ -64,16 +64,18 @@ export const NutritionalProductDosagePanel = memo(() => {
   const { formRef, handleSubmit, onError, onSubmit, onSucess } = useForm({
     submitFn: async data => {
       const { age, ...context } = data;
-      const result = await nextNutritionalProduct.evaluate({ context:{
-        ...context,
-        [AnthroSystemCodes.AGE_IN_MONTH]: age[AnthroSystemCodes.AGE_IN_MONTH],
-      } });
+      const result = await nextNutritionalProduct.evaluate({
+        context: {
+          ...context,
+          [AnthroSystemCodes.AGE_IN_MONTH]: age[AnthroSystemCodes.AGE_IN_MONTH],
+        }
+      });
       if ('data' in result) {
         setShowResultModal(true);
         setDosage(result.data);
       } else {
-        const _errorContent = JSON.stringify(result.content);
-        throw new Error(_errorContent);
+        const _errorContent = JSON.parse(result.content);
+        throw new Error(_errorContent.splice(_errorContent.lastIndexOf("]:") + 2));
       }
     },
   });

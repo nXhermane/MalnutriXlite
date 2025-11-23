@@ -1,10 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { VStack } from '@/components/ui/vstack';
 import { HStack } from '@/components/ui/hstack';
-import { Heading } from '@/components/ui/heading';
+import { Image } from "@/components/ui/image"
 import { Text } from '@/components/ui/text';
 import { View } from '@/components/ui/view';
-import { FlatList, ToastAndroid } from 'react-native';
+import { FlatList, ListRenderItemInfo, ToastAndroid } from 'react-native';
 import { CardPressEffect, FadeInCardY } from '@/components/custom/motion';
 import { Divider } from '@/components/ui/divider';
 import { router } from 'expo-router';
@@ -12,33 +12,36 @@ import { useDownloadHelpers } from '@/utils/downloadHelpers';
 import { CORE_CONFIG } from '@/adapter/config/core';
 import * as FileSystem from 'expo-file-system/legacy';
 import { Fab, FabIcon } from '@/components/ui/fab';
-import { ArrowDownCircle } from 'lucide-react-native';
+import { ArrowDownCircle, Calendar, Tag } from 'lucide-react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useToast } from '@/src/context';
 import { PdfSourceUrl } from '../pdf_viewer';
+import { Icon } from '@/components/ui/icon';
 
 const ProtocoleStoreKey = 'protocoles_data';
-export interface ProtocoleToolProps {}
+type ProtocoleItem = {
+  name: string
+  thumbnail: `https://${string}.jpg` | `https://${string}.png`
+  url: PdfSourceUrl
+  version: number
+  edition: string
+}
+export interface ProtocoleToolProps { }
 
-export const ProtocoleTool: React.FC<ProtocoleToolProps> = ({}) => {
+export const ProtocoleTool: React.FC<ProtocoleToolProps> = ({ }) => {
   const [protocolList, setProtocolList] = useState<
-    {
-      name: string;
-      version: string;
-      edition: string;
-      url: PdfSourceUrl;
-    }[]
+    ProtocoleItem[]
   >([]);
   const toast = useToast();
   const [newVersionAvailable, setNewVersionAvailable] =
     useState<boolean>(false);
   const { downloadFileWithCache, downloadTempFile } = useDownloadHelpers({
     enableNotification: false,
-    enableToast: false,
+    enableToast: true,
   });
 
+
   const loadFormString = (jsonData: string) => {
-    console.log(jsonData)
     const data = JSON.parse(jsonData);
     setProtocolList(data);
   };
@@ -52,6 +55,7 @@ export const ProtocoleTool: React.FC<ProtocoleToolProps> = ({}) => {
         encoding: 'utf8',
       });
       await AsyncStorage.setItem(ProtocoleStoreKey, readFile);
+
       loadFormString(readFile);
       setNewVersionAvailable(false);
     } else {
@@ -109,27 +113,27 @@ export const ProtocoleTool: React.FC<ProtocoleToolProps> = ({}) => {
 };
 
 export interface ProtocoleToolListProps {
-  data: { name: string; version: string; edition: string; url: PdfSourceUrl }[];
+  data: ProtocoleItem[];
 }
 export const ProtocleToolList: React.FC<ProtocoleToolListProps> = React.memo(
   ({ data }) => {
+    const renderItem = useCallback(({ index, item }: ListRenderItemInfo<ProtocoleItem>) => {
+      return <ProtocoleToolCard data={item} />
+    }, [])
     return (
-      <VStack className="flex-1 bg-background-primary px-4 pt-4">
+      <VStack className="flex-1 bg-background-primary pt-4">
         <FlatList
-          contentContainerClassName="gap-4 pt-4"
+          contentContainerClassName="gap-4 pt-4 px-2 pb-12"
           data={data}
-          renderItem={({ item, index }) => (
-            <FadeInCardY key={index} delayNumber={index * 3}>
-              <ProtocoleToolCard data={item} />
-            </FadeInCardY>
-          )}
+          showsVerticalScrollIndicator={false}
+          renderItem={renderItem}
         />
       </VStack>
     );
   }
 );
 export interface ProtocoleToolCardProps {
-  data: { name: string; version: string; edition: string; url: PdfSourceUrl };
+  data: ProtocoleItem;
 }
 export const ProtocoleToolCard: React.FC<ProtocoleToolCardProps> = React.memo(
   ({ data }) => {
@@ -156,47 +160,34 @@ export const ProtocoleToolCard: React.FC<ProtocoleToolCardProps> = React.memo(
         }}
       >
         <React.Fragment>
-          <VStack className="rounded-lg bg-background-secondary px-3 py-3">
-            <HStack>
-              <Text className="font-h4 text-sm font-medium text-typography-primary">
-                {data.name}
-              </Text>
-            </HStack>
-            <Divider className="my-2 h-[1px] w-full bg-primary-border/5" />
-            <HStack className="justify-between">
-              <HStack>
-                <Text
-                  className={
-                    'font-body text-2xs font-normal text-primary-border/50'
-                  }
-                >
-                  Édition :
-                </Text>
-                <Text
-                  className={
-                    'font-body text-2xs font-normal text-primary-border/50'
-                  }
-                >
-                  {data.edition}
+          <VStack className="rounded-lg bg-background-secondary overflow-hidden">
+            <VStack className='w-full'>
+              <Image className='h-96 w-auto' resizeMode='stretch' source={{
+                uri: data.thumbnail
+              }} alt={data.name} />
+            </VStack>
+            <VStack className='px-4 py-2'>
+              <HStack className='pb-2'>
+                <Text className="font-h4 text-sm font-medium text-typography-primary">
+                  {data.name}
                 </Text>
               </HStack>
-              <HStack>
-                <Text
-                  className={
-                    'font-body text-2xs font-normal text-primary-border/50'
-                  }
-                >
-                  Version:{' '}
-                </Text>
-                <Text
-                  className={
-                    'font-body text-2xs font-normal text-primary-border/50'
-                  }
-                >
-                  {data.version}
-                </Text>
+              <HStack className="items-center gap-3">
+                <HStack className='items-center gap-1'>
+                  <Icon as={Calendar} className='h-3 w-3 text-typography-primary_light ' />
+                  <Text className='text-typography-primary_light font-medium font-h4 text-xs'>
+                    {data.edition}
+                  </Text>
+                </HStack>
+                <HStack className='items-center gap-1'>
+                  <Icon as={Tag} className='h-3 w-3 text-typography-primary_light ' />
+                  <Text className='text-typography-primary_light font-medium font-h4 text-xs'>
+                    v{data.version}
+                  </Text>
+                </HStack>
               </HStack>
-            </HStack>
+            </VStack>
+
           </VStack>
         </React.Fragment>
       </CardPressEffect>

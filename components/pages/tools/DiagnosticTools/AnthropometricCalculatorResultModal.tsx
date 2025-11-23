@@ -1,14 +1,17 @@
-import { BottomSheetModal } from '@/components/custom';
-import { FadeInCardX } from '@/components/custom/motion';
+import { BottomSheetModal, Loading } from '@/components/custom';
+import { FadeInCardY } from '@/components/custom/motion';
 import { Button, ButtonIcon } from '@/components/ui/button';
 import { GrowthIndicatorValueDto } from '@/core/evaluation';
 import {
-    BottomSheetScrollView,
+  BottomSheetScrollView,
 } from '@gorhom/bottom-sheet';
 import { Save } from 'lucide-react-native';
 import React, { useState } from 'react';
 import { Alert } from 'react-native';
 import { GrowthIndicatorValueSession } from './next/NutritionalAssementResult/GrowthIndicatorValueSession';
+import { VStack } from '@/components/ui/vstack';
+import { HStack } from '@/components/ui/hstack';
+import { Text } from '@/components/ui/text';
 
 interface AnthropometricCalculatorResultModalProps {
   title?: string;
@@ -65,12 +68,22 @@ export const AnthropometricCalculatorResultModal: React.FC<
       }
     >
       <BottomSheetScrollView showsVerticalScrollIndicator={false}>
-        {results && (
-          <FadeInCardX delayNumber={3}>
-            <GrowthIndicatorValueSession data={results} />
-            {/* <AnthropometricCalculatorResult title={title} results={results} /> */}
-          </FadeInCardX>
-        )}
+        <VStack className='w-full flex-1'>
+          <HStack className="items-center justify-between border-b-[1px] border-primary-border/5 px-4 py-3">
+            <VStack>
+              <Text className="font-h4 text-sm font-medium text-typography-primary">
+                Résultats d'évalutation anthropométrique
+              </Text>
+            </VStack>
+          </HStack>
+
+          {results ? (
+            <FadeInCardY delayNumber={3}>
+              <GrowthIndicatorValueSession data={results} />
+            </FadeInCardY>
+          ) : (<Loading />)}
+        </VStack>
+
       </BottomSheetScrollView>
     </BottomSheetModal>
   );

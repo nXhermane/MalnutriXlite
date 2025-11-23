@@ -1,7 +1,5 @@
-import { Heading } from '@/components/ui/heading';
 import { VStack } from '@/components/ui/vstack';
 import { TOOLS_DATA } from '@/src/constants/ui';
-import { FlatList } from 'react-native';
 import { ToolCard } from './ToolCard';
 import { icons, Plus } from 'lucide-react-native';
 import { Box } from '@/components/ui/box';
@@ -36,10 +34,10 @@ export const ToolList = () => {
     </FadeInCard>
   }, [])
   return (<>
-    <VStack className="mt-4 flex-1 gap-4 px-4">
+    <VStack className=" flex-1 gap-4">
       <FlashList
         className="pt-4"
-        contentContainerClassName='pb-8'
+        contentContainerClassName='pb-8 px-4'
         onScrollBeginDrag={() => setShowFab(false)}
         onScrollEndDrag={() => setShowFab(true)}
         data={TOOLS_DATA}

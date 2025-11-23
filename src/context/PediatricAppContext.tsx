@@ -2,7 +2,6 @@ import React, { createContext, ReactNode, useEffect, useState } from 'react';
 import { Text } from '@/components/ui/text';
 import { useEventBus } from 'domain-eventrix/react';
 import { PediatricAppProvider as AdapterPediatricAppProvider } from '@/adapter';
-import { openBrowserAsync } from 'expo-web-browser';
 import { IEventBus } from '@/core/shared';
 import { Center } from '@/components/ui/center';
 import { useDatabase } from './DatabaseContext';
@@ -13,7 +12,7 @@ import { HStack } from '@/components/ui/hstack';
 import { Icon } from '@/components/ui/icon';
 import { Pressable } from '@/components/ui/pressable';
 import { Loading } from '@/components/custom/Loading';
-// BETA:
+import Linking from "expo-linking" 
 const queryClient = new QueryClient();
 
 export interface IPediatricAppContext {}
@@ -81,7 +80,7 @@ export const PediatricAppProvider: React.FC<PediatricAppProviderType> = ({
               </Pressable>
               <Pressable
                 className="rounded-full bg-orange-600 p-3"
-                onPress={() => openBrowserAsync('https://github.com/nXhermane')}
+                onPress={() => Linking.openURL('https://github.com/nXhermane')}
               >
                 <Icon as={LifeBuoy} className="p-2 text-white" />
               </Pressable>

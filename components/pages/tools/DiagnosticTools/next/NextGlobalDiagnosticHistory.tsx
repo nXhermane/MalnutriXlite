@@ -108,32 +108,16 @@ export const NextGlobalDiagnosticHistory = () => {
       <HStack className="absolute bottom-0 w-full overflow-hidden rounded-xl">
         <FakeBlur className="w-full flex-row gap-3 px-4 py-4">
           <Button
-            className={`flex-grow rounded-xl border-red-500`}
-            variant="outline"
+            className={`flex-grow h-v-10 rounded-xl bg-red-500`}
             onPress={() => {
               deleteAllHandler(savedResults);
             }}
           >
-            <ButtonText className={`font-h4 text-sm font-medium text-red-500`}>
+            <ButtonText className={`font-h4 text-sm font-medium text-white`}>
               Supprimer tout
             </ButtonText>
           </Button>
-          <Button
-            className={`flex-grow rounded-xl bg-primary-c_light`}
-            onPress={async () => {
-              const result = await exportHistoryToXlsx(savedResults);
-              if (result === null)
-                toast.show(
-                  'Error',
-                  "Erreur lors de l'exportation",
-                  'Veuillez vérifier si vous êtes connecté à internet et réessayez.'
-                );
-            }}
-          >
-            <ButtonText className={`font-h4 text-sm font-medium text-white`}>
-              Exporter tout
-            </ButtonText>
-          </Button>
+     
         </FakeBlur>
       </HStack>
       <NextGlobalDiagnosticResultModal

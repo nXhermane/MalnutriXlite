@@ -5,7 +5,6 @@ import {
   PdfViewerHeader,
 } from '@/components/pages/pdf_viewer';
 import { VStack } from '@/components/ui/vstack';
-import { useUI } from '@/src/context';
 import { Stack, useLocalSearchParams } from 'expo-router';
 import React, { useMemo } from 'react';
 
@@ -15,7 +14,6 @@ export default function PdfViewerScreen() {
     uri_or_url: PdfSourceUri | PdfSourceUrl;
     forceDownload: 'yes' | 'no';
   }>();
-  useUI();
   const {
     name,
     uri_or_url,

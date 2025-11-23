@@ -7,7 +7,7 @@ import { Box } from '@/components/ui/box';
 import { AppetiteTestResultDataType } from '@/src/store/appetiteTestResultStore';
 import { Trash2, Eye } from 'lucide-react-native';
 import { useUI } from '@/src/context';
-import { APPETITE_TEST_RESULT_CODES } from '@/core/nutrition_care';
+import { APPETITE_TEST_RESULT_CODES } from '@/core/evaluation';
 
 interface AppetiteTestHistoryItemProps {
   item: AppetiteTestResultDataType;
@@ -54,7 +54,7 @@ export const AppetiteTestHistoryItem: React.NamedExoticComponent<AppetiteTestHis
 
     return (
       <TouchableOpacity onPress={onView}>
-        <VStack className="mb-3 rounded-xl border border-primary-border/10 bg-background-primary p-4">
+        <VStack className="mb-3 rounded-xl border border-primary-border/10 bg-background-secondary p-4">
           <HStack className="mb-2 items-start justify-between">
             <VStack className="flex-1">
               <Text className="mb-1 font-h4 text-sm font-medium text-typography-primary">

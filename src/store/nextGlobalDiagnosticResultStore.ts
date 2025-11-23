@@ -10,7 +10,7 @@ export type NextGlobalDiagnosticResultDataType = {
   name: string;
   id: string;
   patientContext: {
-    birthday: string;
+    age_in_day: number;
     sex: string;
   };
   usedData: {

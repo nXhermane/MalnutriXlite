@@ -8,9 +8,7 @@ import {
   Lato_900Black,
   Lato_900Black_Italic,
 } from '@expo-google-fonts/lato';
-import {
-  Roboto_700Bold,
-} from '@expo-google-fonts/roboto';
+
 
 export type FontFamily = 'lato'
 
@@ -22,7 +20,6 @@ interface FontConfig {
 const FONT_CONFIGS: Record<FontFamily, FontConfig> = {
   lato: {
     // Anciens noms utilisés dans Tailwind
-    logoName: Roboto_700Bold,
 
     SemiBold: Lato_700Bold,
     Medium: Lato_700Bold,

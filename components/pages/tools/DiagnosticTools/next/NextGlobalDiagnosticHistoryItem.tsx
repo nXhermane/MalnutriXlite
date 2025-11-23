@@ -7,6 +7,7 @@ import { Box } from '@/components/ui/box';
 import { Trash2 } from 'lucide-react-native';
 import { useUI } from '@/src/context';
 import { NextGlobalDiagnosticResultDataType } from '@/src/store';
+import { formatAgeWithConversion } from '@/utils';
 
 interface NextGlobalDiagnosticHistoryItemProps {
   item: NextGlobalDiagnosticResultDataType;
@@ -54,16 +55,14 @@ export const NextGlobalDiagnosticHistoryItem: React.NamedExoticComponent<NextGlo
               <Box className="h-2 w-2 rounded-full bg-primary-c_light" />
               <Text className="font-body text-xs text-typography-primary_light">
                 Patient: {item.patientContext.sex === 'M' ? 'Garçon' : 'Fille'}{' '}
-                - Né(e) le{' '}
-                {new Date(item.patientContext.birthday).toLocaleDateString(
-                  'fr-FR'
-                )}
+                - 
+               {formatAgeWithConversion(item.patientContext.age_in_day)}
               </Text>
             </HStack>
             <HStack className="items-center gap-2">
               <Box className="h-2 w-2 rounded-full bg-blue-500" />
               <Text className="font-body text-xs text-typography-primary_light">
-                Diagnostics: {item.result.globalDiagnostics.length} résultat(s)
+                Diagnostics: {item.result.globalDiagnostics.sort((a,b) => a.priority - b.priority)[0]?.name} 
               </Text>
             </HStack>
           </VStack>

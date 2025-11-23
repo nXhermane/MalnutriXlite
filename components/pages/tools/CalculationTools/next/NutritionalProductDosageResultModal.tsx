@@ -68,7 +68,7 @@ export const NutritionalProductDosageResultModal: React.NamedExoticComponent<Nut
                 );
               } else onClose();
             }}
-            snapPoints={['50%', '70%', '85%']}
+            enableDynamicSizing
             customComponentOnHandler={
               onSave && (
                 <Button
@@ -123,18 +123,18 @@ export const NutritionalProductDosageResult: React.NamedExoticComponent<Nutritio
       <React.Fragment>
         <VStack className="h-full w-full flex-1 p-4">
           <HStack className="justify-center pb-v-4">
-            <Text className="font-h2 text-lg font-medium text-primary-c_light">
+            <Text className="font-h2 text-lg font-medium text-typography-primary">
               {milkInfo?.name}
             </Text>
           </HStack>
-          <Divider className="mb-3 h-[1px] w-full" />
+          <Divider className="mb-3 h-[0.5px] w-full" />
           <VStack className="gap-v-3">
             <HStack className="border-l-2 border-blue-500 px-4">
               <Text className="w-full font-h4 text-xs font-medium uppercase text-blue-500">
                 Prescription
               </Text>
             </HStack>
-            <VStack className="rounded-xl border-[0.6px] border-primary-border/10 bg-background-primary p-2">
+            <VStack className="rounded-lg border-[0.5px] border-primary-border/10  p-2">
               <Text className="font-body text-xs font-normal text-typography-primary_light">
                 Quantité calculée
               </Text>
@@ -146,7 +146,7 @@ export const NutritionalProductDosageResult: React.NamedExoticComponent<Nutritio
                 </Text>
               </HStack>
             </VStack>
-            <VStack className="rounded-xl border-[0.6px] border-primary-border/10 bg-background-primary p-2">
+            <VStack className="rounded-lg border-[0.5px] border-primary-border/10  p-2">
               <Text className="font-body text-xs font-normal text-typography-primary_light">
                 Fréquence d'administration
               </Text>
@@ -157,17 +157,17 @@ export const NutritionalProductDosageResult: React.NamedExoticComponent<Nutritio
               </HStack>
             </VStack>
           </VStack>
-          <Divider className="my-3 h-[1px] w-full" />
+          <Divider className="my-3 h-[0.5px] w-full" />
           <VStack className="flex-1 gap-v-3">
             <HStack className="border-l-2 border-blue-500 px-4">
               <Text className="w-full font-h4 text-xs font-medium uppercase text-blue-500">
                 Protocole Posologique
               </Text>
             </HStack>
-            <VStack className="w-full flex-1">
-              <Table className="w-full flex-1">
-                <TableHeader className="">
-                  <TableRow>
+            <VStack className="w-full flex-1 overflow-hidden border-[0.5px] border-primary-border/10 rounded-lg">
+              <Table className="w-full flex-1 rounded-lg">
+                <TableHeader className="bg-background-secondary">
+                  <TableRow className='bg-background-secondary'>
                     <TableHead>
                       <Text className="font-body text-2xs font-normal text-typography-primary_light">
                         Fréquence
@@ -190,7 +190,7 @@ export const NutritionalProductDosageResult: React.NamedExoticComponent<Nutritio
                     const total = data.recommendedQuantity.values[freq];
                     const perMeal = calculatePerMeal(total, freq);
                     return (
-                      <TableRow key={freq} className="">
+                      <TableRow key={freq} className="bg-background-secondary border-0">
                         <TableData>
                           <Text className="font-h4 text-2xs font-medium text-typography-primary">
                             {freq} repas/jour
@@ -213,14 +213,14 @@ export const NutritionalProductDosageResult: React.NamedExoticComponent<Nutritio
               </Table>
             </VStack>
           </VStack>
-          <Divider className="my-3 h-[1px] w-full" />
+          <Divider className="my-3 h-[0.5px] w-full" />
           <VStack className="gap-v-3">
             <HStack className="border-l-2 border-blue-500 px-4">
               <Text className="w-full font-h4 text-xs font-medium uppercase text-blue-500">
                 Info sur {milkInfo?.name}
               </Text>
             </HStack>
-            <VStack className="gap-2 rounded-xl border-[0.5px] border-primary-border/20 p-2">
+            <VStack className="gap-2 rounded-lg border-[0.5px] border-primary-border/10 p-2">
               {milkInfo?.notes.map((item, index) => (
                 <HStack key={index} className="items-center gap-2">
                   <Box className="h-1 w-1 rounded-full bg-primary-c_light" />

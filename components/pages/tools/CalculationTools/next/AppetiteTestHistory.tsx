@@ -8,7 +8,6 @@ import {
 } from '@/src/store/appetiteTestResultStore';
 import { RootState } from '@/src/store';
 import { AppetiteTestHistoryItem } from './AppetiteTestHistoryItem';
-import { AppetiteTestResultDto } from '@/core/nutrition_care';
 import { AppetiteTestResultModal } from './AppetiteTestResultModal';
 import { FadeInCardX } from '@/components/custom/motion';
 import { HStack } from '@/components/ui/hstack';
@@ -16,6 +15,7 @@ import { useToast, useUI } from '@/src/context';
 import { Button, ButtonText } from '@/components/ui/button';
 import { useExportAppetiteTestResultToXlsx } from '@/src/hooks';
 import { FakeBlur } from '@/components/custom';
+import { AppetiteTestResultDto } from '@/core/evaluation';
 
 export const AppetiteTestHistory = () => {
   const { colorMode } = useUI();
@@ -107,30 +107,14 @@ export const AppetiteTestHistory = () => {
       <HStack className="absolute bottom-0 w-full overflow-hidden rounded-xl">
         <FakeBlur className="w-full flex-row gap-3 px-4 py-4">
           <Button
-            className={`flex-grow rounded-xl border-red-500`}
-            variant="outline"
+            className={`h-v-10 flex-grow rounded-xl bg-red-500`}
+            
             onPress={() => {
               deleteAllHandler(savedResults);
             }}
           >
-            <ButtonText className={`font-h4 text-sm font-medium text-red-500`}>
-              Supprimer tout
-            </ButtonText>
-          </Button>
-          <Button
-            className={`flex-grow rounded-xl bg-primary-c_light`}
-            onPress={async () => {
-              const result = await exportHistoryToXlsx(savedResults);
-              if (result === null)
-                toast.show(
-                  'Error',
-                  "Erreur lors de l'exportation",
-                  'Veuillez vérifier si vous êtes connecté à internet et réessayez.'
-                );
-            }}
-          >
             <ButtonText className={`font-h4 text-sm font-medium text-white`}>
-              Exporter tout
+              Supprimer tout
             </ButtonText>
           </Button>
         </FakeBlur>

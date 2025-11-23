@@ -73,7 +73,7 @@ export const BiologicalInterpretationResultModal: React.FC<
         }
       >
         <BottomSheetView>
-          <VStack className="h-full flex-1">
+          <VStack className="h-full flex-1 pb-8">
             <HStack className="items-center justify-between border-b-[1px] border-primary-border/5 px-4 py-3">
               <VStack>
                 <Text className="font-h4 text-sm font-medium text-typography-primary">

@@ -1,7 +1,7 @@
 import { useToast, useUI } from '@/src/context';
 import { useDownloadHelpers } from '@/utils/downloadHelpers';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Center } from '../../ui/center';
 import { Text } from '../../ui/text';
 import { Fab, FabIcon } from '../../ui/fab';
@@ -36,7 +36,7 @@ function PdfViewerComponent({ source, forceDownload }: PdfViewerProps) {
     React.useState<boolean>(false);
   const currentPageNumber = React.useRef(0);
   const toast = useToast();
-  const { downloadFileWithCache } = useDownloadHelpers({enableToast: true , enableNotification: false});
+  const { downloadFileWithCache } = useDownloadHelpers({ enableToast: true, enableNotification: false });
 
   const onUri = async (uri: string, isFromCache: boolean = false) => {
     const info = await FileSystem.getInfoAsync(uri);
@@ -119,20 +119,21 @@ function PdfViewerComponent({ source, forceDownload }: PdfViewerProps) {
 
     loadFileAsync();
 
+
+  }, [source, forceDownload]);
+
+  useEffect(() => {
     const onUnMount = async () => {
-      if (uri) {
-        await AsyncStorage.setItem(
-          PdfCurrentPageStorageKey(uri),
-          JSON.stringify({ currentPageNumber: currentPageNumber.current })
-        );
-      }
+      await AsyncStorage.setItem(
+        PdfCurrentPageStorageKey(uri),
+        JSON.stringify({ currentPageNumber: currentPageNumber.current })
+      );
     };
 
     return () => {
       onUnMount();
     };
-  }, [source, forceDownload]);
-
+  }, [uri])
   // Gestion des états de chargement et d'erreur
   if (!isDownload || !uri) {
     if (downloadError) {

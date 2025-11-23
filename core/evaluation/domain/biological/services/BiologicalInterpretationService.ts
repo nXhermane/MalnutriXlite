@@ -5,7 +5,7 @@ import {
   handleError,
   Result,
 } from '@shared';
-import { EvaluationContext } from '../../common';
+import { EvaluationContext, UnitAcl } from '../../common';
 import {
   BiologicalTestResult,
   BiologicalAnalysisInterpretation,
@@ -18,7 +18,6 @@ import {
   IBiologicalInterpretationService,
 } from '../ports';
 import { BIOLOGICAL_SERVICE_ERRORS, handleBiologicalError } from '../errors';
-import { UnitAcl } from '../../anthropometry';
 
 export class BiologicalInterpretationService
   implements IBiologicalInterpretationService
@@ -154,7 +153,7 @@ export class BiologicalInterpretationService
     }
     return {
       status: BiochemicalRangeStatus.NORMAL,
-      interpretation: [BiochemicalRangeStatus.NORMAL.toString()],
+      interpretation: ["Valeur normale"],
     };
   }
   private async convertAllBiologicalTestToRefUnit(

@@ -49,7 +49,7 @@ export const NutritionalProductDosageSavingLabelModal: React.FC<NutritionalProdu
             <Button
               onPress={() => onClose && onClose(null)}
               variant="outline"
-              className="rounded-xl border-[1px] border-primary-border/5 bg-background-secondary"
+              className="rounded-xl h-v-10 border-[1px] border-primary-border/5 bg-background-secondary"
             >
               <ButtonText className="font-h4 text-sm font-medium text-typography-primary_light">
                 Annuler
@@ -66,7 +66,7 @@ export const NutritionalProductDosageSavingLabelModal: React.FC<NutritionalProdu
                 onClose && onClose({ label });
                 setLabel('');
               }}
-              className={`rounded-xl border-[1px] border-primary-border/5 ${error ? 'bg-red-500' : 'bg-primary-c_light'}`}
+              className={`rounded-xl h-v-10 border-[1px] border-primary-border/5 ${error ? 'bg-red-500' : 'bg-primary-c_light'}`}
             >
               <ButtonText className="font-h4 text-sm font-medium text-white">
                 Enregistrer

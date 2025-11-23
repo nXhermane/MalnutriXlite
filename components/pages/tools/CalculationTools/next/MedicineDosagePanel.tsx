@@ -118,7 +118,6 @@ export const MedicineDosagePanel: React.NamedExoticComponent = memo(() => {
           formRef={formRef}
           schema={data.schema}
           zodSchema={data.zodSchema}
-          title="Donnée du patient"
         />
       </VStack>
       <HStack className="absolute bottom-0 w-full overflow-hidden rounded-xl">

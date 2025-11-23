@@ -1,14 +1,12 @@
 import React from 'react';
 import { VStack } from '@/components/ui/vstack';
 import { HStack } from '@/components/ui/hstack';
-import { Text } from 'react-native';
-import { Eye, Trash2 } from 'lucide-react-native';
-import { Icon } from '@/components/ui/icon';
-import { Pressable } from '@/components/ui/pressable';
-import { Divider } from '@/components/ui/divider';
-import { CardPressEffect } from '@/components/custom/motion';
-import { HumanDateFormatter } from '@/utils';
+import { Alert, Text, TouchableOpacity } from 'react-native';
+import { Trash2 } from 'lucide-react-native';
+import { getAnthroCodeLabel } from '@/utils';
 import { AnthropometricCalculatorResultDataType } from '@/src/store';
+import { useUI } from '@/src/context';
+import { AnthroSystemCodes } from '@/core/constants';
 
 interface HistoryItemProps {
   item: AnthropometricCalculatorResultDataType;
@@ -19,44 +17,64 @@ interface HistoryItemProps {
 export const AnthropometricCalculatorHistoryItem: React.FC<
   HistoryItemProps
 > = ({ item, onDelete, onView }) => {
-  const createdAtUIDate = HumanDateFormatter.toRelativeDate(item.createdAt);
-  return (
-    <CardPressEffect onPress={onView}>
-      <VStack className="border-border-primary rounded-xl bg-background-secondary p-2">
-        <HStack className="items-center justify-between">
-          <Text className="font-h4 text-sm font-medium text-typography-primary">
-            {item.name}
-          </Text>
-          {/* <Button className="" variant="link" onPress={onView}>
-            <ButtonText className="">Voir</ButtonText>
-          </Button> */}
-          {/* <Pressable className="rounded-full bg-red-500 p-2" onPress={onDelete}>
-            <Icon as={Trash2} className="h-4 w-4 text-white" />
-          </Pressable> */}
-          <HStack className="items-center gap-4">
-            <Text className="font-body text-2xs font-normal text-typography-primary_light">
-              {'Sexe: '} {item.usedData.sex.toUpperCase()}
-            </Text>
-            <Text className="font-body text-2xs font-normal text-typography-primary_light">
-              {'Âge(mois): '} {Math.trunc(item.usedData.age_in_month)}
-            </Text>
-          </HStack>
-        </HStack>
+  const { colorMode } = useUI();
+  const handleDelete = () => {
+        Alert.alert(
+          'Suppression',
+          `Voulez-vous vraiment supprimer "${item.name}" ?`,
+          [
+            { text: 'Annuler', style: 'cancel' },
+            { text: 'Supprimer', onPress: onDelete, style: 'destructive' },
+          ]
+        );
+      };
 
-        <Divider className={'mb-1 mt-1 h-[1px] border-primary-border/10'} />
-        <HStack className="items-center justify-between">
-          <Text
-            className={'font-body text-2xs font-normal text-primary-border/50'}
-          >
-            {createdAtUIDate}
-          </Text>
-          <HStack>
-            <Pressable className="rounded-full py-2" onPress={onDelete}>
-              <Icon as={Trash2} className="h-4 w-4 text-red-500" />
-            </Pressable>
-          </HStack>
-        </HStack>
-      </VStack>
-    </CardPressEffect>
+      const formatDate = (dateString: string) => {
+        try {
+          const date = new Date(dateString);
+          const day = date.getDate().toString().padStart(2, '0');
+          const month = (date.getMonth() + 1).toString().padStart(2, '0');
+          const year = date.getFullYear();
+          const hours = date.getHours().toString().padStart(2, '0');
+          const minutes = date.getMinutes().toString().padStart(2, '0');
+          return `${day}/${month}/${year} à ${hours}:${minutes}`;
+        } catch {
+          return dateString;
+        }
+      };
+  return (
+    <TouchableOpacity onPress={onView}>
+              <VStack className="mb-3 rounded-xl border border-primary-border/10 bg-background-primary p-4">
+                <HStack className="mb-2 items-start justify-between">
+                  <VStack className="flex-1">
+                    <Text className="mb-1 font-h4 text-sm font-medium text-typography-primary">
+                      {item.name}
+                    </Text>
+                    <Text className="font-body text-xs text-typography-primary_light">
+                      {formatDate(item.createdAt)}
+                    </Text>
+                  </VStack>
+                  <TouchableOpacity onPress={handleDelete} className="p-1">
+                    <Trash2
+                      size={16}
+                      color={colorMode === 'light' ? '#ef4444' : '#dc2626'}
+                    />
+                  </TouchableOpacity>
+                </HStack>
+    
+             <HStack className="flex-wrap">
+              {item.usedData.anthropometricData.map(item => (
+                <VStack className="flex-grow gap-1" key={item.code}>
+                  <Text className="font-body text-2xs uppercase text-typography-primary_light">
+                    {getAnthroCodeLabel(item.code as AnthroSystemCodes, true)}
+                  </Text>
+                  <Text className="font-h4 text-2xs font-medium text-typography-primary">
+                    {item.value} {item.unit}
+                  </Text>
+                </VStack>
+              ))}
+            </HStack>
+              </VStack>
+            </TouchableOpacity>
   );
 };

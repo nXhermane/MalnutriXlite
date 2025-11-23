@@ -9,6 +9,9 @@ import React, {
 import { Provider as ReduxProvider } from 'react-redux';
 import { PERSISTOR, STORE } from '../store';
 import { PersistGate } from 'redux-persist/integration/react';
+import { QueryClient } from '@tanstack/react-query';
+import { PersistQueryClientProvider } from '@tanstack/react-query-persist-client';
+import { createAsyncStoragePersister } from '@tanstack/query-async-storage-persister';
 const APP_STATE_KEY = 'app_state';
 
 // Définition des types d'actions
@@ -63,6 +66,8 @@ export const AppStateContext = createContext<AppStateContextType>(
 export interface AppStateProviderProps {
   children: ReactNode;
 }
+
+export const queryCient = new QueryClient()
 export const AppStateProvider: React.FC<AppStateProviderProps> = ({
   children,
 }) => {
@@ -129,7 +134,18 @@ export const AppStateProvider: React.FC<AppStateProviderProps> = ({
     >
       <ReduxProvider store={STORE}>
         <PersistGate loading={null} persistor={PERSISTOR}>
+          <PersistQueryClientProvider
+            client={queryCient}
+            persistOptions={{
+              persister: createAsyncStoragePersister({
+                storage: AsyncStorage
+              }),
+              maxAge: Infinity
+            }}
+          >
+       
           {children}
+             </PersistQueryClientProvider>
         </PersistGate>
       </ReduxProvider>
     </AppStateContext.Provider>

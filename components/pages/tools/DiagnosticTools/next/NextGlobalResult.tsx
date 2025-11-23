@@ -1,20 +1,17 @@
 import { usePediatricApp } from '@/adapter';
 import { Loading } from '@/components/custom/Loading';
 import { useWizard, useWizardStep } from '@/components/custom/Wizard';
-import { Badge, BadgeText } from '@/components/ui/badge';
 import { Center } from '@/components/ui/center';
-import { Divider } from '@/components/ui/divider';
 import { Heading } from '@/components/ui/heading';
-import { HStack } from '@/components/ui/hstack';
 import { Text } from '@/components/ui/text';
 import { VStack } from '@/components/ui/vstack';
 import {
+  AnthroSystemCodes,
   NextNutritionalAssessmentResultDto
 } from '@/core/evaluation';
-import { GLOBAL_DIAGNOSTIC_UI_INDICATOR } from '@/src/constants/ui';
 import { useToast } from '@/src/context';
 import { addNextGlobalDiagnosticResult } from '@/src/store';
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ScrollView } from 'react-native';
 import { useDispatch } from 'react-redux';
 import { NextGlobalDiagnosticSavingLabelModal } from './NextGlobalDiagnosticSavedLabelModal';
@@ -54,14 +51,15 @@ export const NextGlobalResult: React.FC<NextGlobalResultProps> = ({ }) => {
         biological: biologicalData,
       });
       if ('data' in result) {
-        console.log(JSON.stringify(result.data));
         setDiagnosticResult(result.data);
       } else {
-        setError(JSON.parse(result.content));
+        const _errorontent = JSON.parse(result.content)
+        const _error = _errorontent.slice(_errorontent.lastIndexOf("]:") + 2)
+        setError(_error)
         toast.show(
           'Error',
           "Erreur lors de l'analyse",
-          JSON.parse(result.content)
+          _error
         );
       }
     } else {
@@ -81,7 +79,7 @@ export const NextGlobalResult: React.FC<NextGlobalResultProps> = ({ }) => {
         addNextGlobalDiagnosticResult({
           name: label,
           patientContext: {
-            birthday: context.birthday,
+            age_in_day: context[AnthroSystemCodes.AGE_IN_DAY],
             sex: context.sex,
           },
           usedData: {
