@@ -27,11 +27,22 @@ type ISwitchProps = React.ComponentProps<typeof UISwitch> &
 const Switch = React.forwardRef<
   React.ComponentRef<typeof UISwitch>,
   ISwitchProps
->(function Switch({ className, size = 'md', ...props }, ref) {
+>(function Switch(
+  {
+    className,
+    size = 'md',
+    'aria-label': ariaLabel, // Add aria-label for web accessibility
+    ...props
+  },
+  ref
+) {
   return (
     <UISwitch
       ref={ref}
       {...props}
+      // Pass accessibilityLabel for screen readers, using ariaLabel as a fallback.
+      // This improves accessibility on both native and web.
+      accessibilityLabel={props.accessibilityLabel || ariaLabel}
       className={switchStyle({ size, class: className })}
     />
   );

@@ -65,6 +65,7 @@ export const GrowthChartInteractiveOptions: React.FC<
         </Text>
         <Switch
           size="md"
+          aria-label="Activer le zoom sur le graphique"
           trackColor={{ false: colors.neutral['400'], true: colors.green[600] }}
           thumbColor={colors.neutral[50]}
           value={zoomActivate}
