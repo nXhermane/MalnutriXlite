@@ -66,6 +66,7 @@ type TextField = CommonFieldProps & {
   type: 'text' | 'password' | 'textarea';
   placeholder?: string;
   default: string;
+  maxLength?: number;
 };
 type NumberField = CommonFieldProps & {
   type: 'number';
@@ -623,6 +624,7 @@ export const FormField = <T,>({
               keyboardType="default"
               style={{ textAlignVertical: 'top' }}
               onChangeText={(text: string) => handleChange(text as T)}
+              maxLength={field.maxLength}
             />
           </Textarea>
         );
@@ -719,11 +721,18 @@ export const FormField = <T,>({
 
       {renderForm()}
 
-      {field.helperText && (
+      {(field.helperText || (field.type === 'textarea' && field.maxLength)) && (
         <FormControlHelper>
-          <FormControlHelperText className="font-body text-2xs font-normal">
-            {field.helperText}
-          </FormControlHelperText>
+          <HStack className="w-full justify-between">
+            <FormControlHelperText className="font-body text-2xs font-normal">
+              {field.helperText}
+            </FormControlHelperText>
+            {field.type === 'textarea' && field.maxLength && (
+              <FormControlHelperText className="font-body text-2xs font-normal">
+                {`${((value as string) || '').length} / ${field.maxLength}`}
+              </FormControlHelperText>
+            )}
+          </HStack>
         </FormControlHelper>
       )}
       <FormControlError>
