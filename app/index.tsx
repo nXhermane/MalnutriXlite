@@ -5,6 +5,7 @@ import { useRouter } from 'expo-router';
 import { VStack } from '@/components/ui/vstack';
 import { AppLogo } from '@/components/custom';
 import { useInitialization } from '@/src/context';
+import { Spinner } from '@/components/ui/spinner';
 
 export default function Index() {
   const { isInitialized, isLoading } = useInitialization();
@@ -26,6 +27,12 @@ export default function Index() {
     <Center className={'bg-background-primary'} style={{ flex: 1 }}>
       <AppLogo className={'aspect-[320/320] h-v-32'} />
       <VStack className={'absolute bottom-8 items-center gap-4'}>
+        {isLoading && (
+          <>
+            <Spinner size="large" />
+            <Text>Loading...</Text>
+          </>
+        )}
         <Text className="font-h3 text-xl  font-semibold dark:text-white text-black">
           MalnutriX<Text className='text-2xs font-light text-black dark:text-white'>lite</Text>
         </Text>
