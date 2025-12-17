@@ -1,0 +1,63 @@
+env: load .env
+env: export EXPO_PUBLIC_APP_VERSION EXPO_PUBLIC_APP_DEFAULT_DATA_SOURCE_VERSION EXPO_PUBLIC_DATA_SOURCE_STRUCT_FILE_PATH
+Starting project at /app
+React Compiler enabled
+Starting Metro Bundler
+Waiting on http://localhost:8081
+Logs for your project will appear below.
+Web node_modules/.pnpm/expo-router@6.0.19_04a4caff8ea5b156a34f243389896836/node_modules/expo-router/entry.js ░░░░░░░░░░░░░░░░  0.0% (0/1)
+Web node_modules/.pnpm/expo-router@6.0.19_04a4caff8ea5b156a34f243389896836/node_modules/expo-router/entry.js ▓▓▓▓░░░░░░░░░░░░ 27.2% ( 84/185)
+λ node_modules/.pnpm/expo-router@6.0.19_04a4caff8ea5b156a34f243389896836/node_modules/expo-router/node/render.js ▓▓░░░░░░░░░░░░░░ 14.3% ( 71/188)
+Web node_modules/.pnpm/expo-router@6.0.19_04a4caff8ea5b156a34f243389896836/node_modules/expo-router/entry.js ▓▓▓▓▓▓▓░░░░░░░░░ 49.3% (184/262)
+λ node_modules/.pnpm/expo-router@6.0.19_04a4caff8ea5b156a34f243389896836/node_modules/expo-router/node/render.js ▓▓▓▓▓░░░░░░░░░░░ 32.3% (233/410)
+Web node_modules/.pnpm/expo-router@6.0.19_04a4caff8ea5b156a34f243389896836/node_modules/expo-router/entry.js ▓▓▓▓▓▓▓░░░░░░░░░ 49.3% (280/401)
+λ node_modules/.pnpm/expo-router@6.0.19_04a4caff8ea5b156a34f243389896836/node_modules/expo-router/node/render.js ▓▓▓▓▓▓▓▓▓▓▓░░░░░ 69.4% (454/545)
+Web node_modules/.pnpm/expo-router@6.0.19_04a4caff8ea5b156a34f243389896836/node_modules/expo-router/entry.js ▓▓▓▓▓▓▓▓▓▓▓░░░░░ 69.8% (467/559)
+λ node_modules/.pnpm/expo-router@6.0.19_04a4caff8ea5b156a34f243389896836/node_modules/expo-router/node/render.js ▓▓▓▓▓▓▓▓▓▓▓▓▓░░░ 83.0% (554/608)
+Web Bundling failed 17015ms node_modules/.pnpm/expo-router@6.0.19_04a4caff8ea5b156a34f243389896836/node_modules/expo-router/entry.js (755 modules)
+
+Metro error: Unable to resolve module react-native-css-interop/jsx-runtime from /app/app/_layout.tsx: react-native-css-interop/jsx-runtime could not be found within the project or in these directories:
+  node_modules
+[0m[31m[1m>[22m[39m[90m 1 |[39m [36mimport[39m [32m'react-native-reanimated'[39m[33m;[39m
+ [90m 2 |[39m [36mimport[39m [32m'react-native-get-random-values'[39m[33m;[39m
+ [90m 3 |[39m [36mimport[39m [32m'@/global.css'[39m[33m;[39m
+ [90m 4 |[39m [36mimport[39m { [33mStack[39m } [36mfrom[39m [32m'expo-router'[39m[33m;[39m[0m
+
+Import stack:
+
+ app/_layout.tsx
+ | import "react-native-css-interop/jsx-runtime"
+
+ app (require.context)
+
+
+Call Stack
+  <unknown> (app/_layout.tsx:0)
+λ node_modules/.pnpm/expo-router@6.0.19_04a4caff8ea5b156a34f243389896836/node_modules/expo-router/node/render.js ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░ 99.5% (775/777)
+λ Bundling failed 17104ms node_modules/.pnpm/expo-router@6.0.19_04a4caff8ea5b156a34f243389896836/node_modules/expo-router/node/render.js (777 modules)
+Web node_modules/.pnpm/expo-router@6.0.19_04a4caff8ea5b156a34f243389896836/node_modules/expo-router/_error.js ▓▓▓▓▓▓▓▓▓▓▓░░░░░ 74.1% (254/295)
+Web Bundled 5115ms node_modules/.pnpm/expo-router@6.0.19_04a4caff8ea5b156a34f243389896836/node_modules/expo-router/_error.js (398 modules)
+ LOG  [web] Logs will appear in the browser console
+Web node_modules/.pnpm/expo-router@6.0.19_04a4caff8ea5b156a34f243389896836/node_modules/expo-router/entry.js ░░░░░░░░░░░░░░░░  0.0% (0/1)
+Web Bundling failed 981ms node_modules/.pnpm/expo-router@6.0.19_04a4caff8ea5b156a34f243389896836/node_modules/expo-router/entry.js (716 modules)
+
+Metro error: Unable to resolve module react-native-css-interop/jsx-runtime from /app/app/_layout.tsx: react-native-css-interop/jsx-runtime could not be found within the project or in these directories:
+  node_modules
+[0m[31m[1m>[22m[39m[90m 1 |[39m [36mimport[39m [32m'react-native-reanimated'[39m[33m;[39m
+ [90m 2 |[39m [36mimport[39m [32m'react-native-get-random-values'[39m[33m;[39m
+ [90m 3 |[39m [36mimport[39m [32m'@/global.css'[39m[33m;[39m
+ [90m 4 |[39m [36mimport[39m { [33mStack[39m } [36mfrom[39m [32m'expo-router'[39m[33m;[39m[0m
+
+Import stack:
+
+ app/_layout.tsx
+ | import "react-native-css-interop/jsx-runtime"
+
+ app (require.context)
+
+
+Call Stack
+  <unknown> (app/_layout.tsx:0)
+λ Bundling failed 993ms node_modules/.pnpm/expo-router@6.0.19_04a4caff8ea5b156a34f243389896836/node_modules/expo-router/node/render.js (479 modules)
+Web Bundled 35ms node_modules/.pnpm/expo-router@6.0.19_04a4caff8ea5b156a34f243389896836/node_modules/expo-router/_error.js (1 module)
+ LOG  [web] Logs will appear in the browser console
