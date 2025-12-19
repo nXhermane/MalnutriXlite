@@ -86,6 +86,7 @@ const QuickDiagnosticMotiFab = memo<{ onPress: () => void }>(({ onPress }) => {
       }}
       className="bg-primary-c_light h-v-10"
       onPress={onPress}
+      accessibilityLabel="Lancer un diagnostic rapide"
     ><FabIcon as={Plus} size='md' className='text-white' />
       <FabLabel className='font-h4 font-medium text-sm text-white'>
         Diagnostic
